@@ -35,6 +35,14 @@ npm run preview   # 빌드 결과 미리보기
 - `/insights` 목록, `/insights/:slug` 상세 페이지
 - `##`/`###` 제목은 목차/앵커로 자동 생성
 
+## 자동화 (Phase 6)
+
+- 수집: `site/scripts/collect-github.mjs`, `collect-arxiv.mjs`, `collect-rss.mjs`
+- AI 요약: `site/scripts/ai-summarize.mjs` (`--dry-run` 지원)
+- 초안 생성: `site/scripts/make-draft.mjs` → `content/_drafts/` (검토 후 `content/posts/`로 복사)
+- 워크플로: `.github/workflows/automation.yml` (매일 18:00 UTC/수동, 시크릿이 있을 때만 RSS/요약 실행)
+- 상세: `site/docs/automation.md`
+
 ## 배포 (GitHub Pages)
 
 - `.github/workflows/deploy-pages.yml`: `master` push 시 `site` 빌드 → `gh-pages` 브랜치 배포.
