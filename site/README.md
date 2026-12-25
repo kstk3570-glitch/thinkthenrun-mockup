@@ -18,10 +18,12 @@ npm run preview
 
 ## 구조
 
-- `src/pages/Home.tsx` — 히어로, 카드 레일, 3D 가이드 안내, 인사이트 미리보기, 연락처
+- `src/pages/Home.tsx` — 히어로, 카드 레일, 3D 가이드 컴포넌트, 인사이트 미리보기, 연락처
 - `src/pages/Services.tsx` — 서비스 소개
 - `src/pages/Insights.tsx` — 인사이트 목록(콘텐츠 파이프라인 전 임시 카드)
-- `public/mannequin.html` — 기존 3D 가이드 모션(Motion.zip) 데모
+- `src/components/Mannequin.tsx` — 3D 가이드 React 컴포넌트 (4단계, 카메라/테마/속도/재생/자동 순환, 카드→3D 단계 동기화, `prefers-reduced-motion` 초기값)
+- `src/three.d.ts` — three 0.128 타입 선언
+- `public/mannequin.html` — 기존 3D 가이드 모션(Motion.zip) 단독 데모/폴백
 - 라우팅: `/`, `/services`, `/insights`, 404
 
 ## 배포
@@ -33,7 +35,7 @@ Cloudflare Pages 기준:
 
 ## 다음 단계
 
-1. `mannequin.html`의 3D 가이드를 React 컴포넌트로 이관(또는 현재 링크 유지)
+1. ✅ 3D 가이드를 `Mannequin.tsx`로 이관하고 카드→3D 동기화/모션 줄이기를 적용. 3D 번들이 약 708KB(gzip 194KB)라 향후 `React.lazy`/코드 스플리팅 검토
 2. Obsidian Markdown → 빌드 파이프라인과 첫 콘텐츠 발행
 3. 코인자동매매 페이퍼 트레이딩 서비스는 별도 저장소로 분리
 4. Cloudflare Pages 배포 및 `thinkthenrun.com` 연결
