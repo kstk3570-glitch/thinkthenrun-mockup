@@ -23,6 +23,8 @@ jobs:
         run: npm ci
       - name: Build
         working-directory: site
+        env:
+          GITHUB_PAGES: 'true'
         run: npm run build
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
