@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 type Card = {
   id: string
@@ -39,17 +39,16 @@ const cards: Card[] = [
   }
 ]
 
-export default function CardRail() {
-  const [active, setActive] = useState(0)
+export default function CardRail({ active, onActive }: { active: number; onActive: (index: number) => void }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') setActive((v) => (v + 1) % cards.length)
-      if (e.key === 'ArrowLeft') setActive((v) => (v - 1 + cards.length) % cards.length)
+      if (e.key === 'ArrowRight') onActive((active + 1) % cards.length)
+      if (e.key === 'ArrowLeft') onActive((active - 1 + cards.length) % cards.length)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [active, onActive])
 
   return (
     <section className="relative mx-auto max-w-6xl px-5 py-10">
@@ -61,7 +60,7 @@ export default function CardRail() {
         <div className="hidden items-center gap-2 sm:flex">
           <button
             type="button"
-            onClick={() => setActive((v) => (v - 1 + cards.length) % cards.length)}
+            onClick={() => onActive((active - 1 + cards.length) % cards.length)}
             aria-label="이전 카드"
             className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-sm font-bold shadow-sm hover:bg-ink hover:text-white"
           >
@@ -69,7 +68,7 @@ export default function CardRail() {
           </button>
           <button
             type="button"
-            onClick={() => setActive((v) => (v + 1) % cards.length)}
+            onClick={() => onActive((active + 1) % cards.length)}
             aria-label="다음 카드"
             className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-sm font-bold shadow-sm hover:bg-ink hover:text-white"
           >
@@ -85,7 +84,7 @@ export default function CardRail() {
             <button
               key={card.id}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => onActive(i)}
               className={`snap-center w-[82vw] shrink-0 rounded-3xl border p-5 text-left transition-all duration-500 sm:w-[240px] ${
                 isActive
                   ? 'z-10 scale-105 -translate-y-1 border-ink bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]'
@@ -109,7 +108,7 @@ export default function CardRail() {
             key={c.id}
             type="button"
             aria-label={`${i + 1}번 카드`}
-            onClick={() => setActive(i)}
+            onClick={() => onActive(i)}
             className={`h-2 rounded-full transition-all duration-300 ${
               i === active ? 'w-7 bg-gradient-to-r from-rose to-sky' : 'w-2 bg-slate-300'
             }`}

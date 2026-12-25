@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import CardRail from '../components/CardRail'
+import Mannequin from '../components/Mannequin'
 
 const preview = [
   { title: 'Binance 봇 개발기', desc: '테스트넷에서 시작하는 자동매매 설계', tag: '개발 경험' },
@@ -8,6 +10,8 @@ const preview = [
 ]
 
 export default function Home() {
+  const [stepIndex, setStepIndex] = useState(0)
+
   return (
     <main>
       <section className="relative overflow-hidden">
@@ -46,25 +50,28 @@ export default function Home() {
         </div>
       </section>
 
-      <CardRail />
+      <CardRail active={stepIndex} onActive={setStepIndex} />
 
       <section className="mx-auto max-w-6xl px-5 py-10">
-        <div className="rounded-3xl border border-line bg-white/70 p-6 sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">3D Guide</p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight">얼굴·목·팔·손이 연결된 3D 가이드</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            홀로그램 패널과 함께 인사 → 안내 → 설명 → 강조 단계를 안내하는 3D 모션입니다.
-            데스크톱에서는 드래그/휠로 카메라를 조작할 수 있습니다.
-          </p>
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">3D Guide</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">얼굴·목·팔·손이 연결된 3D 가이드</h2>
+          </div>
           <a
             href="/mannequin.html"
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-ink hover:text-white"
+            className="hidden shrink-0 items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-ink hover:text-white sm:inline-flex"
           >
-            3D 체험 열기 <span aria-hidden>→</span>
+            새 창에서 열기 <span aria-hidden>→</span>
           </a>
         </div>
+        <Mannequin stepIndex={stepIndex} onStepChange={setStepIndex} />
+        <p className="mt-3 text-xs leading-relaxed text-muted">
+          인사 → 안내 → 설명 → 강조 단계를 안내합니다. 카드를 바꾸면 3D 단계도 함께 전환되며,
+          드래그/휠/핀치로 카메라를 조작할 수 있습니다.
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-10">
