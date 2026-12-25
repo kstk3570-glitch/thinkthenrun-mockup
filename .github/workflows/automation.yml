@@ -25,13 +25,13 @@ jobs:
         working-directory: site
         run: node scripts/collect-arxiv.mjs > ../artifacts/arxiv.json
       - name: Collect RSS (optional)
-        if: ${{ secrets.RSS_URL != '' }}
+        continue-on-error: true
         working-directory: site
         env:
           RSS_URL: ${{ secrets.RSS_URL }}
         run: node scripts/collect-rss.mjs > ../artifacts/rss.json
       - name: Summarize (optional)
-        if: ${{ secrets.AI_API_URL != '' }}
+        continue-on-error: true
         working-directory: site
         env:
           AI_API_URL: ${{ secrets.AI_API_URL }}
