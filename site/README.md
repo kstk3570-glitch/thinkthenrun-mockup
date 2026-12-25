@@ -42,6 +42,7 @@ npm run preview   # 빌드 결과 미리보기
 - 초안 생성: `site/scripts/make-draft.mjs` → `content/_drafts/` (검토 후 `content/posts/`로 복사)
 - 워크플로: `.github/workflows/automation.yml` (매일 18:00 UTC/수동, 시크릿이 있을 때만 RSS/요약 실행)
 - 상세: `site/docs/automation.md`
+- 실행 결과(2026-12-26): `RSS_URL` 시크릿 설정 후 워크플로 실행 → GitHub 1개, ArXiv 10편, RSS 10건 수집. AI 요약/초안은 AI 키/URL이 없어 skipped
 
 ## 배포 (GitHub Pages)
 
