@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ThinkThenRun - Neural Network Hero Mockup</title>
+    <title>ThinkThenRun - Code Universe with Character Guide</title>
     <style>
         * {
             margin: 0;
@@ -18,6 +18,137 @@
             overflow-x: hidden;
         }
 
+        /* 상단 고정 네비게이션 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* 우측 카테고리 맵 */
+        .category-map {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-width: 200px;
+        }
+
+        .map-title {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .map-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .map-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .map-item.active {
+            background: rgba(102, 126, 234, 0.2);
+            border-left: 3px solid #667eea;
+        }
+
+        .map-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .map-item.active .map-dot {
+            box-shadow: 0 0 10px #667eea;
+            transform: scale(1.3);
+        }
+
+        .map-label {
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        /* 캔버스 컨테이너 */
         #canvas-container {
             position: fixed;
             top: 0;
@@ -27,6 +158,118 @@
             z-index: 1;
         }
 
+        /* 캐릭터 컨테이너 */
+        .character-container {
+            position: fixed;
+            left: 10%;
+            bottom: 20%;
+            z-index: 500;
+            width: 150px;
+            height: 200px;
+            transition: all 1s ease;
+        }
+
+        .character {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* 간단한 CSS 캐릭터 */
+        .character-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px 30px 10px 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .character-head {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .character-arm {
+            position: absolute;
+            bottom: 80px;
+            width: 15px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transform-origin: top center;
+        }
+
+        .character-arm.left {
+            left: 20px;
+            animation: wave-left 2s ease-in-out infinite;
+        }
+
+        .character-arm.right {
+            right: 20px;
+            animation: wave-right 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        @keyframes wave-left {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-30deg); }
+        }
+
+        @keyframes wave-right {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        .speech-bubble {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #0a0a0a;
+            padding: 0.8rem 1.2rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(255, 255, 255, 0.95);
+        }
+
+        .speech-bubble.visible {
+            opacity: 1;
+        }
+
+        /* 콘텐츠 */
         .content {
             position: relative;
             z-index: 2;
@@ -39,18 +282,19 @@
             justify-content: center;
             align-items: center;
             padding: 2rem;
+            padding-top: 100px;
             position: relative;
         }
 
         .story-text {
-            font-size: clamp(2rem, 5vw, 4rem);
+            font-size: clamp(2.5rem, 6vw, 5rem);
             font-weight: 700;
             text-align: center;
-            max-width: 800px;
-            line-height: 1.3;
+            max-width: 900px;
+            line-height: 1.2;
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -63,90 +307,22 @@
         }
 
         .subtitle {
-            font-size: clamp(1rem, 2vw, 1.5rem);
-            margin-top: 1.5rem;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-top: 2rem;
             opacity: 0;
             transition: opacity 1s ease 0.3s;
             color: #a0a0a0;
+            text-align: center;
         }
 
         .subtitle.active {
             opacity: 1;
         }
 
-        .nav-hint {
-            position: fixed;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            opacity: 0.6;
-            animation: bounce 2s infinite;
-            font-size: 0.9rem;
-            color: #a0a0a0;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(-10px); }
-        }
-
-        .node-label {
-            position: absolute;
-            background: rgba(102, 126, 234, 0.9);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .node-label.visible {
-            opacity: 1;
-        }
-
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            z-index: 100;
-            transition: width 0.1s ease;
-        }
-
-        .controls {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            z-index: 100;
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .control-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .control-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.4);
-        }
-
         .cta-button {
-            margin-top: 2rem;
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border: none;
             border-radius: 30px;
@@ -163,284 +339,287 @@
 
         .cta-button:hover {
             transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .story-text, .subtitle, .cta-button {
-                transition: none;
-            }
-            .nav-hint {
-                animation: none;
-            }
+        /* 진행 바 */
+        .progress-bar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            z-index: 1001;
+            transition: width 0.1s ease;
         }
 
+        /* 모바일 반응형 */
         @media (max-width: 768px) {
+            .category-map {
+                display: none;
+            }
+
+            .character-container {
+                width: 100px;
+                height: 150px;
+                left: 5%;
+                bottom: 10%;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
             .story-text {
                 font-size: 2rem;
             }
-            .controls {
-                top: 0.5rem;
-                right: 0.5rem;
-            }
-            .control-btn {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.75rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .character-body,
+            .character-head,
+            .character-arm {
+                animation: none;
             }
         }
     </style>
 </head>
 <body>
+    <!-- 상단 고정 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">ThinkThenRun</div>
+            <ul class="nav-links">
+                <li><a href="#about" data-section="about">About</a></li>
+                <li><a href="#services" data-section="services">Services</a></li>
+                <li><a href="#insights" data-section="insights">Insights</a></li>
+                <li><a href="#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 진행 바 -->
     <div class="progress-bar" id="progressBar"></div>
-    
-    <div class="controls">
-        <button class="control-btn" id="pauseBtn">일시정지</button>
-        <button class="control-btn" id="reducedMotionBtn">접근성 모드</button>
+
+    <!-- 우측 카테고리 맵 -->
+    <div class="category-map">
+        <div class="map-title">사이트맵</div>
+        <div class="map-items">
+            <div class="map-item" data-target="about">
+                <div class="map-dot"></div>
+                <div class="map-label">소개</div>
+            </div>
+            <div class="map-item" data-target="services">
+                <div class="map-dot"></div>
+                <div class="map-label">서비스</div>
+            </div>
+            <div class="map-item" data-target="insights">
+                <div class="map-dot"></div>
+                <div class="map-label">인사이트</div>
+            </div>
+            <div class="map-item" data-target="contact">
+                <div class="map-dot"></div>
+                <div class="map-label">연락처</div>
+            </div>
+        </div>
     </div>
 
-    <div id="canvas-container"></div>
+    <!-- 3D 캐릭터 -->
+    <div class="character-container" id="characterContainer">
+        <div class="speech-bubble" id="speechBubble">안녕하세요!</div>
+        <div class="character">
+            <div class="character-head"></div>
+            <div class="character-body"></div>
+            <div class="character-arm left"></div>
+            <div class="character-arm right"></div>
+        </div>
+    </div>
 
+    <!-- 코드 우주 배경 -->
+    <canvas id="canvas-container"></canvas>
+
+    <!-- 콘텐츠 -->
     <div class="content">
-        <section class="section" data-section="intro">
-            <h1 class="story-text" id="story1">Think.</h1>
-            <p class="subtitle" id="subtitle1">AI로 생각하다</p>
+        <section class="section" id="about" data-section="about">
+            <h1 class="story-text" id="story1">AI 개발자</h1>
+            <p class="subtitle" id="subtitle1">실용적인 서비스를 만듭니다</p>
         </section>
 
-        <section class="section" data-section="create">
-            <h1 class="story-text" id="story2">Create.</h1>
-            <p class="subtitle" id="subtitle2">AI로 만들다</p>
+        <section class="section" id="services" data-section="services">
+            <h1 class="story-text" id="story2">서비스</h1>
+            <p class="subtitle" id="subtitle2">코인자동매매 · AI 도구 · 3D 웹</p>
         </section>
 
-        <section class="section" data-section="run">
-            <h1 class="story-text" id="story3">Run.</h1>
-            <p class="subtitle" id="subtitle3">AI로 실행하다</p>
+        <section class="section" id="insights" data-section="insights">
+            <h1 class="story-text" id="story3">인사이트</h1>
+            <p class="subtitle" id="subtitle3">AI 트렌드 · 개발 경험 · 도구 리뷰</p>
         </section>
 
-        <section class="section" data-section="about">
-            <h1 class="story-text" id="story4">AI 개발자</h1>
-            <p class="subtitle" id="subtitle4">실용적인 서비스를 만듭니다</p>
-        </section>
-
-        <section class="section" data-section="services">
-            <h1 class="story-text" id="story5">서비스</h1>
-            <p class="subtitle" id="subtitle5">코인자동매매 · AI 도구 · 3D 웹</p>
-        </section>
-
-        <section class="section" data-section="insights">
-            <h1 class="story-text" id="story6">인사이트</h1>
-            <p class="subtitle" id="subtitle6">AI 트렌드 · 개발 경험 · 도구 리뷰</p>
-        </section>
-
-        <section class="section" data-section="contact">
-            <h1 class="story-text" id="story7">함께 만들어가요</h1>
-            <p class="subtitle" id="subtitle7">연락주세요</p>
+        <section class="section" id="contact" data-section="contact">
+            <h1 class="story-text" id="story4">함께 만들어가요</h1>
+            <p class="subtitle" id="subtitle4">연락주세요</p>
             <button class="cta-button" id="ctaButton">연락하기 →</button>
         </section>
     </div>
 
-    <div class="nav-hint" id="navHint">
-        ↓ 스크롤하여 탐색
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-        // Neural Network Background
-        class NeuralNetwork {
+        // 코드 우주 배경
+        class CodeUniverse {
             constructor() {
-                this.scene = new THREE.Scene();
-                this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-                this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                document.getElementById('canvas-container').appendChild(this.renderer.domElement);
-
-                this.nodes = [];
-                this.connections = [];
-                this.dataParticles = [];
-                this.isPaused = false;
-                this.reducedMotion = false;
-
+                this.canvas = document.getElementById('canvas-container');
+                this.ctx = this.canvas.getContext('2d');
+                this.codes = [];
+                this.stars = [];
+                this.resize();
                 this.init();
                 this.animate();
-                this.setupEventListeners();
+                window.addEventListener('resize', () => this.resize());
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
             }
 
             init() {
-                // Create nodes
-                const nodeCount = 80;
-                const nodeGeometry = new THREE.SphereGeometry(0.15, 16, 16);
-                const nodeMaterial = new THREE.MeshBasicMaterial({ 
-                    color: 0x667eea,
-                    transparent: true,
-                    opacity: 0.8
-                });
+                // 코드 스니펫
+                const codeSnippets = [
+                    'const ai = new AI();',
+                    'def train(model):',
+                    'import tensorflow',
+                    'async function run()',
+                    'class NeuralNet:',
+                    'for i in range(100):',
+                    'if (accuracy > 0.95)',
+                    'return model.predict()',
+                    'npm install react',
+                    'docker build -t app',
+                    'git push origin main',
+                    'kubectl apply -f',
+                ];
 
-                for (let i = 0; i < nodeCount; i++) {
-                    const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
-                    node.position.set(
-                        (Math.random() - 0.5) * 20,
-                        (Math.random() - 0.5) * 20,
-                        (Math.random() - 0.5) * 10
-                    );
-                    node.userData = {
-                        originalPosition: node.position.clone(),
-                        velocity: new THREE.Vector3(
-                            (Math.random() - 0.5) * 0.002,
-                            (Math.random() - 0.5) * 0.002,
-                            (Math.random() - 0.5) * 0.001
-                        ),
-                        active: false
-                    };
-                    this.scene.add(node);
-                    this.nodes.push(node);
-                }
-
-                // Create connections
-                const connectionMaterial = new THREE.LineBasicMaterial({ 
-                    color: 0x764ba2,
-                    transparent: true,
-                    opacity: 0.3
-                });
-
-                for (let i = 0; i < this.nodes.length; i++) {
-                    for (let j = i + 1; j < this.nodes.length; j++) {
-                        const distance = this.nodes[i].position.distanceTo(this.nodes[j].position);
-                        if (distance < 5) {
-                            const geometry = new THREE.BufferGeometry().setFromPoints([
-                                this.nodes[i].position,
-                                this.nodes[j].position
-                            ]);
-                            const line = new THREE.Line(geometry, connectionMaterial.clone());
-                            line.userData = {
-                                node1: this.nodes[i],
-                                node2: this.nodes[j]
-                            };
-                            this.scene.add(line);
-                            this.connections.push(line);
-                        }
-                    }
-                }
-
-                // Create data particles
-                const particleGeometry = new THREE.SphereGeometry(0.08, 8, 8);
-                const particleMaterial = new THREE.MeshBasicMaterial({ 
-                    color: 0xffffff,
-                    transparent: true,
-                    opacity: 0.9
-                });
-
+                // 코드 스니펫 생성
                 for (let i = 0; i < 30; i++) {
-                    const particle = new THREE.Mesh(particleGeometry, particleMaterial.clone());
-                    particle.userData = {
-                        connection: this.connections[Math.floor(Math.random() * this.connections.length)],
-                        progress: Math.random(),
-                        speed: 0.001 + Math.random() * 0.002
-                    };
-                    this.scene.add(particle);
-                    this.dataParticles.push(particle);
+                    this.codes.push({
+                        text: codeSnippets[Math.floor(Math.random() * codeSnippets.length)],
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        z: Math.random() * 1000,
+                        speed: 0.5 + Math.random() * 1,
+                        opacity: 0.1 + Math.random() * 0.3,
+                        size: 10 + Math.random() * 4
+                    });
                 }
 
-                this.camera.position.z = 15;
+                // 별 생성
+                for (let i = 0; i < 200; i++) {
+                    this.stars.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: Math.random() * 2,
+                        opacity: Math.random(),
+                        twinkleSpeed: 0.01 + Math.random() * 0.02
+                    });
+                }
             }
 
             animate() {
-                if (!this.isPaused) {
-                    requestAnimationFrame(() => this.animate());
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-                    const speed = this.reducedMotion ? 0.2 : 1;
+                // 배경 그라데이션
+                const gradient = this.ctx.createLinearGradient(0, 0, 0, this.canvas.height);
+                gradient.addColorStop(0, '#0a0a0a');
+                gradient.addColorStop(0.5, '#1a1a2e');
+                gradient.addColorStop(1, '#0a0a0a');
+                this.ctx.fillStyle = gradient;
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-                    // Animate nodes
-                    this.nodes.forEach(node => {
-                        if (!this.reducedMotion) {
-                            node.position.add(node.userData.velocity.clone().multiplyScalar(speed));
-                            
-                            // Boundary check
-                            ['x', 'y', 'z'].forEach(axis => {
-                                const limit = axis === 'z' ? 5 : 10;
-                                if (Math.abs(node.position[axis]) > limit) {
-                                    node.userData.velocity[axis] *= -1;
-                                }
-                            });
-                        }
-
-                        // Pulse effect
-                        const pulse = Math.sin(Date.now() * 0.001 + node.position.x) * 0.1 + 1;
-                        node.scale.set(pulse, pulse, pulse);
-                    });
-
-                    // Update connections
-                    this.connections.forEach(line => {
-                        const positions = line.geometry.attributes.position.array;
-                        positions[0] = line.userData.node1.position.x;
-                        positions[1] = line.userData.node1.position.y;
-                        positions[2] = line.userData.node1.position.z;
-                        positions[3] = line.userData.node2.position.x;
-                        positions[4] = line.userData.node2.position.y;
-                        positions[5] = line.userData.node2.position.z;
-                        line.geometry.attributes.position.needsUpdate = true;
-                    });
-
-                    // Animate data particles
-                    this.dataParticles.forEach(particle => {
-                        if (!this.reducedMotion && particle.userData.connection) {
-                            particle.userData.progress += particle.userData.speed * speed;
-                            if (particle.userData.progress > 1) {
-                                particle.userData.progress = 0;
-                                particle.userData.connection = this.connections[Math.floor(Math.random() * this.connections.length)];
-                            }
-
-                            const conn = particle.userData.connection;
-                            const pos1 = conn.userData.node1.position;
-                            const pos2 = conn.userData.node2.position;
-                            const t = particle.userData.progress;
-
-                            particle.position.set(
-                                pos1.x + (pos2.x - pos1.x) * t,
-                                pos1.y + (pos2.y - pos1.y) * t,
-                                pos1.z + (pos2.z - pos1.z) * t
-                            );
-                        }
-                    });
-
-                    // Rotate camera slightly
-                    if (!this.reducedMotion) {
-                        this.camera.position.x = Math.sin(Date.now() * 0.0001) * 2;
-                        this.camera.position.y = Math.cos(Date.now() * 0.0001) * 2;
-                        this.camera.lookAt(this.scene.position);
+                // 별 그리기
+                this.stars.forEach(star => {
+                    star.opacity += star.twinkleSpeed;
+                    if (star.opacity > 1 || star.opacity < 0) {
+                        star.twinkleSpeed *= -1;
                     }
-                }
 
-                this.renderer.render(this.scene, this.camera);
-            }
-
-            setupEventListeners() {
-                window.addEventListener('resize', () => {
-                    this.camera.aspect = window.innerWidth / window.innerHeight;
-                    this.camera.updateProjectionMatrix();
-                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                    this.ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                    this.ctx.beginPath();
+                    this.ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    this.ctx.fill();
                 });
 
-                // Pause button
-                document.getElementById('pauseBtn').addEventListener('click', () => {
-                    this.isPaused = !this.isPaused;
-                    document.getElementById('pauseBtn').textContent = this.isPaused ? '재생' : '일시정지';
-                    if (!this.isPaused) this.animate();
+                // 코드 스니펫 그리기
+                this.codes.forEach(code => {
+                    code.z -= code.speed;
+                    if (code.z < 0) {
+                        code.z = 1000;
+                        code.x = Math.random() * this.canvas.width;
+                        code.y = Math.random() * this.canvas.height;
+                    }
+
+                    const scale = 1000 / (1000 + code.z);
+                    const x = (code.x - this.canvas.width / 2) * scale + this.canvas.width / 2;
+                    const y = (code.y - this.canvas.height / 2) * scale + this.canvas.height / 2;
+                    const size = code.size * scale;
+
+                    this.ctx.font = `${size}px 'Courier New', monospace`;
+                    this.ctx.fillStyle = `rgba(102, 126, 234, ${code.opacity * scale})`;
+                    this.ctx.fillText(code.text, x, y);
                 });
 
-                // Reduced motion button
-                document.getElementById('reducedMotionBtn').addEventListener('click', () => {
-                    this.reducedMotion = !this.reducedMotion;
-                    document.getElementById('reducedMotionBtn').textContent = 
-                        this.reducedMotion ? '일반 모드' : '접근성 모드';
-                });
+                requestAnimationFrame(() => this.animate());
             }
         }
 
-        // Story Scroll Handler
-        class StoryHandler {
+        // 캐릭터 가이드
+        class CharacterGuide {
             constructor() {
+                this.character = document.getElementById('characterContainer');
+                this.speechBubble = document.getElementById('speechBubble');
+                this.currentSection = 0;
+                this.messages = [
+                    '안녕하세요!',
+                    '서비스를 소개할게요',
+                    '인사이트를 공유합니다',
+                    '함께 만들어가요!'
+                ];
+            }
+
+            showMessage(index) {
+                this.speechBubble.textContent = this.messages[index];
+                this.speechBubble.classList.add('visible');
+                setTimeout(() => {
+                    this.speechBubble.classList.remove('visible');
+                }, 3000);
+            }
+
+            moveToSection(index) {
+                this.currentSection = index;
+                const positions = [
+                    { left: '10%', bottom: '20%' },
+                    { left: '15%', bottom: '25%' },
+                    { left: '10%', bottom: '30%' },
+                    { left: '20%', bottom: '20%' }
+                ];
+
+                const pos = positions[index];
+                this.character.style.left = pos.left;
+                this.character.style.bottom = pos.bottom;
+                this.showMessage(index);
+            }
+        }
+
+        // 스크롤 핸들러
+        class ScrollHandler {
+            constructor(characterGuide) {
                 this.sections = document.querySelectorAll('.section');
+                this.mapItems = document.querySelectorAll('.map-item');
+                this.navLinks = document.querySelectorAll('.nav-links a');
                 this.progressBar = document.getElementById('progressBar');
-                this.navHint = document.getElementById('navHint');
+                this.characterGuide = characterGuide;
                 this.currentSection = 0;
 
                 this.init();
@@ -448,32 +627,30 @@
 
             init() {
                 window.addEventListener('scroll', () => this.handleScroll());
+                
+                // 카테고리 맵 클릭
+                this.mapItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const target = item.dataset.target;
+                        document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+
                 this.handleScroll();
             }
 
             handleScroll() {
-                const scrollPosition = window.scrollY;
-                const windowHeight = window.innerHeight;
-                const documentHeight = document.documentElement.scrollHeight - windowHeight;
-                const progress = (scrollPosition / documentHeight) * 100;
+                const scrollPosition = window.scrollY + window.innerHeight / 2;
+                const documentHeight = document.documentElement.scrollHeight;
+                const progress = (window.scrollY / (documentHeight - window.innerHeight)) * 100;
 
-                // Update progress bar
                 this.progressBar.style.width = progress + '%';
 
-                // Hide nav hint after scrolling
-                if (scrollPosition > 100) {
-                    this.navHint.style.opacity = '0';
-                } else {
-                    this.navHint.style.opacity = '0.6';
-                }
-
-                // Activate sections
                 this.sections.forEach((section, index) => {
                     const sectionTop = section.offsetTop;
                     const sectionHeight = section.offsetHeight;
-                    
-                    if (scrollPosition >= sectionTop - windowHeight / 2 &&
-                        scrollPosition < sectionTop + sectionHeight - windowHeight / 2) {
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                         this.activateSection(index);
                     }
                 });
@@ -483,30 +660,50 @@
                 if (this.currentSection === index) return;
                 this.currentSection = index;
 
-                // Deactivate all
+                // 텍스트 활성화
                 document.querySelectorAll('.story-text, .subtitle, .cta-button').forEach(el => {
                     el.classList.remove('active');
                 });
 
-                // Activate current
-                const storyText = document.getElementById(`story${index + 1}`);
-                const subtitle = document.getElementById(`subtitle${index + 1}`);
-                const ctaButton = document.getElementById('ctaButton');
+                const section = this.sections[index];
+                const storyText = section.querySelector('.story-text');
+                const subtitle = section.querySelector('.subtitle');
+                const ctaButton = section.querySelector('.cta-button');
 
                 if (storyText) storyText.classList.add('active');
                 if (subtitle) subtitle.classList.add('active');
-                if (index === 6 && ctaButton) ctaButton.classList.add('active');
+                if (ctaButton) ctaButton.classList.add('active');
+
+                // 네비게이션 활성화
+                this.navLinks.forEach(link => link.classList.remove('active'));
+                const sectionId = section.id;
+                const activeLink = document.querySelector(`.nav-links a[data-section="${sectionId}"]`);
+                if (activeLink) activeLink.classList.add('active');
+
+                // 카테고리 맵 활성화
+                this.mapItems.forEach(item => item.classList.remove('active'));
+                const activeMapItem = document.querySelector(`.map-item[data-target="${sectionId}"]`);
+                if (activeMapItem) activeMapItem.classList.add('active');
+
+                // 캐릭터 이동
+                this.characterGuide.moveToSection(index);
             }
         }
 
-        // Initialize
-        const neuralNetwork = new NeuralNetwork();
-        const storyHandler = new StoryHandler();
+        // 초기화
+        const codeUniverse = new CodeUniverse();
+        const characterGuide = new CharacterGuide();
+        const scrollHandler = new ScrollHandler(characterGuide);
 
-        // CTA button click
+        // CTA 버튼
         document.getElementById('ctaButton').addEventListener('click', () => {
             alert('연락처 섹션으로 이동합니다!');
         });
+
+        // 첫 번째 섹션 활성화
+        setTimeout(() => {
+            scrollHandler.activateSection(0);
+        }, 500);
     </script>
 </body>
 </html>
