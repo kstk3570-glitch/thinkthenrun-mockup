@@ -489,6 +489,90 @@
       .topnav a { font-size: 12px; padding: 6px 9px; }
       .story-card { padding: 26px 20px; }
     }
+
+    /* ===== 카드 레일: 왼쪽 정렬 + 선택 카드 오른쪽 이동 ===== */
+    .card-rail {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 110px 90px 150px 24px;
+      min-height: 100vh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card-rail::-webkit-scrollbar { display: none; }
+    .card-rail .story-card {
+      flex: 0 0 auto;
+      width: clamp(180px, 20vw, 250px);
+      max-width: none;
+      scroll-snap-align: center;
+      transition: transform .5s cubic-bezier(.22,.9,.28,1), opacity .35s ease, filter .35s ease, box-shadow .35s ease;
+    }
+    .card-rail .story-card:not(.active) {
+      opacity: .6;
+      filter: saturate(.7) brightness(.97);
+      transform: translateY(8px) scale(.96);
+    }
+    .card-rail .story-card.active {
+      position: relative;
+      z-index: 3;
+      transform: translateX(34px) scale(1.04);
+      opacity: 1;
+      filter: none;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
+    }
+    .rail-nav {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 24px 120px;
+    }
+    .rail-arrow {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .rail-arrow:hover { background: #0f172a; color: #fff; }
+    .rail-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rail-dot {
+      width: 9px; height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .rail-dot.active {
+      width: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+    }
+    @media (max-width: 900px) {
+      .card-rail { padding: 100px 16px 130px; gap: 10px; }
+      .card-rail .story-card { width: clamp(160px, 42vw, 240px); }
+      .card-rail .story-card.active { transform: scale(1.03); }
+      .rail-nav { padding: 0 16px 110px; }
+    }
   </style>
 </head>
 <body>
@@ -497,19 +581,19 @@
   <div class="topbar">
     <div class="brand"><span class="pulse-dot" id="pulseDot"></span> ThinkThenRun</div>
     <nav class="topnav">
-      <a href="#about" data-section="about">소개</a>
-      <a href="#services" data-section="services">서비스</a>
-      <a href="#insights" data-section="insights">인사이트</a>
-      <a href="#contact" data-section="contact">연락처</a>
+      <a href="#about" data-step="0">소개</a>
+      <a href="#services" data-step="1">서비스</a>
+      <a href="#insights" data-step="2">인사이트</a>
+      <a href="#contact" data-step="3">연락처</a>
     </nav>
   </div>
 
   <nav class="sitemap" aria-label="사이트맵">
     <div class="sm-title">사이트맵</div>
-    <a class="sm-item" href="#about" data-target="about"><span class="sm-dot"></span>소개</a>
-    <a class="sm-item" href="#services" data-target="services"><span class="sm-dot"></span>서비스</a>
-    <a class="sm-item" href="#insights" data-target="insights"><span class="sm-dot"></span>인사이트</a>
-    <a class="sm-item" href="#contact" data-target="contact"><span class="sm-dot"></span>연락처</a>
+    <a class="sm-item" href="#about" data-step="0"><span class="sm-dot"></span>소개</a>
+    <a class="sm-item" href="#services" data-step="1"><span class="sm-dot"></span>서비스</a>
+    <a class="sm-item" href="#insights" data-step="2"><span class="sm-dot"></span>인사이트</a>
+    <a class="sm-item" href="#contact" data-step="3"><span class="sm-dot"></span>연락처</a>
   </nav>
 
   <div class="status-pill">
@@ -558,52 +642,52 @@
 
 
   <main class="page">
-    <section class="story-section" id="about">
-      <div class="story-card">
+    <div class="card-rail" id="cardRail">
+      <article class="story-card active" id="about" data-step="0">
         <div class="step-tag">STEP 01 · WELCOME</div>
         <h2>AI 개발자</h2>
         <p>실용적인 AI 서비스와 3D 인터랙션 웹 경험을 만듭니다. 얼굴·목·팔·손이 자연스럽게 연결된 3D 가이드로 서비스를 안내합니다.</p>
         <div class="story-actions">
-          <a class="primary" href="#services">서비스 보기 →</a>
-          <a class="ghost" href="#insights">인사이트</a>
+          <a class="primary" href="#" data-goto="1">서비스 보기 →</a>
+          <a class="ghost" href="#" data-goto="2">인사이트</a>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section class="story-section" id="services">
-      <div class="story-card">
+      <article class="story-card" id="services" data-step="1">
         <div class="step-tag">STEP 02 · GUIDE</div>
         <h2>서비스</h2>
         <p>코인 자동매매, AI 도구 리뷰, 3D 웹. 필요한 기능을 찾아보고 시작할 수 있도록 정리합니다.</p>
         <div class="story-actions">
-          <a class="primary" href="#insights">인사이트 보기 →</a>
-          <a class="ghost" href="#about">처음으로</a>
+          <a class="primary" href="#" data-goto="2">인사이트 보기 →</a>
+          <a class="ghost" href="#" data-goto="0">처음으로</a>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section class="story-section" id="insights">
-      <div class="story-card">
+      <article class="story-card" id="insights" data-step="2">
         <div class="step-tag">STEP 03 · EXPLAIN</div>
         <h2>인사이트</h2>
         <p>AI 트렌드, 개발 경험, 도구 리뷰와 실사용 사례를 공유합니다.</p>
         <div class="story-actions">
-          <a class="primary" href="#contact">함께 만들기 →</a>
-          <a class="ghost" href="#services">서비스</a>
+          <a class="primary" href="#" data-goto="3">함께 만들기 →</a>
+          <a class="ghost" href="#" data-goto="1">서비스</a>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section class="story-section" id="contact">
-      <div class="story-card">
+      <article class="story-card" id="contact" data-step="3">
         <div class="step-tag">STEP 04 · COMPLETE</div>
         <h2>함께 만들어가요</h2>
         <p>프로젝트 제안이나 협업 문의는 언제든 환영합니다.</p>
         <div class="story-actions">
           <a class="primary" href="mailto:hello@thinkthenrun.com">hello@thinkthenrun.com</a>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
+
+    <div class="rail-nav">
+      <button type="button" class="rail-arrow" id="prevCard" aria-label="이전 카드">←</button>
+      <div class="rail-dots" id="railDots" aria-label="카드 선택"></div>
+      <button type="button" class="rail-arrow" id="nextCard" aria-label="다음 카드">→</button>
+    </div>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1492,6 +1576,7 @@
       }
 
       function setStep(idx) {
+        if (window.__onMannequinStep) { try { window.__onMannequinStep(idx); } catch (e) {} }
         state.stepIndex = idx;
         state.stepTimer = 0;
         currentStepLabel.textContent = STEPS[idx].label;
@@ -1717,40 +1802,99 @@
 
   <script>
     (function () {
-      var sections = Array.prototype.slice.call(document.querySelectorAll('.story-section'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.story-card'));
+      var rail = document.getElementById('cardRail');
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
       var mapItems = Array.prototype.slice.call(document.querySelectorAll('.sm-item'));
+      var dotsWrap = document.getElementById('railDots');
+      var prevBtn = document.getElementById('prevCard');
+      var nextBtn = document.getElementById('nextCard');
+      var active = 0;
+      var dots = [];
 
-      function updateActive() {
-        var probe = window.scrollY + window.innerHeight * 0.35;
-        var idx = 0;
-        sections.forEach(function (s, i) { if (s.offsetTop <= probe) idx = i; });
-        idx = Math.min(idx, sections.length - 1);
-
-        if (window.__mannequinSetStep) window.__mannequinSetStep(idx);
-
-        navLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('data-section') === sections[idx].id);
-        });
-        mapItems.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('data-target') === sections[idx].id);
+      function buildDots() {
+        if (!dotsWrap) return;
+        dotsWrap.innerHTML = '';
+        dots = cards.map(function (_, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'rail-dot';
+          b.setAttribute('aria-label', '카드 ' + (i + 1) + ': ' + cards[i].querySelector('h2').textContent);
+          b.addEventListener('click', function () { selectCard(i); });
+          dotsWrap.appendChild(b);
+          return b;
         });
       }
 
-      window.addEventListener('scroll', updateActive, { passive: true });
-      window.addEventListener('resize', updateActive);
-      updateActive();
+      function paint() {
+        cards.forEach(function (c, i) { c.classList.toggle('active', i === active); });
+        navLinks.forEach(function (a) { a.classList.toggle('active', Number(a.getAttribute('data-step')) === active); });
+        mapItems.forEach(function (a) { a.classList.toggle('active', Number(a.getAttribute('data-step')) === active); });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === active); });
+      }
 
-      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          var id = a.getAttribute('href').slice(1);
-          var target = document.getElementById(id);
-          if (!target) return;
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          history.replaceState(null, '', '#' + id);
+      function syncMannequin(i) {
+        if (window.__mannequinSetStep) window.__mannequinSetStep(i);
+      }
+
+      function selectCard(i) {
+        var next = ((i % cards.length) + cards.length) % cards.length;
+        if (next === active) { paint(); return; }
+        active = next;
+        paint();
+        syncMannequin(active);
+        if (window.matchMedia('(max-width: 900px)').matches && rail) {
+          var card = cards[active];
+          var left = card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2;
+          rail.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        }
+        if (history.replaceState) history.replaceState(null, '', '#' + cards[active].id);
+      }
+
+      window.__onMannequinStep = function (i) {
+        if (i !== active) selectCard(i);
+      };
+
+      cards.forEach(function (c, i) {
+        c.addEventListener('click', function (e) {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          selectCard(i);
         });
       });
+
+      document.querySelectorAll('[data-goto]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          selectCard(Number(a.getAttribute('data-goto')));
+        });
+      });
+
+      navLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          selectCard(Number(a.getAttribute('data-step')));
+        });
+      });
+
+      mapItems.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          selectCard(Number(a.getAttribute('data-step')));
+        });
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { selectCard(active - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { selectCard(active + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); selectCard(active + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); selectCard(active - 1); }
+      });
+
+      buildDots();
+      paint();
+      syncMannequin(0);
+      if (history.replaceState) history.replaceState(null, '', '#' + cards[0].id);
     })();
   </script>
 </body>
