@@ -1,0 +1,19 @@
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Services from './pages/Services'
+import Insights from './pages/Insights'
+import NotFound from './pages/NotFound'
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/insights" element={<Insights />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Layout>
+  )
+}

@@ -1,0 +1,46 @@
+const services = [
+  {
+    title: '코인 자동매매',
+    desc: 'Binance 기반 자동매매. 테스트넷/페이퍼 트레이딩으로 전략을 검증하고, 리스크 관리와 모니터링을 갖춘 서비스로 확장합니다.',
+    tag: '개발 중',
+    status: '페이퍼 트레이딩 준비'
+  },
+  {
+    title: 'AI 도구 가이드',
+    desc: '13개 카테고리로 정리한 AI 도구 가이드와 비교표, 가격/추천 정보를 제공합니다.',
+    tag: '콘텐츠',
+    status: '작성 예정'
+  },
+  {
+    title: '3D 인터랙션 웹',
+    desc: 'Three.js 기반 3D 가이드와 인터랙션 웹 경험. 현재 3D 데모에서 검증하고 있습니다.',
+    tag: '데모',
+    status: '데모 운영'
+  }
+]
+
+export default function Services() {
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-12">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>
+      <p className="mt-2 max-w-2xl text-muted">
+        지금 만들고 있는 것과 앞으로 열 서비스를 정리합니다. 각 서비스는 실제 사용 흐름 기준으로 설명합니다.
+      </p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {services.map((s) => (
+          <div key={s.title} className="rounded-2xl border border-line bg-white/70 p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose">{s.tag}</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                {s.status}
+              </span>
+            </div>
+            <h2 className="mt-2 text-lg font-extrabold">{s.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </main>
+  )
+}
