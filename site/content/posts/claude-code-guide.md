@@ -1,6 +1,8 @@
 ---
 title: "Claude Code 완전 가이드 — 설치부터 워크플로까지"
 date: 2026-12-22
+updated: 2026-12-22
+category: tools
 tags: [도구 가이드, AI]
 summary: "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리."
 ---
