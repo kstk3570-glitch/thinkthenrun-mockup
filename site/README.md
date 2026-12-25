@@ -50,4 +50,5 @@ npm run preview   # 빌드 결과 미리보기
 - GitHub Pages source: `gh-pages` / `/`.
 - 라이브: https://kstk3570-glitch.github.io/thinkthenrun-mockup/
 - 하위 경로 배포를 위해 `base=/thinkthenrun-mockup/`, 라우터 `basename`, `404.html` SPA 폴백을 사용합니다.
-- Cloudflare/`thinkthenrun.com` 도메인 연결은 별도 결정 후 진행합니다.
+- Cloudflare: `.github/workflows/deploy-cloudflare.yml` + `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` 시크릿. 현재 토큰은 계정/페이지 권한 부족(10000)으로 배포 차단; 유효 토큰/프로젝트 연결 후 실행.
+- `thinkthenrun.com` 도메인 연결은 별도 결정 후 진행합니다.
