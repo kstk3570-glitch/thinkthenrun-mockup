@@ -31,4 +31,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           npx --yes wrangler@4 pages project create thinkthenrun || true
-          npx --yes wrangler@4 pages deploy dist --project-name thinkthenrun --branch master
+          npx --yes wrangler@4 pages deploy dist --project-name thinkthenrun --branch main
