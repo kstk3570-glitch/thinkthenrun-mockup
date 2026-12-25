@@ -1891,8 +1891,28 @@
         else if (e.key === 'ArrowLeft') { e.preventDefault(); selectCard(active - 1); }
       });
 
+      // 카드 수에 따른 데스크톱 자동 축소 배치 (5개 이상이면 모두 보이게)
+      function applyCardLayout() {
+        if (!rail) return;
+        cards.forEach(function (c) { c.style.width = ''; });
+        if (!window.matchMedia('(min-width: 901px)').matches) return;
+        var n = cards.length;
+        if (n <= 4) return;
+        var gap = 14;
+        var available = rail.clientWidth - 24 - 90;
+        var w = Math.max(110, Math.floor((available - gap * (n - 1)) / n));
+        cards.forEach(function (c) { c.style.width = w + 'px'; });
+      }
+
+      var layoutTimer = null;
+      window.addEventListener('resize', function () {
+        if (layoutTimer) clearTimeout(layoutTimer);
+        layoutTimer = setTimeout(applyCardLayout, 120);
+      });
+
       buildDots();
       paint();
+      applyCardLayout();
       syncMannequin(0);
       if (history.replaceState) history.replaceState(null, '', '#' + cards[0].id);
     })();
