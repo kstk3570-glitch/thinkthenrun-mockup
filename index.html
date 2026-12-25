@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThinkThenRun - Neural Network Hero Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .story-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.3;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-top: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s ease 0.3s;
+            color: #a0a0a0;
+        }
+
+        .subtitle.active {
+            opacity: 1;
+        }
+
+        .nav-hint {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .node-label {
+            position: absolute;
+            background: rgba(102, 126, 234, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .node-label.visible {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            z-index: 100;
+            transition: width 0.1s ease;
+        }
+
+        .controls {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-button {
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 1s ease 0.6s, transform 0.3s ease;
+            font-weight: 600;
+        }
+
+        .cta-button.active {
+            opacity: 1;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .story-text, .subtitle, .cta-button {
+                transition: none;
+            }
+            .nav-hint {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .story-text {
+                font-size: 2rem;
+            }
+            .controls {
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+            .control-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="controls">
+        <button class="control-btn" id="pauseBtn">일시정지</button>
+        <button class="control-btn" id="reducedMotionBtn">접근성 모드</button>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div class="content">
+        <section class="section" data-section="intro">
+            <h1 class="story-text" id="story1">Think.</h1>
+            <p class="subtitle" id="subtitle1">AI로 생각하다</p>
+        </section>
+
+        <section class="section" data-section="create">
+            <h1 class="story-text" id="story2">Create.</h1>
+            <p class="subtitle" id="subtitle2">AI로 만들다</p>
+        </section>
+
+        <section class="section" data-section="run">
+            <h1 class="story-text" id="story3">Run.</h1>
+            <p class="subtitle" id="subtitle3">AI로 실행하다</p>
+        </section>
+
+        <section class="section" data-section="about">
+            <h1 class="story-text" id="story4">AI 개발자</h1>
+            <p class="subtitle" id="subtitle4">실용적인 서비스를 만듭니다</p>
+        </section>
+
+        <section class="section" data-section="services">
+            <h1 class="story-text" id="story5">서비스</h1>
+            <p class="subtitle" id="subtitle5">코인자동매매 · AI 도구 · 3D 웹</p>
+        </section>
+
+        <section class="section" data-section="insights">
+            <h1 class="story-text" id="story6">인사이트</h1>
+            <p class="subtitle" id="subtitle6">AI 트렌드 · 개발 경험 · 도구 리뷰</p>
+        </section>
+
+        <section class="section" data-section="contact">
+            <h1 class="story-text" id="story7">함께 만들어가요</h1>
+            <p class="subtitle" id="subtitle7">연락주세요</p>
+            <button class="cta-button" id="ctaButton">연락하기 →</button>
+        </section>
+    </div>
+
+    <div class="nav-hint" id="navHint">
+        ↓ 스크롤하여 탐색
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Neural Network Background
+        class NeuralNetwork {
+            constructor() {
+                this.scene = new THREE.Scene();
+                this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                document.getElementById('canvas-container').appendChild(this.renderer.domElement);
+
+                this.nodes = [];
+                this.connections = [];
+                this.dataParticles = [];
+                this.isPaused = false;
+                this.reducedMotion = false;
+
+                this.init();
+                this.animate();
+                this.setupEventListeners();
+            }
+
+            init() {
+                // Create nodes
+                const nodeCount = 80;
+                const nodeGeometry = new THREE.SphereGeometry(0.15, 16, 16);
+                const nodeMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0x667eea,
+                    transparent: true,
+                    opacity: 0.8
+                });
+
+                for (let i = 0; i < nodeCount; i++) {
+                    const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
+                    node.position.set(
+                        (Math.random() - 0.5) * 20,
+                        (Math.random() - 0.5) * 20,
+                        (Math.random() - 0.5) * 10
+                    );
+                    node.userData = {
+                        originalPosition: node.position.clone(),
+                        velocity: new THREE.Vector3(
+                            (Math.random() - 0.5) * 0.002,
+                            (Math.random() - 0.5) * 0.002,
+                            (Math.random() - 0.5) * 0.001
+                        ),
+                        active: false
+                    };
+                    this.scene.add(node);
+                    this.nodes.push(node);
+                }
+
+                // Create connections
+                const connectionMaterial = new THREE.LineBasicMaterial({ 
+                    color: 0x764ba2,
+                    transparent: true,
+                    opacity: 0.3
+                });
+
+                for (let i = 0; i < this.nodes.length; i++) {
+                    for (let j = i + 1; j < this.nodes.length; j++) {
+                        const distance = this.nodes[i].position.distanceTo(this.nodes[j].position);
+                        if (distance < 5) {
+                            const geometry = new THREE.BufferGeometry().setFromPoints([
+                                this.nodes[i].position,
+                                this.nodes[j].position
+                            ]);
+                            const line = new THREE.Line(geometry, connectionMaterial.clone());
+                            line.userData = {
+                                node1: this.nodes[i],
+                                node2: this.nodes[j]
+                            };
+                            this.scene.add(line);
+                            this.connections.push(line);
+                        }
+                    }
+                }
+
+                // Create data particles
+                const particleGeometry = new THREE.SphereGeometry(0.08, 8, 8);
+                const particleMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.9
+                });
+
+                for (let i = 0; i < 30; i++) {
+                    const particle = new THREE.Mesh(particleGeometry, particleMaterial.clone());
+                    particle.userData = {
+                        connection: this.connections[Math.floor(Math.random() * this.connections.length)],
+                        progress: Math.random(),
+                        speed: 0.001 + Math.random() * 0.002
+                    };
+                    this.scene.add(particle);
+                    this.dataParticles.push(particle);
+                }
+
+                this.camera.position.z = 15;
+            }
+
+            animate() {
+                if (!this.isPaused) {
+                    requestAnimationFrame(() => this.animate());
+
+                    const speed = this.reducedMotion ? 0.2 : 1;
+
+                    // Animate nodes
+                    this.nodes.forEach(node => {
+                        if (!this.reducedMotion) {
+                            node.position.add(node.userData.velocity.clone().multiplyScalar(speed));
+                            
+                            // Boundary check
+                            ['x', 'y', 'z'].forEach(axis => {
+                                const limit = axis === 'z' ? 5 : 10;
+                                if (Math.abs(node.position[axis]) > limit) {
+                                    node.userData.velocity[axis] *= -1;
+                                }
+                            });
+                        }
+
+                        // Pulse effect
+                        const pulse = Math.sin(Date.now() * 0.001 + node.position.x) * 0.1 + 1;
+                        node.scale.set(pulse, pulse, pulse);
+                    });
+
+                    // Update connections
+                    this.connections.forEach(line => {
+                        const positions = line.geometry.attributes.position.array;
+                        positions[0] = line.userData.node1.position.x;
+                        positions[1] = line.userData.node1.position.y;
+                        positions[2] = line.userData.node1.position.z;
+                        positions[3] = line.userData.node2.position.x;
+                        positions[4] = line.userData.node2.position.y;
+                        positions[5] = line.userData.node2.position.z;
+                        line.geometry.attributes.position.needsUpdate = true;
+                    });
+
+                    // Animate data particles
+                    this.dataParticles.forEach(particle => {
+                        if (!this.reducedMotion && particle.userData.connection) {
+                            particle.userData.progress += particle.userData.speed * speed;
+                            if (particle.userData.progress > 1) {
+                                particle.userData.progress = 0;
+                                particle.userData.connection = this.connections[Math.floor(Math.random() * this.connections.length)];
+                            }
+
+                            const conn = particle.userData.connection;
+                            const pos1 = conn.userData.node1.position;
+                            const pos2 = conn.userData.node2.position;
+                            const t = particle.userData.progress;
+
+                            particle.position.set(
+                                pos1.x + (pos2.x - pos1.x) * t,
+                                pos1.y + (pos2.y - pos1.y) * t,
+                                pos1.z + (pos2.z - pos1.z) * t
+                            );
+                        }
+                    });
+
+                    // Rotate camera slightly
+                    if (!this.reducedMotion) {
+                        this.camera.position.x = Math.sin(Date.now() * 0.0001) * 2;
+                        this.camera.position.y = Math.cos(Date.now() * 0.0001) * 2;
+                        this.camera.lookAt(this.scene.position);
+                    }
+                }
+
+                this.renderer.render(this.scene, this.camera);
+            }
+
+            setupEventListeners() {
+                window.addEventListener('resize', () => {
+                    this.camera.aspect = window.innerWidth / window.innerHeight;
+                    this.camera.updateProjectionMatrix();
+                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                // Pause button
+                document.getElementById('pauseBtn').addEventListener('click', () => {
+                    this.isPaused = !this.isPaused;
+                    document.getElementById('pauseBtn').textContent = this.isPaused ? '재생' : '일시정지';
+                    if (!this.isPaused) this.animate();
+                });
+
+                // Reduced motion button
+                document.getElementById('reducedMotionBtn').addEventListener('click', () => {
+                    this.reducedMotion = !this.reducedMotion;
+                    document.getElementById('reducedMotionBtn').textContent = 
+                        this.reducedMotion ? '일반 모드' : '접근성 모드';
+                });
+            }
+        }
+
+        // Story Scroll Handler
+        class StoryHandler {
+            constructor() {
+                this.sections = document.querySelectorAll('.section');
+                this.progressBar = document.getElementById('progressBar');
+                this.navHint = document.getElementById('navHint');
+                this.currentSection = 0;
+
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.handleScroll());
+                this.handleScroll();
+            }
+
+            handleScroll() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight - windowHeight;
+                const progress = (scrollPosition / documentHeight) * 100;
+
+                // Update progress bar
+                this.progressBar.style.width = progress + '%';
+
+                // Hide nav hint after scrolling
+                if (scrollPosition > 100) {
+                    this.navHint.style.opacity = '0';
+                } else {
+                    this.navHint.style.opacity = '0.6';
+                }
+
+                // Activate sections
+                this.sections.forEach((section, index) => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (scrollPosition >= sectionTop - windowHeight / 2 &&
+                        scrollPosition < sectionTop + sectionHeight - windowHeight / 2) {
+                        this.activateSection(index);
+                    }
+                });
+            }
+
+            activateSection(index) {
+                if (this.currentSection === index) return;
+                this.currentSection = index;
+
+                // Deactivate all
+                document.querySelectorAll('.story-text, .subtitle, .cta-button').forEach(el => {
+                    el.classList.remove('active');
+                });
+
+                // Activate current
+                const storyText = document.getElementById(`story${index + 1}`);
+                const subtitle = document.getElementById(`subtitle${index + 1}`);
+                const ctaButton = document.getElementById('ctaButton');
+
+                if (storyText) storyText.classList.add('active');
+                if (subtitle) subtitle.classList.add('active');
+                if (index === 6 && ctaButton) ctaButton.classList.add('active');
+            }
+        }
+
+        // Initialize
+        const neuralNetwork = new NeuralNetwork();
+        const storyHandler = new StoryHandler();
+
+        // CTA button click
+        document.getElementById('ctaButton').addEventListener('click', () => {
+            alert('연락처 섹션으로 이동합니다!');
+        });
+    </script>
+</body>
+</html>
