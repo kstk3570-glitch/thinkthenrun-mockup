@@ -108,3 +108,8 @@ body {
   border: 0;
   border-top: 1px solid #e2e8f0;
 }
+
+.post-content h2,
+.post-content h3 {
+  scroll-margin-top: 6rem;
+}

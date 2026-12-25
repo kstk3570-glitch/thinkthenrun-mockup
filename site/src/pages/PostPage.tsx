@@ -1,13 +1,48 @@
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { posts } from '../content/generated'
+import PageMeta from '../components/PageMeta'
 
 export default function PostPage() {
   const { slug } = useParams()
-  const post = posts.find((p) => p.slug === slug)
+  const post = posts.find((item) => item.slug === slug)
+  const contentRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!post) return
+    const root = contentRef.current
+    if (!root) return
+
+    root.querySelectorAll('pre').forEach((pre) => {
+      if (pre.querySelector('.code-copy-button')) return
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'code-copy-button float-right m-1 rounded-lg bg-white/90 px-2 py-1 text-[10px] font-bold text-slate-700'
+      button.textContent = '복사'
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.textContent ?? ''
+        try {
+          await navigator.clipboard.writeText(code)
+          button.textContent = '복사됨'
+          window.setTimeout(() => {
+            button.textContent = '복사'
+          }, 1500)
+        } catch {
+          button.textContent = '실패'
+        }
+      })
+      pre.appendChild(button)
+    })
+  }, [post])
 
   if (!post) {
     return (
       <main className="mx-auto max-w-2xl px-5 py-20 text-center">
+        <PageMeta
+          title="글을 찾을 수 없습니다 | ThinkThenRun"
+          description="요청한 글을 찾을 수 없습니다."
+          noindex
+        />
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">404</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight">글을 찾을 수 없습니다</h1>
         <Link to="/insights" className="mt-6 inline-block rounded-full bg-ink px-4 py-2 text-sm font-bold text-white">
@@ -17,27 +52,119 @@ export default function PostPage() {
     )
   }
 
+  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+  const index = sorted.findIndex((item) => item.slug === post.slug)
+  const previous = sorted[index - 1]
+  const next = sorted[index + 1]
+  const related =
+    posts
+      .filter((item) => item.slug !== post.slug && item.tags.some((tag) => post.tags.includes(tag)))
+      .slice(0, 2)
+  const relatedPosts = related.length > 0 ? related : posts.filter((item) => item.slug !== post.slug).slice(0, 2)
+
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12">
+    <main className="mx-auto max-w-5xl px-5 py-12">
+      <PageMeta
+        title={`${post.title} | ThinkThenRun`}
+        description={post.summary || post.title}
+        image={post.thumbnail || '/og-default.svg'}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.summary || post.title,
+          datePublished: post.date,
+          dateModified: post.updated,
+          author: { '@type': 'Person', name: 'ThinkThenRun' },
+          publisher: { '@type': 'Organization', name: 'ThinkThenRun' },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://www.thinkthenrun.com/insights/${post.slug}`
+          }
+        }}
+      />
       <Link to="/insights" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink">
         ← 인사이트
       </Link>
 
-      <p className="mt-8 text-[11px] font-semibold text-muted">
-        {post.tags.join(' · ')} · {post.date}
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
+      <div className="mt-6 lg:grid lg:grid-cols-[14rem,1fr] lg:gap-10">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">목차</p>
+          {post.toc.length > 0 ? (
+            <nav className="mt-2 space-y-1 text-sm">
+              {post.toc.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`block text-muted transition hover:text-ink ${
+                    item.level === 3 ? 'pl-3 text-xs' : ''
+                  }`}
+                >
+                  {item.text}
+                </a>
+              ))}
+            </nav>
+          ) : (
+            <p className="mt-2 text-sm text-muted">목차가 없습니다.</p>
+          )}
 
-      <div className="post-content mt-8" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="mt-6 rounded-2xl border border-line bg-white/70 p-3 text-xs text-muted">
+            <p>{post.readingTime}분 읽기</p>
+            <p className="mt-1">수정 {post.updated}</p>
+          </div>
+        </aside>
 
-      <div className="mt-10 rounded-2xl border border-line bg-white/70 p-4">
-        <p className="text-sm font-bold text-ink">다음 기록</p>
-        <p className="mt-1 text-sm text-muted">
-          콘텐츠 파이프라인이 자리 잡으면 새 글을 같은 방식으로 추가할 수 있습니다.
-        </p>
-        <Link to="/insights" className="mt-3 inline-block text-sm font-bold text-rose hover:underline">
-          인사이트 목록으로 →
-        </Link>
+        <div>
+          <p className="text-[11px] font-semibold text-muted">
+            {post.category} · {post.tags.join(' · ')} · {post.date}
+          </p>
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            {post.title}
+          </h1>
+
+          <div
+            ref={contentRef}
+            className="post-content mt-6"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {previous && (
+              <Link to={`/insights/${previous.slug}`} className="rounded-2xl border border-line bg-white/70 p-4 text-sm text-muted transition hover:bg-white">
+                ← 이전 글
+                <span className="mt-1 block font-bold text-ink">{previous.title}</span>
+              </Link>
+            )}
+            {next && (
+              <Link to={`/insights/${next.slug}`} className="rounded-2xl border border-line bg-white/70 p-4 text-right text-sm text-muted transition hover:bg-white">
+                다음 글 →
+                <span className="mt-1 block font-bold text-ink">{next.title}</span>
+              </Link>
+            )}
+          </div>
+
+          {relatedPosts.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-xl font-extrabold tracking-tight">관련 글</h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {relatedPosts.map((item) => (
+                  <Link
+                    key={item.slug}
+                    to={`/insights/${item.slug}`}
+                    className="rounded-2xl border border-line bg-white/70 p-4 transition hover:bg-white"
+                  >
+                    <p className="text-[11px] font-semibold text-muted">
+                      {item.category} · {item.readingTime}분
+                    </p>
+                    <h3 className="mt-1 font-extrabold">{item.title}</h3>
+                    <p className="mt-1 text-sm text-muted">{item.summary}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </main>
   )

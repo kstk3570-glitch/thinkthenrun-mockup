@@ -1,19 +1,20 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CardRail from '../components/CardRail'
-import Mannequin from '../components/Mannequin'
-
-const preview = [
-  { title: 'Binance 봇 개발기', desc: '테스트넷에서 시작하는 자동매매 설계', tag: '개발 경험' },
-  { title: 'Claude Code 완전 가이드', desc: '설치부터 워크플로까지', tag: '도구 가이드' },
-  { title: 'AI 에이전트 트렌드', desc: '2025 에이전틱 흐름 정리', tag: '트렌드' }
-]
+const Mannequin = lazy(() => import('../components/Mannequin'))
+import ContactForm from '../components/ContactForm'
+import { posts } from '../content/generated'
+import PageMeta from '../components/PageMeta'
 
 export default function Home() {
   const [stepIndex, setStepIndex] = useState(0)
 
   return (
     <main>
+      <PageMeta
+        title="ThinkThenRun | AI로 만들고 운영하는 개발자"
+        description="AI 도구, 코인 자동매매 개발기, 3D 인터랙션 웹을 만들고 기록합니다."
+      />
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-20">
@@ -50,6 +51,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 pb-4">
+        <div className="grid gap-4 rounded-3xl border border-line bg-white/70 p-6 sm:grid-cols-[auto,1fr] sm:p-8">
+          <div className="grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-rose via-fuchsia-500 to-sky text-xl font-black text-white">
+            TR
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">About</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI로 만들고 직접 운영하는 개발자</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+              AI 도구를 실제 서비스/자동화까지 연결해 보고, 그 과정을 기록합니다.
+              코인 자동매매, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {['Python', 'FastAPI', 'CCXT', 'Three.js', 'React', 'TypeScript', 'AI 에이전트'].map((skill) => (
+                <span key={skill} className="rounded-full border border-line bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-muted">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <CardRail active={stepIndex} onActive={setStepIndex} />
 
       <section className="mx-auto max-w-6xl px-5 py-10">
@@ -67,7 +91,15 @@ export default function Home() {
             새 창에서 열기 <span aria-hidden>→</span>
           </a>
         </div>
-        <Mannequin stepIndex={stepIndex} onStepChange={setStepIndex} />
+        <Suspense
+          fallback={
+            <div className="grid h-[28rem] place-items-center rounded-3xl border border-line bg-white/60 text-sm text-muted">
+              3D 가이드를 불러오는 중…
+            </div>
+          }
+        >
+          <Mannequin stepIndex={stepIndex} onStepChange={setStepIndex} />
+        </Suspense>
         <p className="mt-3 text-xs leading-relaxed text-muted">
           인사 → 안내 → 설명 → 강조 단계를 안내합니다. 카드를 바꾸면 3D 단계도 함께 전환되며,
           드래그/휠/핀치로 카메라를 조작할 수 있습니다.
@@ -85,13 +117,16 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {preview.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-line bg-white/70 p-4">
-              <span className="text-[11px] font-bold text-rose">{p.tag}</span>
+          {posts.slice(0, 3).map((p) => (
+            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border border-line bg-white/70 p-4 transition hover:bg-white">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-muted">
+                <span>{p.tags.join(' · ')}</span>
+                <span>{p.date}</span>
+              </div>
               <h3 className="mt-1 font-extrabold">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted">{p.desc}</p>
-              <p className="mt-3 text-xs font-semibold text-muted">준비 중</p>
-            </div>
+              <p className="mt-1 text-sm text-muted">{p.summary}</p>
+              <p className="mt-3 text-xs font-bold text-ink">읽기 →</p>
+            </Link>
           ))}
         </div>
       </section>
@@ -103,20 +138,7 @@ export default function Home() {
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
             프로젝트 제안, 협업, 자동매매 관련 질문까지 언제든 환영합니다.
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href="mailto:hello@thinkthenrun.com"
-              className="rounded-full bg-white px-4 py-2 text-sm font-bold text-ink"
-            >
-              이메일 보내기
-            </a>
-            <Link
-              to="/insights"
-              className="rounded-full border border-white/30 px-4 py-2 text-sm font-bold hover:bg-white/10"
-            >
-              인사이트 보기
-            </Link>
-          </div>
+          <ContactForm />
         </div>
       </section>
     </main>

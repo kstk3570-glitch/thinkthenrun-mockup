@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
@@ -9,6 +10,8 @@ const nav = [
 ]
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+
   return (
     <div className="min-h-screen bg-cream text-ink">
       <header className="sticky top-0 z-40 border-b border-line bg-white/75 backdrop-blur-xl">
@@ -17,18 +20,46 @@ export default function Layout({ children }: { children: ReactNode }) {
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-br from-rose to-sky" />
             ThinkThenRun
           </Link>
-          <nav className="flex items-center gap-1">
+
+          <div className="flex items-center gap-2">
+            <nav className="hidden items-center gap-1 md:flex">
+              {nav.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+              className="rounded-full border border-line px-3 py-1.5 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink md:hidden"
+            >
+              {open ? '닫기' : '메뉴'}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="mobile-nav" className="border-t border-line bg-white/95 px-5 py-2 md:hidden">
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink"
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:bg-rose-50 hover:text-ink"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-        </div>
+        )}
       </header>
 
       {children}

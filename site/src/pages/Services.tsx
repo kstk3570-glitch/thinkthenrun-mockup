@@ -1,3 +1,5 @@
+import PageMeta from '../components/PageMeta'
+
 const services = [
   {
     title: '코인 자동매매',
@@ -22,6 +24,10 @@ const services = [
 export default function Services() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-12">
+      <PageMeta
+        title="서비스 | ThinkThenRun"
+        description="코인 자동매매, AI 도구 가이드, 3D 인터랙션 웹을 준비하고 소개합니다."
+      />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>
       <p className="mt-2 max-w-2xl text-muted">

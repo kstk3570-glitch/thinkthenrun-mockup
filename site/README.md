@@ -1,52 +1,40 @@
 # ThinkThenRun Site
 
-Vite + React + TypeScript + Tailwind CSS 기반 홈페이지 스캐폴드.
+Vite + React + TypeScript + Tailwind. 콘텐츠는 Markdown → 생성 타입/HTML → 라우트 렌더링입니다.
 
-## 개발
+## 명령
 
 ```bash
 npm install
-npm run dev
-```
-
-## 빌드
-
-```bash
-npm run build
-npm run preview
+npm run content   # Markdown -> src/content/generated.ts
+npm run dev       # 개발 서버
+npm run build     # 콘텐츠 생성 + 타입 체크 + 빌드
+npm run preview   # 빌드 결과 미리보기
 ```
 
 ## 구조
 
-- `src/pages/Home.tsx` — 히어로, 카드 레일, 3D 가이드 컴포넌트, 인사이트 미리보기, 연락처
-- `src/pages/Services.tsx` — 서비스 소개
-- `src/pages/Insights.tsx` — 인사이트 목록(`src/content/generated.ts` 사용)
-- `src/pages/PostPage.tsx` — 글 상세
-- `content/posts/*.md` — 글 원문/프런트매터
-- `scripts/build-content.mjs` — Markdown → `src/content/generated.ts` 생성
-- `src/content/generated.ts` — 빌드 시 자동 생성
-- `src/components/Mannequin.tsx` — 3D 가이드 React 컴포넌트 (4단계, 카메라/테마/속도/재생/자동 순환, 카드→3D 단계 동기화, `prefers-reduced-motion` 초기값)
-- `src/three.d.ts` — three 0.128 타입 선언
-- `public/mannequin.html` — 기존 3D 가이드 모션(Motion.zip) 단독 데모/폴백
-- 라우팅: `/`, `/services`, `/insights`, 404
+- `src/pages/Home.tsx`: 히어로/카드 레일/3D 매니퀸/About/Insights 미리보기/연락처 폼
+- `src/pages/Services.tsx`: 서비스 목록
+- `src/pages/Insights.tsx`: 검색/카테고리/태그/페이지네이션
+- `src/pages/PostPage.tsx`: 목차/본문/이전·다음/관련 글/코드 복사
+- `src/components/Mannequin.tsx`: 3D 가이드
+- `src/components/PageMeta.tsx`: 라우트별 제목/OG/JSON-LD/캐노니컬
+- `src/content/generated.ts`: 빌드 생성물 (직접 수정 금지)
+- `content/posts/*.md`: 콘텐츠 소스
+- `content/_templates/post.md`: 새 글 템플릿
+- `docs/obsidian-workflow.md`: Obsidian 사용 흐름
+- `public/sitemap.xml`, `public/robots.txt`: 빌드 시 생성
+- `public/og-default.svg`: 공유 이미지
 
 ## 콘텐츠
 
-- `content/posts/*.md`에 글을 추가합니다. 프런트매터: `title`, `date`, `tags`, `summary`.
+- `content/posts/*.md`에 글을 추가합니다. 프런트매터: `title`, `date`, `updated`, `category`, `tags`, `summary`, `thumbnail`.
 - `npm run content` → `src/content/generated.ts` 생성
 - `npm run dev` / `npm run build` 시 자동 실행
 - `/insights` 목록, `/insights/:slug` 상세 페이지
+- `##`/`###` 제목은 목차/앵커로 자동 생성
 
 ## 배포
 
-Cloudflare Pages 기준:
-- Build command: `npm run build`
-- Build output: `dist`
-- Root: `site` (저장소 루트에 두는 경우)
-
-## 다음 단계
-
-1. ✅ 3D 가이드를 `Mannequin.tsx`로 이관하고 카드→3D 동기화/모션 줄이기를 적용. 3D 번들이 약 708KB(gzip 194KB)라 향후 `React.lazy`/코드 스플리팅 검토
-2. ✅ Markdown 콘텐츠 파이프라인 + 첫 3편 초안 발행(`2445175`)
-3. 코인자동매매 페이퍼 트레이딩 서비스는 별도 저장소로 분리
-4. Cloudflare Pages 배포 및 `thinkthenrun.com` 연결
+Cloudflare Pages/도메인 연결은 계정/도메인 결정 후 진행합니다. `.github/workflows/deploy.yml`에 배포 자동화 골격이 있습니다.
