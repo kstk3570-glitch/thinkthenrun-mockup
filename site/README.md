@@ -35,6 +35,10 @@ npm run preview   # 빌드 결과 미리보기
 - `/insights` 목록, `/insights/:slug` 상세 페이지
 - `##`/`###` 제목은 목차/앵커로 자동 생성
 
-## 배포
+## 배포 (GitHub Pages)
 
-Cloudflare Pages/도메인 연결은 계정/도메인 결정 후 진행합니다. `.github/workflows/deploy.yml`에 배포 자동화 골격이 있습니다.
+- `.github/workflows/deploy-pages.yml`: `master` push 시 `site` 빌드 → `gh-pages` 브랜치 배포.
+- GitHub Pages source: `gh-pages` / `/`.
+- 라이브: https://kstk3570-glitch.github.io/thinkthenrun-mockup/
+- 하위 경로 배포를 위해 `base=/thinkthenrun-mockup/`, 라우터 `basename`, `404.html` SPA 폴백을 사용합니다.
+- Cloudflare/`thinkthenrun.com` 도메인 연결은 별도 결정 후 진행합니다.
