@@ -11,6 +11,11 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    env:
+      RSS_URL: ${{ secrets.RSS_URL }}
+      AI_API_URL: ${{ secrets.AI_API_URL }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_MODEL: ${{ secrets.AI_MODEL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,18 +30,12 @@ jobs:
         working-directory: site
         run: node scripts/collect-arxiv.mjs > ../artifacts/arxiv.json
       - name: Collect RSS (optional)
-        continue-on-error: true
+        if: env.RSS_URL != ''
         working-directory: site
-        env:
-          RSS_URL: ${{ secrets.RSS_URL }}
         run: node scripts/collect-rss.mjs > ../artifacts/rss.json
       - name: Summarize (optional)
-        continue-on-error: true
+        if: env.AI_API_URL != ''
         working-directory: site
-        env:
-          AI_API_URL: ${{ secrets.AI_API_URL }}
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_MODEL: ${{ secrets.AI_MODEL }}
         run: node scripts/ai-summarize.mjs ../artifacts/github.json ../artifacts/summary.json
       - name: Make draft (optional)
         if: ${{ hashFiles('artifacts/summary.json') != '' }}
