@@ -40,7 +40,7 @@ export default function Home() {
               서비스 보기 <span aria-hidden>→</span>
             </Link>
             <a
-              href="/mannequin.html"
+              href={`${import.meta.env.BASE_URL}mannequin.html`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
@@ -83,7 +83,7 @@ export default function Home() {
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">얼굴·목·팔·손이 연결된 3D 가이드</h2>
           </div>
           <a
-            href="/mannequin.html"
+            href={`${import.meta.env.BASE_URL}mannequin.html`}
             target="_blank"
             rel="noreferrer"
             className="hidden shrink-0 items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-ink hover:text-white sm:inline-flex"

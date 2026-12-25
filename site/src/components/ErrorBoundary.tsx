@@ -22,7 +22,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight">문제가 발생했습니다</h1>
           <p className="mt-2 text-muted">잠시 후 다시 시도해 주세요.</p>
           <a
-            href="/"
+            href={`${import.meta.env.BASE_URL}`}
             className="mt-6 inline-block rounded-full bg-ink px-4 py-2 text-sm font-bold text-white"
           >
             홈으로 돌아가기
