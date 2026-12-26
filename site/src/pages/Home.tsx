@@ -108,7 +108,10 @@ export default function Home() {
         </div>
         <Suspense
           fallback={
-            <div className="grid h-[28rem] place-items-center rounded-3xl border border-line bg-white/60 text-sm text-muted">
+            <div
+              className="grid place-items-center rounded-3xl border border-line bg-white/60 text-sm text-muted"
+              style={{ height: 'clamp(420px, 72vh, 680px)' }}
+            >
               3D 가이드를 불러오는 중…
             </div>
           }
