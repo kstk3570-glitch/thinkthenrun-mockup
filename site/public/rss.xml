@@ -5,7 +5,7 @@
     <link>https://www.thinkthenrun.com/insights</link>
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:36:35 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:48:57 GMT</lastBuildDate>
   <item>
     <title>JSON-LD와 3D 가이드: 구조화 데이터로 검색/공유 정리</title>
     <link>https://www.thinkthenrun.com/insights/jsonld-3d-guide</link>
@@ -76,6 +76,43 @@
 &lt;/ul&gt;
 &lt;h2 id=&quot;정리&quot;&gt;정리&lt;/h2&gt;
 &lt;p&gt;한 줄은 시작점입니다. 완성도는 입력 폼이 아니라 공유/응답/모아보기의 흐름과 신뢰에서 갈립니다. 작은 모임으로 흐름을 검증하고, 불필요한 입력을 줄이며, 개인정보/보안 약속을 실제 동작과 일치시키는 것이 좋습니다.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>웹 접근성: 작은 사이트에서 바로 고칠 수 있는 5가지</title>
+    <link>https://www.thinkthenrun.com/insights/web-accessibility</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/web-accessibility</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>키보드/포커스, 대비와 글자 크기, 대체 텍스트, 시맨틱 마크업, 폼과 오류 처리까지 작은 웹사이트에서 바로 적용할 수 있는 접근성 개선 5가지.</description>
+    <content:encoded>&lt;h2 id=&quot;1-키보드와-포커스&quot;&gt;1. 키보드와 포커스&lt;/h2&gt;
+&lt;p&gt;마우스 없이 핵심 작업을 끝낼 수 있어야 합니다. 링크, 버튼, 입력, 메뉴/모달은 Tab과 Shift+Tab으로 이동/닫을 수 있어야 하고, 포커스가 사라지지 않도록 처리해야 합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;포커스 표시를 지우기만 하지 말고, &lt;code&gt;:focus-visible&lt;/code&gt;로 눈에 보이게 남기기&lt;/li&gt;
+&lt;li&gt;모달/드로어에서는 포커스를 가두고, 닫을 때 원래 위치로 되돌리기&lt;/li&gt;
+&lt;li&gt;첫 링크나 헤더에 &amp;quot;본문으로 바로가기&amp;quot; 추가&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre&gt;&lt;code class=&quot;language-css&quot;&gt;:focus-visible {
+  outline: 3px solid #be123c;
+  outline-offset: 2px;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;2-대비와-글자&quot;&gt;2. 대비와 글자&lt;/h2&gt;
+&lt;p&gt;본문 텍스트는 배경과 4.5:1, 큰 텍스트는 3:1 대비를 목표로 합니다. 색만으로 상태나 의미를 전달하지 말고 아이콘/텍스트/패턴을 함께 사용하세요. 200% 확대와 좁은 화면에서도 글자가 잘리거나 겹치지 않는지 확인합니다.&lt;/p&gt;
+&lt;h2 id=&quot;3-대체-텍스트와-미디어&quot;&gt;3. 대체 텍스트와 미디어&lt;/h2&gt;
+&lt;p&gt;의미 있는 이미지에는 목적을 설명하는 &lt;code&gt;alt&lt;/code&gt;를, 장식용 이미지에는 빈 &lt;code&gt;alt=&amp;quot;&amp;quot;&lt;/code&gt;를 씁니다. 이미지 안에 핵심 문구를 몰아넣기보다 실제 텍스트로 노출하는 편이 검색/확대에 유리합니다. 영상에는 자막/대본을, 소리만 있는 콘텐츠에는 대본을 제공합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;lt;img src=&amp;quot;/og/web-accessibility.png&amp;quot; alt=&amp;quot;키보드 포커스 표시가 보이는 웹 폼&amp;quot; /&amp;gt;
+&amp;lt;img src=&amp;quot;/decor.png&amp;quot; alt=&amp;quot;&amp;quot; /&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;4-시맨틱-마크업&quot;&gt;4. 시맨틱 마크업&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;h1&lt;/code&gt;은 페이지에 하나, 제목 단계는 건너뛰지 않기. &lt;code&gt;header&lt;/code&gt;, &lt;code&gt;nav&lt;/code&gt;, &lt;code&gt;main&lt;/code&gt;, &lt;code&gt;footer&lt;/code&gt; 같은 랜드마크를 사용하고, 클릭 가능한 요소는 상황에 맞게 &lt;code&gt;a&lt;/code&gt; 또는 &lt;code&gt;button&lt;/code&gt;을 씁니다. 스타일만 바꾼 &lt;code&gt;div&lt;/code&gt;를 버튼처럼 쓰면 키보드로 조작되지 않습니다.&lt;/p&gt;
+&lt;h2 id=&quot;5-폼과-오류&quot;&gt;5. 폼과 오류&lt;/h2&gt;
+&lt;p&gt;모든 입력에 &lt;code&gt;label&lt;/code&gt;을 연결하고, 자동완성/입력 형식 힌트를 제공합니다. 필수/오류는 색만으로 표시하지 말고 문구와 위치를 함께 보여 주세요. 오류가 여러 개면 상단에 요약을 두고 각 필드로 이동하게 하는 흐름이 좋습니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;lt;label for=&amp;quot;email&amp;quot;&amp;gt;이메일&amp;lt;/label&amp;gt;
+&amp;lt;input id=&amp;quot;email&amp;quot; name=&amp;quot;email&amp;quot; type=&amp;quot;email&amp;quot; autocomplete=&amp;quot;email&amp;quot; /&amp;gt;
+&amp;lt;p id=&amp;quot;email-error&amp;quot; class=&amp;quot;error&amp;quot;&amp;gt;이메일 형식을 확인해 주세요.&amp;lt;/p&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;작은-사이트에서-시작하는-방법&quot;&gt;작은 사이트에서 시작하는 방법&lt;/h2&gt;
+&lt;p&gt;자동 검사 도구는 출발점일 뿐, 키보드/스크린리더/확대 환경을 실제로 확인하는 것이 중요합니다. 모든 페이지를 한 번에 고치기보다 핵심 작업(글 읽기, 검색, 폼 제출)부터 우선순위를 정하세요. 접근성 개선은 한 번의 프로젝트가 아니라 콘텐츠를 만들 때 반복되는 습관이 됩니다.&lt;/p&gt;
 </content:encoded>
   </item>
   <item>
