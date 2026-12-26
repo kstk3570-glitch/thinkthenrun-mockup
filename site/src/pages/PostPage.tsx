@@ -67,7 +67,7 @@ export default function PostPage() {
       <PageMeta
         title={`${post.title} | ThinkThenRun`}
         description={post.summary || post.title}
-        image={post.thumbnail || '/og-default.svg'}
+        image={post.thumbnail || '/og-default.png'}
         type="article"
         jsonLd={{
           '@context': 'https://schema.org',
