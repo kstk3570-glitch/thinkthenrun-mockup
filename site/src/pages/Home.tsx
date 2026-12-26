@@ -156,7 +156,7 @@ export default function Home() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">최근 기록</h2>
           </div>
-          <Link to="/insights" className="text-sm font-bold text-ink hover:underline">
+          <Link to="/insights" className="inline-flex min-h-6 items-center text-sm font-bold text-ink hover:underline">
             모두 보기 →
           </Link>
         </div>

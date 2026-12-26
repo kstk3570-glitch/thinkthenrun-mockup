@@ -68,8 +68,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
           <div className="flex gap-4">
-            <a className="hover:text-ink" href="mailto:hello@thinkthenrun.com">Email</a>
-            <a className="hover:text-ink" href="https://github.com/kstk3570-glitch" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="inline-flex min-h-6 items-center hover:text-ink" href="mailto:hello@thinkthenrun.com">Email</a>
+            <a className="inline-flex min-h-6 items-center hover:text-ink" href="https://github.com/kstk3570-glitch" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>
       </footer>
