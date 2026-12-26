@@ -1,7 +1,7 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 11:57 KST
-- 프로젝트: ThinkThenRun 개인 홈페이지 + Binance 코인자동매매 서비스
+- 마지막 갱신: 2026-12-26 12:02 KST
+- 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
 - Obsidian 스펙: `/mnt/e/home vault/200_PROJECT/Homepage/homepage-spec.md`
@@ -25,9 +25,10 @@
 - README/스펙에 현재 도메인 구조 기록: README 커밋 `586605c`; 스펙 `1.2 URL`, 사이트맵, Phase 8 행 갱신.
 - 홈페이지 히어로에 실제 서비스(apex) 외부 링크 추가: `site/src/pages/Home.tsx`; 커밋 `7cf9ccf`; 워크플로 `51885071548` 성공.
   - 내부 `서비스 보기` → `/services` 유지.
-  - 외부 `실제 서비스 열기` → `https://thinkthenrun.com`, `target="_blank"`, `rel="noreferrer"`.
+  - 외부 `한줄모임 서비스 열기` → `https://thinkthenrun.com`, `target="_blank"`, `rel="noreferrer"`.
   - 빌드 성공. 배포된 홈 JS에 라벨/href 포함 확인. 홈 200, apex 200.
 - `/services` 페이지 코인 카드에 실제 서비스 외부 링크 추가: `site/src/pages/Services.tsx`; 커밋 `aa44531`; 워크플로 `51886689102` 성공. `/services` 200, `운영 중`/링크/href 확인.
+- 사용자 확인 반영: apex는 한줄모임초대 서비스, 코인 자동매매는 미개발. `/services` 카드를 한줄모임초대(운영/외부 링크)와 코인 자동매매(개발 예정/링크 없음)로 정정하고 홈/카드레일 문구도 수정. 커밋 `0920eaf`, 워크플로 `51887523955` 성공. `/services` 200, `한줄모임초대`/`개발 전`/링크 확인, 홈 문구/링크 확인.
 - 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
 
 ## 3. 검증/명령
