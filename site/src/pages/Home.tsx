@@ -38,6 +38,8 @@ export default function Home() {
       <PageMeta
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
         description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."
+        image="/og/home.png"
+        imageAlt="ThinkThenRun 홈페이지"
         jsonLd={{
           '@context': 'https://schema.org',
           '@graph': [

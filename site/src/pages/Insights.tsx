@@ -85,6 +85,8 @@ export default function Insights() {
       <PageMeta
         title="인사이트 | ThinkThenRun"
         description="AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다."
+        image="/og/insights.png"
+        imageAlt="ThinkThenRun 인사이트"
         jsonLd={{
           '@context': 'https://schema.org',
           '@graph': [

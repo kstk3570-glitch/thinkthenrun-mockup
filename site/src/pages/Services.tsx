@@ -41,6 +41,8 @@ export default function Services() {
       <PageMeta
         title="서비스 | ThinkThenRun"
         description="한 줄 입력으로 초대장을 만드는 한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
+        image="/og/services.png"
+        imageAlt="ThinkThenRun 서비스"
         jsonLd={{
           '@context': 'https://schema.org',
           '@graph': [
