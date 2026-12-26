@@ -83,6 +83,7 @@ const entries = [
   { path: '/', lastmod: today },
   { path: '/services', lastmod: today },
   { path: '/insights', lastmod: today },
+  { path: '/mannequin.html', lastmod: today },
   ...posts.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 ]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
