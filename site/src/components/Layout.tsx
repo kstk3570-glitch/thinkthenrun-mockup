@@ -5,8 +5,8 @@ import type { ReactNode } from 'react'
 const nav = [
   { label: '소개', to: '/' },
   { label: '서비스', to: '/services' },
+  { label: 'AI 가이드', to: '/ai-guide' },
   { label: '인사이트', to: '/insights' },
-  { label: '연락처', to: '/#contact' }
 ]
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -17,6 +17,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/'
     if (to === '/services') return pathname === '/services'
+    if (to === '/ai-guide') return pathname === '/ai-guide'
     if (to === '/insights') return pathname.startsWith('/insights')
     return false
   }

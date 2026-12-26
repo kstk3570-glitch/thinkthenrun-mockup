@@ -1,9 +1,9 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Insights from './pages/Insights'
-import ToolsGuide from './pages/ToolsGuide'
+import AiGuide from './pages/AiGuide'
 import PostPage from './pages/PostPage'
 import NotFound from './pages/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -16,7 +16,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/insights" element={<Insights />} />
-          <Route path="/insights/tools" element={<ToolsGuide />} />
+          <Route path="/ai-guide" element={<AiGuide />} />
+          <Route path="/insights/tools" element={<Navigate to="/ai-guide" replace />} />
           <Route path="/insights/:slug" element={<PostPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

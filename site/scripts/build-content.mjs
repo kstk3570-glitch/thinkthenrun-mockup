@@ -86,6 +86,7 @@ const today = new Date().toISOString().slice(0, 10)
 const entries = [
   { path: '/', lastmod: today },
   { path: '/services', lastmod: today },
+  { path: '/ai-guide', lastmod: today },
   { path: '/insights', lastmod: today },
   { path: '/mannequin.html', lastmod: today },
   ...posts.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))

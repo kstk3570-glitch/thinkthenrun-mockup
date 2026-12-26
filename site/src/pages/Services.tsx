@@ -24,10 +24,10 @@ const services = [
   },
   {
     title: 'AI 가이드',
-    desc: '인사이트의 AI 가이드에서 분류체계 1(AI 도구/가이드)과 분류체계 2(AI 활용/인사이트)로 정리한 도구 가이드와 비교표, 가격/추천 정보를 제공합니다.',
+    desc: '별도 AI 가이드 페이지에서 분류체계 1(AI 도구/가이드)의 도구 비교·가이드·튜토리얼을 제공합니다.',
     tag: '콘텐츠',
-    status: '인사이트 제공',
-    cta: { href: '/insights/tools', label: '도구 가이드 보기' }
+    status: 'AI 가이드',
+    cta: { href: '/ai-guide', label: 'AI 가이드 보기' }
   },
   {
     title: '3D 인터랙션 웹',
