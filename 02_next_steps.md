@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 18:43 KST
+- 마지막 갱신: 2026-12-26 18:51 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -23,6 +23,7 @@
    - 인사이트 카드 썸네일: 카드 상단에 post.thumbnail(1200×630) 추가, lazy/alt=""; 390px 4/1개 카드 이미지 로드/오버플로 0/axe 0. 커밋 `777e014`, 워크플로 `51928744307`.
    - 새 게시글 `oneline-invite` + `/og/oneline-invite.png`: 5카드/5이미지, service 필터 1, 페이지 200/메타·JSON-LD/TOC 5/axe 0, RSS 5/5 content, sitemap 9. 커밋 `c01e410`, 워크플로 `51929293077`.
    - 게시글 공유/복사: `data-share-button` 버튼, Web Share/클립보드 폴백, 성공/실패 라벨·2초 복귀. 프로덕션 클립보드 URL/버튼/오버플로 0/axe 0. 커밋 `48658a0`, 워크플로 `51929769840`.
+   - 새 게시글 `web-accessibility` + `/og/web-accessibility.png`: 6카드/6이미지, 페이지 200/메타·JSON-LD/TOC 6/공유/axe 0, RSS 6/6 content, sitemap 10. 커밋 `4272525`, 워크플로 `51930552833`.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.
