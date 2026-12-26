@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 19:49 KST
+- 마지막 갱신: 2026-12-26 19:52 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -79,8 +79,8 @@
 - 새 게시글: `web-accessibility`(2026-12-26, category guide, tags 웹/접근성/HTML) 추가 및 OG `/og/web-accessibility.png`. 프로덕션 `/insights` 6카드/6이미지, 새 페이지 200/메타·JSON-LD·OG/TOC 6/공유 버튼/오버플로 0/axe 0, RSS 6항목/6 content, sitemap 10개. 커밋 `4272525`, 워크플로 `51930552833` 배포 성공.
 - 새 게시글: `coin-bot-principles`(2026-12-26, category dev, tags 코인/자동매매/보안) 추가 및 OG `/og/coin-bot-principles.png`. 프로덕션 `/insights` 7개 글(1페이지 6카드/2페이지 1카드), 새 페이지 200/메타·JSON-LD·OG/TOC 5/공유/오버플로 0/axe 0, RSS 7항목/7 content, sitemap 11개. 커밋 `c003c3c`, 워크플로 `51931074832` 배포 성공.
 - 사이트 로고/피드/스키마: `/logo.png`(512×512 PNG) 추가, Organization JSON-LD `logo`, RSS `<image>`(url/title/link) 연결. 프로덕션 홈 200/axe 0, 로고 200/`image/png`/512×512, RSS 이미지 필드 확인. 커밋 `683f97c`, 워크플로 `51931482755` 배포 성공.
-- 읽기 진행 바: 게시글 상단에 고정 1px 진행률 바 추가, 스크롤/리사이즈로 0~100% 갱신. 프로덕션 상단 0%/하단 100%/390px 오버플로 0/axe 0. 커밋 `5e676d7`, 워크플로 `51936227248` 배포 성공.
-- 인사이트 페이지 번호: 1/2 페이지 버튼과 `aria-current`, `?page=2` URL 동기화. 프로덕션 1페이지 6카드/2페이지 1카드, 왕복 이동/오버플로 0/axe 0. 커밋 `0faa71b`, 워크플로 `51936801179` 배포 성공.
+- 읽기 진행 바: 게시글 상단에 고정 1px 진행률 바 추가, 스크롤/리사이즈로 0~100% 갱신. 프로덕션 상단 0%/하단 100%/390px 오버플로 0/axe 0. 커밋 `5e676d7`, 워크플로 `51936227248` 배포 성공. 문서 커밋 `f2137f0`.
+- 인사이트 페이지 번호: 1/2 페이지 버튼과 `aria-current`, `?page=2` URL 동기화. 프로덕션 1페이지 6카드/2페이지 1카드, 왕복 이동/오버플로 0/axe 0. 커밋 `0faa71b`, 워크플로 `51936801179` 배포 성공. 문서 커밋 `057bf85`.
 
 ## 3. 검증/명령
 ```bash
@@ -99,7 +99,7 @@ gh run watch <run-id> --exit-status
 - 사이트 다운으로 단정하지 말고 DNS 캐시/리졸버 확인.
 
 ## 4. 현재 미커밋/주의
-- `site/public/sitemap.xml`: `lastmod`가 2026-12-26으로 변경된 미커밋 변경. 빌드/날짜 갱신인지 확인 후 커밋 여부 결정. 이번 손파일에 포함되지 않음.
+- 추적 파일 기준 작업 트리 clean(`git status --short` 기준 미추적 5개만 남음). `site/public/sitemap.xml`/`rss.xml`은 빌드 시 재생성되는 생성물이므로 빌드가 변경을 만들면 커밋 여부만 결정.
 - 미추적: `.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip` — 앱 소스/배포와 무관한 작업 파일일 수 있음. 실수로 커밋하지 말 것.
 - Cloudflare 토큰/계정은 GitHub Secrets에만 있고 저장소/이 파일에 기록하지 말 것. 계정 ID `1885a69e1fdf25ef9c6ff5af2f713bbc`, 프로젝트 `thinkthenrun`.
 - WSL 경로: `/mnt/e/10001_Homepage`; Windows: `E:\10001_Homepage`.

@@ -1,8 +1,10 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 19:49 KST
+- 마지막 갱신: 2026-12-26 19:52 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
+- 마지막 배포: 워크플로 `51936801179`(인사이트 페이지 번호) 성공; 문서 커밋 `057bf85`.
+- 작업 트리: 추적 파일 clean, 미추적 5개(`.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip`)만 남음.
 
 ## 1. 우선순위
 1. **링크/배포 검증** — 완료
@@ -57,7 +59,7 @@
 - 한줄모임초대 서비스 운영 중 apex를 Pages로 옮기지 말 것.
 - `www`/`apex` 상호 리디렉트를 추가하지 말 것(현재 없음).
 - Cloudflare 토큰/계정 등 비밀값을 문서/저장소/로그에 기록하지 말 것.
-- 미추적 작업 파일(`.wrangler/`, `mockups/*`, `motion.zip`, `mannequin_3d_motion.html`)과 `site/public/sitemap.xml` 미커밋 변경을 실수로 커밋하지 말 것. 변경 전 `git status` 확인.
+- 미추적 작업 파일(`.wrangler/`, `mockups/*`, `motion.zip`, `mannequin_3d_motion.html`)만 실수로 커밋하지 말 것. `site/public/sitemap.xml`/`rss.xml`은 빌드 생성물이므로 빌드 후 변경 시 커밋 여부만 결정. 변경 전 `git status` 확인.
 - 로컬 DNS NXDOMAIN을 바로 사이트 다운으로 단정하지 말 것(리졸버 캐시/공개 DNS 확인).
 
 ## 4. 인계 체크리스트
