@@ -9,7 +9,7 @@ export default function NotFound() {
         description="요청한 페이지를 찾을 수 없습니다."
         noindex
       />
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">404</p>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">404</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight">페이지를 찾을 수 없습니다</h1>
       <p className="mt-2 text-muted">주소가 바뀌었거나 삭제된 페이지입니다.</p>
       <Link to="/" className="mt-6 inline-block rounded-full bg-ink px-4 py-2 text-sm font-bold text-white">

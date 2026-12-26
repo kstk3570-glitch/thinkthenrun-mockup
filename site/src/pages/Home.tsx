@@ -72,7 +72,7 @@ export default function Home() {
             TR
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">About</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">About</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI로 만들고 직접 운영하는 개발자</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
               AI 도구를 실제 서비스/자동화까지 연결해 보고, 그 과정을 기록합니다.
@@ -94,7 +94,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 py-10">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">3D Guide</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">얼굴·목·팔·손이 연결된 3D 가이드</h2>
           </div>
           <a
@@ -124,7 +124,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 py-10">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Insights</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">최근 기록</h2>
           </div>
           <Link to="/insights" className="text-sm font-bold text-ink hover:underline">

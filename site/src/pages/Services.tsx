@@ -53,7 +53,7 @@ export default function Services() {
           ]
         }}
       />
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Services</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>
       <p className="mt-2 max-w-2xl text-muted">
         지금 만들고 있는 것과 앞으로 열 서비스를 정리합니다. 각 서비스는 실제 사용 흐름 기준으로 설명합니다.
@@ -62,7 +62,7 @@ export default function Services() {
         {services.map((s) => (
           <div key={s.title} className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-rose">{s.tag}</span>
+              <span className="text-[11px] font-bold text-rose-700">{s.tag}</span>
               <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
                 {s.status}
               </span>

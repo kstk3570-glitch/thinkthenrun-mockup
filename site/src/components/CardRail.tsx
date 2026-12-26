@@ -54,7 +54,7 @@ export default function CardRail({ active, onActive }: { active: number; onActiv
     <section className="relative mx-auto max-w-6xl px-5 py-10">
       <div className="mb-4 flex items-end justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Card Rail</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Card Rail</p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">필요한 카드로 바로 이동</h2>
         </div>
         <div className="hidden items-center gap-2 sm:flex">
@@ -88,10 +88,10 @@ export default function CardRail({ active, onActive }: { active: number; onActiv
               className={`snap-center w-[82vw] shrink-0 rounded-3xl border p-5 text-left transition-all duration-500 sm:w-[240px] ${
                 isActive
                   ? 'z-10 scale-105 -translate-y-1 border-ink bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]'
-                  : 'translate-y-1 scale-95 border-line bg-white/70 opacity-60'
+                  : 'translate-y-1 scale-95 border-line bg-white'
               }`}
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose">{card.step}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-700">{card.step}</p>
               <h3 className="mt-2 text-lg font-extrabold tracking-tight">{card.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{card.desc}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-ink">

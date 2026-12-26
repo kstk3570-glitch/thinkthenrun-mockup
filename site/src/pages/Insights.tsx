@@ -46,7 +46,7 @@ export default function Insights() {
         title="인사이트 | ThinkThenRun"
         description="AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다."
       />
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Insights</p>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">인사이트</h1>
       <p className="mt-2 max-w-2xl text-muted">
         도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다. 콘텐츠는 Markdown에서 작성하고 빌드 파이프라인으로 발행합니다.
@@ -133,11 +133,11 @@ export default function Insights() {
               className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
-                <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose">{post.category}</span>
+                <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">{post.category}</span>
                 <span>{post.tags.join(' · ')}</span>
                 <span>{post.date}</span>
               </div>
-              <h2 className="mt-2 font-extrabold group-hover:text-rose">{post.title}</h2>
+              <h2 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h2>
               <p className="mt-1 text-sm text-muted">{post.summary}</p>
               <p className="mt-2 text-[11px] font-semibold text-muted">
                 {post.readingTime}분 읽기 · 수정 {post.updated}

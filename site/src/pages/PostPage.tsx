@@ -43,7 +43,7 @@ export default function PostPage() {
           description="요청한 글을 찾을 수 없습니다."
           noindex
         />
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">404</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">404</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight">글을 찾을 수 없습니다</h1>
         <Link to="/insights" className="mt-6 inline-block rounded-full bg-ink px-4 py-2 text-sm font-bold text-white">
           인사이트로 돌아가기
@@ -90,7 +90,7 @@ export default function PostPage() {
 
       <div className="mt-6 lg:grid lg:grid-cols-[14rem,1fr] lg:gap-10">
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">목차</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">목차</p>
           {post.toc.length > 0 ? (
             <nav className="mt-2 space-y-1 text-sm">
               {post.toc.map((item) => (

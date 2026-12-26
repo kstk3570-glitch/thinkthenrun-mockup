@@ -1163,7 +1163,7 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
       className="relative w-full overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-rose-50 via-white to-sky-50 shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
       style={{ height: 'clamp(420px, 72vh, 680px)' }}
     >
-      <div ref={mountRef} className="absolute inset-0" aria-label="3D 여자 얼굴과 손 가이드 모션 그래픽 캔버스" />
+      <div ref={mountRef} className="absolute inset-0" role="img" aria-label="3D 여자 얼굴과 손 가이드 모션 그래픽 캔버스" />
 
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100vw-32px)] items-center gap-2 rounded-2xl border border-line bg-white/85 px-3 py-2 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:left-4 sm:top-4">
         <span

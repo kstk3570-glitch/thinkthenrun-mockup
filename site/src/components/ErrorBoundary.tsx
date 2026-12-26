@@ -18,7 +18,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <main className="mx-auto max-w-2xl px-5 py-20 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Error</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Error</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight">문제가 발생했습니다</h1>
           <p className="mt-2 text-muted">잠시 후 다시 시도해 주세요.</p>
           <a
