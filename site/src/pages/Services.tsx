@@ -36,10 +36,21 @@ export default function Services() {
         description="한 줄 입력으로 초대장을 만드는 한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "ThinkThenRun",
-          url: "https://www.thinkthenrun.com/",
-          description: "한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비하는 개인 홈페이지입니다."
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: "ThinkThenRun",
+              url: "https://www.thinkthenrun.com/",
+              description: "한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비하는 개인 홈페이지입니다."
+            },
+            {
+              "@type": "Service",
+              name: "한줄모임초대",
+              url: "https://thinkthenrun.com",
+              provider: { "@type": "Organization", name: "ThinkThenRun" },
+              description: "한 줄만 적으면 AI가 초대장을 완성하는 모임/초대 서비스. E2EE 암호화, AI 원클릭/감성/정성 초대, 초대·카드 모아보기."
+            }
+          ]
         }}
       />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
