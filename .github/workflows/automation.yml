@@ -7,11 +7,13 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RSS_URL: ${{ secrets.RSS_URL }}
       AI_API_URL: ${{ secrets.AI_API_URL }}
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
