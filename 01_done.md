@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 17:35 KST
+- 마지막 갱신: 2026-12-26 17:37 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -65,6 +65,7 @@
 - WslRun 서비스: `SiteTabs`에 `🌐 홈페이지` 외부 탭 추가(`https://www.thinkthenrun.com`, 새 탭/`noreferrer`, `aria-label`). 비활성 탭 대비를 `neutral-600/300`으로 조정. 390/1280에서 5개 탭, 탭 높이 44px, 오버플로 0; `/create`에서 새 탭으로 www 이동 확인. 커밋 `df2a7f8`, 원격 master `df2a7f8` 반영/프로덕션 검증. Obsidian `30_Projects/WslRun/` 경로 확인 후 `Decision.md`/`Test_Logs.md`/skills `Decision.md`에 기록.
 - 인사이트 RSS 피드: `site/scripts/build-content.mjs`가 `public/rss.xml`(3개 글, 최신순) 생성, `index.html`에 `<link rel="alternate">`, `/insights`에 RSS 링크 추가. 커밋 `e50e00c`, 워크플로 `51920009921` 배포 성공. 프로덕션 `/rss.xml` 200 `application/xml`, 3개 항목/링크 200 확인; `/insights` 링크 24px/오버플로 0/axe 0.
 - JSON-LD 보강: 공통 `site/src/lib/structured-data.ts`(WebSite/WebPage/Organization/CollectionPage/BreadcrumbList) 추가. 홈 WebSite+WebPage+Organization, `/services` WebPage+Service(한줄모임초대)+CreativeWork(3D), `/insights` CollectionPage+ItemList(최신순), 게시글 BlogPosting+WebPage+Blog+Organization+BreadcrumbList. `PageMeta`는 jsonLd 없으면 스크립트 제거(404/클라이언트 이동 시 stale 제거). 커밋 `a87a563`, 워크플로 `51922057284` 배포 성공. 프로덕션 타입/순서 검증, `/does-not-exist` JSON-LD 0, axe 0(홈/서비스/mannequin은 그래디언트 incomplete 1).
+- 3D 가이드 메타데이터: `site/public/mannequin.html`에 description/canonical/OG/Twitter 및 정적 JSON-LD(WebPage+CreativeWork+WebSite+Organization) 삽입. 빌드/프로덕션 `/mannequin.html` 200, 4개 노드/ID 확인, h1 2, 오버플로 0, axe 0(그래디언트 incomplete 1). 커밋 `d507437`, 워크플로 `51922638146` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
