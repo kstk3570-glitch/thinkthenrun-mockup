@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 06:30 KST
+- 마지막 갱신: 2026-12-27 06:40 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -102,6 +102,8 @@
 - 구현기술서 12번 섹션(연락처) 반영: vault `200_PROJECT/Homepage/contact.md` 생성(Email hello@thinkthenrun.com/GitHub github.com/kstk3570-glitch 확인, LinkedIn/Telegram은 미확인으로 플레이스홀더 표기 + 갱신/동기화 안내). 커밋 없음, vault 로컬.
 - 구현기술서 13번 섹션(현재 진행 상황/다음 개발) 반영: vault `200_PROJECT/Homepage/current-status.md` 생성(13.1 mockup/실제 사이트 현황, 13.2 스펙 섹션별 구현 상태 표, 13.3 다음 개발 순서, 13.4 참고, 13.5 현재 단계 매핑 2026-12-27 갱신 + 검증/결론). 커밋 없음, vault 로컬.
 - 모니터링/분석 설정 구현: `site/src/lib/analytics.ts`(GA4 gtag + Sentry + web-vitals Core Web Vitals, 환경변수 기반 활성화), `src/main.tsx`에서 initMonitoring 호출, `src/vite-env.d.ts`에 VITE_GA_ID/VITE_SENTRY_DSN 타입 추가, `web-vitals` 의존성 추가, `.env.example` 갱신, `.github/workflows/lighthouse-ci.yml` 추가(PR/주간 Lighthouse CI: 성능/접근성/SEO/CLS/LCP/TBT 예산). 빌드/배포 성공(`6b494d9`, 워크플로 `52005574970`). GA/Sentry는 실제 시크릿 설정 시 활성화.
+- 모니터링/성능 감사 실행(2번): `lighthouse-ci.yml` 수정(`lighthouseConfig`→`configPath` + `lighthouserc.json` 추가, seo 잘못된 assertion 제거) 후 재실행 완료(`52007040674`). `/insights/` LCP 2739ms 경고(예산 2500ms)만 남고 접근성/성능/SEO 임계 통과.
+- 자동화 재실행(3번): `automation.yml`에 `GITHUB_TOKEN` 추가(rate limit 회피) 후 재실행 성공(`52006959808`) — Collect GitHub/ArXiv/RSS 통과, AI 요약/초안은 AI 키 없어 skipped.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
