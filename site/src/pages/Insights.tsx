@@ -215,6 +215,15 @@ export default function Insights() {
               to={`/insights/${post.slug}`}
               className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
             >
+              <img
+                src={post.thumbnail || '/og-default.png'}
+                alt=""
+                width={1200}
+                height={630}
+                loading="lazy"
+                decoding="async"
+                className="mb-3 h-32 w-full rounded-xl object-cover"
+              />
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
                 <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">{post.category}</span>
                 <span>{post.tags.join(' · ')}</span>
