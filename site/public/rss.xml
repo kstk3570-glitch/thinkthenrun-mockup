@@ -5,7 +5,34 @@
     <link>https://www.thinkthenrun.com/insights</link>
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:48:57 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:53:23 GMT</lastBuildDate>
+  <item>
+    <title>코인 자동매매: 자동화 전에 정할 5가지</title>
+    <link>https://www.thinkthenrun.com/insights/coin-bot-principles</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/coin-bot-principles</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>목표와 손실 한도, 시장/데이터 규칙, 주문과 비용, 테스트와 모니터링, 운영과 중단까지 자동매매 봇을 만들기 전에 정리할 5가지.</description>
+    <content:encoded>&lt;h2 id=&quot;1-목표와-손실-한도&quot;&gt;1. 목표와 손실 한도&lt;/h2&gt;
+&lt;p&gt;자동매매의 첫 목표는 수익 극대화가 아니라 &amp;quot;정해진 위험을 넘지 않는 것&amp;quot;입니다. 자산, 기간, 전략, 최대 손실/일일 손실 한도, 성공 기준을 먼저 적으세요. 수익이 나지 않을 때 자동으로 더 넣는 규칙은 특히 위험합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;전체 자산과 단일 포지션 한도를 분리&lt;/li&gt;
+&lt;li&gt;일일/월간 손실 한도와 중단 조건 정의&lt;/li&gt;
+&lt;li&gt;성공 기준에 시간/표본/비용 포함&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;2-시장데이터-규칙&quot;&gt;2. 시장/데이터 규칙&lt;/h2&gt;
+&lt;p&gt;어떤 시장, 주기, 데이터 소스를 쓰는지 정해야 합니다. 백테스트는 과거 데이터에만 맞춰지기 쉬우므로 미래 정보 누출(lookahead), 생존 편향, 데이터 누락/재시작을 점검하세요. 실시간과 백테스트의 차이(체결, 지연, 수수료)도 명시합니다.&lt;/p&gt;
+&lt;h2 id=&quot;3-주문과-비용&quot;&gt;3. 주문과 비용&lt;/h2&gt;
+&lt;p&gt;주문 유형, 수량 계산, 최소 주문 단위, 수수료/슬리피지를 먼저 이해하세요. API 오류/부분 체결/중복 주문을 어떻게 처리할지(재시도, 멱등성, 상태 확인)도 정해야 합니다. 주문이 성공할 때만 자금을 움직이는 흐름인지 확인합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;if (risk &amp;gt; limit || order_status != confirmed) {
+  stop_or_reduce();
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;4-테스트와-모니터링&quot;&gt;4. 테스트와 모니터링&lt;/h2&gt;
+&lt;p&gt;테스트넷/백테스트/소액 실행을 단계적으로 구분하고, 로그에 주문 상태/응답/실패를 남깁니다. 알림은 &amp;quot;봇이 죽었다&amp;quot;와 &amp;quot;한도에 근접했다&amp;quot;를 구분해 설계하세요. API 키는 최소 권한/별도 환경/2FA로 관리하고, 자동화가 접근하지 말아야 할 권한을 주지 않습니다.&lt;/p&gt;
+&lt;h2 id=&quot;5-운영과-중단&quot;&gt;5. 운영과 중단&lt;/h2&gt;
+&lt;p&gt;자동화는 중단 가능해야 합니다. 킬 스위치, 수동 중단, 자본/포지션 백업, 정기 리뷰 일정을 준비하세요. 실계좌는 소액으로 시작하고, 세금/규제/거래소 정책도 확인합니다. 이 글은 일반적인 엔지니어링 체크리스트이며 투자/법률 조언이 아닙니다.&lt;/p&gt;
+</content:encoded>
+  </item>
   <item>
     <title>JSON-LD와 3D 가이드: 구조화 데이터로 검색/공유 정리</title>
     <link>https://www.thinkthenrun.com/insights/jsonld-3d-guide</link>
