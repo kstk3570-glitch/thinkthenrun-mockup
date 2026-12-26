@@ -1,0 +1,52 @@
+# 1. 지금까지 한 것 (Handoff: Done)
+
+- 마지막 갱신: 2026-12-26 11:40 KST
+- 프로젝트: ThinkThenRun 개인 홈페이지 + Binance 코인자동매매 서비스
+- 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
+- 원격: `kstk3570-glitch/thinkthenrun-mockup`
+- Obsidian 스펙: `/mnt/e/home vault/200_PROJECT/Homepage/homepage-spec.md`
+- 사이트 README: `/mnt/e/10001_Homepage/site/README.md`
+- 이 파일은 인수인계용입니다. 작업 종료 시 `01_done.md`와 `02_next_steps.md`를 함께 갱신하세요.
+
+## 1. 현재 구조/도메인
+- 홈페이지: `https://www.thinkthenrun.com` → Cloudflare Pages (`thinkthenrun` 프로젝트), 활성.
+- 서비스: `https://thinkthenrun.com` (apex) → Vercel, 서비스 전용. apex만 동작.
+- 홈페이지 내부 `/services`는 React Router 내부 링크 유지.
+- 홈 히어로에 `서비스 보기`(내부 `/services`)와 `실제 서비스 열기`(외부 apex, 새 탭/`rel=noreferrer`)를 추가함. 외부 링크는 apex 하나뿐.
+- `www` → `thinkthenrun.pages.dev` CNAME, Cloudflare 프록시, HTTPS 200.
+- apex와 `www` 모두 200, 상호 `Location` 리디렉션 없음(검증 시점).
+- Cloudflare Pages 프로젝트의 apex 커스텀 도메인은 `pending` (`CNAME record not set`)이지만 실제 apex는 Vercel이므로 서비스에는 영향 없음. 필요 시 해제/무시.
+- Pages URL `https://thinkthenrun.pages.dev/`도 동작. SPA fallback(`/insights`, `/services`, unknown) 200, 자산/robots/sitemap 200, 누락 `/assets` 404.
+
+## 2. 완료된 작업
+- Cloudflare Pages 프로젝트 생성/배포: `https://thinkthenrun.pages.dev/`; 워크플로 `.github/workflows/deploy-cloudflare.yml`.
+- SPA fallback: 루트 `404.html` 제거, `dist/assets/404.html` 생성. 커밋 `9b0b756` 등. 이전 커밋 `00f05ae`, `293fc88`, `586605c`.
+- `www.thinkthenrun.com` CNAME 추가/검증: Cloudflare Pages 도메인 `active`, 검증/HTTP 검증 `active`.
+- README/스펙에 현재 도메인 구조 기록: README 커밋 `586605c`; 스펙 `1.2 URL`, 사이트맵, Phase 8 행 갱신.
+- 홈페이지 히어로에 실제 서비스(apex) 외부 링크 추가: `site/src/pages/Home.tsx`; 커밋 `7cf9ccf`; 워크플로 `51885071548` 성공.
+  - 내부 `서비스 보기` → `/services` 유지.
+  - 외부 `실제 서비스 열기` → `https://thinkthenrun.com`, `target="_blank"`, `rel="noreferrer"`.
+  - 빌드 성공. 배포된 홈 JS에 라벨/href 포함 확인. 홈 200, apex 200.
+- 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
+
+## 3. 검증/명령
+```bash
+cd /mnt/e/10001_Homepage
+git status --short
+git log --oneline -5
+cd site && npm run build
+cd /mnt/e/10001_Homepage
+gh workflow run deploy-cloudflare.yml --ref master
+gh run watch <run-id> --exit-status
+```
+- 배포 확인: `curl -I https://www.thinkthenrun.com/` 및 `https://thinkthenrun.com/`.
+- WSL 로컬 리졸버가 때때로 NXDOMAIN을 반환할 수 있음. 이 경우 공개 리졸버/`--resolve` 사용:
+  `dig @1.1.1.1 +short www.thinkthenrun.com`
+  `curl --resolve www.thinkthenrun.com:443:104.21.41.127 https://www.thinkthenrun.com/`
+- 사이트 다운으로 단정하지 말고 DNS 캐시/리졸버 확인.
+
+## 4. 현재 미커밋/주의
+- `site/public/sitemap.xml`: `lastmod`가 2026-12-26으로 변경된 미커밋 변경. 빌드/날짜 갱신인지 확인 후 커밋 여부 결정. 이번 손파일에 포함되지 않음.
+- 미추적: `.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip` — 앱 소스/배포와 무관한 작업 파일일 수 있음. 실수로 커밋하지 말 것.
+- Cloudflare 토큰/계정은 GitHub Secrets에만 있고 저장소/이 파일에 기록하지 말 것. 계정 ID `1885a69e1fdf25ef9c6ff5af2f713bbc`, 프로젝트 `thinkthenrun`.
+- WSL 경로: `/mnt/e/10001_Homepage`; Windows: `E:\10001_Homepage`.
