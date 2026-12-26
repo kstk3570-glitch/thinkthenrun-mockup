@@ -15,6 +15,50 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    "slug": "ai-agent-orchestration-tools",
+    "title": "AI 에이전트 오케스트레이션 도구 비교: LangChain vs CrewAI vs AutoGen",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "LangChain",
+      "CrewAI",
+      "AutoGen",
+      "에이전트"
+    ],
+    "summary": "AI 에이전트 오케스트레이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 에이전트 오케스트레이션 도구 비교 가이드입니다. 5.1의 &#39;AI 에이전트 &amp; 오케스트레이션&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>LangChain</td>\n<td>생태계, 유연성</td>\n<td>학습 곡선</td>\n<td>오픈소스/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>CrewAI</td>\n<td>역할 기반 협업</td>\n<td>초기 학습</td>\n<td>오픈소스</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>AutoGen</td>\n<td>멀티에이전트</td>\n<td>복잡도</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로토타이핑</strong>: LangChain (빠른 시작)</li>\n<li><strong>팀 협업 시뮬레이션</strong>: CrewAI (역할 기반)</li>\n<li><strong>복잡한 멀티에이전트</strong>: AutoGen (유연성)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>프레임워크/버전이 빠르게 변경됩니다</li>\n<li>프로덕션 도입 전 평가를 권장합니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>프로젝트 성격과 팀 역량에 맞는 도구를 선택하세요. 오픈소스 우선, 필요하면 상용 서비스로 확장하는 전략이 좋습니다.</p>\n"
+  },
+  {
     "slug": "ai-agent-trends",
     "title": "AI 에이전트 트렌드 — 도구에서 업무로",
     "date": "2026-12-25",
@@ -211,11 +255,99 @@ export const posts: Post[] = [
     "content": "<p>AI 에이전트가 단순한 챗봇을 넘어 실제 비즈니스 문제를 해결하고 있습니다. 이번 글에서는 스타트업의 고객 지원 시스템을 AI 에이전트로 자동화한 실제 사례를 공유합니다. 응답 시간 80% 단축, 고객 만족도 25% 향상, 운영 비용 60% 절감이라는 놀라운 결과를 얻기까지의 여정을 담았습니다.</p>\n<h2 id=\"서론-왜-고객-지원-자동화인가-intro\">서론: 왜 고객 지원 자동화인가? {#intro}</h2>\n<p>2025년 초, 저희 스타트업은 심각한 고객 지원 문제에 직면했습니다. 사용자가 10배 증가했지만, 지원 팀은 2배밖에 늘지 않았습니다.</p>\n<p><strong>문제 상황</strong>:</p>\n<ul>\n<li>평균 응답 시간: 4시간 → 12시간으로 증가</li>\n<li>티켓 처리량: 1인당 20건/일 → 8건/일로 감소</li>\n<li>고객 만족도(CSAT): 85% → 68%로 하락</li>\n<li>지원 팀 번아웃 이직률: 30%</li>\n</ul>\n<p><strong>핵심 질문</strong>: &quot;사용자는 24/7 즉각적인 지원을 원하는데, 어떻게 이를 제공할 수 있을까?&quot;</p>\n<p>전통적인 접근법(FAQ, 지식베이스)은 이미 시도했지만 효과가 제한적이었습니다. 사용자는 정적 문서를 읽지 않고, 직접 질문하고 싶었습니다.</p>\n<h2 id=\"도전-과제-기존-시스템의-한계-challenge\">도전 과제: 기존 시스템의 한계 {#challenge}</h2>\n<h3 id=\"1-규칙-기반-챗봇의-실패\">1. 규칙 기반 챗봇의 실패</h3>\n<p>첫 번째 시도는 규칙 기반 챗봇이었습니다.</p>\n<pre><code class=\"language-python\"># 간단한 규칙 기반 챗봇\ndef handle_message(message):\n    if &quot;환불&quot; in message:\n        return &quot;환불 정책은 여기에서 확인하세요: [링크]&quot;\n    elif &quot;결제&quot; in message:\n        return &quot;결제 문제는 결제 페이지를 확인하세요.&quot;\n    else:\n        return &quot;담당자가 곧 답변드리겠습니다.&quot;\n</code></pre>\n<p><strong>문제점</strong>:</p>\n<ul>\n<li>키워드 매칭만 가능 → 문맥 이해 불가</li>\n<li>복잡한 질문 처리 불가</li>\n<li>매번 새로운 패턴 추가 필요</li>\n<li>사용자 불만 증가: &quot;챗봇이 내 질문을 이해 못 해요&quot;</li>\n</ul>\n<h3 id=\"2-지식베이스의-한계\">2. 지식베이스의 한계</h3>\n<p>Notion으로 지식베이스를 구축했지만:</p>\n<ul>\n<li>사용자가 검색하지 않음</li>\n<li>문서가 최신 상태 유지 안 됨</li>\n<li>특정 상황에 맞는 답변 제공 불가</li>\n</ul>\n<h3 id=\"3-인력-의존의-문제\">3. 인력 의존의 문제</h3>\n<p>지원 팀을 늘리면:</p>\n<ul>\n<li>교육 비용 증가 (신입 교육 3개월)</li>\n<li>일관성 유지 어려움</li>\n<li>24/7 운영 불가 (인건비 폭발)</li>\n</ul>\n<p><strong>결론</strong>: 기존 방법으로는 확장 가능한 고객 지원이 불가능했습니다.</p>\n<h2 id=\"해결책-ai-에이전트-아키텍처-solution\">해결책: AI 에이전트 아키텍처 {#solution}</h2>\n<h3 id=\"1-rag-retrieval-augmented-generation-기반\">1. RAG (Retrieval-Augmented Generation) 기반</h3>\n<p>AI 에이전트는 다음 세 가지 핵심 요소를 결합합니다:</p>\n<pre><code>사용자 질문 → [검색] → 관련 문서 → [생성] → 답변\n</code></pre>\n<p><strong>장점</strong>:</p>\n<ul>\n<li>최신 정보 반영 (문서 업데이트 시 즉시 반영)</li>\n<li>정확한 출처 기반 답변</li>\n<li>환각(Hallucination) 최소화</li>\n</ul>\n<h3 id=\"2-멀티-에이전트-시스템\">2. 멀티 에이전트 시스템</h3>\n<p>단일 에이전트가 아닌, 여러 전문 에이전트가 협업합니다:</p>\n<pre><code>사용자 질문\n    ↓\n[라우팅 에이전트] → 질문 분류\n    ↓\n┌─────────────┬─────────────┬─────────────┐\n↓             ↓             ↓             ↓\n[기술 지원]  [결제 지원]  [계정 지원]  [일반 문의]\n    ↓             ↓             ↓             ↓\n    └─────────────┴─────────────┴─────────────┘\n                  ↓\n          [응답 통합 에이전트]\n                  ↓\n            최종 답변\n</code></pre>\n<p><strong>장점</strong>:</p>\n<ul>\n<li>각 에이전트가 특정 도메인에 최적화</li>\n<li>병렬 처리로 응답 시간 단축</li>\n<li>확장 용이 (새 도메인 추가 시 에이전트만 추가)</li>\n</ul>\n<h3 id=\"3-인간-에이전트-협업\">3. 인간-에이전트 협업</h3>\n<p>AI가 모든 것을 처리하지 않습니다.</p>\n<pre><code>자동 처리 (70%): 간단한 질문, FAQ, 상태 확인\n에스컬레이션 (30%): 복잡한 문제, 감정적 상황, 민감한 이슈\n</code></pre>\n<p><strong>에스컬레이션 트리거</strong>:</p>\n<ul>\n<li>사용자가 3번 이상 같은 질문 반복</li>\n<li>부정적 감정 감지 (분노, 좌절)</li>\n<li>민감한 주제 (환불, 법적 문제)</li>\n<li>AI 신뢰도 80% 미만</li>\n</ul>\n<h2 id=\"구현-과정-단계별-접근-implementation\">구현 과정: 단계별 접근 {#implementation}</h2>\n<h3 id=\"1단계-데이터-수집-및-전처리-2주\">1단계: 데이터 수집 및 전처리 (2주)</h3>\n<p><strong>수집한 데이터</strong>:</p>\n<ul>\n<li>지난 2년간 티켓 50,000건</li>\n<li>FAQ 문서 200개</li>\n<li>제품 매뉴얼 50페이지</li>\n<li>지원 팀 내부 위키 100페이지</li>\n</ul>\n<p><strong>전처리 과정</strong>:</p>\n<pre><code class=\"language-python\"># 텍스트 전처리 파이프라인\ndef preprocess(text):\n    # 1. 노이즈 제거 (HTML 태그, 특수문자)\n    text = clean_html(text)\n    \n    # 2. 청크 분할 (512 토큰 단위)\n    chunks = split_into_chunks(text, max_tokens=512)\n    \n    # 3. 메타데이터 추가 (카테고리, 작성일, 관련 제품)\n    enriched = add_metadata(chunks)\n    \n    # 4. 임베딩 생성\n    embeddings = generate_embeddings(enriched)\n    \n    return embeddings\n</code></pre>\n<p><strong>핵심 교훈</strong>: 데이터 품질이 최종 성능의 80%를 결정합니다.</p>\n<h3 id=\"2단계-벡터-db-구축-1주\">2단계: 벡터 DB 구축 (1주)</h3>\n<p><strong>선택한 기술</strong>:</p>\n<ul>\n<li>벡터 DB: Pinecone (확장성, 관리 용이)</li>\n<li>임베딩 모델: OpenAI text-embedding-3-small</li>\n<li>유사도 검색: 코사인 유사도</li>\n</ul>\n<pre><code class=\"language-python\"># 벡터 DB 초기화\nimport pinecone\n\npinecone.init(api_key=&quot;your-api-key&quot;)\nindex = pinecone.Index(&quot;customer-support&quot;)\n\n# 문서 인덱싱\nfor doc in documents:\n    embedding = openai.Embedding.create(\n        input=doc[&quot;text&quot;],\n        model=&quot;text-embedding-3-small&quot;\n    )[&quot;data&quot;][0][&quot;embedding&quot;]\n    \n    index.upsert([\n        (doc[&quot;id&quot;], embedding, {&quot;metadata&quot;: doc[&quot;metadata&quot;]})\n    ])\n</code></pre>\n<h3 id=\"3단계-에이전트-개발-3주\">3단계: 에이전트 개발 (3주)</h3>\n<p><strong>라우팅 에이전트</strong>:</p>\n<pre><code class=\"language-python\">def route_question(question):\n    prompt = f&quot;&quot;&quot;\n    질문을 분류하세요:\n    - technical: 기술적 문제, 버그, 기능 질문\n    - billing: 결제, 환불, 구독 관련\n    - account: 계정, 로그인, 비밀번호\n    - general: 일반 문의, 피드백\n    \n    질문: {question}\n    카테고리:\n    &quot;&quot;&quot;\n    \n    response = openai.ChatCompletion.create(\n        model=&quot;gpt-4&quot;,\n        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}]\n    )\n    \n    return response.choices[0].message.content.strip()\n</code></pre>\n<p><strong>도메인 에이전트</strong> (기술 지원 예시):</p>\n<pre><code class=\"language-python\">def technical_support_agent(question, context):\n    prompt = f&quot;&quot;&quot;\n    당신은 기술 지원 전문가입니다.\n    \n    관련 문서:\n    {context}\n    \n    사용자 질문: {question}\n    \n    답변 지침:\n    1. 정확하고 구체적인 단계 제공\n    2. 관련 스크린샷/코드 예시 포함\n    3. 모르는 경우 솔직히 인정하고 에스컬레이션\n    4. 친절하고 공감하는 톤 유지\n    &quot;&quot;&quot;\n    \n    response = openai.ChatCompletion.create(\n        model=&quot;gpt-4&quot;,\n        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}],\n        temperature=0.3  # 일관성 있는 답변\n    )\n    \n    return response.choices[0].message.content\n</code></pre>\n<h3 id=\"4단계-테스트-및-최적화-2주\">4단계: 테스트 및 최적화 (2주)</h3>\n<p><strong>테스트 방법</strong>:</p>\n<ol>\n<li>과거 티켓 1,000개로 자동 테스트</li>\n<li>지원 팀 5명이 2주간 병행 운영</li>\n<li>사용자 피드백 수집</li>\n</ol>\n<p><strong>최적화 포인트</strong>:</p>\n<ul>\n<li>프롬프트 튜닝 (50회 이상 반복)</li>\n<li>검색 결과 재랭킹 (BM25 + 벡터 유사도)</li>\n<li>응답 후처리 (마크다운 포맷팅, 링크 검증)</li>\n</ul>\n<h2 id=\"결과-정량적-성과-results\">결과: 정량적 성과 {#results}</h2>\n<h3 id=\"3개월-후-성과\">3개월 후 성과</h3>\n<table>\n<thead>\n<tr>\n<th>지표</th>\n<th>이전</th>\n<th>이후</th>\n<th>변화</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>평균 응답 시간</td>\n<td>12시간</td>\n<td>2.4시간</td>\n<td>-80%</td>\n</tr>\n<tr>\n<td>첫 응답 시간</td>\n<td>4시간</td>\n<td>15초</td>\n<td>-99.9%</td>\n</tr>\n<tr>\n<td>고객 만족도(CSAT)</td>\n<td>68%</td>\n<td>85%</td>\n<td>+25%</td>\n</tr>\n<tr>\n<td>자동 해결률</td>\n<td>0%</td>\n<td>70%</td>\n<td>+70%p</td>\n</tr>\n<tr>\n<td>지원 팀 처리량</td>\n<td>8건/일</td>\n<td>25건/일</td>\n<td>+213%</td>\n</tr>\n<tr>\n<td>운영 비용 (월)</td>\n<td>$15,000</td>\n<td>$6,000</td>\n<td>-60%</td>\n</tr>\n</tbody></table>\n<h3 id=\"정성적-성과\">정성적 성과</h3>\n<p><strong>사용자 피드백</strong>:</p>\n<ul>\n<li>&quot;즉각적인 답변이 정말 좋아요&quot;</li>\n<li>&quot;챗봇이 제 문제를 정확히 이해해요&quot;</li>\n<li>&quot;24시간 언제든지 질문할 수 있어서 편해요&quot;</li>\n</ul>\n<p><strong>지원 팀 피드백</strong>:</p>\n<ul>\n<li>&quot;단순 반복 질문에서 해방되어 복잡한 문제에 집중할 수 있어요&quot;</li>\n<li>&quot;에이전트가 초안을 작성해주니 응답 시간이 절반으로 줄었어요&quot;</li>\n<li>&quot;번아웃이 크게 감소했어요&quot;</li>\n</ul>\n<h2 id=\"교훈-실패와-성공에서-배운-것-lessons\">교훈: 실패와 성공에서 배운 것 {#lessons}</h2>\n<h3 id=\"1-실패-사례-과도한-자동화\">1. 실패 사례: 과도한 자동화</h3>\n<p><strong>초기 실수</strong>: 모든 질문을 AI가 처리하려고 함</p>\n<p><strong>결과</strong>:</p>\n<ul>\n<li>민감한 문제(환불 요청)에서 AI가 부적절한 답변</li>\n<li>감정적인 상황에서 공감 부족</li>\n<li>고객 불만 증가</li>\n</ul>\n<p><strong>교훈</strong>: </p>\n<ul>\n<li>AI는 보조 도구이지 대체재가 아님</li>\n<li>명확한 에스컬레이션 기준 설정 필수</li>\n<li>사용자에게 &quot;담당자와 연결&quot; 옵션 항상 제공</li>\n</ul>\n<h3 id=\"2-성공-요인-점진적-rollout\">2. 성공 요인: 점진적 rollout</h3>\n<p><strong>접근 방법</strong>:</p>\n<ol>\n<li>1주차: 내부 테스트 (지원 팀만 사용)</li>\n<li>2-3주차: 베타 사용자 (10% 트래픽)</li>\n<li>4주차+: 전체 rollout</li>\n</ol>\n<p><strong>효과</strong>:</p>\n<ul>\n<li>문제 조기 발견</li>\n<li>사용자 피드백 반영</li>\n<li>지원 팀 적응 시간 확보</li>\n</ul>\n<h3 id=\"3-기술적-교훈-rag의-중요성\">3. 기술적 교훈: RAG의 중요성</h3>\n<p><strong>발견</strong>:</p>\n<ul>\n<li>파인튜닝보다 RAG가 더 효과적</li>\n<li>문서 업데이트 시 즉시 반영</li>\n<li>환각 현상 크게 감소</li>\n</ul>\n<p><strong>최적화</strong>:</p>\n<ul>\n<li>청크 크기: 512 토큰이 최적</li>\n<li>검색 결과: 상위 5개 문서 사용</li>\n<li>재랭킹: BM25 + 벡터 유사도 결합</li>\n</ul>\n<h3 id=\"4-운영-교훈-모니터링의-중요성\">4. 운영 교훈: 모니터링의 중요성</h3>\n<p><strong>모니터링 항목</strong>:</p>\n<ul>\n<li>AI 응답 품질 (사용자 평가)</li>\n<li>에스컬레이션률 (목표: 30% 이하)</li>\n<li>응답 시간 (목표: 1분 이하)</li>\n<li>비용 (토큰 사용량)</li>\n</ul>\n<p><strong>알림 설정</strong>:</p>\n<ul>\n<li>CSAT 80% 미만 시 알림</li>\n<li>에스컬레이션률 40% 초과 시 알림</li>\n<li>응답 시간 5분 초과 시 알림</li>\n</ul>\n<h2 id=\"결론-실전-적용을-위한-조언-conclusion\">결론: 실전 적용을 위한 조언 {#conclusion}</h2>\n<p>AI 에이전트를 실제 비즈니스에 적용하려면 다음 사항을 고려하세요:</p>\n<h3 id=\"1-작은-곳에서-시작\">1. 작은 곳에서 시작</h3>\n<ul>\n<li>가장 단순한 도메인부터 시작 (FAQ, 일반 문의)</li>\n<li>점진적으로 복잡한 도메인으로 확장</li>\n<li>성공 사례를 바탕으로 조직 내 신뢰 구축</li>\n</ul>\n<h3 id=\"2-인간-에이전트-협업-설계\">2. 인간-에이전트 협업 설계</h3>\n<ul>\n<li>AI가 모든 것을 처리하려 하지 말 것</li>\n<li>명확한 에스컬레이션 기준 설정</li>\n<li>지원 팀이 AI를 보조 도구로 활용하도록 교육</li>\n</ul>\n<h3 id=\"3-지속적인-개선\">3. 지속적인 개선</h3>\n<ul>\n<li>사용자 피드백 수집 및 분석</li>\n<li>프롬프트 지속적 튜닝</li>\n<li>지식베이스 정기적 업데이트</li>\n</ul>\n<h3 id=\"4-측정-가능한-목표-설정\">4. 측정 가능한 목표 설정</h3>\n<ul>\n<li>응답 시간, 만족도, 자동 해결률 등 정량적 지표</li>\n<li>주기적 리뷰 및 목표 조정</li>\n<li>ROI 계산 및 이해관계자 보고</li>\n</ul>\n<p><strong>최종 조언</strong>: AI 에이전트는 마법이 아닙니다. 철저한 준비, 점진적 적용, 지속적인 개선이 필요합니다. 하지만 올바르게 적용하면 놀라운 성과를 얻을 수 있습니다.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드: 도구에서 업무로</a></li>\n<li><a href=\"/insights/hermes-agent-workflow\">Hermes Agent로 개발 워크플로우 자동화하기</a></li>\n<li><a href=\"/insights/claude-code-guide\">Claude Code 완전 가이드</a></li>\n</ul>\n"
   },
   {
+    "slug": "ai-design-tools-comparison",
+    "title": "AI 디자인/프레젠테이션 도구 비교: Figma AI vs Canva Magic vs Gamma",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Figma",
+      "Canva",
+      "Gamma",
+      "디자인"
+    ],
+    "summary": "AI 디자인/프레젠테이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 디자인/프레젠테이션 도구 비교 가이드입니다. 5.1의 &#39;디자인/프레젠테이션 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Figma AI</td>\n<td>디자인 워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Canva Magic</td>\n<td>빠른 제작</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gamma</td>\n<td>프레젠테이션 자동화</td>\n<td>디자인 자유도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로덕트 디자인</strong>: Figma AI</li>\n<li><strong>마케팅/소셜</strong>: Canva Magic</li>\n<li><strong>발표 자료</strong>: Gamma</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>템플릿/라이선스 정책을 확인하세요</li>\n<li>브랜드 가이드와의 일관성을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>사용 목적과 팀 역량에 맞는 도구를 선택하세요.</p>\n"
+  },
+  {
+    "slug": "ai-graphics-3d-tools",
+    "title": "AI 그래픽 & 3D 도구 비교: Midjourney vs DALL-E 3 vs ComfyUI",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Midjourney",
+      "DALL-E",
+      "ComfyUI",
+      "3D"
+    ],
+    "summary": "AI 그래픽/3D 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &#39;AI 그래픽 &amp; 3D&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Midjourney</td>\n<td>품질, 스타일</td>\n<td>워크플로우 제한</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>DALL-E 3</td>\n<td>사용 편의</td>\n<td>커스터마이징 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>ComfyUI</td>\n<td>유연성, 커스터마이징</td>\n<td>학습 곡선</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>빠른 이미지 생성</strong>: DALL-E 3</li>\n<li><strong>고품질/스타일</strong>: Midjourney</li>\n<li><strong>복잡한 워크플로우</strong>: ComfyUI</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성물의 라이선스/상업 사용 정책을 확인하세요</li>\n<li>3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>워크플로와 예산에 맞는 도구를 선택하세요.</p>\n"
+  },
+  {
     "slug": "ai-image-generation-tools",
     "title": "AI 이미지 생성 도구 비교: Midjourney vs DALL-E 3 vs Stable Diffusion",
     "date": "2026-12-27",
     "updated": "2026-12-27",
-    "category": "review",
+    "category": "tools",
     "tags": [
       "Midjourney",
       "DALL-E",
@@ -375,11 +507,55 @@ export const posts: Post[] = [
     "content": "<p>2026년, AI 이미지 생성 도구는 선택지가 매우 다양해졌습니다. Midjourney, DALL-E 3, Stable Diffusion은 각기 다른 강점을 가지고 있습니다. 이번 리뷰에서는 세 도구를 직접 사용해보고 비교 분석합니다.</p>\n<h2 id=\"서론-ai-이미지-생성의-현재-intro\">서론: AI 이미지 생성의 현재 {#intro}</h2>\n<p>AI 이미지 생성 기술은 2022년 이후 폭발적으로 발전했습니다.</p>\n<p><strong>시장 현황</strong>:</p>\n<ul>\n<li>Midjourney: 1,600만 명 이상 사용자</li>\n<li>DALL-E 3: ChatGPT Plus 가입자 1,000만 명 이상</li>\n<li>Stable Diffusion: 오픈소스, 수백만 다운로드</li>\n</ul>\n<p><strong>주요 발전</strong>:</p>\n<ul>\n<li>이미지 품질: 1024x1024 이상 고해상도</li>\n<li>텍스트 렌더링: 정확한 글자 표현</li>\n<li>스타일 제어: 세밀한 프롬프트 제어</li>\n<li>속도: 수초 내 이미지 생성</li>\n</ul>\n<p>이 글에서 세 도구를 다양한 각도에서 비교합니다.</p>\n<h2 id=\"midjourney-예술적-품질의-대명사-midjourney\">Midjourney: 예술적 품질의 대명사 {#midjourney}</h2>\n<h3 id=\"개요\">개요</h3>\n<p><strong>개발사</strong>: Midjourney Inc.\n<strong>출시일</strong>: 2022년 7월\n<strong>접근 방법</strong>: Discord 봇, 웹 인터페이스 (2024년 출시)</p>\n<h3 id=\"강점\">강점</h3>\n<p><strong>1. 뛰어난 예술적 품질</strong></p>\n<ul>\n<li>사실적인 이미지부터 판타지 스타일까지 다양</li>\n<li>조명, 질감, 구도에서 탁월한 품질</li>\n<li>&quot;Midjourney 스타일&quot;로 인정받는 독특한 미학</li>\n</ul>\n<p><strong>2. 빠른 발전 속도</strong></p>\n<ul>\n<li>v1부터 v6까지 지속적 업데이트</li>\n<li>각 버전마다 품질 대폭 향상</li>\n<li>커뮤니티 피드백 적극 반영</li>\n</ul>\n<p><strong>3. 강력한 스타일 제어</strong></p>\n<pre><code>/imagine prompt: a cyberpunk city --ar 16:9 --v 6 --style raw\n</code></pre>\n<ul>\n<li><code>--ar</code>:.aspect ratio (비율)</li>\n<li><code>--v</code>: 버전 선택</li>\n<li><code>--style</code>: 스타일 모드 (raw, cute, scenic 등)</li>\n<li><code>--chaos</code>: 다양성 조절</li>\n</ul>\n<h3 id=\"단점\">단점</h3>\n<p><strong>1. Discord 의존성</strong></p>\n<ul>\n<li>초기에는 Discord에서만 사용 가능</li>\n<li>웹 인터페이스 출시되었지만 여전히 제한적</li>\n<li>Discord 사용 불편한 사용자 많음</li>\n</ul>\n<p><strong>2. 가격</strong></p>\n<pre><code>Basic: $10/월 (200 이미지)\nStandard: $30/월 (15시간 빠른 생성)\nPro: $60/월 (30시간 빠른 생성)\nMega: $120/월 (60시간 빠른 생성)\n</code></pre>\n<ul>\n<li>다른 도구 대비 비싼 편</li>\n<li>상업적 사용은 Standard 이상 필요</li>\n</ul>\n<p><strong>3. 폐쇄적 생태계</strong></p>\n<ul>\n<li>오픈소스 아님</li>\n<li>모델 가중치 비공개</li>\n<li>커스터마이징 제한</li>\n</ul>\n<h3 id=\"실제-사용-후기\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;프롬프트만 입력하면 예술적 이미지 생성&quot;</li>\n<li>&quot;스타일 일관성이 뛰어나 브랜드 이미지에 적합&quot;</li>\n<li>&quot;업스케일링 기능으로 고해상도 이미지 쉽게 생성&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;Discord 인터페이스가 불편&quot;</li>\n<li>&quot;가격이 비쌈&quot;</li>\n<li>&quot;정확한 제어 어려움&quot;</li>\n</ul>\n<h2 id=\"dall-e-3-openai의-강력한-도구-dalle\">DALL-E 3: OpenAI의 강력한 도구 {#dalle}</h2>\n<h3 id=\"개요-8\">개요</h3>\n<p><strong>개발사</strong>: OpenAI\n<strong>출시일</strong>: 2023년 10월 (DALL-E 3)\n<strong>접근 방법</strong>: ChatGPT Plus, API</p>\n<h3 id=\"강점-9\">강점</h3>\n<p><strong>1. ChatGPT 통합</strong></p>\n<pre><code>사용자: &quot;로고 만들어줘. 파란색 원에 &#39;ThinkThenRun&#39; 텍스트&quot;\nChatGPT: [이미지 생성]\n</code></pre>\n<ul>\n<li>자연어로 대화하며 이미지 생성</li>\n<li>프롬프트 자동 최적화</li>\n<li>수정 요청 쉬움</li>\n</ul>\n<p><strong>2. 정확한 텍스트 렌더링</strong></p>\n<ul>\n<li>이미지 내 텍스트 정확히 표현</li>\n<li>로고, 타이포그래피에 강점</li>\n<li>다국어 지원</li>\n</ul>\n<p><strong>3. 안전성 필터</strong></p>\n<ul>\n<li>유해 콘텐츠 자동 필터링</li>\n<li>저작권 문제 최소화</li>\n<li>기업 사용에 적합</li>\n</ul>\n<h3 id=\"단점-10\">단점</h3>\n<p><strong>1. 예술적 품질 제한</strong></p>\n<ul>\n<li>Midjourney 대비 예술적 품질 떨어짐</li>\n<li>&quot;AI스러운&quot; 느낌 강함</li>\n<li>스타일 다양성 제한</li>\n</ul>\n<p><strong>2. 가격</strong></p>\n<pre><code>ChatGPT Plus: $20/월 (DALL-E 3 포함)\nAPI: $0.04/이미지 (1024x1024)\n</code></pre>\n<ul>\n<li>대량 생성 시 비용 부담</li>\n<li>Credit 기반 과금</li>\n</ul>\n<p><strong>3. 제어 제한</strong></p>\n<ul>\n<li>세밀한 스타일 제어 어려움</li>\n<li>Midjourney의 <code>--style</code> 같은 옵션 없음</li>\n<li>프롬프트 엔지니어링 의존</li>\n</ul>\n<h3 id=\"실제-사용-후기-11\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;ChatGPT와 통합되어 사용 편리&quot;</li>\n<li>&quot;텍스트 렌더링 정확&quot;</li>\n<li>&quot;안전성 필터로 안심하고 사용&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;예술적 품질이 Midjourney보다 떨어짐&quot;</li>\n<li>&quot;세밀한 제어 어려움&quot;</li>\n<li>&quot;대량 생성 시 비용 부담&quot;</li>\n</ul>\n<h2 id=\"stable-diffusion-오픈소스의-강자-stable\">Stable Diffusion: 오픈소스의 강자 {#stable}</h2>\n<h3 id=\"개요-13\">개요</h3>\n<p><strong>개발사</strong>: Stability AI\n<strong>출시일</strong>: 2022년 8월\n<strong>접근 방법</strong>: 로컬 설치, 웹 서비스, API</p>\n<h3 id=\"강점-14\">강점</h3>\n<p><strong>1. 완전한 오픈소스</strong></p>\n<pre><code class=\"language-bash\"># 로컬 설치\ngit clone https://github.com/Stability-AI/stablediffusion\ncd stablediffusion\npip install -r requirements.txt\npython scripts/txt2img.py --prompt &quot;a cyberpunk city&quot; --plms\n</code></pre>\n<ul>\n<li>모델 가중치 공개</li>\n<li>로컬 실행 가능</li>\n<li>완전한 커스터마이징</li>\n</ul>\n<p><strong>2. 무료 사용</strong></p>\n<ul>\n<li>로컬 실행 시 비용 0원</li>\n<li>GPU만 있으면 무제한 생성</li>\n<li>상업적 사용 자유</li>\n</ul>\n<p><strong>3. 강력한 생태계</strong></p>\n<ul>\n<li>수천 개의 파인튜닝 모델</li>\n<li>ControlNet, LoRA 등 확장 기능</li>\n<li>Active 커뮤니티</li>\n</ul>\n<h3 id=\"단점-15\">단점</h3>\n<p><strong>1. 기술적 장벽</strong></p>\n<ul>\n<li>설치 및 설정 복잡</li>\n<li>GPU 필요 (최소 8GB VRAM)</li>\n<li>기술 지식 요구</li>\n</ul>\n<p><strong>2. 품질 편차</strong></p>\n<ul>\n<li>기본 모델 품질 낮음</li>\n<li>파인튜닝 모델에 따라 품질 차이 큼</li>\n<li>일관성 유지 어려움</li>\n</ul>\n<p><strong>3. 안전성 문제</strong></p>\n<ul>\n<li>안전성 필터 약함</li>\n<li>유해 콘텐츠 생성 가능</li>\n<li>책임 사용자에게 의존</li>\n</ul>\n<h3 id=\"실제-사용-후기-16\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;완전 무료, 무제한 생성&quot;</li>\n<li>&quot;커스터마이징 자유도 높음&quot;</li>\n<li>&quot;다양한 파인튜닝 모델 활용&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;설치 및 설정 복잡&quot;</li>\n<li>&quot;고성능 GPU 필요&quot;</li>\n<li>&quot;품질 일관성 유지 어려움&quot;</li>\n</ul>\n<h2 id=\"종합-비교-가격-품질-사용성-comparison\">종합 비교: 가격, 품질, 사용성 {#comparison}</h2>\n<h3 id=\"가격-비교\">가격 비교</h3>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>무료 플랜</th>\n<th>기본 요금</th>\n<th>대량 생성</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Midjourney</td>\n<td>❌</td>\n<td>$10/월 (200장)</td>\n<td>$0.05/장</td>\n</tr>\n<tr>\n<td>DALL-E 3</td>\n<td>❌</td>\n<td>$20/월 (ChatGPT Plus)</td>\n<td>$0.04/장</td>\n</tr>\n<tr>\n<td>Stable Diffusion</td>\n<td>✅ (로컬)</td>\n<td>$0 (로컬)</td>\n<td>$0 (로컬)</td>\n</tr>\n</tbody></table>\n<h3 id=\"품질-비교\">품질 비교</h3>\n<table>\n<thead>\n<tr>\n<th>기준</th>\n<th>Midjourney</th>\n<th>DALL-E 3</th>\n<th>Stable Diffusion</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>예술적 품질</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐ (기본)</td>\n</tr>\n<tr>\n<td>사실적 품질</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐ (파인튜닝)</td>\n</tr>\n<tr>\n<td>텍스트 렌더링</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐</td>\n</tr>\n<tr>\n<td>스타일 다양성</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n</tr>\n</tbody></table>\n<h3 id=\"사용성-비교\">사용성 비교</h3>\n<table>\n<thead>\n<tr>\n<th>기준</th>\n<th>Midjourney</th>\n<th>DALL-E 3</th>\n<th>Stable Diffusion</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>설치 용이성</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐</td>\n</tr>\n<tr>\n<td>인터페이스</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐</td>\n</tr>\n<tr>\n<td>학습 곡선</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐</td>\n</tr>\n<tr>\n<td>제어 정밀도</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천-use-cases\">용도별 추천 {#use-cases}</h2>\n<h3 id=\"아티스트디자이너에게-추천\">아티스트/디자이너에게 추천</h3>\n<p><strong>1순위: Midjourney</strong></p>\n<ul>\n<li>예술적 품질 최고</li>\n<li>다양한 스타일 지원</li>\n<li>브랜드 이미지 생성에 적합</li>\n</ul>\n<p><strong>2순위: Stable Diffusion</strong></p>\n<ul>\n<li>무제한 생성 가능</li>\n<li>커스터마이징 자유</li>\n<li>파인튜닝으로 특정 스타일 구현</li>\n</ul>\n<p><strong>3순위: DALL-E 3</strong></p>\n<ul>\n<li>사용 편리</li>\n<li>빠른 프로토타이핑</li>\n</ul>\n<h3 id=\"마케터콘텐츠-크리에이터에게-추천\">마케터/콘텐츠 크리에이터에게 추천</h3>\n<p><strong>1순위: DALL-E 3</strong></p>\n<ul>\n<li>ChatGPT 통합으로 편리</li>\n<li>텍스트 렌더링 정확</li>\n<li>로고, 배너 제작에 적합</li>\n</ul>\n<p><strong>2순위: Midjourney</strong></p>\n<ul>\n<li>고품질 이미지</li>\n<li>소셜 미디어 콘텐츠에 적합</li>\n</ul>\n<p><strong>3순위: Stable Diffusion</strong></p>\n<ul>\n<li>대량 생성 시 비용 절감</li>\n<li>로컬 실행으로 빠른 반복</li>\n</ul>\n<h3 id=\"개발자에게-추천\">개발자에게 추천</h3>\n<p><strong>1순위: Stable Diffusion</strong></p>\n<ul>\n<li>API 통합 용이</li>\n<li>로컬 실행으로 비용 절감</li>\n<li>커스터마이징 자유</li>\n</ul>\n<p><strong>2순위: DALL-E 3</strong></p>\n<ul>\n<li>OpenAI API 통합</li>\n<li>안정적인 서비스</li>\n</ul>\n<p><strong>3순위: Midjourney</strong></p>\n<ul>\n<li>API 제한적</li>\n<li>Discord 의존성</li>\n</ul>\n<h3 id=\"기업비즈니스에-추천\">기업/비즈니스에 추천</h3>\n<p><strong>1순위: DALL-E 3</strong></p>\n<ul>\n<li>안전성 필터 강화</li>\n<li>저작권 문제 최소화</li>\n<li>기업 정책 준수</li>\n</ul>\n<p><strong>2순위: Midjourney</strong></p>\n<ul>\n<li>상업적 라이선스 명확</li>\n<li>고품질 이미지</li>\n</ul>\n<p><strong>3순위: Stable Diffusion</strong></p>\n<ul>\n<li>라이선스 복잡</li>\n<li>안전성 관리 필요</li>\n</ul>\n<h2 id=\"결론-선택-가이드-conclusion\">결론: 선택 가이드 {#conclusion}</h2>\n<h3 id=\"최종-추천\">최종 추천</h3>\n<p><strong>예술적 품질이 최우선이라면</strong>: Midjourney\n<strong>사용 편리성이 최우선이라면</strong>: DALL-E 3\n<strong>비용 절감이 최우선이라면</strong>: Stable Diffusion</p>\n<h3 id=\"상황별-선택\">상황별 선택</h3>\n<pre><code>1. &quot;나는 아티스트이고, 최고의 품질이 필요하다&quot;\n   → Midjourney\n\n2. &quot;나는 마케터이고, 빠르게 이미지를 만들어야 한다&quot;\n   → DALL-E 3\n\n3. &quot;나는 개발자이고, API로 통합하고 싶다&quot;\n   → Stable Diffusion 또는 DALL-E 3\n\n4. &quot;나는 학생이고, 예산이 제한적이다&quot;\n   → Stable Diffusion (로컬)\n\n5. &quot;나는 기업이고, 안전성이 중요하다&quot;\n   → DALL-E 3\n\n6. &quot;나는 대량으로 이미지를 생성해야 한다&quot;\n   → Stable Diffusion (로컬)\n</code></pre>\n<h3 id=\"향후-전망\">향후 전망</h3>\n<p><strong>2026년 트렌드</strong>:</p>\n<ul>\n<li>비디오 생성: Sora, Runway Gen-2</li>\n<li>3D 모델 생성: DreamFusion, Magic3D</li>\n<li>실시간 생성: Latent Consistency Models</li>\n<li>개인화: DreamBooth, Textual Inversion</li>\n</ul>\n<p><strong>선택 시 고려사항</strong>:</p>\n<ol>\n<li><strong>용도</strong>: 예술, 비즈니스, 개발</li>\n<li><strong>예산</strong>: 무료, 저가, 고가</li>\n<li><strong>기술 수준</strong>: 초보, 중급, 고급</li>\n<li><strong>제어 필요성</strong>: 자동, 수동</li>\n</ol>\n<p>AI 이미지 생성 도구는 빠르게 발전하고 있습니다. 여러 도구를 시도해보고 자신에게 맞는 도구를 찾으세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-model-comparison-2026\">ChatGPT vs Claude vs Gemini: 2026년 AI 모델 비교 리뷰</a></li>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n<li><a href=\"/insights/claude-code-guide\">Claude Code 완전 가이드</a></li>\n</ul>\n"
   },
   {
+    "slug": "ai-infra-deployment-tools",
+    "title": "AI 인프라 & 배포 도구: Hugging Face vs Vercel AI SDK vs Fly.io",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Hugging Face",
+      "Vercel",
+      "Fly.io",
+      "AI 인프라"
+    ],
+    "summary": "AI 인프라/배포 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 인프라/배포 도구 비교 가이드입니다. 5.1의 &#39;AI 인프라 &amp; 배포&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Hugging Face</td>\n<td>모델 허브, 추론</td>\n<td>커스터마이징</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Vercel AI SDK</td>\n<td>프론트엔드 통합</td>\n<td>플랫폼 종속</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Fly.io</td>\n<td>유연 배포</td>\n<td>학습 필요</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>모델 탐색/실험</strong>: Hugging Face</li>\n<li><strong>웹 앱 통합</strong>: Vercel AI SDK</li>\n<li><strong>컨테이너 배포</strong>: Fly.io</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/정책은 플랫폼별로 다릅니다</li>\n<li>데이터 위치/프라이버시를 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>통합 방식/비용/제약에 맞는 배포 경로를 선택하세요.</p>\n"
+  },
+  {
     "slug": "ai-model-comparison-2026",
     "title": "ChatGPT vs Claude vs Gemini: 2026년 AI 모델 비교 리뷰",
     "date": "2026-12-27",
     "updated": "2026-12-27",
-    "category": "review",
+    "category": "tools",
     "tags": [
       "ChatGPT",
       "Claude",
@@ -697,11 +873,187 @@ export const posts: Post[] = [
     "content": "<p>AI 분야는 하루가 다르게 변화합니다. 새로운 모델이 출시되고, 연구 논문이 발표되고, 오픈소스 프로젝트가 등장합니다. 하지만 이런 변화를手动으로 추적하는 것은 불가능에 가깝습니다. 이번 글에서는 GitHub Actions와 AI를 활용해 AI 뉴스를 자동으로 수집하고 요약하는 시스템을 구축한 경험을 공유합니다.</p>\n<h2 id=\"서론-왜-자동-업데이트-시스템인가-intro\">서론: 왜 자동 업데이트 시스템인가? {#intro}</h2>\n<h3 id=\"문제-인식\">문제 인식</h3>\n<p>AI 개발자로서 직면한 도전:</p>\n<p><strong>정보 과부하</strong>:</p>\n<ul>\n<li>매일 100개 이상의 AI 관련 아티클 발표</li>\n<li>ArXiv에만 매일 50개 이상의 새 논문</li>\n<li>GitHub에서 매일 1,000개 이상의 AI 프로젝트 생성</li>\n<li>주요 블로그(OpenAI, Google AI, Meta AI)의 업데이트</li>\n</ul>\n<p><strong>시간 부족</strong>:</p>\n<ul>\n<li>개발, 회의, 코드 리뷰로 하루_busy</li>\n<li>뉴스 읽을 시간 부족</li>\n<li>중요한 정보 놓침</li>\n</ul>\n<p><strong>품질 문제</strong>:</p>\n<ul>\n<li>모든 뉴스가 중요한 것은 아님</li>\n<li>노이즈 속에서 시그널 찾기 어려움</li>\n<li>맥락 없는 정보는 useless</li>\n</ul>\n<h3 id=\"목표-설정\">목표 설정</h3>\n<p><strong>자동화 목표</strong>:</p>\n<ol>\n<li><strong>수집</strong>: 주요 AI 뉴스 소스에서 자동 수집</li>\n<li><strong>필터링</strong>: 관련성 높은 콘텐츠만 선별</li>\n<li><strong>요약</strong>: AI로 핵심 내용 요약</li>\n<li><strong>배포</strong>: 홈페이지/뉴스레터로 자동 배포</li>\n</ol>\n<p><strong>성공 기준</strong>:</p>\n<ul>\n<li>일일 20개 이상 뉴스 수집</li>\n<li>관련성 점수 80% 이상</li>\n<li>요약 품질 4/5 이상</li>\n<li>운영 시간 0시간 (완전 자동화)</li>\n</ul>\n<h2 id=\"시스템-아키텍처-architecture\">시스템 아키텍처 {#architecture}</h2>\n<h3 id=\"전체-흐름\">전체 흐름</h3>\n<pre><code>┌─────────────────┐\n│  데이터 소스     │\n│  - GitHub       │\n│  - ArXiv        │\n│  - RSS 피드     │\n└────────┬────────┘\n         │\n         ↓\n┌─────────────────┐\n│  수집 스케줄러   │  ← GitHub Actions (매일 06:00)\n│  (GitHub Actions)│\n└────────┬────────┘\n         │\n         ↓\n┌─────────────────┐\n│  AI 필터링      │  ← GPT-4로 관련성 평가\n│  (OpenAI API)   │\n└────────┬────────┘\n         │\n         ↓\n┌─────────────────┐\n│  AI 요약        │  ← Claude로 한국어 요약\n│  (Anthropic API)│\n└────────┬────────┘\n         │\n         ↓\n┌─────────────────┐\n│  콘텐츠 생성     │  ← Markdown 포맷팅\n│  (자동)         │\n└────────┬────────┘\n         │\n         ↓\n┌─────────────────┐\n│  배포           │  ← Git commit &amp; push\n│  (자동)         │     → Cloudflare Pages 배포\n└─────────────────┘\n</code></pre>\n<h3 id=\"기술-스택\">기술 스택</h3>\n<p><strong>수집 계층</strong>:</p>\n<ul>\n<li>GitHub Actions (스케줄링)</li>\n<li>feedparser (RSS 파싱)</li>\n<li>requests/httpx (HTTP 클라이언트)</li>\n<li>beautifulsoup4 (웹 스크래핑)</li>\n</ul>\n<p><strong>처리 계층</strong>:</p>\n<ul>\n<li>OpenAI GPT-4 (관련성 평가)</li>\n<li>Anthropic Claude (요약)</li>\n<li>Python (데이터 처리)</li>\n</ul>\n<p><strong>저장 계층</strong>:</p>\n<ul>\n<li>Git (버전 관리)</li>\n<li>Markdown (콘텐츠 포맷)</li>\n<li>Cloudflare Pages (호스팅)</li>\n</ul>\n<h2 id=\"데이터-소스-설계-data-sources\">데이터 소스 설계 {#data-sources}</h2>\n<h3 id=\"1-github-trending\">1. GitHub Trending</h3>\n<p><strong>수집 대상</strong>:</p>\n<ul>\n<li>AI/ML 관련 저장소</li>\n<li>별 100개 이상</li>\n<li>지난 24시간 내 생성/업데이트</li>\n</ul>\n<p><strong>수집 방법</strong>:</p>\n<pre><code class=\"language-python\">import requests\nfrom datetime import datetime, timedelta\n\ndef fetch_github_trending():\n    # GitHub API로 AI 관련 저장소 검색\n    query = &quot;topic:artificial-intelligence created:&gt;{date}&quot;\n    date = (datetime.now() - timedelta(days=1)).isoformat()\n    \n    response = requests.get(\n        &quot;https://api.github.com/search/repositories&quot;,\n        params={\n            &quot;q&quot;: query,\n            &quot;sort&quot;: &quot;stars&quot;,\n            &quot;order&quot;: &quot;desc&quot;,\n            &quot;per_page&quot;: 50\n        },\n        headers={&quot;Authorization&quot;: f&quot;token {GITHUB_TOKEN}&quot;}\n    )\n    \n    return response.json()[&quot;items&quot;]\n</code></pre>\n<p><strong>수집 데이터</strong>:</p>\n<ul>\n<li>저장소 이름, 설명</li>\n<li>별 개수, 포크 개수</li>\n<li>주요 언어</li>\n<li>README 요약</li>\n</ul>\n<h3 id=\"2-arxiv-논문\">2. ArXiv 논문</h3>\n<p><strong>수집 대상</strong>:</p>\n<ul>\n<li>cs.AI, cs.LG, cs.CL 카테고리</li>\n<li>지난 24시간 내 제출</li>\n<li>인용도 높은 논문 우선</li>\n</ul>\n<p><strong>수집 방법</strong>:</p>\n<pre><code class=\"language-python\">import feedparser\n\ndef fetch_arxiv_papers():\n    feed = feedparser.parse(\n        &quot;http://export.arxiv.org/api/query?&quot;\n        &quot;search_query=cat:cs.AI+OR+cat:cs.LG&amp;&quot;\n        &quot;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50&quot;\n    )\n    \n    papers = []\n    for entry in feed.entries:\n        papers.append({\n            &quot;title&quot;: entry.title,\n            &quot;summary&quot;: entry.summary,\n            &quot;authors&quot;: [a.name for a in entry.authors],\n            &quot;link&quot;: entry.link,\n            &quot;published&quot;: entry.published\n        })\n    \n    return papers\n</code></pre>\n<h3 id=\"3-ai-블로그-rss\">3. AI 블로그 RSS</h3>\n<p><strong>수집 대상</strong>:</p>\n<ul>\n<li>OpenAI Blog</li>\n<li>Google AI Blog</li>\n<li>Meta AI Blog</li>\n<li>Hugging Face Blog</li>\n<li>Anthropic Blog</li>\n</ul>\n<p><strong>수집 방법</strong>:</p>\n<pre><code class=\"language-python\">RSS_FEEDS = [\n    &quot;https://openai.com/blog/rss.xml&quot;,\n    &quot;https://ai.googleblog.com/feeds/posts/default&quot;,\n    &quot;https://ai.meta.com/blog/rss/&quot;,\n    &quot;https://huggingface.co/blog/feed.xml&quot;,\n    &quot;https://www.anthropic.com/rss.xml&quot;\n]\n\ndef fetch_blog_posts():\n    posts = []\n    for feed_url in RSS_FEEDS:\n        feed = feedparser.parse(feed_url)\n        for entry in feed.entries[:10]:  # 최근 10개\n            posts.append({\n                &quot;title&quot;: entry.title,\n                &quot;summary&quot;: entry.summary,\n                &quot;link&quot;: entry.link,\n                &quot;source&quot;: feed.feed.title,\n                &quot;published&quot;: entry.published\n            })\n    return posts\n</code></pre>\n<h2 id=\"구현-과정-implementation\">구현 과정 {#implementation}</h2>\n<h3 id=\"1단계-github-actions-워크플로\">1단계: GitHub Actions 워크플로</h3>\n<pre><code class=\"language-yaml\"># .github/workflows/ai-news-collector.yml\nname: AI News Collector\n\non:\n  schedule:\n    - cron: &#39;0 6 * * *&#39;  # 매일 06:00 UTC (15:00 KST)\n  workflow_dispatch:  # 수동 실행 가능\n\njobs:\n  collect-and-publish:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Set up Python\n        uses: actions/setup-node@v4\n        with:\n          python-version: &#39;3.11&#39;\n      \n      - name: Install dependencies\n        run: |\n          pip install requests feedparser beautifulsoup4\n          pip install openai anthropic\n      \n      - name: Collect AI news\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n        run: python scripts/collect_ai_news.py\n      \n      - name: Commit and push\n        run: |\n          git config user.name &quot;AI News Bot&quot;\n          git config user.email &quot;bot@thinkthenrun.com&quot;\n          git add site/content/ai-news/\n          git commit -m &quot;chore: update AI news $(date +%Y-%m-%d)&quot; || exit 0\n          git push\n</code></pre>\n<h3 id=\"2단계-수집-스크립트\">2단계: 수집 스크립트</h3>\n<pre><code class=\"language-python\"># scripts/collect_ai_news.py\nimport os\nimport json\nfrom datetime import datetime\nfrom collectors import fetch_github_trending, fetch_arxiv_papers, fetch_blog_posts\nfrom processors import filter_by_relevance, summarize_with_ai\nfrom generators import generate_markdown\n\ndef main():\n    print(&quot;🚀 Starting AI news collection...&quot;)\n    \n    # 1. 데이터 수집\n    print(&quot;📥 Collecting data from sources...&quot;)\n    github_repos = fetch_github_trending()\n    arxiv_papers = fetch_arxiv_papers()\n    blog_posts = fetch_blog_posts()\n    \n    all_items = []\n    all_items.extend([{&quot;type&quot;: &quot;github&quot;, **item} for item in github_repos])\n    all_items.extend([{&quot;type&quot;: &quot;arxiv&quot;, **item} for item in arxiv_papers])\n    all_items.extend([{&quot;type&quot;: &quot;blog&quot;, **item} for item in blog_posts])\n    \n    print(f&quot;📊 Collected {len(all_items)} items&quot;)\n    \n    # 2. AI 필터링 (관련성 평가)\n    print(&quot;🤖 Filtering by relevance with AI...&quot;)\n    filtered_items = filter_by_relevance(all_items)\n    print(f&quot;✅ Filtered to {len(filtered_items)} relevant items&quot;)\n    \n    # 3. AI 요약\n    print(&quot;📝 Summarizing with AI...&quot;)\n    summarized_items = summarize_with_ai(filtered_items)\n    \n    # 4. Markdown 생성\n    print(&quot;📄 Generating markdown...&quot;)\n    today = datetime.now().strftime(&quot;%Y-%m-%d&quot;)\n    markdown_content = generate_markdown(summarized_items, today)\n    \n    # 5. 파일 저장\n    output_dir = &quot;site/content/ai-news&quot;\n    os.makedirs(output_dir, exist_ok=True)\n    output_file = f&quot;{output_dir}/{today}.md&quot;\n    \n    with open(output_file, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:\n        f.write(markdown_content)\n    \n    print(f&quot;✨ Saved to {output_file}&quot;)\n\nif __name__ == &quot;__main__&quot;:\n    main()\n</code></pre>\n<h3 id=\"3단계-ai-필터링\">3단계: AI 필터링</h3>\n<pre><code class=\"language-python\"># processors/filter.py\nimport openai\n\ndef filter_by_relevance(items):\n    &quot;&quot;&quot;OpenAI GPT-4로 관련성 평가&quot;&quot;&quot;\n    filtered = []\n    \n    for item in items:\n        prompt = f&quot;&quot;&quot;\n        다음 콘텐츠가 AI/ML 개발자에게 관련성이 높은지 평가하세요.\n        \n        제목: {item.get(&#39;title&#39;, &#39;&#39;)}\n        설명: {item.get(&#39;summary&#39;, &#39;&#39;)[:500]}\n        \n        관련성 점수 (0-100):\n        - 80 이상: 매우 관련성 높음 (포함)\n        - 60-79: 관련성 보통 (선택적 포함)\n        - 60 미만: 관련성 낮음 (제외)\n        \n        점수만 숫자로 답변하세요.\n        &quot;&quot;&quot;\n        \n        response = openai.ChatCompletion.create(\n            model=&quot;gpt-4&quot;,\n            messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}],\n            temperature=0.1\n        )\n        \n        score = int(response.choices[0].message.content.strip())\n        \n        if score &gt;= 80:\n            item[&quot;relevance_score&quot;] = score\n            filtered.append(item)\n    \n    return filtered\n</code></pre>\n<h2 id=\"ai-기반-콘텐츠-처리-ai-processing\">AI 기반 콘텐츠 처리 {#ai-processing}</h2>\n<h3 id=\"claude로-한국어-요약\">Claude로 한국어 요약</h3>\n<pre><code class=\"language-python\"># processors/summarizer.py\nimport anthropic\n\ndef summarize_with_ai(items):\n    &quot;&quot;&quot;Anthropic Claude로 한국어 요약&quot;&quot;&quot;\n    client = anthropic.Anthropic()\n    \n    summarized = []\n    \n    for item in items:\n        prompt = f&quot;&quot;&quot;\n        다음 AI 뉴스를 한국어로 요약해주세요.\n        \n        제목: {item[&#39;title&#39;]}\n        원본: {item.get(&#39;summary&#39;, &#39;&#39;)}\n        소스: {item.get(&#39;source&#39;, item[&#39;type&#39;])}\n        \n        요약 지침:\n        1. 3-5문장으로 핵심 내용 요약\n        2. 왜 중요한지 설명\n        3. 개발자에게 어떤 의미가 있는지 언급\n        4. 전문 용어는 쉽게 설명\n        \n        요약:\n        &quot;&quot;&quot;\n        \n        message = client.messages.create(\n            model=&quot;claude-3-5-sonnet-20261022&quot;,\n            max_tokens=500,\n            messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}]\n        )\n        \n        item[&quot;summary_ko&quot;] = message.content[0].text\n        summarized.append(item)\n    \n    return summarized\n</code></pre>\n<h3 id=\"markdown-생성\">Markdown 생성</h3>\n<pre><code class=\"language-python\"># generators/markdown.py\nfrom datetime import datetime\n\ndef generate_markdown(items, date):\n    &quot;&quot;&quot;일일 AI 뉴스 Markdown 생성&quot;&quot;&quot;\n    \n    # 카테고리별 분류\n    github_items = [i for i in items if i[&quot;type&quot;] == &quot;github&quot;]\n    arxiv_items = [i for i in items if i[&quot;type&quot;] == &quot;arxiv&quot;]\n    blog_items = [i for i in items if i[&quot;type&quot;] == &quot;blog&quot;]\n    \n    markdown = f&quot;&quot;&quot;---\ntitle: &quot;AI 뉴스 데일리: {date}&quot;\ndate: {date}\ncategory: updates\ntags: [GitHub Actions, RSS, 자동화]\n---\n\n# AI 뉴스 데일리: {date}\n\n오늘의 AI 뉴스를 정리했습니다. 총 {len(items)}개의 주요 업데이트가 있었습니다.\n\n## 🚀 GitHub 트렌딩\n\n&quot;&quot;&quot;\n    \n    for item in github_items[:5]:\n        markdown += f&quot;&quot;&quot;\n### [{item[&#39;title&#39;]}]({item[&#39;link&#39;]})\n- ⭐ {item[&#39;stargazers_count&#39;]} stars\n- {item[&#39;summary_ko&#39;]}\n\n&quot;&quot;&quot;\n    \n    markdown += &quot;\\n## 📚 최신 논문\\n\\n&quot;\n    \n    for item in arxiv_items[:5]:\n        markdown += f&quot;&quot;&quot;\n### [{item[&#39;title&#39;]}]({item[&#39;link&#39;]})\n- 저자: {&#39;, &#39;.join(item[&#39;authors&#39;][:3])}\n- {item[&#39;summary_ko&#39;]}\n\n&quot;&quot;&quot;\n    \n    markdown += &quot;\\n## 📰 블로그 업데이트\\n\\n&quot;\n    \n    for item in blog_items[:5]:\n        markdown += f&quot;&quot;&quot;\n### [{item[&#39;title&#39;]}]({item[&#39;link&#39;]})\n- 소스: {item[&#39;source&#39;]}\n- {item[&#39;summary_ko&#39;]}\n\n&quot;&quot;&quot;\n    \n    return markdown\n</code></pre>\n<h2 id=\"github-트렌딩\">운영 결과 {#results}</h2>\n<h3 id=\"itemtitleitemlink\">3개월 운영 성과</h3>\n<p><strong>수집 통계</strong>:</p>\n<ul>\n<li>총 수집: 2,700개 항목 (일일 평균 30개)</li>\n<li>필터링 후: 1,350개 (50% 필터링)</li>\n<li>GitHub: 450개</li>\n<li>ArXiv: 600개</li>\n<li>블로그: 300개</li>\n</ul>\n<p><strong>품질 지표</strong>:</p>\n<ul>\n<li>관련성 점수 평균: 85/100</li>\n<li>요약 품질 (사용자 평가): 4.2/5</li>\n<li>오타/오류율: 2% 미만</li>\n</ul>\n<p><strong>운영 효율</strong>:</p>\n<ul>\n<li>운영 시간: 0시간 (완전 자동화)</li>\n<li>API 비용: 월 $45 (OpenAI $25 + Anthropic $20)</li>\n<li>GitHub Actions 비용: $0 (무료 티어)</li>\n</ul>\n<h3 id=\"itemtitleitemlink-20\">사용자 피드백</h3>\n<p><strong>긍정적 피드백</strong>:</p>\n<ul>\n<li>&quot;매일 아침 AI 뉴스를 한눈에 볼 수 있어서 좋아요&quot;</li>\n<li>&quot;요약이 정확하고 핵심을 잘 짚어줍니다&quot;</li>\n<li>&quot;GitHub 트렌딩 프로젝트 발견에 도움이 됩니다&quot;</li>\n</ul>\n<p><strong>개선 요청</strong>:</p>\n<ul>\n<li>&quot;주제별 필터링 기능 추가해주세요&quot;</li>\n<li>&quot;중요 뉴스는 알림으로 알려주세요&quot;</li>\n<li>&quot;주간/월간 요약도 제공해주세요&quot;</li>\n</ul>\n<h2>결론 및 향후 계획 {#conclusion}</h2>\n<h3 id=\"itemtitleitemlink-21\">배운 교훈</h3>\n<ol>\n<li><p><strong>데이터 소스 다양화가 중요</strong></p>\n<ul>\n<li>단일 소스만 사용하면 편향됨</li>\n<li>GitHub, ArXiv, 블로그 모두 필요</li>\n</ul>\n</li>\n<li><p><strong>AI 필터링의 가치</strong></p>\n<ul>\n<li>관련성 80% 이상 필터링이 최적</li>\n<li>너무 엄격하면 중요한 뉴스 놓침</li>\n</ul>\n</li>\n<li><p><strong>요약 품질 관리</strong></p>\n<ul>\n<li>Claude가 ChatGPT보다 한국어 요약 우수</li>\n<li>프롬프트 엔지니어링이 핵심</li>\n</ul>\n</li>\n<li><p><strong>완전 자동화 가능</strong></p>\n<ul>\n<li>한 번 설정하면 유지보수 최소화</li>\n<li>예외 처리만 신경 쓰면 됨</li>\n</ul>\n</li>\n</ol>\n<h3>향후 계획</h3>\n<p><strong>단기 (1개월)</strong>:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> 주간/월간 요약 기능 추가</li>\n<li><input disabled=\"\" type=\"checkbox\"> 주제별 필터링 (LLM, Computer Vision, NLP 등)</li>\n<li><input disabled=\"\" type=\"checkbox\"> 뉴스레터 연동</li>\n</ul>\n<p><strong>중기 (3개월)</strong>:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> 사용자 맞춤 추천 (관심사 기반)</li>\n<li><input disabled=\"\" type=\"checkbox\"> 실시간 알림 (중요 뉴스)</li>\n<li><input disabled=\"\" type=\"checkbox\"> 멀티모달 지원 (이미지, 비디오 뉴스)</li>\n</ul>\n<p><strong>장기 (6개월)</strong>:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> 커뮤니티 기능 (댓글, 토론)</li>\n<li><input disabled=\"\" type=\"checkbox\"> 전문가 기고 시스템</li>\n<li><input disabled=\"\" type=\"checkbox\"> AI 에이전트와 통합 (질답 기능)</li>\n</ul>\n<h3>시작 가이드</h3>\n<p>이 시스템을 직접 구축하고 싶다면:</p>\n<ol>\n<li><p><strong>GitHub 저장소 설정</strong></p>\n<pre><code class=\"language-bash\">git clone https://github.com/yourusername/ai-news-collector\ncd ai-news-collector\n</code></pre>\n</li>\n<li><p><strong>API 키 설정</strong></p>\n<ul>\n<li>GitHub Token (Settings &gt; Developer settings)</li>\n<li>OpenAI API Key (platform.openai.com)</li>\n<li>Anthropic API Key (console.anthropic.com)</li>\n</ul>\n</li>\n<li><p><strong>GitHub Secrets에 추가</strong></p>\n<ul>\n<li>Settings &gt; Secrets and variables &gt; Actions</li>\n<li><code>GITHUB_TOKEN</code>, <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code></li>\n</ul>\n</li>\n<li><p><strong>워크플로 활성화</strong></p>\n<ul>\n<li>Actions 탭에서 워크플로 실행 확인</li>\n<li>매일 자동 실행됨</li>\n</ul>\n</li>\n</ol>\n<p><strong>비용 예상</strong>:</p>\n<ul>\n<li>OpenAI API: 월 $20-30</li>\n<li>Anthropic API: 월 $15-25</li>\n<li>GitHub Actions: 무료</li>\n<li>호스팅: 무료 (Cloudflare Pages)</li>\n</ul>\n<p><strong>총 비용</strong>: 월 $35-55</p>\n<p>자동화로 시간을 절약하고, AI의 최신 동향을 놓치지 마세요!</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/hermes-agent-workflow\">Hermes Agent로 개발 워크플로우 자동화하기</a></li>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n<li><a href=\"/insights/vite-bundle-optimization\">Vite 빌드 최적화: 번들 크기 50% 줄이기</a></li>\n</ul>\n"
   },
   {
+    "slug": "ai-productivity-automation-tools",
+    "title": "AI 생산성/자동화 도구 비교: Zapier vs Make vs n8n",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Zapier",
+      "Make",
+      "n8n",
+      "자동화"
+    ],
+    "summary": "AI 생산성/자동화 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 생산성/자동화 도구 비교 가이드입니다. 5.1의 &#39;생산성/자동화 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Zapier</td>\n<td>사용 편의, 생태계</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Make</td>\n<td>시각적 워크플로우</td>\n<td>학습 곡선</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>n8n</td>\n<td>셀프호스팅/유연성</td>\n<td>운영 부담</td>\n<td>오픈소스/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>비개발자/간단 자동화</strong>: Zapier</li>\n<li><strong>시각적 워크플로</strong>: Make</li>\n<li><strong>데이터/보안 요구</strong>: n8n</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>사용량/실행 수 제한을 확인하세요</li>\n<li>데이터 전송/보관을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>자동화 복잡도/보안/비용에 맞는 도구를 선택하세요.</p>\n"
+  },
+  {
+    "slug": "ai-specialized-tools",
+    "title": "AI 특화 도구: 트레이딩·3D·생체인식 등 실사용 가이드",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "특화 도구",
+      "트레이딩",
+      "3D",
+      "AI"
+    ],
+    "summary": "트레이딩, 3D 등 특화 AI 도구 가이드를 정리하고, 용도별 추천과 사용 팁을 제공합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "트레이딩 특화",
+        "id": "트레이딩-특화"
+      },
+      {
+        "level": 2,
+        "text": "3D 특화",
+        "id": "3d-특화"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>5.1의 &#39;특화 도구(트레이딩, 3D 등)&#39; 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.</p>\n<h2 id=\"트레이딩-특화\">트레이딩 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Binance API + CCXT</td>\n<td>자동매매 봇</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>TradingView + AI 알림</td>\n<td>신호/알림</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"3d-특화\">3D 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Three.js + R3F</td>\n<td>3D 웹</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>ComfyUI + 3D 플러그인</td>\n<td>3D 생성/텍스처</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>트레이딩은 리스크/규제/보안 검토가 필요합니다</li>\n<li>3D는 렌더/파이프라인 제약을 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.</p>\n"
+  },
+  {
+    "slug": "ai-text-writing-tools",
+    "title": "AI 글쓰기 도구 비교: ChatGPT vs Claude vs Gemini",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "글쓰기"
+    ],
+    "summary": "AI 텍스트/글쓰기 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 텍스트/글쓰기 도구 비교 가이드입니다. 5.1의 &#39;텍스트/글쓰기 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ChatGPT</td>\n<td>범용성, 생태계</td>\n<td>한국어 뉘앙스</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Claude</td>\n<td>긴 문서, 한국어</td>\n<td>기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gemini</td>\n<td>Google 연동</td>\n<td>워크플로우 복잡</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>블로그/마케팅</strong>: ChatGPT (빠른 초안), Claude (톤 조정)</li>\n<li><strong>논문/장문</strong>: Claude (긴 컨텍스트)</li>\n<li><strong>번역/요약</strong>: Gemini (Google 생태계 연동)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/기능은 빠르게 변경됩니다</li>\n<li>데이터 프라이버시 정책을 확인하세요</li>\n<li>한국어 품질은 사용 시점마다 다를 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도와 예산에 맞는 도구를 선택하세요. 대부분의 경우 무료 티어로 시작하고, 필요한 기능만 유료로 전환하는 것이 좋습니다.</p>\n"
+  },
+  {
+    "slug": "ai-video-generation-tools",
+    "title": "AI 비디오 생성 도구 비교: Sora vs Runway vs Pika",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Sora",
+      "Runway",
+      "Pika",
+      "AI 비디오"
+    ],
+    "summary": "AI 비디오 생성 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "주요 도구 비교",
+        "id": "주요-도구-비교"
+      },
+      {
+        "level": 2,
+        "text": "용도별 추천",
+        "id": "용도별-추천"
+      },
+      {
+        "level": 2,
+        "text": "주의사항",
+        "id": "주의사항"
+      },
+      {
+        "level": 2,
+        "text": "결론",
+        "id": "결론"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 비디오 생성 도구 비교 가이드입니다. 5.1의 &#39;비디오 생성 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sora</td>\n<td>품질, 해상도</td>\n<td>접근성 제한</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Runway</td>\n<td>워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Pika</td>\n<td>빠른 프로토타이핑</td>\n<td>해상도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>광고/마케팅</strong>: Sora (고품질)</li>\n<li><strong>프로토타이핑</strong>: Pika (빠른 반복)</li>\n<li><strong>영화/영상</strong>: Runway (워크플로우)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성 영상의 저작권/사용 정책을 확인하세요</li>\n<li>가격/기능은 빠르게 변경됩니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도에 맞는 도구를 선택하세요. 고품질이 필요하면 유료, 빠른 반복이 필요하면 무료/저가 티어부터 시작하세요.</p>\n"
+  },
+  {
     "slug": "ai-voice-synthesis-tools",
     "title": "AI 음성 합성 도구 비교: ElevenLabs vs Play.ht vs Murf.ai",
     "date": "2026-12-27",
     "updated": "2026-12-27",
-    "category": "review",
+    "category": "tools",
     "tags": [
       "ElevenLabs",
       "Play.ht",

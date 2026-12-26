@@ -6,7 +6,63 @@
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 20:06:16 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:19:08 GMT</lastBuildDate>
+  <item>
+    <title>AI 에이전트 오케스트레이션 도구 비교: LangChain vs CrewAI vs AutoGen</title>
+    <link>https://www.thinkthenrun.com/insights/ai-agent-orchestration-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-agent-orchestration-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 에이전트 오케스트레이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 에이전트 오케스트레이션 도구 비교 가이드입니다. 5.1의 &amp;#39;AI 에이전트 &amp;amp; 오케스트레이션&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;LangChain&lt;/td&gt;
+&lt;td&gt;생태계, 유연성&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;오픈소스/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CrewAI&lt;/td&gt;
+&lt;td&gt;역할 기반 협업&lt;/td&gt;
+&lt;td&gt;초기 학습&lt;/td&gt;
+&lt;td&gt;오픈소스&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AutoGen&lt;/td&gt;
+&lt;td&gt;멀티에이전트&lt;/td&gt;
+&lt;td&gt;복잡도&lt;/td&gt;
+&lt;td&gt;오픈소스&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;프로토타이핑&lt;/strong&gt;: LangChain (빠른 시작)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;팀 협업 시뮬레이션&lt;/strong&gt;: CrewAI (역할 기반)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;복잡한 멀티에이전트&lt;/strong&gt;: AutoGen (유연성)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;프레임워크/버전이 빠르게 변경됩니다&lt;/li&gt;
+&lt;li&gt;프로덕션 도입 전 평가를 권장합니다&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;프로젝트 성격과 팀 역량에 맞는 도구를 선택하세요. 오픈소스 우선, 필요하면 상용 서비스로 확장하는 전략이 좋습니다.&lt;/p&gt;
+</content:encoded>
+  </item>
   <item>
     <title>AI 에이전트로 고객 지원 자동화: 실제 사례와 교훈</title>
     <link>https://www.thinkthenrun.com/insights/ai-customer-support-case-study</link>
@@ -364,6 +420,118 @@ for doc in documents:
 &lt;li&gt;&lt;a href=&quot;/insights/hermes-agent-workflow&quot;&gt;Hermes Agent로 개발 워크플로우 자동화하기&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;/insights/claude-code-guide&quot;&gt;Claude Code 완전 가이드&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 디자인/프레젠테이션 도구 비교: Figma AI vs Canva Magic vs Gamma</title>
+    <link>https://www.thinkthenrun.com/insights/ai-design-tools-comparison</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-design-tools-comparison</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 디자인/프레젠테이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 디자인/프레젠테이션 도구 비교 가이드입니다. 5.1의 &amp;#39;디자인/프레젠테이션 도구&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Figma AI&lt;/td&gt;
+&lt;td&gt;디자인 워크플로우&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Canva Magic&lt;/td&gt;
+&lt;td&gt;빠른 제작&lt;/td&gt;
+&lt;td&gt;고급 기능 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gamma&lt;/td&gt;
+&lt;td&gt;프레젠테이션 자동화&lt;/td&gt;
+&lt;td&gt;디자인 자유도 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;프로덕트 디자인&lt;/strong&gt;: Figma AI&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;마케팅/소셜&lt;/strong&gt;: Canva Magic&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;발표 자료&lt;/strong&gt;: Gamma&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;템플릿/라이선스 정책을 확인하세요&lt;/li&gt;
+&lt;li&gt;브랜드 가이드와의 일관성을 검토하세요&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;사용 목적과 팀 역량에 맞는 도구를 선택하세요.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 그래픽 &amp; 3D 도구 비교: Midjourney vs DALL-E 3 vs ComfyUI</title>
+    <link>https://www.thinkthenrun.com/insights/ai-graphics-3d-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-graphics-3d-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 그래픽/3D 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &amp;#39;AI 그래픽 &amp;amp; 3D&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Midjourney&lt;/td&gt;
+&lt;td&gt;품질, 스타일&lt;/td&gt;
+&lt;td&gt;워크플로우 제한&lt;/td&gt;
+&lt;td&gt;유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DALL-E 3&lt;/td&gt;
+&lt;td&gt;사용 편의&lt;/td&gt;
+&lt;td&gt;커스터마이징 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ComfyUI&lt;/td&gt;
+&lt;td&gt;유연성, 커스터마이징&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;오픈소스&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;빠른 이미지 생성&lt;/strong&gt;: DALL-E 3&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;고품질/스타일&lt;/strong&gt;: Midjourney&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;복잡한 워크플로우&lt;/strong&gt;: ComfyUI&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;생성물의 라이선스/상업 사용 정책을 확인하세요&lt;/li&gt;
+&lt;li&gt;3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;워크플로와 예산에 맞는 도구를 선택하세요.&lt;/p&gt;
 </content:encoded>
   </item>
   <item>
@@ -792,6 +960,62 @@ python scripts/txt2img.py --prompt &amp;quot;a cyberpunk city&amp;quot; --plms
 &lt;li&gt;&lt;a href=&quot;/insights/ai-agent-trends&quot;&gt;AI 에이전트 트렌드 2026&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;/insights/claude-code-guide&quot;&gt;Claude Code 완전 가이드&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 인프라 &amp; 배포 도구: Hugging Face vs Vercel AI SDK vs Fly.io</title>
+    <link>https://www.thinkthenrun.com/insights/ai-infra-deployment-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-infra-deployment-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 인프라/배포 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 인프라/배포 도구 비교 가이드입니다. 5.1의 &amp;#39;AI 인프라 &amp;amp; 배포&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Hugging Face&lt;/td&gt;
+&lt;td&gt;모델 허브, 추론&lt;/td&gt;
+&lt;td&gt;커스터마이징&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Vercel AI SDK&lt;/td&gt;
+&lt;td&gt;프론트엔드 통합&lt;/td&gt;
+&lt;td&gt;플랫폼 종속&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Fly.io&lt;/td&gt;
+&lt;td&gt;유연 배포&lt;/td&gt;
+&lt;td&gt;학습 필요&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;모델 탐색/실험&lt;/strong&gt;: Hugging Face&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;웹 앱 통합&lt;/strong&gt;: Vercel AI SDK&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;컨테이너 배포&lt;/strong&gt;: Fly.io&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;가격/정책은 플랫폼별로 다릅니다&lt;/li&gt;
+&lt;li&gt;데이터 위치/프라이버시를 확인하세요&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;통합 방식/비용/제약에 맞는 배포 경로를 선택하세요.&lt;/p&gt;
 </content:encoded>
   </item>
   <item>
@@ -2090,6 +2314,232 @@ cd ai-news-collector
 &lt;li&gt;&lt;a href=&quot;/insights/ai-agent-trends&quot;&gt;AI 에이전트 트렌드 2026&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;/insights/vite-bundle-optimization&quot;&gt;Vite 빌드 최적화: 번들 크기 50% 줄이기&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 생산성/자동화 도구 비교: Zapier vs Make vs n8n</title>
+    <link>https://www.thinkthenrun.com/insights/ai-productivity-automation-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-productivity-automation-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 생산성/자동화 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 생산성/자동화 도구 비교 가이드입니다. 5.1의 &amp;#39;생산성/자동화 도구&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Zapier&lt;/td&gt;
+&lt;td&gt;사용 편의, 생태계&lt;/td&gt;
+&lt;td&gt;고급 기능 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Make&lt;/td&gt;
+&lt;td&gt;시각적 워크플로우&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;n8n&lt;/td&gt;
+&lt;td&gt;셀프호스팅/유연성&lt;/td&gt;
+&lt;td&gt;운영 부담&lt;/td&gt;
+&lt;td&gt;오픈소스/유료&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;비개발자/간단 자동화&lt;/strong&gt;: Zapier&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;시각적 워크플로&lt;/strong&gt;: Make&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;데이터/보안 요구&lt;/strong&gt;: n8n&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;사용량/실행 수 제한을 확인하세요&lt;/li&gt;
+&lt;li&gt;데이터 전송/보관을 검토하세요&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;자동화 복잡도/보안/비용에 맞는 도구를 선택하세요.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 특화 도구: 트레이딩·3D·생체인식 등 실사용 가이드</title>
+    <link>https://www.thinkthenrun.com/insights/ai-specialized-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-specialized-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>트레이딩, 3D 등 특화 AI 도구 가이드를 정리하고, 용도별 추천과 사용 팁을 제공합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;5.1의 &amp;#39;특화 도구(트레이딩, 3D 등)&amp;#39; 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.&lt;/p&gt;
+&lt;h2 id=&quot;트레이딩-특화&quot;&gt;트레이딩 특화&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구/접근&lt;/th&gt;
+&lt;th&gt;용도&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Binance API + CCXT&lt;/td&gt;
+&lt;td&gt;자동매매 봇&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TradingView + AI 알림&lt;/td&gt;
+&lt;td&gt;신호/알림&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;3d-특화&quot;&gt;3D 특화&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구/접근&lt;/th&gt;
+&lt;th&gt;용도&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Three.js + R3F&lt;/td&gt;
+&lt;td&gt;3D 웹&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ComfyUI + 3D 플러그인&lt;/td&gt;
+&lt;td&gt;3D 생성/텍스처&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;트레이딩은 리스크/규제/보안 검토가 필요합니다&lt;/li&gt;
+&lt;li&gt;3D는 렌더/파이프라인 제약을 확인하세요&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 글쓰기 도구 비교: ChatGPT vs Claude vs Gemini</title>
+    <link>https://www.thinkthenrun.com/insights/ai-text-writing-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-text-writing-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 텍스트/글쓰기 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 텍스트/글쓰기 도구 비교 가이드입니다. 5.1의 &amp;#39;텍스트/글쓰기 도구&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ChatGPT&lt;/td&gt;
+&lt;td&gt;범용성, 생태계&lt;/td&gt;
+&lt;td&gt;한국어 뉘앙스&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Claude&lt;/td&gt;
+&lt;td&gt;긴 문서, 한국어&lt;/td&gt;
+&lt;td&gt;기능 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gemini&lt;/td&gt;
+&lt;td&gt;Google 연동&lt;/td&gt;
+&lt;td&gt;워크플로우 복잡&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;블로그/마케팅&lt;/strong&gt;: ChatGPT (빠른 초안), Claude (톤 조정)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;논문/장문&lt;/strong&gt;: Claude (긴 컨텍스트)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;번역/요약&lt;/strong&gt;: Gemini (Google 생태계 연동)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;가격/기능은 빠르게 변경됩니다&lt;/li&gt;
+&lt;li&gt;데이터 프라이버시 정책을 확인하세요&lt;/li&gt;
+&lt;li&gt;한국어 품질은 사용 시점마다 다를 수 있습니다&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;용도와 예산에 맞는 도구를 선택하세요. 대부분의 경우 무료 티어로 시작하고, 필요한 기능만 유료로 전환하는 것이 좋습니다.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>AI 비디오 생성 도구 비교: Sora vs Runway vs Pika</title>
+    <link>https://www.thinkthenrun.com/insights/ai-video-generation-tools</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-video-generation-tools</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI 비디오 생성 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
+&lt;p&gt;AI 비디오 생성 도구 비교 가이드입니다. 5.1의 &amp;#39;비디오 생성 도구&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;강점&lt;/th&gt;
+&lt;th&gt;약점&lt;/th&gt;
+&lt;th&gt;가격(시작)&lt;/th&gt;
+&lt;th&gt;추천도&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;Sora&lt;/td&gt;
+&lt;td&gt;품질, 해상도&lt;/td&gt;
+&lt;td&gt;접근성 제한&lt;/td&gt;
+&lt;td&gt;유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Runway&lt;/td&gt;
+&lt;td&gt;워크플로우&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;유료&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pika&lt;/td&gt;
+&lt;td&gt;빠른 프로토타이핑&lt;/td&gt;
+&lt;td&gt;해상도 제한&lt;/td&gt;
+&lt;td&gt;무료/유료&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;광고/마케팅&lt;/strong&gt;: Sora (고품질)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;프로토타이핑&lt;/strong&gt;: Pika (빠른 반복)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;영화/영상&lt;/strong&gt;: Runway (워크플로우)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;생성 영상의 저작권/사용 정책을 확인하세요&lt;/li&gt;
+&lt;li&gt;가격/기능은 빠르게 변경됩니다&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;결론&quot;&gt;결론&lt;/h2&gt;
+&lt;p&gt;용도에 맞는 도구를 선택하세요. 고품질이 필요하면 유료, 빠른 반복이 필요하면 무료/저가 티어부터 시작하세요.&lt;/p&gt;
 </content:encoded>
   </item>
   <item>
