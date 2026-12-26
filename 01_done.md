@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 04:35 KST
+- 마지막 갱신: 2026-12-27 04:52 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -89,6 +89,7 @@
 - 새 게시글 `react-performance-optimization`: React 성능 최적화: 렌더링 최적화부터 메모이제이션까지 (9분 읽기, category dev, tags React/성능 최적화/메모이제이션/렌더링). 프로덕션 `/insights` 10카드, 새 페이지 200/메타·JSON-LD/TOC 8/오버플로 0/axe 0, RSS 10항목/10 content, sitemap 14개. 커밋 `ebfec17`, 워크플로 `51995434090` 배포 성공.
 - 새 게시글 3개 추가 (카테고리 확장): `ai-customer-support-case-study` (use-cases), `ai-model-comparison-2026` (review), `ai-news-automation-system` (updates). 프로덕션 `/insights` 13카드, RSS 13항목, sitemap 17개. 커밋 `95e88f3`, 워크플로 `51996347788` 배포 성공.
 - 새 게시글 10개 추가 (전체 카테고리 확장): TypeScript 고급 패턴, Tailwind CSS 팁, AI 이미지 생성 도구 비교, 스타트업 기술 선택 가이드, Git 고급 명령어, Docker 최적화, API 설계 모범 사례, 웹 보안 체크리스트, AI 음성 합성 도구 비교, CI/CD 파이프라인 구축. 프로덕션 `/insights` 23카드, RSS 23항목, sitemap 27개. 커밋 `29b61b2`, 워크플로 `51997805095` 배포 성공.
+- 인사이트 분류 체계 재설계 (AI engineering 중심): 12개 비AI 게시글 삭제, 11개 게시글을 6개 AI engineering 카테고리(ai-trends, ai-usecases, ai-reviews, ai-devops, ai-tools, engineering)로 재분류. 프로덕션 `/insights` 11카드, RSS 11항목, sitemap 15개. 커밋 `fb55548`, 워크플로 `51999924607` 배포 성공.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
