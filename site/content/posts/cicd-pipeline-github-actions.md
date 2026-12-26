@@ -2,7 +2,7 @@
 title: "CI/CD 파이프라인 구축: GitHub Actions로 자동 배포하기"
 date: 2026-12-27
 updated: 2026-12-27
-category: ai-devops
+category: updates
 tags: [CI/CD, GitHub Actions, DevOps]
 thumbnail: /og-default.png
 toc:

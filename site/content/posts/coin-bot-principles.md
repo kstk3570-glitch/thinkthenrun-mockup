@@ -2,7 +2,7 @@
 title: "코인 자동매매: 자동화 전에 정할 5가지"
 date: 2026-12-26
 updated: 2026-12-26
-category: engineering
+category: dev
 tags: [코인, 자동매매, 보안]
 summary: "목표와 손실 한도, 시장/데이터 규칙, 주문과 비용, 테스트와 모니터링, 운영과 중단까지 자동매매 봇을 만들기 전에 정리할 5가지."
 thumbnail: "/og/coin-bot-principles.png"

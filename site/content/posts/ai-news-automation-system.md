@@ -2,7 +2,7 @@
 title: "AI 뉴스 자동 수집 시스템: GitHub Actions로 만드는 실시간 업데이트"
 date: 2026-12-27
 updated: 2026-12-27
-category: ai-devops
+category: updates
 tags: [GitHub Actions, RSS, 자동화]
 thumbnail: /og-default.png
 toc:
@@ -433,7 +433,7 @@ def generate_markdown(items, date):
     markdown = f"""---
 title: "AI 뉴스 데일리: {date}"
 date: {date}
-category: ai-devops
+category: updates
 tags: [GitHub Actions, RSS, 자동화]
 ---
 

@@ -2,7 +2,7 @@
 title: "Hermes Agent로 개발 워크플로우 자동화하기"
 date: 2026-12-26
 updated: 2026-12-26
-category: engineering
+category: dev
 tags: [AI 에이전트, Hermes, 자동화]
 thumbnail: /og-default.png
 toc:
