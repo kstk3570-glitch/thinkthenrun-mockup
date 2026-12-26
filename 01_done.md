@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 18:00 KST
+- 마지막 갱신: 2026-12-26 18:15 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -62,7 +62,8 @@
 - SVG 파비콘 추가: 홈/3D 페이지 `<link rel="icon">` 연결. 두 페이지 `/favicon.svg` 200 `image/svg+xml`, 4xx 응답 0 확인. 커밋 `94b5cab`, `d51a314`, 워크플로 `51911396111`, `51911563487` 성공.
 - `/services`의 `한줄모임 서비스 열기` → `https://thinkthenrun.com/` 이동 확인(새 탭, 200, 제목 “모임초대”). 단, apex 홈의 `🏠 홈`은 `/`(apex)뿐이고 `www.thinkthenrun.com` 복귀 링크는 없음. 서비스 코드/저장소 접근 권한이 없어 수정은 보류(승인 필요). 커밋/배포 코드 변경 없음, 검증만.
 - 기본 보안 응답 헤더 추가(`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy` 카메라/마이크/위치 차단). `/`, `/mannequin.html`, `/services`, 404에서 4개 헤더 확인. 커밋 `67062d5`, 워크플로 `51912212883` 성공.
-- WslRun 서비스: `SiteTabs`에 `🌐 홈페이지` 외부 탭 추가(`https://www.thinkthenrun.com`, 새 탭/`noreferrer`, `aria-label`). 비활성 탭 대비를 `neutral-600/300`으로 조정. 390/1280에서 5개 탭, 탭 높이 44px, 오버플로 0; `/create`에서 새 탭으로 www 이동 확인. 커밋 `df2a7f8`, 원격 master `df2a7f8` 반영/프로덕션 검증. Obsidian `30_Projects/WslRun/` 경로는 환경에서 찾지 못해 문서 갱신은 미완.
+- WslRun 서비스: `SiteTabs`에 `🌐 홈페이지` 외부 탭 추가(`https://www.thinkthenrun.com`, 새 탭/`noreferrer`, `aria-label`). 비활성 탭 대비를 `neutral-600/300`으로 조정. 390/1280에서 5개 탭, 탭 높이 44px, 오버플로 0; `/create`에서 새 탭으로 www 이동 확인. 커밋 `df2a7f8`, 원격 master `df2a7f8` 반영/프로덕션 검증. Obsidian `30_Projects/WslRun/` 경로 확인 후 `Decision.md`/`Test_Logs.md`/skills `Decision.md`에 기록.
+- 인사이트 RSS 피드: `site/scripts/build-content.mjs`가 `public/rss.xml`(3개 글, 최신순) 생성, `index.html`에 `<link rel="alternate">`, `/insights`에 RSS 링크 추가. 커밋 `e50e00c`, 워크플로 `51920009921` 배포 성공. 프로덕션 `/rss.xml` 200 `application/xml`, 3개 항목/링크 200 확인; `/insights` 링크 24px/오버플로 0/axe 0.
 
 ## 3. 검증/명령
 ```bash

@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 18:00 KST
+- 마지막 갱신: 2026-12-26 18:15 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -10,6 +10,7 @@
    - WslRun 서비스 `SiteTabs`에 `🌐 홈페이지` 탭 추가 → `www` 새 탭 이동 확인(390/1280, 44px, 오버플로 0). 서비스 홈(`🏠 홈`)은 `/`로 유지. 커밋 `df2a7f8`, 원격 master 반영.
    - `/services` 내부 페이지 정상, 상호 리디렉션/루프 없음.
    - 모바일/새 탭/쿠키/로그인 흐름이 있으면 확인.
+   - 인사이트 RSS 피드: `public/rss.xml`(3개 글, 최신순) 생성, `index.html` alternate 링크/`/insights` RSS 링크. 커밋 `e50e00c`, 워크플로 `51920009921`; 프로덕션 `/rss.xml` 200 `application/xml`, 항목/게시글 200, `/insights` 24px/오버플로 0/axe 0.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.
@@ -30,7 +31,7 @@
    - 작업 종료 시 `01_done.md`와 `02_next_steps.md`를 함께 갱신(아래 규칙).
 
 ## 2. 열린 질문/결정 필요
-- 한줄모임초대 서비스 복귀 링크: 저장소 `git@github.com:stkim-frog/WslRun.git`, 브랜치 master 확인. `SiteTabs`에 `🌐 홈페이지` 탭을 추가해 `www` 복귀 링크를 구현(`df2a7f8`, master 반영/프로덕션 확인). 서비스 홈 탭은 `/`로 유지. Obsidian `30_Projects/WslRun/` 문서 경로는 환경에서 찾지 못해 미갱신.
+- 한줄모임초대 서비스 복귀 링크: 저장소 `git@github.com:stkim-frog/WslRun.git`, 브랜치 master 확인. `SiteTabs`에 `🌐 홈페이지` 탭을 추가해 `www` 복귀 링크를 구현(`df2a7f8`, master 반영/프로덕션 확인). 서비스 홈 탭은 `/`로 유지. Obsidian `30_Projects/WslRun/` 경로 확인 후 `Decision.md`/`Test_Logs.md`/skills `Decision.md`에 2026-12-26 기록.
 - sitemap `lastmod` 커밋 완료(`802e71b`); 이후 빌드에서 갱신되는 생성물임을 유지.
 - Pages의 pending apex 도메인을 해제할지. 실제 서비스는 Vercel이므로 필수는 아님.
 - 앞으로 홈페이지/서비스를 통합할지, 계속 분리할지. 현재는 분리 유지가 안전.
