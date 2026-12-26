@@ -1,4 +1,5 @@
-import { copyFile } from 'node:fs/promises'
+import { copyFile, mkdir } from 'node:fs/promises'
 
-await copyFile('dist/index.html', 'dist/404.html')
-console.log('[spa] dist/404.html generated')
+await mkdir('dist/assets', { recursive: true })
+await copyFile('dist/index.html', 'dist/assets/404.html')
+console.log('[spa] dist/assets/404.html generated')
