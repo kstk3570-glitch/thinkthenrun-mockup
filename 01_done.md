@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 13:40 KST
+- 마지막 갱신: 2026-12-26 13:50 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -39,6 +39,7 @@
 - `site/public/sitemap.xml`의 `lastmod` 2026-12-26 변경 커밋: `802e71b` (빌드 생성물).
 - 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
 - three.js named import 트리셰이킹 시도는 0.128의 타입/내보내기 문제로 빌드 실패하여 `import * as THREE`로 롤백. 배포/기존 빌드에는 영향 없음.
+- CardRail 하단 점 내비게이션의 터치 타깃을 32×32px로 확대(시각 점은 8/28px 유지). 모바일 390×844에서 4개 점 모두 32×32, 3번 카드 클릭 정상. 커밋 `165cc5d`, 워크플로 `51898000930` 성공.
 
 ## 3. 검증/명령
 ```bash
