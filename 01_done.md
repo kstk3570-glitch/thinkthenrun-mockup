@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 18:34 KST
+- 마지막 갱신: 2026-12-26 18:39 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -74,6 +74,7 @@
 - 주요 라우트 OG: `site/public/og/`에 home/services/insights/mannequin 1200×630 PNG 추가. Home/Services/Insights는 `PageMeta image/imageAlt`, `/mannequin.html`은 OG/Twitter/JSON-LD CreativeWork 이미지를 개별 PNG로 교체. 프로덕션 4개 라우트 200/`image/png`, 메타·JSON-LD 이미지 일치, axe 0(mannequin 그래디언트 incomplete 1). 커밋 `d6eddda`, 워크플로 `51928013829` 배포 성공.
 - RSS 전체 본문: `build-content.mjs`에 `xmlns:content`와 `<content:encoded>` 추가. 프로덕션 `/rss.xml` 200, 4항목/4개 content:encoded, 첫 항목 요약 89자/본문 2690자(`<h2>` 포함), XML 파싱 성공. 커밋 `33d239c`, 워크플로 `51928351928` 배포 성공.
 - 인사이트 카드 썸네일: 카드 상단에 `post.thumbnail`(OG 이미지, 1200×630) 추가, lazy/decoding/alt=""; 390px에서 4/1개 카드 이미지 natural 1200×630, 오버플로 0/axe 0. 커밋 `777e014`, 워크플로 `51928744307` 배포 성공.
+- 새 게시글: `oneline-invite`(2026-12-26, category service, tags 서비스/모임/초대) 추가 및 OG `/og/oneline-invite.png` 생성. 프로덕션 `/insights` 5카드/5이미지, `?category=service` 1개, 새 페이지 200/메타·JSON-LD·OG 이미지/TOC 5/오버플로 0/axe 0, RSS 5항목/5 content, sitemap 9개. 커밋 `c01e410`, 워크플로 `51929293077` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
