@@ -24,7 +24,7 @@ function setMeta(attr: string, key: string, content: string) {
 export default function PageMeta({
   title,
   description,
-  image = '/og-default.svg',
+  image = '/og-default.png',
   type = 'website',
   noindex = false,
   jsonLd
@@ -35,11 +35,18 @@ export default function PageMeta({
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
     setMeta('property', 'og:type', type)
+    setMeta('property', 'og:site_name', 'ThinkThenRun')
+    setMeta('property', 'og:locale', 'ko_KR')
     setMeta('property', 'og:url', `${BASE_URL}${window.location.pathname}`)
     setMeta('property', 'og:image', `${BASE_URL}${image}`)
+    setMeta('property', 'og:image:width', '1200')
+    setMeta('property', 'og:image:height', '630')
+    setMeta('property', 'og:image:alt', `${title} — ThinkThenRun`)
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
+    setMeta('name', 'twitter:image', `${BASE_URL}${image}`)
+    setMeta('name', 'twitter:image:alt', `${title} — ThinkThenRun`)
     setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
