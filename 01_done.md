@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 04:11 KST
+- 마지막 갱신: 2026-12-27 04:15 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -86,6 +86,7 @@
 - 새 게시글 `hermes-agent-workflow`: Hermes Agent로 개발 워크플로우 자동화하기 (7분 읽기, category dev, tags AI 에이전트/자동화/개발 워크플로우/Hermes). 프로덕션 `/insights` 8카드, 새 페이지 200/메타·JSON-LD/TOC 6/오버플로 0/axe 0, RSS 8항목/8 content, sitemap 12개. 커밋 `2fc3213`, 워크플로 `51960103223` 배포 성공.
 - three.js dynamic import 최적화: `Mannequin.tsx`에서 `import * as THREE from 'three'`를 `import('three')` dynamic import로 변경. three.js가 별도 청크로 분리되어 초기 로딩 시 Mannequin 컴포넌트가 필요할 때만 로드. 빌드 결과: three.js 588K, Mannequin 27K, index 282K. 프로덕션 배포 성공. 커밋 `4b4ab6d`, 워크플로 `51961244649` 배포 성공.
 - 새 게시글 `vite-bundle-optimization`: Vite 빌드 최적화: 번들 크기 50% 줄이기 (8분 읽기, category dev, tags Vite/빌드 최적화/번들 크기/성능). 프로덕션 `/insights` 9카드, 새 페이지 200/메타·JSON-LD/TOC 8/오버플로 0/axe 0, RSS 9항목/9 content, sitemap 13개. 커밋 `87a281b`, 워크플로 `51994989048` 배포 성공.
+- 새 게시글 `react-performance-optimization`: React 성능 최적화: 렌더링 최적화부터 메모이제이션까지 (9분 읽기, category dev, tags React/성능 최적화/메모이제이션/렌더링). 프로덕션 `/insights` 10카드, 새 페이지 200/메타·JSON-LD/TOC 8/오버플로 0/axe 0, RSS 10항목/10 content, sitemap 14개. 커밋 `ebfec17`, 워크플로 `51995434090` 배포 성공.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
