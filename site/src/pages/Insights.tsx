@@ -166,22 +166,33 @@ export default function Insights() {
             )}
           </div>
           {pageCount > 1 && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => updatePage(currentPage - 1)}
+                aria-label="이전 페이지"
                 className="rounded-lg border border-line px-2 py-1 font-semibold disabled:opacity-40"
               >
                 이전
               </button>
-              <span>
-                {currentPage} / {pageCount}
-              </span>
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  data-page-button={pageNumber}
+                  onClick={() => updatePage(pageNumber)}
+                  aria-current={pageNumber === currentPage ? 'page' : undefined}
+                  className={`min-w-8 rounded-lg border px-2 py-1 font-semibold ${pageNumber === currentPage ? 'border-ink bg-ink text-white' : 'border-line hover:bg-white'}`}
+                >
+                  {pageNumber}
+                </button>
+              ))}
               <button
                 type="button"
                 disabled={currentPage === pageCount}
                 onClick={() => updatePage(currentPage + 1)}
+                aria-label="다음 페이지"
                 className="rounded-lg border border-line px-2 py-1 font-semibold disabled:opacity-40"
               >
                 다음
