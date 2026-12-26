@@ -34,6 +34,13 @@ export default function Services() {
       <PageMeta
         title="서비스 | ThinkThenRun"
         description="한 줄 입력으로 초대장을 만드는 한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "ThinkThenRun",
+          url: "https://www.thinkthenrun.com/",
+          description: "한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비하는 개인 홈페이지입니다."
+        }}
       />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>

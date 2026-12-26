@@ -14,6 +14,13 @@ export default function Home() {
       <PageMeta
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
         description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "ThinkThenRun",
+          url: "https://www.thinkthenrun.com/",
+          description: "AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록하는 개인 홈페이지입니다."
+        }}
       />
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
