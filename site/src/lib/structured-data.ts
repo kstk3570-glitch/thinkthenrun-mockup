@@ -8,6 +8,7 @@ export const organization = {
   '@id': ORGANIZATION_ID,
   name: 'ThinkThenRun',
   url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo.png`,
 }
 
 export const website = {

@@ -125,6 +125,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
     <title>ThinkThenRun 인사이트</title>
     <link>${BASE_URL}/insights</link>
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
+    <image><url>${BASE_URL}/logo.png</url><title>ThinkThenRun</title><link>${BASE_URL}/insights</link></image>
     <language>ko</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${rssItems}
