@@ -84,7 +84,7 @@ export default function PostPage() {
           }
         }}
       />
-      <Link to="/insights" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink">
+      <Link to="/insights" className="inline-flex min-h-6 items-center gap-1 text-sm font-bold text-muted hover:text-ink">
         ← 인사이트
       </Link>
 
@@ -97,7 +97,7 @@ export default function PostPage() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`block text-muted transition hover:text-ink ${
+                  className={`block min-h-6 text-muted transition hover:text-ink ${
                     item.level === 3 ? 'pl-3 text-xs' : ''
                   }`}
                 >
