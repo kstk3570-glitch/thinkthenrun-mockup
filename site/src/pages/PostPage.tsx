@@ -157,8 +157,27 @@ export default function PostPage() {
         </aside>
 
         <div>
-          <p className="text-[11px] font-semibold text-muted">
-            {post.category} · {post.tags.join(' · ')} · {post.date}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted">
+            <Link
+              to={`/insights?category=${encodeURIComponent(post.category)}`}
+              className="inline-flex min-h-6 items-center rounded underline underline-offset-2 hover:text-rose-700"
+            >
+              {post.category}
+            </Link>
+            <span aria-hidden="true">·</span>
+            {post.tags.map((tag, index) => (
+              <span key={tag} className="inline-flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">·</span>}
+                <Link
+                  to={`/insights?tag=${encodeURIComponent(tag)}`}
+                  className="rounded underline underline-offset-2 hover:text-rose-700"
+                >
+                  {tag}
+                </Link>
+              </span>
+            ))}
+            <span aria-hidden="true">·</span>
+            <span>{post.date}</span>
           </p>
           <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             {post.title}
