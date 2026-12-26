@@ -27,7 +27,7 @@ const services = [
     desc: '인사이트의 tools 카테고리에서 13개 카테고리로 정리한 도구 가이드와 비교표, 가격/추천 정보를 제공합니다.',
     tag: '콘텐츠',
     status: '인사이트 제공',
-    cta: { href: '/insights?category=tools', label: '도구 가이드 보기' }
+    cta: { href: '/insights/tools', label: '도구 가이드 보기' }
   },
   {
     title: '3D 인터랙션 웹',
