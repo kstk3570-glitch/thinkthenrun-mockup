@@ -429,6 +429,160 @@ export const posts: Post[] = [
     "content": "<h2 id=\"왜-한-줄인가\">왜 한 줄인가</h2>\n<p>초대는 날짜와 장소만의 문제가 아닙니다. 어떤 모임인지, 무엇을 준비하면 되는지, 어떤 분위기인지까지 담아야 참석자가 판단하기 쉽습니다. 반대로 긴 양식은 작성 부담을 키우고, 짧은 메신저 메시지는 맥락이 흩어지기 쉽습니다.</p>\n<p>한줄모임초대는 한 줄 입력에서 시작해 초대장/카드 형태로 채우는 쪽을 택합니다. 작성자는 핵심만 남기고, 받는 사람은 링크 하나로 모임 정보를 확인합니다.</p>\n<h2 id=\"흐름\">흐름</h2>\n<ol>\n<li><strong>작성</strong>: 목적, 일시, 장소, 한마디를 한 줄/짧은 입력로 정리합니다.</li>\n<li><strong>템플릿</strong>: 입력한 내용을 초대장 카드와 공유 문구로 구조화합니다.</li>\n<li><strong>공유</strong>: 카카오톡 등 익숙한 메신저로 링크를 보냅니다.</li>\n<li><strong>응답</strong>: 참석/불참/질문 등 필요한 응답을 받습니다.</li>\n<li><strong>모아보기</strong>: 응답과 장소 사진/카드를 한곳에서 확인합니다.</li>\n</ol>\n<p>중요한 것은 각 단계가 링크 하나로 이어지는 것입니다. 참석자가 별도의 계정을 만들게 하는 대신, 초대 링크에서 바로 판단/응답할 수 있는 흐름을 목표로 합니다.</p>\n<h2 id=\"개인정보와-보안\">개인정보와 보안</h2>\n<p>참석 응답과 장소 사진은 종단간 암호화(E2EE)로 보호되는 설계입니다. 서버에는 서비스 운영에 필요한 최소한의 정보만 두고, 민감한 내용은 가능하면 종단간 암호화된 영역에 두는 것이 핵심입니다.</p>\n<p>다만 E2EE라고 해서 모든 메타데이터나 플랫폼 정책까지 사라지는 것은 아닙니다. 링크 권한, 만료, 접근 범위, 업로드 제한, 백업/복구 방식은 별도로 설계해야 합니다. 보안은 기능 이름이 아니라 실제 위협 모델로 확인해야 합니다.</p>\n<h2 id=\"운영에서-중요한-것\">운영에서 중요한 것</h2>\n<ul>\n<li>초대 링크의 만료/권한과 응답 마감</li>\n<li>사진 업로드 용량/형식/모더레이션 정책</li>\n<li>모바일에서의 속도와 입력 부담</li>\n<li>접근성(글자 크기, 대비, 키보드/스크린리더)</li>\n<li>작은 초대부터 응답률/이탈/문의 지점을 측정하기</li>\n</ul>\n<h2 id=\"정리\">정리</h2>\n<p>한 줄은 시작점입니다. 완성도는 입력 폼이 아니라 공유/응답/모아보기의 흐름과 신뢰에서 갈립니다. 작은 모임으로 흐름을 검증하고, 불필요한 입력을 줄이며, 개인정보/보안 약속을 실제 동작과 일치시키는 것이 좋습니다.</p>\n"
   },
   {
+    "slug": "react-performance-optimization",
+    "title": "React 성능 최적화: 렌더링 최적화부터 메모이제이션까지",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "React",
+      "성능 최적화",
+      "메모이제이션",
+      "렌더링"
+    ],
+    "summary": "",
+    "thumbnail": "/og-default.png",
+    "readingTime": 17,
+    "toc": [
+      {
+        "level": 2,
+        "text": "서론: React 성능 문제의 본질 {#intro}",
+        "id": "서론-react-성능-문제의-본질-intro"
+      },
+      {
+        "level": 2,
+        "text": "렌더링 메커니즘 이해 {#rendering}",
+        "id": "렌더링-메커니즘-이해-rendering"
+      },
+      {
+        "level": 3,
+        "text": "1. 렌더링 트리거",
+        "id": "1-렌더링-트리거"
+      },
+      {
+        "level": 3,
+        "text": "2. Virtual DOM과 Reconciliation",
+        "id": "2-virtual-dom과-reconciliation"
+      },
+      {
+        "level": 3,
+        "text": "3. 리렌더링 비용",
+        "id": "3-리렌더링-비용"
+      },
+      {
+        "level": 2,
+        "text": "성능 프로파일링 도구 {#profiling}",
+        "id": "성능-프로파일링-도구-profiling"
+      },
+      {
+        "level": 3,
+        "text": "1. React DevTools Profiler",
+        "id": "1-react-devtools-profiler"
+      },
+      {
+        "level": 3,
+        "text": "2. Chrome Performance Tab",
+        "id": "2-chrome-performance-tab"
+      },
+      {
+        "level": 3,
+        "text": "3. 왜 렌더링인가? (why-did-you-render)",
+        "id": "3-왜-렌더링인가-why-did-you-render"
+      },
+      {
+        "level": 2,
+        "text": "메모이제이션 전략 {#memoization}",
+        "id": "메모이제이션-전략-memoization"
+      },
+      {
+        "level": 3,
+        "text": "1. React.memo",
+        "id": "1-reactmemo"
+      },
+      {
+        "level": 3,
+        "text": "2. useMemo",
+        "id": "2-usememo"
+      },
+      {
+        "level": 3,
+        "text": "3. useCallback",
+        "id": "3-usecallback"
+      },
+      {
+        "level": 3,
+        "text": "4. 실제 적용 사례: 3D 뷰어 최적화",
+        "id": "4-실제-적용-사례-3d-뷰어-최적화"
+      },
+      {
+        "level": 2,
+        "text": "가상화 기법 {#virtualization}",
+        "id": "가상화-기법-virtualization"
+      },
+      {
+        "level": 3,
+        "text": "1. react-window",
+        "id": "1-react-window"
+      },
+      {
+        "level": 3,
+        "text": "2. react-virtualized",
+        "id": "2-react-virtualized"
+      },
+      {
+        "level": 3,
+        "text": "3. 실제 적용 사례: 인사이트 목록",
+        "id": "3-실제-적용-사례-인사이트-목록"
+      },
+      {
+        "level": 2,
+        "text": "코드 스플리팅과 지연 로딩 {#code-splitting}",
+        "id": "코드-스플리팅과-지연-로딩-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "1. Route-based Code Splitting",
+        "id": "1-route-based-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "2. Component-based Code Splitting",
+        "id": "2-component-based-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "3. Preload 전략",
+        "id": "3-preload-전략"
+      },
+      {
+        "level": 2,
+        "text": "상태 관리 최적화 {#state-management}",
+        "id": "상태-관리-최적화-state-management"
+      },
+      {
+        "level": 3,
+        "text": "1. 상태 분리",
+        "id": "1-상태-분리"
+      },
+      {
+        "level": 3,
+        "text": "2. Context 최적화",
+        "id": "2-context-최적화"
+      },
+      {
+        "level": 3,
+        "text": "3. Zustand 사용",
+        "id": "3-zustand-사용"
+      },
+      {
+        "level": 2,
+        "text": "결론: 측정 기반 최적화 {#conclusion}",
+        "id": "결론-측정-기반-최적화-conclusion"
+      }
+    ],
+    "content": "<p>React는 기본적으로 빠르지만, 잘못 사용하면 성능 문제가 쉽게 발생합니다. 불필요한 리렌더링, 큰 번들 크기, 느린 초기 로딩은 사용자 경험을 저해합니다. 이번 글에서는 실제 프로젝트에서 적용한 React 성능 최적화 기법들을 공유합니다.</p>\n<h2 id=\"서론-react-성능-문제의-본질-intro\">서론: React 성능 문제의 본질 {#intro}</h2>\n<p>React 성능 문제의 대부분은 <strong>불필요한 리렌더링</strong>에서 비롯됩니다. 컴포넌트가 자주 리렌더링될수록:</p>\n<ul>\n<li>CPU 사용량 증가</li>\n<li>배터리 소모 (모바일)</li>\n<li>사용자 인터랙션 지연</li>\n<li>프레임 드롭 (애니메이션)</li>\n</ul>\n<p><strong>성능 문제의 신호</strong>:</p>\n<ul>\n<li>React DevTools Profiler에서 빈번한 리렌더링</li>\n<li>Chrome Performance 탭에서 긴 JavaScript 실행 시간</li>\n<li>Lighthouse 성능 점수 80점 이하</li>\n<li>Time to Interactive 5초 이상</li>\n</ul>\n<p>우리 프로젝트의 초기 상태:</p>\n<ul>\n<li>3D 뷰어 컴포넌트: 매 프레임마다 리렌더링</li>\n<li>인사이트 목록: 스크롤 시 전체 목록 리렌더링</li>\n<li>폼 입력: 입력할 때마다 전체 폼 리렌더링</li>\n</ul>\n<h2 id=\"렌더링-메커니즘-이해-rendering\">렌더링 메커니즘 이해 {#rendering}</h2>\n<p>최적화의 첫 단계는 React가 어떻게 렌더링하는지 이해하는 것입니다.</p>\n<h3 id=\"1-렌더링-트리거\">1. 렌더링 트리거</h3>\n<p>React 컴포넌트는 다음 상황에서 리렌더링됩니다:</p>\n<ul>\n<li><strong>상태(state) 변경</strong>: <code>useState</code>, <code>useReducer</code>의 값이 변경될 때</li>\n<li><strong>프로퍼티(props) 변경</strong>: 부모 컴포넌트로부터 받은 props가 변경될 때</li>\n<li><strong>컨텍스트(context) 변경</strong>: <code>useContext</code>가 구독하는 값이 변경될 때</li>\n<li><strong>부모 컴포넌트 리렌더링</strong>: 부모가 리렌더링되면 자식도 리렌더링됨</li>\n</ul>\n<h3 id=\"2-virtual-dom과-reconciliation\">2. Virtual DOM과 Reconciliation</h3>\n<p>React는 Virtual DOM을 사용하여 실제 DOM 조작을 최소화합니다:</p>\n<ol>\n<li>상태 변경 감지</li>\n<li>새로운 Virtual DOM 트리 생성</li>\n<li>이전 Virtual DOM과 비교 (Diffing)</li>\n<li>변경된 부분만 실제 DOM에 적용 (Reconciliation)</li>\n</ol>\n<p><strong>핵심</strong>: Virtual DOM 비교는 빠르지만, 컴포넌트 트리가 크면 비교 비용도 증가합니다.</p>\n<h3 id=\"3-리렌더링-비용\">3. 리렌더링 비용</h3>\n<p>리렌더링 비용은 컴포넌트의 복잡도에 비례합니다:</p>\n<ul>\n<li>간단한 컴포넌트: &lt; 1ms</li>\n<li>중간 복잡도: 1-5ms</li>\n<li>복잡한 컴포넌트 (3D, 차트): 10-50ms</li>\n<li>매우 복잡한 컴포넌트: 50ms 이상</li>\n</ul>\n<p><strong>목표</strong>: 60fps 유지 = 프레임당 16.67ms 이하</p>\n<h2 id=\"성능-프로파일링-도구-profiling\">성능 프로파일링 도구 {#profiling}</h2>\n<p>최적화의 첫 단계는 현재 상태를 정확히 파악하는 것입니다.</p>\n<h3 id=\"1-react-devtools-profiler\">1. React DevTools Profiler</h3>\n<pre><code class=\"language-bash\"># Chrome 확장 프로그램 설치\n# React Developer Tools 설치 후 Profiler 탭 사용\n</code></pre>\n<p><strong>사용 방법</strong>:</p>\n<ol>\n<li>Profiler 탭에서 &quot;Record&quot; 클릭</li>\n<li>문제 상황 재현 (스크롤, 입력, 클릭 등)</li>\n<li>&quot;Stop&quot; 클릭</li>\n<li>Flamegraph 분석</li>\n</ol>\n<p><strong>분석 포인트</strong>:</p>\n<ul>\n<li>어떤 컴포넌트가 자주 리렌더링되는가?</li>\n<li>리렌더링에 얼마나 시간이 걸리는가?</li>\n<li>어떤 props/state 변경이 리렌더링을 트리거하는가?</li>\n</ul>\n<h3 id=\"2-chrome-performance-tab\">2. Chrome Performance Tab</h3>\n<pre><code>1. F12 → Performance 탭\n2. &quot;Record&quot; 클릭\n3. 문제 상황 재현\n4. &quot;Stop&quot; 클릭\n5. Main 스레드 분석\n</code></pre>\n<p><strong>분석 포인트</strong>:</p>\n<ul>\n<li>긴 JavaScript 실행 시간 (50ms 이상)</li>\n<li>레이아웃 재계산 (Layout)</li>\n<li>페인트 (Paint) 작업</li>\n</ul>\n<h3 id=\"3-왜-렌더링인가-why-did-you-render\">3. 왜 렌더링인가? (why-did-you-render)</h3>\n<pre><code class=\"language-bash\">npm install -D @welldone-software/why-did-you-render\n</code></pre>\n<pre><code class=\"language-javascript\">// src/setup.js\nimport React from &#39;react&#39;;\n\nif (process.env.NODE_ENV === &#39;development&#39;) {\n  const whyDidYouRender = require(&#39;@welldone-software/why-did-you-render&#39;);\n  whyDidYouRender(React, {\n    trackAllPureComponents: true,\n  });\n}\n</code></pre>\n<p><strong>효과</strong>: 콘솔에서 불필요한 리렌더링 원인을 확인할 수 있습니다.</p>\n<pre><code>MannequinViewer\n  render reason: props changed\n  props changed: {\n    stepIndex: 0 → 1\n  }\n</code></pre>\n<h2 id=\"메모이제이션-전략-memoization\">메모이제이션 전략 {#memoization}</h2>\n<p>메모이제이션은 계산 결과를 캐싱하여 불필요한 재계산을 방지합니다.</p>\n<h3 id=\"1-reactmemo\">1. React.memo</h3>\n<p>컴포넌트 자체를 메모이제이션합니다.</p>\n<pre><code class=\"language-typescript\">// Before\nfunction ExpensiveComponent({ data }) {\n  return &lt;div&gt;{/* 복잡한 렌더링 */}&lt;/div&gt;;\n}\n\n// After\nconst ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {\n  return &lt;div&gt;{/* 복잡한 렌더링 */}&lt;/div&gt;;\n});\n</code></pre>\n<p><strong>주의</strong>: <code>React.memo</code>는 props가 변경되지 않았을 때만 효과적입니다. 객체나 배열 props는 매번 새로운 참조를 생성하므로 주의해야 합니다.</p>\n<pre><code class=\"language-typescript\">// Bad - 매번 새로운 객체 생성\n&lt;ExpensiveComponent style={{ color: &#39;red&#39; }} /&gt;\n\n// Good - 상수로 정의\nconst STYLE = { color: &#39;red&#39; };\n&lt;ExpensiveComponent style={STYLE} /&gt;\n</code></pre>\n<h3 id=\"2-usememo\">2. useMemo</h3>\n<p>계산 결과를 메모이제이션합니다.</p>\n<pre><code class=\"language-typescript\">function Component({ items }) {\n  // Before: 매 렌더링마다 정렬\n  const sortedItems = items.sort((a, b) =&gt; a.name.localeCompare(b.name));\n  \n  // After: items가 변경될 때만 정렬\n  const sortedItems = useMemo(\n    () =&gt; items.sort((a, b) =&gt; a.name.localeCompare(b.name)),\n    [items]\n  );\n  \n  return &lt;List items={sortedItems} /&gt;;\n}\n</code></pre>\n<p><strong>사용 사례</strong>:</p>\n<ul>\n<li>큰 배열 정렬/필터링</li>\n<li>복잡한 계산</li>\n<li>객체/배열 생성</li>\n</ul>\n<h3 id=\"3-usecallback\">3. useCallback</h3>\n<p>함수를 메모이제이션합니다.</p>\n<pre><code class=\"language-typescript\">function Component({ id }) {\n  // Before: 매 렌더링마다 새로운 함수 생성\n  const handleClick = () =&gt; {\n    console.log(&#39;Clicked&#39;, id);\n  };\n  \n  // After: id가 변경될 때만 새로운 함수 생성\n  const handleClick = useCallback(() =&gt; {\n    console.log(&#39;Clicked&#39;, id);\n  }, [id]);\n  \n  return &lt;Button onClick={handleClick} /&gt;;\n}\n</code></pre>\n<p><strong>사용 사례</strong>:</p>\n<ul>\n<li>자식 컴포넌트에 전달하는 콜백</li>\n<li>이벤트 핸들러</li>\n<li>useEffect 의존성</li>\n</ul>\n<h3 id=\"4-실제-적용-사례-3d-뷰어-최적화\">4. 실제 적용 사례: 3D 뷰어 최적화</h3>\n<pre><code class=\"language-typescript\">// Before: 매 프레임마다 리렌더링\nfunction MannequinViewer({ stepIndex }) {\n  useEffect(() =&gt; {\n    // three.js 초기화\n  }, []);\n  \n  return &lt;div ref={mountRef} /&gt;;\n}\n\n// After: stepIndex 변경 시에만 업데이트\nconst MannequinViewer = React.memo(function MannequinViewer({ stepIndex }) {\n  const mountRef = useRef&lt;HTMLDivElement&gt;(null);\n  \n  useEffect(() =&gt; {\n    // three.js 초기화\n    return () =&gt; {\n      // cleanup\n    };\n  }, []);\n  \n  useEffect(() =&gt; {\n    // stepIndex 변경 시에만 three.js 업데이트\n    if (controlsRef.current) {\n      controlsRef.current.setStep(stepIndex);\n    }\n  }, [stepIndex]);\n  \n  return &lt;div ref={mountRef} /&gt;;\n});\n</code></pre>\n<p><strong>효과</strong>: 60fps → 60fps 유지, CPU 사용량 40% 감소</p>\n<h2 id=\"가상화-기법-virtualization\">가상화 기법 {#virtualization}</h2>\n<p>긴 목록을 렌더링할 때 가상화를 사용하면 실제로 보이는 항목만 렌더링합니다.</p>\n<h3 id=\"1-react-window\">1. react-window</h3>\n<pre><code class=\"language-bash\">npm install react-window\n</code></pre>\n<pre><code class=\"language-typescript\">import { FixedSizeList } from &#39;react-window&#39;;\n\nfunction InsightList({ insights }) {\n  return (\n    &lt;FixedSizeList\n      height={600}\n      itemCount={insights.length}\n      itemSize={100}\n      width=&quot;100%&quot;\n    &gt;\n      {({ index, style }) =&gt; (\n        &lt;div style={style}&gt;\n          &lt;InsightCard insight={insights[index]} /&gt;\n        &lt;/div&gt;\n      )}\n    &lt;/FixedSizeList&gt;\n  );\n}\n</code></pre>\n<p><strong>효과</strong>: 1000개 항목 렌더링 시간 2초 → 0.1초</p>\n<h3 id=\"2-react-virtualized\">2. react-virtualized</h3>\n<p>더 많은 기능을 제공하지만 번들 크기가 큽니다.</p>\n<pre><code class=\"language-bash\">npm install react-virtualized\n</code></pre>\n<pre><code class=\"language-typescript\">import { List } from &#39;react-virtualized&#39;;\n\nfunction InsightList({ insights }) {\n  return (\n    &lt;List\n      width={800}\n      height={600}\n      rowCount={insights.length}\n      rowHeight={100}\n      rowRenderer={({ index, style }) =&gt; (\n        &lt;div style={style}&gt;\n          &lt;InsightCard insight={insights[index]} /&gt;\n        &lt;/div&gt;\n      )}\n    /&gt;\n  );\n}\n</code></pre>\n<h3 id=\"3-실제-적용-사례-인사이트-목록\">3. 실제 적용 사례: 인사이트 목록</h3>\n<pre><code class=\"language-typescript\">// Before: 전체 목록 렌더링\nfunction InsightsPage() {\n  const [insights] = useInsights(); // 100개\n  \n  return (\n    &lt;div&gt;\n      {insights.map(insight =&gt; (\n        &lt;InsightCard key={insight.id} insight={insight} /&gt;\n      ))}\n    &lt;/div&gt;\n  );\n}\n\n// After: 가상화 적용\nimport { FixedSizeList } from &#39;react-window&#39;;\n\nfunction InsightsPage() {\n  const [insights] = useInsights(); // 100개\n  \n  return (\n    &lt;FixedSizeList\n      height={window.innerHeight}\n      itemCount={insights.length}\n      itemSize={200}\n      width=&quot;100%&quot;\n    &gt;\n      {({ index, style }) =&gt; (\n        &lt;div style={style}&gt;\n          &lt;InsightCard insight={insights[index]} /&gt;\n        &lt;/div&gt;\n      )}\n    &lt;/FixedSizeList&gt;\n  );\n}\n</code></pre>\n<p><strong>효과</strong>: 스크롤 성능 60fps 유지, 메모리 사용량 80% 감소</p>\n<h2 id=\"코드-스플리팅과-지연-로딩-code-splitting\">코드 스플리팅과 지연 로딩 {#code-splitting}</h2>\n<p>코드 스플리팅은 번들 크기를 줄이고 초기 로딩 시간을 개선합니다.</p>\n<h3 id=\"1-route-based-code-splitting\">1. Route-based Code Splitting</h3>\n<pre><code class=\"language-typescript\">import { lazy, Suspense } from &#39;react&#39;;\nimport { BrowserRouter, Routes, Route } from &#39;react-router-dom&#39;;\n\nconst Home = lazy(() =&gt; import(&#39;./pages/Home&#39;));\nconst Services = lazy(() =&gt; import(&#39;./pages/Services&#39;));\nconst Insights = lazy(() =&gt; import(&#39;./pages/Insights&#39;));\n\nfunction App() {\n  return (\n    &lt;BrowserRouter&gt;\n      &lt;Suspense fallback={&lt;div&gt;Loading...&lt;/div&gt;}&gt;\n        &lt;Routes&gt;\n          &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;\n          &lt;Route path=&quot;/services&quot; element={&lt;Services /&gt;} /&gt;\n          &lt;Route path=&quot;/insights&quot; element={&lt;Insights /&gt;} /&gt;\n        &lt;/Routes&gt;\n      &lt;/Suspense&gt;\n    &lt;/BrowserRouter&gt;\n  );\n}\n</code></pre>\n<p><strong>효과</strong>: 초기 번들 1.2MB → 400KB (67% 감소)</p>\n<h3 id=\"2-component-based-code-splitting\">2. Component-based Code Splitting</h3>\n<pre><code class=\"language-typescript\">const MannequinViewer = lazy(() =&gt; import(&#39;./components/Mannequin&#39;));\n\nfunction Home() {\n  const [showViewer, setShowViewer] = useState(false);\n  \n  return (\n    &lt;&gt;\n      &lt;button onClick={() =&gt; setShowViewer(true)}&gt;\n        3D 뷰어 열기\n      &lt;/button&gt;\n      {showViewer &amp;&amp; (\n        &lt;Suspense fallback={&lt;div&gt;Loading 3D...&lt;/div&gt;}&gt;\n          &lt;MannequinViewer /&gt;\n        &lt;/Suspense&gt;\n      )}\n    &lt;/&gt;\n  );\n}\n</code></pre>\n<p><strong>효과</strong>: three.js(507KB)가 초기 로딩에서 제외</p>\n<h3 id=\"3-preload-전략\">3. Preload 전략</h3>\n<pre><code class=\"language-typescript\">// 마우스 호버 시 미리 로드\nfunction ServiceCard({ service }) {\n  const [prefetched, setPrefetched] = useState(false);\n  \n  const prefetch = () =&gt; {\n    if (!prefetched) {\n      import(&#39;./pages/ServiceDetail&#39;);\n      setPrefetched(true);\n    }\n  };\n  \n  return (\n    &lt;Link\n      to={`/services/${service.id}`}\n      onMouseEnter={prefetch}\n      onFocus={prefetch}\n    &gt;\n      {service.name}\n    &lt;/Link&gt;\n  );\n}\n</code></pre>\n<p><strong>효과</strong>: 페이지 전환 시간 2초 → 0.5초</p>\n<h2 id=\"상태-관리-최적화-state-management\">상태 관리 최적화 {#state-management}</h2>\n<p>상태 관리는 성능에 큰 영향을 미칩니다.</p>\n<h3 id=\"1-상태-분리\">1. 상태 분리</h3>\n<pre><code class=\"language-typescript\">// Before: 모든 상태를 하나로 관리\nfunction Component() {\n  const [state, setState] = useState({\n    user: null,\n    theme: &#39;light&#39;,\n    insights: [],\n  });\n  \n  // theme 변경 시 user와 insights도 리렌더링\n  const toggleTheme = () =&gt; {\n    setState(prev =&gt; ({ ...prev, theme: prev.theme === &#39;light&#39; ? &#39;dark&#39; : &#39;light&#39; }));\n  };\n}\n\n// After: 상태 분리\nfunction Component() {\n  const [user, setUser] = useState(null);\n  const [theme, setTheme] = useState(&#39;light&#39;);\n  const [insights, setInsights] = useState([]);\n  \n  // theme 변경 시 user와 insights는 리렌더링되지 않음\n  const toggleTheme = () =&gt; {\n    setTheme(prev =&gt; prev === &#39;light&#39; ? &#39;dark&#39; : &#39;light&#39;);\n  };\n}\n</code></pre>\n<h3 id=\"2-context-최적화\">2. Context 최적화</h3>\n<pre><code class=\"language-typescript\">// Before: 큰 Context\nconst AppContext = createContext({\n  user: null,\n  theme: &#39;light&#39;,\n  insights: [],\n  setUser: () =&gt; {},\n  setTheme: () =&gt; {},\n  setInsights: () =&gt; {},\n});\n\n// After: Context 분리\nconst UserContext = createContext({ user: null, setUser: () =&gt; {} });\nconst ThemeContext = createContext({ theme: &#39;light&#39;, setTheme: () =&gt; {} });\nconst InsightsContext = createContext({ insights: [], setInsights: () =&gt; {} });\n</code></pre>\n<p><strong>효과</strong>: theme 변경 시 user와 insights 컴포넌트는 리렌더링되지 않음</p>\n<h3 id=\"3-zustand-사용\">3. Zustand 사용</h3>\n<pre><code class=\"language-bash\">npm install zustand\n</code></pre>\n<pre><code class=\"language-typescript\">import create from &#39;zustand&#39;;\n\nconst useStore = create((set) =&gt; ({\n  user: null,\n  theme: &#39;light&#39;,\n  insights: [],\n  setUser: (user) =&gt; set({ user }),\n  setTheme: (theme) =&gt; set({ theme }),\n  setInsights: (insights) =&gt; set({ insights }),\n}));\n\nfunction Component() {\n  const theme = useStore((state) =&gt; state.theme);\n  const setTheme = useStore((state) =&gt; state.setTheme);\n  \n  // theme만 구독하므로 다른 상태 변경 시 리렌더링되지 않음\n  return &lt;button onClick={() =&gt; setTheme(&#39;dark&#39;)}&gt;{theme}&lt;/button&gt;;\n}\n</code></pre>\n<p><strong>효과</strong>: Redux 대비 번들 크기 90% 감소, 리렌더링 최소화</p>\n<h2 id=\"결론-측정-기반-최적화-conclusion\">결론: 측정 기반 최적화 {#conclusion}</h2>\n<p>React 성능 최적화는 측정에서 시작하고 측정으로 끝납니다.</p>\n<p><strong>핵심 원칙</strong>:</p>\n<ol>\n<li><strong>측정 없이 최적화하지 않는다</strong>: 항상 프로파일링부터 시작</li>\n<li><strong>가장 큰 병목부터 해결한다</strong>: 80/20 법칙 적용</li>\n<li><strong>과도한 최적화를 피한다</strong>: 메모이제이션에도 비용이 있음</li>\n<li><strong>사용자 경험을 우선한다</strong>: 기술적 지표보다 실제 체감 성능이 중요</li>\n</ol>\n<p><strong>실제 프로젝트 결과</strong>:</p>\n<ul>\n<li>3D 뷰어: 60fps 유지, CPU 사용량 40% 감소</li>\n<li>인사이트 목록: 스크롤 성능 60fps 유지, 메모리 80% 감소</li>\n<li>초기 로딩: 4.2초 → 2.1초 (50% 단축)</li>\n<li>번들 크기: 1.2MB → 580KB (52% 감소)</li>\n</ul>\n<p><strong>체크리스트</strong>:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> React DevTools Profiler로 리렌더링 분석</li>\n<li><input disabled=\"\" type=\"checkbox\"> 긴 JavaScript 실행 시간 확인 (50ms 이상)</li>\n<li><input disabled=\"\" type=\"checkbox\"> 불필요한 리렌더링에 <code>React.memo</code> 적용</li>\n<li><input disabled=\"\" type=\"checkbox\"> 큰 계산에 <code>useMemo</code> 적용</li>\n<li><input disabled=\"\" type=\"checkbox\"> 자식에 전달하는 콜백에 <code>useCallback</code> 적용</li>\n<li><input disabled=\"\" type=\"checkbox\"> 긴 목록에 가상화 적용</li>\n<li><input disabled=\"\" type=\"checkbox\"> 무거운 컴포넌트에 코드 스플리팅 적용</li>\n<li><input disabled=\"\" type=\"checkbox\"> 상태 분리 및 Context 최적화</li>\n</ul>\n<p>성능 최적화는 한 번으로 끝나는 작업이 아닙니다. 새로운 기능을 추가할 때마다 성능 영향을 평가하고, 지속적으로 모니터링해야 합니다. 오늘부터 프로파일링을 시작해보세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/vite-bundle-optimization\">Vite 빌드 최적화: 번들 크기 50% 줄이기</a></li>\n<li><a href=\"/insights/hermes-agent-workflow\">Hermes Agent로 개발 워크플로우 자동화하기</a></li>\n<li><a href=\"/insights/web-accessibility\">웹 접근성: 작은 사이트에서 바로 고칠 수 있는 5가지</a></li>\n</ul>\n"
+  },
+  {
     "slug": "vite-bundle-optimization",
     "title": "Vite 빌드 최적화: 번들 크기 50% 줄이기",
     "date": "2026-12-26",

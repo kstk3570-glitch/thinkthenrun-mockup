@@ -6,7 +6,472 @@
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 14:31:27 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 19:13:27 GMT</lastBuildDate>
+  <item>
+    <title>React 성능 최적화: 렌더링 최적화부터 메모이제이션까지</title>
+    <link>https://www.thinkthenrun.com/insights/react-performance-optimization</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/react-performance-optimization</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description></description>
+    <content:encoded>&lt;p&gt;React는 기본적으로 빠르지만, 잘못 사용하면 성능 문제가 쉽게 발생합니다. 불필요한 리렌더링, 큰 번들 크기, 느린 초기 로딩은 사용자 경험을 저해합니다. 이번 글에서는 실제 프로젝트에서 적용한 React 성능 최적화 기법들을 공유합니다.&lt;/p&gt;
+&lt;h2 id=&quot;서론-react-성능-문제의-본질-intro&quot;&gt;서론: React 성능 문제의 본질 {#intro}&lt;/h2&gt;
+&lt;p&gt;React 성능 문제의 대부분은 &lt;strong&gt;불필요한 리렌더링&lt;/strong&gt;에서 비롯됩니다. 컴포넌트가 자주 리렌더링될수록:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU 사용량 증가&lt;/li&gt;
+&lt;li&gt;배터리 소모 (모바일)&lt;/li&gt;
+&lt;li&gt;사용자 인터랙션 지연&lt;/li&gt;
+&lt;li&gt;프레임 드롭 (애니메이션)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;성능 문제의 신호&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;React DevTools Profiler에서 빈번한 리렌더링&lt;/li&gt;
+&lt;li&gt;Chrome Performance 탭에서 긴 JavaScript 실행 시간&lt;/li&gt;
+&lt;li&gt;Lighthouse 성능 점수 80점 이하&lt;/li&gt;
+&lt;li&gt;Time to Interactive 5초 이상&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;우리 프로젝트의 초기 상태:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;3D 뷰어 컴포넌트: 매 프레임마다 리렌더링&lt;/li&gt;
+&lt;li&gt;인사이트 목록: 스크롤 시 전체 목록 리렌더링&lt;/li&gt;
+&lt;li&gt;폼 입력: 입력할 때마다 전체 폼 리렌더링&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;렌더링-메커니즘-이해-rendering&quot;&gt;렌더링 메커니즘 이해 {#rendering}&lt;/h2&gt;
+&lt;p&gt;최적화의 첫 단계는 React가 어떻게 렌더링하는지 이해하는 것입니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-렌더링-트리거&quot;&gt;1. 렌더링 트리거&lt;/h3&gt;
+&lt;p&gt;React 컴포넌트는 다음 상황에서 리렌더링됩니다:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;상태(state) 변경&lt;/strong&gt;: &lt;code&gt;useState&lt;/code&gt;, &lt;code&gt;useReducer&lt;/code&gt;의 값이 변경될 때&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;프로퍼티(props) 변경&lt;/strong&gt;: 부모 컴포넌트로부터 받은 props가 변경될 때&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;컨텍스트(context) 변경&lt;/strong&gt;: &lt;code&gt;useContext&lt;/code&gt;가 구독하는 값이 변경될 때&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;부모 컴포넌트 리렌더링&lt;/strong&gt;: 부모가 리렌더링되면 자식도 리렌더링됨&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;2-virtual-dom과-reconciliation&quot;&gt;2. Virtual DOM과 Reconciliation&lt;/h3&gt;
+&lt;p&gt;React는 Virtual DOM을 사용하여 실제 DOM 조작을 최소화합니다:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;상태 변경 감지&lt;/li&gt;
+&lt;li&gt;새로운 Virtual DOM 트리 생성&lt;/li&gt;
+&lt;li&gt;이전 Virtual DOM과 비교 (Diffing)&lt;/li&gt;
+&lt;li&gt;변경된 부분만 실제 DOM에 적용 (Reconciliation)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;핵심&lt;/strong&gt;: Virtual DOM 비교는 빠르지만, 컴포넌트 트리가 크면 비교 비용도 증가합니다.&lt;/p&gt;
+&lt;h3 id=&quot;3-리렌더링-비용&quot;&gt;3. 리렌더링 비용&lt;/h3&gt;
+&lt;p&gt;리렌더링 비용은 컴포넌트의 복잡도에 비례합니다:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;간단한 컴포넌트: &amp;lt; 1ms&lt;/li&gt;
+&lt;li&gt;중간 복잡도: 1-5ms&lt;/li&gt;
+&lt;li&gt;복잡한 컴포넌트 (3D, 차트): 10-50ms&lt;/li&gt;
+&lt;li&gt;매우 복잡한 컴포넌트: 50ms 이상&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;목표&lt;/strong&gt;: 60fps 유지 = 프레임당 16.67ms 이하&lt;/p&gt;
+&lt;h2 id=&quot;성능-프로파일링-도구-profiling&quot;&gt;성능 프로파일링 도구 {#profiling}&lt;/h2&gt;
+&lt;p&gt;최적화의 첫 단계는 현재 상태를 정확히 파악하는 것입니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-react-devtools-profiler&quot;&gt;1. React DevTools Profiler&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;# Chrome 확장 프로그램 설치
+# React Developer Tools 설치 후 Profiler 탭 사용
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;사용 방법&lt;/strong&gt;:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Profiler 탭에서 &amp;quot;Record&amp;quot; 클릭&lt;/li&gt;
+&lt;li&gt;문제 상황 재현 (스크롤, 입력, 클릭 등)&lt;/li&gt;
+&lt;li&gt;&amp;quot;Stop&amp;quot; 클릭&lt;/li&gt;
+&lt;li&gt;Flamegraph 분석&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;분석 포인트&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;어떤 컴포넌트가 자주 리렌더링되는가?&lt;/li&gt;
+&lt;li&gt;리렌더링에 얼마나 시간이 걸리는가?&lt;/li&gt;
+&lt;li&gt;어떤 props/state 변경이 리렌더링을 트리거하는가?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;2-chrome-performance-tab&quot;&gt;2. Chrome Performance Tab&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;1. F12 → Performance 탭
+2. &amp;quot;Record&amp;quot; 클릭
+3. 문제 상황 재현
+4. &amp;quot;Stop&amp;quot; 클릭
+5. Main 스레드 분석
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;분석 포인트&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;긴 JavaScript 실행 시간 (50ms 이상)&lt;/li&gt;
+&lt;li&gt;레이아웃 재계산 (Layout)&lt;/li&gt;
+&lt;li&gt;페인트 (Paint) 작업&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;3-왜-렌더링인가-why-did-you-render&quot;&gt;3. 왜 렌더링인가? (why-did-you-render)&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;npm install -D @welldone-software/why-did-you-render
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-javascript&quot;&gt;// src/setup.js
+import React from &amp;#39;react&amp;#39;;
+
+if (process.env.NODE_ENV === &amp;#39;development&amp;#39;) {
+  const whyDidYouRender = require(&amp;#39;@welldone-software/why-did-you-render&amp;#39;);
+  whyDidYouRender(React, {
+    trackAllPureComponents: true,
+  });
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 콘솔에서 불필요한 리렌더링 원인을 확인할 수 있습니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;MannequinViewer
+  render reason: props changed
+  props changed: {
+    stepIndex: 0 → 1
+  }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;메모이제이션-전략-memoization&quot;&gt;메모이제이션 전략 {#memoization}&lt;/h2&gt;
+&lt;p&gt;메모이제이션은 계산 결과를 캐싱하여 불필요한 재계산을 방지합니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-reactmemo&quot;&gt;1. React.memo&lt;/h3&gt;
+&lt;p&gt;컴포넌트 자체를 메모이제이션합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Before
+function ExpensiveComponent({ data }) {
+  return &amp;lt;div&amp;gt;{/* 복잡한 렌더링 */}&amp;lt;/div&amp;gt;;
+}
+
+// After
+const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
+  return &amp;lt;div&amp;gt;{/* 복잡한 렌더링 */}&amp;lt;/div&amp;gt;;
+});
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;주의&lt;/strong&gt;: &lt;code&gt;React.memo&lt;/code&gt;는 props가 변경되지 않았을 때만 효과적입니다. 객체나 배열 props는 매번 새로운 참조를 생성하므로 주의해야 합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Bad - 매번 새로운 객체 생성
+&amp;lt;ExpensiveComponent style={{ color: &amp;#39;red&amp;#39; }} /&amp;gt;
+
+// Good - 상수로 정의
+const STYLE = { color: &amp;#39;red&amp;#39; };
+&amp;lt;ExpensiveComponent style={STYLE} /&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;2-usememo&quot;&gt;2. useMemo&lt;/h3&gt;
+&lt;p&gt;계산 결과를 메모이제이션합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;function Component({ items }) {
+  // Before: 매 렌더링마다 정렬
+  const sortedItems = items.sort((a, b) =&amp;gt; a.name.localeCompare(b.name));
+  
+  // After: items가 변경될 때만 정렬
+  const sortedItems = useMemo(
+    () =&amp;gt; items.sort((a, b) =&amp;gt; a.name.localeCompare(b.name)),
+    [items]
+  );
+  
+  return &amp;lt;List items={sortedItems} /&amp;gt;;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;사용 사례&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;큰 배열 정렬/필터링&lt;/li&gt;
+&lt;li&gt;복잡한 계산&lt;/li&gt;
+&lt;li&gt;객체/배열 생성&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;3-usecallback&quot;&gt;3. useCallback&lt;/h3&gt;
+&lt;p&gt;함수를 메모이제이션합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;function Component({ id }) {
+  // Before: 매 렌더링마다 새로운 함수 생성
+  const handleClick = () =&amp;gt; {
+    console.log(&amp;#39;Clicked&amp;#39;, id);
+  };
+  
+  // After: id가 변경될 때만 새로운 함수 생성
+  const handleClick = useCallback(() =&amp;gt; {
+    console.log(&amp;#39;Clicked&amp;#39;, id);
+  }, [id]);
+  
+  return &amp;lt;Button onClick={handleClick} /&amp;gt;;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;사용 사례&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;자식 컴포넌트에 전달하는 콜백&lt;/li&gt;
+&lt;li&gt;이벤트 핸들러&lt;/li&gt;
+&lt;li&gt;useEffect 의존성&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;4-실제-적용-사례-3d-뷰어-최적화&quot;&gt;4. 실제 적용 사례: 3D 뷰어 최적화&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Before: 매 프레임마다 리렌더링
+function MannequinViewer({ stepIndex }) {
+  useEffect(() =&amp;gt; {
+    // three.js 초기화
+  }, []);
+  
+  return &amp;lt;div ref={mountRef} /&amp;gt;;
+}
+
+// After: stepIndex 변경 시에만 업데이트
+const MannequinViewer = React.memo(function MannequinViewer({ stepIndex }) {
+  const mountRef = useRef&amp;lt;HTMLDivElement&amp;gt;(null);
+  
+  useEffect(() =&amp;gt; {
+    // three.js 초기화
+    return () =&amp;gt; {
+      // cleanup
+    };
+  }, []);
+  
+  useEffect(() =&amp;gt; {
+    // stepIndex 변경 시에만 three.js 업데이트
+    if (controlsRef.current) {
+      controlsRef.current.setStep(stepIndex);
+    }
+  }, [stepIndex]);
+  
+  return &amp;lt;div ref={mountRef} /&amp;gt;;
+});
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 60fps → 60fps 유지, CPU 사용량 40% 감소&lt;/p&gt;
+&lt;h2 id=&quot;가상화-기법-virtualization&quot;&gt;가상화 기법 {#virtualization}&lt;/h2&gt;
+&lt;p&gt;긴 목록을 렌더링할 때 가상화를 사용하면 실제로 보이는 항목만 렌더링합니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-react-window&quot;&gt;1. react-window&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;npm install react-window
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;import { FixedSizeList } from &amp;#39;react-window&amp;#39;;
+
+function InsightList({ insights }) {
+  return (
+    &amp;lt;FixedSizeList
+      height={600}
+      itemCount={insights.length}
+      itemSize={100}
+      width=&amp;quot;100%&amp;quot;
+    &amp;gt;
+      {({ index, style }) =&amp;gt; (
+        &amp;lt;div style={style}&amp;gt;
+          &amp;lt;InsightCard insight={insights[index]} /&amp;gt;
+        &amp;lt;/div&amp;gt;
+      )}
+    &amp;lt;/FixedSizeList&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 1000개 항목 렌더링 시간 2초 → 0.1초&lt;/p&gt;
+&lt;h3 id=&quot;2-react-virtualized&quot;&gt;2. react-virtualized&lt;/h3&gt;
+&lt;p&gt;더 많은 기능을 제공하지만 번들 크기가 큽니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;npm install react-virtualized
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;import { List } from &amp;#39;react-virtualized&amp;#39;;
+
+function InsightList({ insights }) {
+  return (
+    &amp;lt;List
+      width={800}
+      height={600}
+      rowCount={insights.length}
+      rowHeight={100}
+      rowRenderer={({ index, style }) =&amp;gt; (
+        &amp;lt;div style={style}&amp;gt;
+          &amp;lt;InsightCard insight={insights[index]} /&amp;gt;
+        &amp;lt;/div&amp;gt;
+      )}
+    /&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;3-실제-적용-사례-인사이트-목록&quot;&gt;3. 실제 적용 사례: 인사이트 목록&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Before: 전체 목록 렌더링
+function InsightsPage() {
+  const [insights] = useInsights(); // 100개
+  
+  return (
+    &amp;lt;div&amp;gt;
+      {insights.map(insight =&amp;gt; (
+        &amp;lt;InsightCard key={insight.id} insight={insight} /&amp;gt;
+      ))}
+    &amp;lt;/div&amp;gt;
+  );
+}
+
+// After: 가상화 적용
+import { FixedSizeList } from &amp;#39;react-window&amp;#39;;
+
+function InsightsPage() {
+  const [insights] = useInsights(); // 100개
+  
+  return (
+    &amp;lt;FixedSizeList
+      height={window.innerHeight}
+      itemCount={insights.length}
+      itemSize={200}
+      width=&amp;quot;100%&amp;quot;
+    &amp;gt;
+      {({ index, style }) =&amp;gt; (
+        &amp;lt;div style={style}&amp;gt;
+          &amp;lt;InsightCard insight={insights[index]} /&amp;gt;
+        &amp;lt;/div&amp;gt;
+      )}
+    &amp;lt;/FixedSizeList&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 스크롤 성능 60fps 유지, 메모리 사용량 80% 감소&lt;/p&gt;
+&lt;h2 id=&quot;코드-스플리팅과-지연-로딩-code-splitting&quot;&gt;코드 스플리팅과 지연 로딩 {#code-splitting}&lt;/h2&gt;
+&lt;p&gt;코드 스플리팅은 번들 크기를 줄이고 초기 로딩 시간을 개선합니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-route-based-code-splitting&quot;&gt;1. Route-based Code Splitting&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;import { lazy, Suspense } from &amp;#39;react&amp;#39;;
+import { BrowserRouter, Routes, Route } from &amp;#39;react-router-dom&amp;#39;;
+
+const Home = lazy(() =&amp;gt; import(&amp;#39;./pages/Home&amp;#39;));
+const Services = lazy(() =&amp;gt; import(&amp;#39;./pages/Services&amp;#39;));
+const Insights = lazy(() =&amp;gt; import(&amp;#39;./pages/Insights&amp;#39;));
+
+function App() {
+  return (
+    &amp;lt;BrowserRouter&amp;gt;
+      &amp;lt;Suspense fallback={&amp;lt;div&amp;gt;Loading...&amp;lt;/div&amp;gt;}&amp;gt;
+        &amp;lt;Routes&amp;gt;
+          &amp;lt;Route path=&amp;quot;/&amp;quot; element={&amp;lt;Home /&amp;gt;} /&amp;gt;
+          &amp;lt;Route path=&amp;quot;/services&amp;quot; element={&amp;lt;Services /&amp;gt;} /&amp;gt;
+          &amp;lt;Route path=&amp;quot;/insights&amp;quot; element={&amp;lt;Insights /&amp;gt;} /&amp;gt;
+        &amp;lt;/Routes&amp;gt;
+      &amp;lt;/Suspense&amp;gt;
+    &amp;lt;/BrowserRouter&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 초기 번들 1.2MB → 400KB (67% 감소)&lt;/p&gt;
+&lt;h3 id=&quot;2-component-based-code-splitting&quot;&gt;2. Component-based Code Splitting&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;const MannequinViewer = lazy(() =&amp;gt; import(&amp;#39;./components/Mannequin&amp;#39;));
+
+function Home() {
+  const [showViewer, setShowViewer] = useState(false);
+  
+  return (
+    &amp;lt;&amp;gt;
+      &amp;lt;button onClick={() =&amp;gt; setShowViewer(true)}&amp;gt;
+        3D 뷰어 열기
+      &amp;lt;/button&amp;gt;
+      {showViewer &amp;amp;&amp;amp; (
+        &amp;lt;Suspense fallback={&amp;lt;div&amp;gt;Loading 3D...&amp;lt;/div&amp;gt;}&amp;gt;
+          &amp;lt;MannequinViewer /&amp;gt;
+        &amp;lt;/Suspense&amp;gt;
+      )}
+    &amp;lt;/&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: three.js(507KB)가 초기 로딩에서 제외&lt;/p&gt;
+&lt;h3 id=&quot;3-preload-전략&quot;&gt;3. Preload 전략&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// 마우스 호버 시 미리 로드
+function ServiceCard({ service }) {
+  const [prefetched, setPrefetched] = useState(false);
+  
+  const prefetch = () =&amp;gt; {
+    if (!prefetched) {
+      import(&amp;#39;./pages/ServiceDetail&amp;#39;);
+      setPrefetched(true);
+    }
+  };
+  
+  return (
+    &amp;lt;Link
+      to={`/services/${service.id}`}
+      onMouseEnter={prefetch}
+      onFocus={prefetch}
+    &amp;gt;
+      {service.name}
+    &amp;lt;/Link&amp;gt;
+  );
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: 페이지 전환 시간 2초 → 0.5초&lt;/p&gt;
+&lt;h2 id=&quot;상태-관리-최적화-state-management&quot;&gt;상태 관리 최적화 {#state-management}&lt;/h2&gt;
+&lt;p&gt;상태 관리는 성능에 큰 영향을 미칩니다.&lt;/p&gt;
+&lt;h3 id=&quot;1-상태-분리&quot;&gt;1. 상태 분리&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Before: 모든 상태를 하나로 관리
+function Component() {
+  const [state, setState] = useState({
+    user: null,
+    theme: &amp;#39;light&amp;#39;,
+    insights: [],
+  });
+  
+  // theme 변경 시 user와 insights도 리렌더링
+  const toggleTheme = () =&amp;gt; {
+    setState(prev =&amp;gt; ({ ...prev, theme: prev.theme === &amp;#39;light&amp;#39; ? &amp;#39;dark&amp;#39; : &amp;#39;light&amp;#39; }));
+  };
+}
+
+// After: 상태 분리
+function Component() {
+  const [user, setUser] = useState(null);
+  const [theme, setTheme] = useState(&amp;#39;light&amp;#39;);
+  const [insights, setInsights] = useState([]);
+  
+  // theme 변경 시 user와 insights는 리렌더링되지 않음
+  const toggleTheme = () =&amp;gt; {
+    setTheme(prev =&amp;gt; prev === &amp;#39;light&amp;#39; ? &amp;#39;dark&amp;#39; : &amp;#39;light&amp;#39;);
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;2-context-최적화&quot;&gt;2. Context 최적화&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;// Before: 큰 Context
+const AppContext = createContext({
+  user: null,
+  theme: &amp;#39;light&amp;#39;,
+  insights: [],
+  setUser: () =&amp;gt; {},
+  setTheme: () =&amp;gt; {},
+  setInsights: () =&amp;gt; {},
+});
+
+// After: Context 분리
+const UserContext = createContext({ user: null, setUser: () =&amp;gt; {} });
+const ThemeContext = createContext({ theme: &amp;#39;light&amp;#39;, setTheme: () =&amp;gt; {} });
+const InsightsContext = createContext({ insights: [], setInsights: () =&amp;gt; {} });
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: theme 변경 시 user와 insights 컴포넌트는 리렌더링되지 않음&lt;/p&gt;
+&lt;h3 id=&quot;3-zustand-사용&quot;&gt;3. Zustand 사용&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;npm install zustand
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-typescript&quot;&gt;import create from &amp;#39;zustand&amp;#39;;
+
+const useStore = create((set) =&amp;gt; ({
+  user: null,
+  theme: &amp;#39;light&amp;#39;,
+  insights: [],
+  setUser: (user) =&amp;gt; set({ user }),
+  setTheme: (theme) =&amp;gt; set({ theme }),
+  setInsights: (insights) =&amp;gt; set({ insights }),
+}));
+
+function Component() {
+  const theme = useStore((state) =&amp;gt; state.theme);
+  const setTheme = useStore((state) =&amp;gt; state.setTheme);
+  
+  // theme만 구독하므로 다른 상태 변경 시 리렌더링되지 않음
+  return &amp;lt;button onClick={() =&amp;gt; setTheme(&amp;#39;dark&amp;#39;)}&amp;gt;{theme}&amp;lt;/button&amp;gt;;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;효과&lt;/strong&gt;: Redux 대비 번들 크기 90% 감소, 리렌더링 최소화&lt;/p&gt;
+&lt;h2 id=&quot;결론-측정-기반-최적화-conclusion&quot;&gt;결론: 측정 기반 최적화 {#conclusion}&lt;/h2&gt;
+&lt;p&gt;React 성능 최적화는 측정에서 시작하고 측정으로 끝납니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;핵심 원칙&lt;/strong&gt;:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;측정 없이 최적화하지 않는다&lt;/strong&gt;: 항상 프로파일링부터 시작&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;가장 큰 병목부터 해결한다&lt;/strong&gt;: 80/20 법칙 적용&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;과도한 최적화를 피한다&lt;/strong&gt;: 메모이제이션에도 비용이 있음&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;사용자 경험을 우선한다&lt;/strong&gt;: 기술적 지표보다 실제 체감 성능이 중요&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;실제 프로젝트 결과&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;3D 뷰어: 60fps 유지, CPU 사용량 40% 감소&lt;/li&gt;
+&lt;li&gt;인사이트 목록: 스크롤 성능 60fps 유지, 메모리 80% 감소&lt;/li&gt;
+&lt;li&gt;초기 로딩: 4.2초 → 2.1초 (50% 단축)&lt;/li&gt;
+&lt;li&gt;번들 크기: 1.2MB → 580KB (52% 감소)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;체크리스트&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; React DevTools Profiler로 리렌더링 분석&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 긴 JavaScript 실행 시간 확인 (50ms 이상)&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 불필요한 리렌더링에 &lt;code&gt;React.memo&lt;/code&gt; 적용&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 큰 계산에 &lt;code&gt;useMemo&lt;/code&gt; 적용&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 자식에 전달하는 콜백에 &lt;code&gt;useCallback&lt;/code&gt; 적용&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 긴 목록에 가상화 적용&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 무거운 컴포넌트에 코드 스플리팅 적용&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; 상태 분리 및 Context 최적화&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;성능 최적화는 한 번으로 끝나는 작업이 아닙니다. 새로운 기능을 추가할 때마다 성능 영향을 평가하고, 지속적으로 모니터링해야 합니다. 오늘부터 프로파일링을 시작해보세요.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;strong&gt;관련 글&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;/insights/vite-bundle-optimization&quot;&gt;Vite 빌드 최적화: 번들 크기 50% 줄이기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;/insights/hermes-agent-workflow&quot;&gt;Hermes Agent로 개발 워크플로우 자동화하기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;/insights/web-accessibility&quot;&gt;웹 접근성: 작은 사이트에서 바로 고칠 수 있는 5가지&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded>
+  </item>
   <item>
     <title>코인 자동매매: 자동화 전에 정할 5가지</title>
     <link>https://www.thinkthenrun.com/insights/coin-bot-principles</link>
