@@ -149,5 +149,48 @@ export const posts: Post[] = [
       }
     ],
     "content": "<h2 id=\"이-글의-범위\">이 글의 범위</h2>\n<p>Claude Code는 터미널에서 코드/저장소 작업을 돕는 AI 코딩 도구입니다. 설치 방법과 기능, 가격은 버전과 플랜에 따라 바뀔 수 있으므로 <strong>공식 문서의 최신 안내를 우선</strong>하세요. 이 글은 워크플로와 습관 중심으로 정리합니다.</p>\n<h2 id=\"설치확인\">설치/확인</h2>\n<ul>\n<li>공식 설치 문서에서 운영체제에 맞는 방법을 확인합니다.</li>\n<li>사전 요구사항(런타임 버전 등)을 확인하고 설치합니다.</li>\n<li>설치 후 버전이 제대로 나오는지, 인증/로그인이 되어 있는지 확인합니다.</li>\n<li>회사/개인 환경, 네트워크, 저장소 접근 권한에 따라 설정이 달라질 수 있습니다.</li>\n</ul>\n<blockquote>\n<p>구체적인 설치 명령과 옵션 버전은 공식 문서를 기준으로 하세요. 이 글의 예시는 개념 이해용입니다.</p>\n</blockquote>\n<h2 id=\"권한승인을-먼저-이해하기\">권한/승인을 먼저 이해하기</h2>\n<p>AI 도구는 파일을 읽고, 명령을 실행하고, 변경을 만들 수 있습니다. 그래서 무엇을 어디까지 허용할지 먼저 정하는 것이 중요합니다.</p>\n<ul>\n<li>읽기 전용으로 시작할지, 테스트 명령까지 허용할지 결정</li>\n<li>파괴적인 명령(삭제, 강제 푸시, 마이그레이션)은 별도 승인/제한</li>\n<li>저장소/시크릿/민감 파일 접근 범위 최소화</li>\n<li>자동 실행 범위는 작은 프로젝트부터 점진적으로 확대</li>\n</ul>\n<p>권한을 넓게 주는 것이 편해 보일 수 있지만, 실수로 인한 비용이 커집니다. &quot;검토 후 적용&quot;이 가능한 워크플로가 안전합니다.</p>\n<h2 id=\"추천-워크플로\">추천 워크플로</h2>\n<ol>\n<li><strong>작업 정의</strong>: 목표, 범위, 제약, 완료 조건을 한 문단으로 정리</li>\n<li><strong>계획/탐색</strong>: 관련 파일과 기존 패턴을 먼저 확인하게 하기</li>\n<li><strong>작은 변경</strong>: 한 번에 큰 변경을 몰아넣지 말고 작은 단위로</li>\n<li><strong>테스트/검증</strong>: 테스트, 린트, 빌드 등 프로젝트의 검증을 요청</li>\n<li><strong>리뷰/커밋</strong>: diff를 직접 확인하고, 필요한 부분만 정리</li>\n<li><strong>기록</strong>: 배운 점/프로젝트 규칙을 문서화해 다음 작업에 재사용</li>\n</ol>\n<p>큰 작업은 &quot;기능 하나 → 테스트 하나 → 커밋 하나&quot;처럼 쪼개면 리뷰와 롤백이 쉬워집니다. AI가 만든 코드도 <strong>내 코드</strong>입니다. 이해하지 못한 부분을 그대로 배포하지 마세요.</p>\n<h2 id=\"프로젝트-맥락을-남기기\">프로젝트 맥락을 남기기</h2>\n<p>AI가 매번 같은 맥락을 다시 설명하지 않도록 프로젝트 규칙을 파일로 남기는 것이 좋습니다. 예를 들어 빌드/테스트 명령, 코드 스타일, 아키텍처, 금지 사항, 자주 쓰는 경로를 문서화합니다. 파일명/형식은 도구 공식 문서를 확인하고, 저장소에는 필요한 범위의 문서만 커밋합니다.</p>\n<h2 id=\"실전-팁\">실전 팁</h2>\n<ul>\n<li>요구사항은 &quot;무엇을/왜/어떻게 검증&quot;까지 구체적으로</li>\n<li>예시 입력/출력, 에러 메시지, 실패 케이스를 함께 주기</li>\n<li>&quot;먼저 계획만&quot;, &quot;테스트부터&quot;, &quot;리팩터링만&quot;처럼 범위를 좁히기</li>\n<li>생성된 코드는 보안/성능/엣지 케이스를 직접 확인</li>\n<li>민감 정보(키/토큰)는 프롬프트/로그/저장소에 넣지 않기</li>\n<li>큰 컨텍스트는 요약/분할하고, 중요한 결정은 문서로 남기기</li>\n</ul>\n<h2 id=\"문제-해결-체크\">문제 해결 체크</h2>\n<ul>\n<li>버전/인증/네트워크 문제인지 확인</li>\n<li>권한이 부족해 실패하는지 확인</li>\n<li>저장소 경로/브랜치/작업 디렉터리가 맞는지 확인</li>\n<li>컨텍스트가 너무 길거나 오래된 정보는 아닌지 확인</li>\n<li>같은 문제가 반복되면 프롬프트/프로젝트 규칙을 수정</li>\n</ul>\n<p>도구는 빠르게 바뀌므로, 특정 명령/UI보다 **&quot;목표를 명확히 → 작은 실행 → 검증 → 기록&quot;**의 루프를 익히는 것이 오래 갑니다.</p>\n"
+  },
+  {
+    "slug": "jsonld-3d-guide",
+    "title": "JSON-LD와 3D 가이드: 구조화 데이터로 검색/공유 정리",
+    "date": "2026-12-26",
+    "updated": "2026-12-26",
+    "category": "guide",
+    "tags": [
+      "SEO",
+      "JSON-LD",
+      "3D"
+    ],
+    "summary": "JSON-LD의 공통 타입, 홈/서비스/인사이트/게시글/3D 가이드에 적용한 구조, 클라이언트 이동 시 stale JSON-LD 제거, 검증 기준을 정리합니다.",
+    "thumbnail": "",
+    "readingTime": 3,
+    "toc": [
+      {
+        "level": 2,
+        "text": "왜 구조화 데이터인가",
+        "id": "왜-구조화-데이터인가"
+      },
+      {
+        "level": 2,
+        "text": "페이지에 맞춘 타입",
+        "id": "페이지에-맞춘-타입"
+      },
+      {
+        "level": 2,
+        "text": "클라이언트 이동과 stale JSON-LD",
+        "id": "클라이언트-이동과-stale-json-ld"
+      },
+      {
+        "level": 2,
+        "text": "실무 체크리스트",
+        "id": "실무-체크리스트"
+      },
+      {
+        "level": 2,
+        "text": "정리",
+        "id": "정리"
+      }
+    ],
+    "content": "<h2 id=\"왜-구조화-데이터인가\">왜 구조화 데이터인가</h2>\n<p>검색엔진과 공유 미리보기는 페이지의 텍스트와 마크업만 보고 판단합니다. JSON-LD는 사람이 읽는 문맥을 기계가 읽을 수 있는 타입으로 옮기는 역할입니다. 다만 구조화 데이터는 <strong>실제 페이지에 있는 내용을 설명해야</strong> 하며, 아직 출시하지 않은 서비스를 운영되는 것처럼 표시하면 안 됩니다.</p>\n<p>이 사이트에서는 공통 파일부터 홈/서비스/인사이트/게시글/3D 가이드까지 같은 원칙으로 타입을 나눴습니다.</p>\n<ul>\n<li><code>WebSite</code>/<code>WebPage</code>: 사이트와 페이지의 경계</li>\n<li><code>Organization</code>: 발행 주체</li>\n<li><code>Service</code>: 실제로 운영 중인 서비스</li>\n<li><code>CreativeWork</code>: 3D 가이드 같은 데모/작업물</li>\n<li><code>CollectionPage</code>/<code>ItemList</code>: 글 목록과 항목 순서</li>\n<li><code>BlogPosting</code>: 개별 게시글과 작성자/발행자/위치</li>\n<li><code>BreadcrumbList</code>: 현재 위치</li>\n</ul>\n<h2 id=\"페이지에-맞춘-타입\">페이지에 맞춘 타입</h2>\n<p>홈은 <code>WebSite</code>, <code>WebPage</code>, <code>Organization</code> 중심으로 사이트의 기본 정체성을 설명합니다. <code>/services</code>에는 실제로 운영 중인 한줄모임초대를 <code>Service</code>로, 3D 데모는 서비스가 아닌 <code>CreativeWork</code>로 분리했습니다. 이렇게 하면 &quot;서비스&quot;와 &quot;데모&quot;의 범위가 섞이지 않습니다.</p>\n<p><code>/insights</code>는 <code>CollectionPage</code>와 <code>ItemList</code>로 목록 전체를 표현하며, 항목의 <code>position</code>은 최신순으로 정렬합니다. 게시글은 <code>BlogPosting</code> + <code>WebPage</code> + <code>Blog</code> + <code>BreadcrumbList</code>로 묶었습니다. <code>BlogPosting</code>의 이미지/발행일/수정일은 실제 값과 절대 URL 기준으로 넣고, 발행자는 Organization <code>@id</code>로 연결합니다.</p>\n<p>3D 가이드는 별도의 정적 HTML이라 React 페이지와 같은 주입 방식이 아니라 HTML에 직접 메타데이터를 넣습니다. 이 페이지는 WebGL 미지원 시 폴백이 보이므로, 구조화 데이터는 폴백 여부와 무관하게 페이지 주제를 설명하는 데 집중했습니다.</p>\n<h2 id=\"클라이언트-이동과-stale-json-ld\">클라이언트 이동과 stale JSON-LD</h2>\n<p>싱글 페이지 앱은 URL이 바뀌어도 HTML 문서가 다시 오지 않습니다. 그래서 이전 페이지의 JSON-LD가 남으면 현재 페이지와 다른 마크업이 검색엔진에 전달될 수 있습니다. <code>PageMeta</code>는 <code>jsonLd</code>가 없을 때 기존 <code>application/ld+json</code> 스크립트를 제거하도록 했습니다. 이 동작은 게시글 → <code>/services</code> → 404 같은 클라이언트 이동에서 확인했습니다.</p>\n<p>검증할 때는 정적 HTML만 보지 말고 브라우저에서 <code>script[data-json-ld]</code>를 읽어 파싱해야 합니다. 서버 응답에는 없을 수 있고, 클라이언트 렌더링 후에야 보이기 때문입니다. 또한 <code>undefined</code>, 중복 ID, 상대 URL 이미지가 없는지 확인하고, 가능하면 스키마 검증 도구에도 통과시킵니다.</p>\n<h2 id=\"실무-체크리스트\">실무 체크리스트</h2>\n<ul>\n<li>실제 존재하는 것만 타입으로 표현하기: 개발 예정 서비스는 <code>Service</code>가 아니다.</li>\n<li>절대 URL과 <code>inLanguage</code> 유지: 상대 URL은 검색엔진 해석이 달라질 수 있다.</li>\n<li>날짜/수정일을 실제 발행/수정 기준과 일치시키기.</li>\n<li>목록의 <code>position</code>을 실제 순서와 일치시키기.</li>\n<li>클라이언트 라우트 이동 시 이전 JSON-LD 제거.</li>\n<li>검증은 빌드/미리보기/프로덕션 각각에서, 모바일과 데스크톱에서 확인.</li>\n<li>JSON-LD가 늘어나도 화면 디자인과 접근성(aria/포커스/터치 타깃)은 별도로 유지.</li>\n</ul>\n<h2 id=\"정리\">정리</h2>\n<p>구조화 데이터는 화려한 마크업이 아니라 <strong>페이지의 실제 상태를 정확히 설명하는 작은 약속</strong>입니다. 새 글을 추가할 때는 <code>content/posts</code>의 Markdown을 갱신하고, 빌드 후 <code>/insights</code> 목록 순서, RSS 항목 수, 게시글 JSON-LD, 404/폴백 동작까지 한 번에 확인하는 흐름이 좋습니다.</p>\n"
   }
 ]
