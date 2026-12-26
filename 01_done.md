@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 06:05 KST
+- 마지막 갱신: 2026-12-27 06:10 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -98,6 +98,7 @@
 - 구현기술서 8번 섹션(Obsidian 폴더 구조) 반영: vault `100_HOME/Insights/` 하위 7개 폴더(01_ai-tools-guide/02_use-cases/03_dev-experience/{drafts,published,ideas}/04_tool-reviews/05_trends-insights/06_auto-updates/_templates) 생성, `_templates/`에 5개 템플릿(dev-experience/tool-guide/use-case/trend-insight/auto-update) 작성, `200_PROJECT/Homepage/tech-stack.md` 생성(3장 기술 스택 상세). 폴더/템플릿/문서 모두 검증 완료.
 - 구현기술서 9번 섹션(전체 구현 순서/단계별 로드맵) 반영: vault `200_PROJECT/Homepage/implementation-plan.md` 생성(로드맵 개요 + Phase1~8 체크리스트/완료 기준/우선순위 요약/현재 상태 매핑). 커밋 없음, vault 로컬.
 - 구현기술서 10번 섹션(성공 지표) 반영: vault `200_PROJECT/Homepage/success-metrics.md` 생성(10.1 정량 지표/측정 방법/현재 상태, 10.2 정성 지표/수집·활용/추적·보고). 커밋 없음, vault 로컬.
+- 구현기술서 11번 섹션(참고 자료) 반영: vault `200_PROJECT/Homepage/references.md` 생성(11.1 디자인 레퍼런스/Awwwards·Dribbble·Three.js Examples, 11.2 기술 문서/R3F·GSAP·FastAPI, 11.3 AI 도구/Claude·Perplexity·Midjourney + 활용/주의). 커밋 없음, vault 로컬.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
