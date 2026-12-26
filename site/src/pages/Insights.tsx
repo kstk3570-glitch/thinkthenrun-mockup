@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
 import { collectionPage, organization, website } from '../lib/structured-data'
@@ -7,10 +7,7 @@ import { collectionPage, organization, website } from '../lib/structured-data'
 const PAGE_SIZE = 6
 
 export default function Insights() {
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('전체')
-  const [tag, setTag] = useState('전체')
-  const [page, setPage] = useState(1)
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const categories = useMemo(
     () => ['전체', ...Array.from(new Set(posts.map((post) => post.category)))],
@@ -24,6 +21,14 @@ export default function Insights() {
     () => [...posts].sort((a, b) => b.date.localeCompare(a.date)),
     []
   )
+
+  const query = searchParams.get('q') ?? ''
+  const rawCategory = searchParams.get('category') ?? '전체'
+  const category = categories.includes(rawCategory) ? rawCategory : '전체'
+  const rawTag = searchParams.get('tag') ?? '전체'
+  const tag = allTags.includes(rawTag) ? rawTag : '전체'
+  const requestedPage = Number(searchParams.get('page') ?? '1')
+  const page = Number.isFinite(requestedPage) && requestedPage >= 1 ? Math.floor(requestedPage) : 1
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -46,12 +51,34 @@ export default function Insights() {
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
   const hasFilters = query.trim() !== '' || category !== '전체' || tag !== '전체'
 
-  const resetFilters = () => {
-    setQuery('')
-    setCategory('전체')
-    setTag('전체')
-    setPage(1)
+  useEffect(() => {
+    if (page > pageCount) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('page')
+      setSearchParams(next, { replace: true })
+    }
+  }, [page, pageCount, searchParams, setSearchParams])
+
+  const updateParam = (key: string, value: string, resetPage = false) => {
+    const next = new URLSearchParams(searchParams)
+    if (value === '' || value === null || value === undefined) next.delete(key)
+    else next.set(key, value)
+    if (resetPage) next.delete('page')
+    setSearchParams(next, { replace: true })
   }
+
+  const updateQuery = (value: string) => updateParam('q', value, true)
+  const updateCategory = (value: string) => updateParam('category', value, true)
+  const updateTag = (value: string) => updateParam('tag', value, true)
+
+  const updatePage = (value: number) => {
+    const next = new URLSearchParams(searchParams)
+    if (value > 1) next.set('page', String(value))
+    else next.delete('page')
+    setSearchParams(next, { replace: true })
+  }
+
+  const resetFilters = () => setSearchParams(new URLSearchParams(), { replace: true })
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
@@ -94,20 +121,14 @@ export default function Insights() {
           <input
             type="search"
             value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setPage(1)
-            }}
+            onChange={(event) => updateQuery(event.target.value)}
             placeholder="제목/요약/태그 검색"
             aria-label="인사이트 검색"
             className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
           />
           <select
             value={category}
-            onChange={(event) => {
-              setCategory(event.target.value)
-              setPage(1)
-            }}
+            onChange={(event) => updateCategory(event.target.value)}
             className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink"
             aria-label="카테고리"
           >
@@ -117,10 +138,7 @@ export default function Insights() {
           </select>
           <select
             value={tag}
-            onChange={(event) => {
-              setTag(event.target.value)
-              setPage(1)
-            }}
+            onChange={(event) => updateTag(event.target.value)}
             className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink"
             aria-label="태그"
           >
@@ -150,7 +168,7 @@ export default function Insights() {
               <button
                 type="button"
                 disabled={currentPage === 1}
-                onClick={() => setPage((value) => Math.max(1, value - 1))}
+                onClick={() => updatePage(currentPage - 1)}
                 className="rounded-lg border border-line px-2 py-1 font-semibold disabled:opacity-40"
               >
                 이전
@@ -161,7 +179,7 @@ export default function Insights() {
               <button
                 type="button"
                 disabled={currentPage === pageCount}
-                onClick={() => setPage((value) => Math.min(pageCount, value + 1))}
+                onClick={() => updatePage(currentPage + 1)}
                 className="rounded-lg border border-line px-2 py-1 font-semibold disabled:opacity-40"
               >
                 다음
