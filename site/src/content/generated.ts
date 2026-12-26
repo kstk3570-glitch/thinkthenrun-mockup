@@ -192,5 +192,48 @@ export const posts: Post[] = [
       }
     ],
     "content": "<h2 id=\"왜-구조화-데이터인가\">왜 구조화 데이터인가</h2>\n<p>검색엔진과 공유 미리보기는 페이지의 텍스트와 마크업만 보고 판단합니다. JSON-LD는 사람이 읽는 문맥을 기계가 읽을 수 있는 타입으로 옮기는 역할입니다. 다만 구조화 데이터는 <strong>실제 페이지에 있는 내용을 설명해야</strong> 하며, 아직 출시하지 않은 서비스를 운영되는 것처럼 표시하면 안 됩니다.</p>\n<p>이 사이트에서는 공통 파일부터 홈/서비스/인사이트/게시글/3D 가이드까지 같은 원칙으로 타입을 나눴습니다.</p>\n<ul>\n<li><code>WebSite</code>/<code>WebPage</code>: 사이트와 페이지의 경계</li>\n<li><code>Organization</code>: 발행 주체</li>\n<li><code>Service</code>: 실제로 운영 중인 서비스</li>\n<li><code>CreativeWork</code>: 3D 가이드 같은 데모/작업물</li>\n<li><code>CollectionPage</code>/<code>ItemList</code>: 글 목록과 항목 순서</li>\n<li><code>BlogPosting</code>: 개별 게시글과 작성자/발행자/위치</li>\n<li><code>BreadcrumbList</code>: 현재 위치</li>\n</ul>\n<h2 id=\"페이지에-맞춘-타입\">페이지에 맞춘 타입</h2>\n<p>홈은 <code>WebSite</code>, <code>WebPage</code>, <code>Organization</code> 중심으로 사이트의 기본 정체성을 설명합니다. <code>/services</code>에는 실제로 운영 중인 한줄모임초대를 <code>Service</code>로, 3D 데모는 서비스가 아닌 <code>CreativeWork</code>로 분리했습니다. 이렇게 하면 &quot;서비스&quot;와 &quot;데모&quot;의 범위가 섞이지 않습니다.</p>\n<p><code>/insights</code>는 <code>CollectionPage</code>와 <code>ItemList</code>로 목록 전체를 표현하며, 항목의 <code>position</code>은 최신순으로 정렬합니다. 게시글은 <code>BlogPosting</code> + <code>WebPage</code> + <code>Blog</code> + <code>BreadcrumbList</code>로 묶었습니다. <code>BlogPosting</code>의 이미지/발행일/수정일은 실제 값과 절대 URL 기준으로 넣고, 발행자는 Organization <code>@id</code>로 연결합니다.</p>\n<p>3D 가이드는 별도의 정적 HTML이라 React 페이지와 같은 주입 방식이 아니라 HTML에 직접 메타데이터를 넣습니다. 이 페이지는 WebGL 미지원 시 폴백이 보이므로, 구조화 데이터는 폴백 여부와 무관하게 페이지 주제를 설명하는 데 집중했습니다.</p>\n<h2 id=\"클라이언트-이동과-stale-json-ld\">클라이언트 이동과 stale JSON-LD</h2>\n<p>싱글 페이지 앱은 URL이 바뀌어도 HTML 문서가 다시 오지 않습니다. 그래서 이전 페이지의 JSON-LD가 남으면 현재 페이지와 다른 마크업이 검색엔진에 전달될 수 있습니다. <code>PageMeta</code>는 <code>jsonLd</code>가 없을 때 기존 <code>application/ld+json</code> 스크립트를 제거하도록 했습니다. 이 동작은 게시글 → <code>/services</code> → 404 같은 클라이언트 이동에서 확인했습니다.</p>\n<p>검증할 때는 정적 HTML만 보지 말고 브라우저에서 <code>script[data-json-ld]</code>를 읽어 파싱해야 합니다. 서버 응답에는 없을 수 있고, 클라이언트 렌더링 후에야 보이기 때문입니다. 또한 <code>undefined</code>, 중복 ID, 상대 URL 이미지가 없는지 확인하고, 가능하면 스키마 검증 도구에도 통과시킵니다.</p>\n<h2 id=\"실무-체크리스트\">실무 체크리스트</h2>\n<ul>\n<li>실제 존재하는 것만 타입으로 표현하기: 개발 예정 서비스는 <code>Service</code>가 아니다.</li>\n<li>절대 URL과 <code>inLanguage</code> 유지: 상대 URL은 검색엔진 해석이 달라질 수 있다.</li>\n<li>날짜/수정일을 실제 발행/수정 기준과 일치시키기.</li>\n<li>목록의 <code>position</code>을 실제 순서와 일치시키기.</li>\n<li>클라이언트 라우트 이동 시 이전 JSON-LD 제거.</li>\n<li>검증은 빌드/미리보기/프로덕션 각각에서, 모바일과 데스크톱에서 확인.</li>\n<li>JSON-LD가 늘어나도 화면 디자인과 접근성(aria/포커스/터치 타깃)은 별도로 유지.</li>\n</ul>\n<h2 id=\"정리\">정리</h2>\n<p>구조화 데이터는 화려한 마크업이 아니라 <strong>페이지의 실제 상태를 정확히 설명하는 작은 약속</strong>입니다. 새 글을 추가할 때는 <code>content/posts</code>의 Markdown을 갱신하고, 빌드 후 <code>/insights</code> 목록 순서, RSS 항목 수, 게시글 JSON-LD, 404/폴백 동작까지 한 번에 확인하는 흐름이 좋습니다.</p>\n"
+  },
+  {
+    "slug": "oneline-invite",
+    "title": "한줄모임초대: 초대장을 한 줄로 만드는 이유",
+    "date": "2026-12-26",
+    "updated": "2026-12-26",
+    "category": "service",
+    "tags": [
+      "서비스",
+      "모임",
+      "초대"
+    ],
+    "summary": "한 줄 입력으로 초대장과 카드를 만들고 카카오톡으로 공유하며 응답과 장소 사진을 보호하는 한줄모임초대의 설계와 흐름을 정리합니다.",
+    "thumbnail": "/og/oneline-invite.png",
+    "readingTime": 2,
+    "toc": [
+      {
+        "level": 2,
+        "text": "왜 한 줄인가",
+        "id": "왜-한-줄인가"
+      },
+      {
+        "level": 2,
+        "text": "흐름",
+        "id": "흐름"
+      },
+      {
+        "level": 2,
+        "text": "개인정보와 보안",
+        "id": "개인정보와-보안"
+      },
+      {
+        "level": 2,
+        "text": "운영에서 중요한 것",
+        "id": "운영에서-중요한-것"
+      },
+      {
+        "level": 2,
+        "text": "정리",
+        "id": "정리"
+      }
+    ],
+    "content": "<h2 id=\"왜-한-줄인가\">왜 한 줄인가</h2>\n<p>초대는 날짜와 장소만의 문제가 아닙니다. 어떤 모임인지, 무엇을 준비하면 되는지, 어떤 분위기인지까지 담아야 참석자가 판단하기 쉽습니다. 반대로 긴 양식은 작성 부담을 키우고, 짧은 메신저 메시지는 맥락이 흩어지기 쉽습니다.</p>\n<p>한줄모임초대는 한 줄 입력에서 시작해 초대장/카드 형태로 채우는 쪽을 택합니다. 작성자는 핵심만 남기고, 받는 사람은 링크 하나로 모임 정보를 확인합니다.</p>\n<h2 id=\"흐름\">흐름</h2>\n<ol>\n<li><strong>작성</strong>: 목적, 일시, 장소, 한마디를 한 줄/짧은 입력로 정리합니다.</li>\n<li><strong>템플릿</strong>: 입력한 내용을 초대장 카드와 공유 문구로 구조화합니다.</li>\n<li><strong>공유</strong>: 카카오톡 등 익숙한 메신저로 링크를 보냅니다.</li>\n<li><strong>응답</strong>: 참석/불참/질문 등 필요한 응답을 받습니다.</li>\n<li><strong>모아보기</strong>: 응답과 장소 사진/카드를 한곳에서 확인합니다.</li>\n</ol>\n<p>중요한 것은 각 단계가 링크 하나로 이어지는 것입니다. 참석자가 별도의 계정을 만들게 하는 대신, 초대 링크에서 바로 판단/응답할 수 있는 흐름을 목표로 합니다.</p>\n<h2 id=\"개인정보와-보안\">개인정보와 보안</h2>\n<p>참석 응답과 장소 사진은 종단간 암호화(E2EE)로 보호되는 설계입니다. 서버에는 서비스 운영에 필요한 최소한의 정보만 두고, 민감한 내용은 가능하면 종단간 암호화된 영역에 두는 것이 핵심입니다.</p>\n<p>다만 E2EE라고 해서 모든 메타데이터나 플랫폼 정책까지 사라지는 것은 아닙니다. 링크 권한, 만료, 접근 범위, 업로드 제한, 백업/복구 방식은 별도로 설계해야 합니다. 보안은 기능 이름이 아니라 실제 위협 모델로 확인해야 합니다.</p>\n<h2 id=\"운영에서-중요한-것\">운영에서 중요한 것</h2>\n<ul>\n<li>초대 링크의 만료/권한과 응답 마감</li>\n<li>사진 업로드 용량/형식/모더레이션 정책</li>\n<li>모바일에서의 속도와 입력 부담</li>\n<li>접근성(글자 크기, 대비, 키보드/스크린리더)</li>\n<li>작은 초대부터 응답률/이탈/문의 지점을 측정하기</li>\n</ul>\n<h2 id=\"정리\">정리</h2>\n<p>한 줄은 시작점입니다. 완성도는 입력 폼이 아니라 공유/응답/모아보기의 흐름과 신뢰에서 갈립니다. 작은 모임으로 흐름을 검증하고, 불필요한 입력을 줄이며, 개인정보/보안 약속을 실제 동작과 일치시키는 것이 좋습니다.</p>\n"
   }
 ]
