@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 18:04 KST
+- 마지막 갱신: 2026-12-26 18:17 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -69,6 +69,7 @@
 - 새 글: `site/content/posts/jsonld-3d-guide.md` 추가(JSON-LD/3D 가이드 정리). `npm run build`가 `src/content/generated.ts` 4개 글, RSS 4항목, sitemap 8개 URL로 갱신. `/insights` 최신순 4개/새 글 position 1, 게시글 BlogPosting+WebPage+Blog+Organization+Breadcrumb, TOC 5개/클릭 이동 확인, 390px 오버플로 0/axe 0(그래디언트 incomplete 1). 프로덕션 `/insights/jsonld-3d-guide` 200, `/rss.xml` 200 4항목, `/sitemap.xml` 200 8URL. 커밋 `4877566`, 워크플로 `51923236976` 배포 성공.
 - 인사이트 필터 UX: 검색 입력 `aria-label`, 결과 수 `role=status`+`aria-live=polite`, 필터 초기화 버튼(결과/빈 상태), 빈 상태 `role=status`. 390px에서 4→1→4/0→4, 초기화/빈 상태/오버플로 0/axe 0 확인. 커밋 `2c855e6`, 워크플로 `51924733224` 배포 성공; 프로덕션 동일 동작.
 - 인사이트 필터 URL 연동: `q`/`category`/`tag`/`page`를 `useSearchParams`로 읽고 쓰기. 필터 변경 시 page 제거, `page > pageCount`면 page 제거, 페이지 이동은 `?page=N`. 390px 프로덕션에서 `/insights?q=3D`(1개/입력 3D), category+tag 조합, 초기화/빈 상태/초기화, page2 정리, JSON-LD 4항목, axe 0 확인. 로컬은 임시 `PAGE_SIZE=2`로 1/2→2/2→1/2 및 페이지 변경 시 page 제거/초기화 확인. 커밋 `fa3fb58`, 워크플로 `51925279769` 배포 성공.
+- 게시글별 OG 이미지: `site/public/og/`에 4개(1200×630 PNG) 추가, 각 Markdown `thumbnail`에 연결. `PageMeta`에 `imageAlt` 추가 후 게시글에서 post.title 전달(alt 중복 제거), `BlogPosting.image`/`og:image`도 개별 이미지 사용. 4개 페이지 200/`image/png`/메타·JSON-LD 이미지 일치, h1/오버플로 0/axe 0; `/insights` URL 동기화와 6페이지 axe 0 유지. 커밋 `dbb2fc4`, 워크플로 `51926610196` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
