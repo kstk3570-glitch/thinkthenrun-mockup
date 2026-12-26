@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 18:51 KST
+- 마지막 갱신: 2026-12-26 18:56 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -77,6 +77,7 @@
 - 새 게시글: `oneline-invite`(2026-12-26, category service, tags 서비스/모임/초대) 추가 및 OG `/og/oneline-invite.png` 생성. 프로덕션 `/insights` 5카드/5이미지, `?category=service` 1개, 새 페이지 200/메타·JSON-LD·OG 이미지/TOC 5/오버플로 0/axe 0, RSS 5항목/5 content, sitemap 9개. 커밋 `c01e410`, 워크플로 `51929293077` 배포 성공.
 - 게시글 공유/복사: 제목 아래 `링크 공유` 버튼 추가. `navigator.share` 있으면 공유, 없으면 클립보드 복사; 성공 `✓ 링크 복사됨`/실패 `복사 실패` 후 2초 복귀. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `48658a0`, 워크플로 `51929769840` 배포 성공.
 - 새 게시글: `web-accessibility`(2026-12-26, category guide, tags 웹/접근성/HTML) 추가 및 OG `/og/web-accessibility.png`. 프로덕션 `/insights` 6카드/6이미지, 새 페이지 200/메타·JSON-LD·OG/TOC 6/공유 버튼/오버플로 0/axe 0, RSS 6항목/6 content, sitemap 10개. 커밋 `4272525`, 워크플로 `51930552833` 배포 성공.
+- 새 게시글: `coin-bot-principles`(2026-12-26, category dev, tags 코인/자동매매/보안) 추가 및 OG `/og/coin-bot-principles.png`. 프로덕션 `/insights` 7개 글(1페이지 6카드/2페이지 1카드), 새 페이지 200/메타·JSON-LD·OG/TOC 5/공유/오버플로 0/axe 0, RSS 7항목/7 content, sitemap 11개. 커밋 `c003c3c`, 워크플로 `51931074832` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
