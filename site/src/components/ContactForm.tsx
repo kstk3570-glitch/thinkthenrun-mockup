@@ -102,7 +102,7 @@ export default function ContactForm() {
       </button>
 
       {sent && (
-        <p className="text-xs text-muted">
+        <p role="status" aria-live="polite" className="text-xs text-muted">
           메일 앱이 열리지 않으면 hello@thinkthenrun.com으로 직접 보내주세요.
         </p>
       )}
