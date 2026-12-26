@@ -16,6 +16,7 @@ export default function PostPage() {
   const contentRef = useRef<HTMLDivElement>(null)
   const [shareLabel, setShareLabel] = useState('공유')
   const [progress, setProgress] = useState(0)
+  const [zoomImage, setZoomImage] = useState<string | null>(null)
 
   useEffect(() => {
     if (!post) return
@@ -31,6 +32,34 @@ export default function PostPage() {
       window.removeEventListener('resize', update)
     }
   }, [post])
+
+  useEffect(() => {
+    if (!post) return
+    const root = contentRef.current
+    if (!root) return
+    const imgs = root.querySelectorAll('img')
+    const handlers: Array<[HTMLImageElement, () => void]> = []
+    imgs.forEach((img) => {
+      const handler = () => setZoomImage(img.src)
+      img.addEventListener('click', handler)
+      img.style.cursor = 'zoom-in'
+      handlers.push([img, handler])
+    })
+    return () => handlers.forEach(([i, h]) => i.removeEventListener('click', h))
+  }, [post])
+
+  useEffect(() => {
+    if (!zoomImage) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomImage(null)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [zoomImage])
 
   useEffect(() => {
     if (!post) return
@@ -270,6 +299,31 @@ export default function PostPage() {
           )}
         </div>
       </div>
+      {zoomImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="이미지 확대"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setZoomImage(null)}
+          data-zoom-backdrop="true"
+        >
+          <button
+            type="button"
+            aria-label="닫기"
+            onClick={() => setZoomImage(null)}
+            className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-ink"
+          >
+            닫기
+          </button>
+          <img
+            src={zoomImage}
+            alt=""
+            className="max-h-[90vh] max-w-[90vw] object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   )
 }

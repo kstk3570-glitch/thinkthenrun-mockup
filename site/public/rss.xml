@@ -6,7 +6,7 @@
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:57:42 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:08:54 GMT</lastBuildDate>
   <item>
     <title>코인 자동매매: 자동화 전에 정할 5가지</title>
     <link>https://www.thinkthenrun.com/insights/coin-bot-principles</link>
@@ -112,7 +112,8 @@
     <guid isPermaLink="true">https://www.thinkthenrun.com/insights/web-accessibility</guid>
     <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
     <description>키보드/포커스, 대비와 글자 크기, 대체 텍스트, 시맨틱 마크업, 폼과 오류 처리까지 작은 웹사이트에서 바로 적용할 수 있는 접근성 개선 5가지.</description>
-    <content:encoded>&lt;h2 id=&quot;1-키보드와-포커스&quot;&gt;1. 키보드와 포커스&lt;/h2&gt;
+    <content:encoded>&lt;p&gt;&lt;img src=&quot;/og/web-accessibility.png&quot; alt=&quot;웹 접근성 체크리스트&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;1-키보드와-포커스&quot;&gt;1. 키보드와 포커스&lt;/h2&gt;
 &lt;p&gt;마우스 없이 핵심 작업을 끝낼 수 있어야 합니다. 링크, 버튼, 입력, 메뉴/모달은 Tab과 Shift+Tab으로 이동/닫을 수 있어야 하고, 포커스가 사라지지 않도록 처리해야 합니다.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;포커스 표시를 지우기만 하지 말고, &lt;code&gt;:focus-visible&lt;/code&gt;로 눈에 보이게 남기기&lt;/li&gt;

@@ -8,6 +8,8 @@ summary: "키보드/포커스, 대비와 글자 크기, 대체 텍스트, 시맨
 thumbnail: "/og/web-accessibility.png"
 ---
 
+![웹 접근성 체크리스트](/og/web-accessibility.png)
+
 ## 1. 키보드와 포커스
 
 마우스 없이 핵심 작업을 끝낼 수 있어야 합니다. 링크, 버튼, 입력, 메뉴/모달은 Tab과 Shift+Tab으로 이동/닫을 수 있어야 하고, 포커스가 사라지지 않도록 처리해야 합니다.
