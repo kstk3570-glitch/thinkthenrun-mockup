@@ -97,6 +97,41 @@ fs.writeFileSync(
   `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`
 )
 
+const xmlEscape = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+
+const rssPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+const rssItems = rssPosts
+  .map(
+    (post) => `  <item>
+    <title>${xmlEscape(post.title)}</title>
+    <link>${BASE_URL}/insights/${encodeURI(post.slug)}</link>
+    <guid isPermaLink="true">${BASE_URL}/insights/${encodeURI(post.slug)}</guid>
+    <pubDate>${new Date(`${post.updated}T00:00:00Z`).toUTCString()}</pubDate>
+    <description>${xmlEscape(post.summary)}</description>
+  </item>`
+  )
+  .join('\n')
+
+const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ThinkThenRun 인사이트</title>
+    <link>${BASE_URL}/insights</link>
+    <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
+    <language>ko</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${rssItems}
+  </channel>
+</rss>
+`
+fs.writeFileSync(path.join(publicDir, 'rss.xml'), rss)
+
 const header = "/* 자동 생성 파일 — 직접 수정하지 마세요. content/posts의 Markdown에서 생성됩니다. */\n"
 const body = `export type Post = {
   slug: string

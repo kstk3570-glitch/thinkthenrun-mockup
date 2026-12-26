@@ -51,6 +51,17 @@ export default function Insights() {
       <p className="mt-2 max-w-2xl text-muted">
         도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다. 콘텐츠는 Markdown에서 작성하고 빌드 파이프라인으로 발행합니다.
       </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <a
+          href="/rss.xml"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-6 items-center font-semibold text-rose-700 underline underline-offset-2"
+        >
+          RSS 피드
+        </a>
+        <span className="text-muted">새 탭에서 열립니다.</span>
+      </div>
 
       <div className="mt-6 rounded-2xl border border-line bg-white/70 p-4">
         <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
