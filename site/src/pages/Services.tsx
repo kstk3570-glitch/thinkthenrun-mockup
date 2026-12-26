@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import {
   ORGANIZATION_ID,
@@ -23,9 +24,10 @@ const services = [
   },
   {
     title: 'AI 도구 가이드',
-    desc: '13개 카테고리로 정리한 AI 도구 가이드와 비교표, 가격/추천 정보를 제공합니다.',
+    desc: '인사이트의 tools 카테고리에서 13개 카테고리로 정리한 도구 가이드와 비교표, 가격/추천 정보를 제공합니다.',
     tag: '콘텐츠',
-    status: '작성 예정'
+    status: '인사이트 제공',
+    cta: { href: '/insights?category=tools', label: '도구 가이드 보기' }
   },
   {
     title: '3D 인터랙션 웹',
@@ -91,16 +93,24 @@ export default function Services() {
             </div>
             <h2 className="mt-2 text-lg font-extrabold">{s.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
-            {s.cta && (
-              <a
-                href={s.cta.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
-              >
-                {s.cta.label} <span aria-hidden>→</span>
-              </a>
-            )}
+            {s.cta &&
+              (s.cta.href.startsWith('/') ? (
+                <Link
+                  to={s.cta.href}
+                  className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+                >
+                  {s.cta.label} <span aria-hidden>→</span>
+                </Link>
+              ) : (
+                <a
+                  href={s.cta.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+                >
+                  {s.cta.label} <span aria-hidden>→</span>
+                </a>
+              ))}
           </div>
         ))}
       </div>
