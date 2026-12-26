@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
 const nav = [
@@ -12,6 +12,14 @@ const nav = [
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const { pathname } = useLocation()
+
+  const isActive = (to: string) => {
+    if (to === '/') return pathname === '/'
+    if (to === '/services') return pathname === '/services'
+    if (to === '/insights') return pathname.startsWith('/insights')
+    return false
+  }
 
   useEffect(() => {
     if (!open) return
@@ -46,6 +54,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={isActive(item.to) ? 'page' : undefined}
                   className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink"
                 >
                   {item.label}
@@ -73,6 +82,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
+                aria-current={isActive(item.to) ? 'page' : undefined}
                 className="block rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:bg-rose-50 hover:text-ink"
               >
                 {item.label}
