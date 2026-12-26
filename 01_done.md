@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 13:05 KST
+- 마지막 갱신: 2026-12-26 13:06 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -32,6 +32,7 @@
 - 한줄모임초대 상세(E2EE, AI 원클릭/감성/정성 초대, 초대·카드 모아보기)를 `/services`/홈에 반영. 커밋 `db51470`, 워크플로 `51888252104` 성공. `/services` 200과 상세/개발 전/링크, 홈 링크 확인.
 - `/services`에 `WebSite` + `한줄모임초대` `Service` JSON-LD(`@graph`) 추가. 커밋 `b30087b`, 워크플로 `51891770118` 성공. `/services` JSON-LD 렌더링 확인.
 - 접근성/대비 수정: Mannequin 캔버스 div에 `role="img"` 추가, CardRail 비활성 카드 `opacity-60` 제거, 로즈 텍스트 라벨을 `text-rose-700`으로 변경. 커밋 `352460f`, 워크플로 `51892511649` 성공. axe-core 4.10.2 검증: `/`, `/services`, `/insights` 0 violations.
+- 랜드마크 접근성: Layout 데스크톱/모바일 메뉴 nav와 PostPage 목차 nav에 `aria-label` 추가. 커밋 `97a491f`, 워크플로 `51893961022` 성공. `/insights/ai-agent-trends` 및 404 포함 axe 0 violations.
 - `site/public/sitemap.xml`의 `lastmod` 2026-12-26 변경 커밋: `802e71b` (빌드 생성물).
 - 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
 
