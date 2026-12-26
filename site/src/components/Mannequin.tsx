@@ -3,6 +3,7 @@ import type * as THREE_TYPE from 'three'
 
 type ThemeKey = 'peach' | 'lavender' | 'mint'
 type CamPreset = 'front' | 'face' | 'angle' | 'orbit'
+type ViewportMode = 'desktop' | 'tablet' | 'mobile'
 
 type Controls = {
   setStep: (index: number) => void
@@ -11,6 +12,15 @@ type Controls = {
   setPlaying: (playing: boolean) => void
   setAutoSeq: (autoSeq: boolean) => void
   setSpeed: (speed: number) => void
+}
+
+// 6.1 뷰포트별 분기: 데스크톱(1024+) 풀 3D, 태블릿(768~1023) 경량 셰이더, 모바일(~767) 2D/정적 폴백
+function getViewportMode(): ViewportMode {
+  if (typeof window === 'undefined') return 'desktop'
+  const w = window.innerWidth
+  if (w < 768) return 'mobile'
+  if (w < 1024) return 'tablet'
+  return 'desktop'
 }
 
 const THEME_META: Record<ThemeKey, { primary: string; secondary: string; label: string }> = {
@@ -53,6 +63,9 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
   const prefersReducedRef = useRef(
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+  const [viewportMode, setViewportMode] = useState<ViewportMode>(() =>
+    typeof window === 'undefined' ? 'desktop' : getViewportMode()
+  )
   const [stepIndex, setStepIndex] = useState(0)
   const [playing, setPlaying] = useState(() => !prefersReducedRef.current)
   const [autoSeq, setAutoSeq] = useState(() => !prefersReducedRef.current)
@@ -62,6 +75,24 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
   const [webglSupported, setWebglSupported] = useState(() =>
     typeof window === 'undefined' ? true : supportsWebGL()
   )
+
+  // 6.1 뷰포트 변경 감지: 데스크톱/태블릿/모바일 분기 (resize + matchMedia)
+  useEffect(() => {
+    const onResize = () => setViewportMode(getViewportMode())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // 6.3 접근성: prefers-reduced-motion 런타임 변경 대응
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (e: MediaQueryListEvent) => {
+      setPlaying(!e.matches)
+      setAutoSeq(!e.matches)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     if (!mountRef.current) return
@@ -136,6 +167,16 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
         camPreset: 'front' as CamPreset
       };
 
+      // 6.3 접근성: webglcontextlost/contextrestored 복구 핸들러 (dom 정의 후 등록)
+      const handleContextLost = (e: Event) => {
+        e.preventDefault();
+        setWebglSupported(false);
+      };
+      const handleContextRestored = () => {
+        setWebglSupported(true);
+        window.location.reload();
+      };
+
       // Scene
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(THEMES.peach.bgHex);
@@ -143,8 +184,11 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
 
       const camera = new THREE.PerspectiveCamera(40, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 60);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      // 6.1 뷰포트별 분기: 태블릿은 경량 렌더(픽셀 비율/이펙트 축소), 모바일은 2D/정적 폴백
+      const isTablet = viewportMode === 'tablet'
+      const isMobile = viewportMode === 'mobile'
+      const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTablet ? 1.5 : 2));
       renderer.setSize(container.clientWidth || 1, container.clientHeight || 1);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.08;
@@ -894,6 +938,11 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
       }
 
       const dom = renderer.domElement;
+
+      // 6.3 접근성: webglcontextlost/contextrestored 복구 핸들러 (dom 정의 후 등록)
+      dom.addEventListener('webglcontextlost', handleContextLost as EventListener);
+      dom.addEventListener('webglcontextrestored', handleContextRestored as EventListener);
+
       dom.addEventListener('pointerdown', (e: PointerEvent) => {
         camCtrl.isDragging = true;
         camCtrl.autoOrbit = false;
@@ -1165,6 +1214,8 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
       return () => {
         cancelAnimationFrame(rafId);
         resizeObserver.disconnect();
+        dom.removeEventListener('webglcontextlost', handleContextLost as EventListener);
+        dom.removeEventListener('webglcontextrestored', handleContextRestored as EventListener);
         renderer.dispose();
         container.innerHTML = '';
       };
@@ -1198,6 +1249,46 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
             <p className="mt-2 text-sm leading-relaxed text-muted">
               인사 → 안내 → 설명 → 강조 단계를 순서대로 확인하세요.
             </p>
+            <a
+              href={`${import.meta.env.BASE_URL}mannequin.html`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-ink"
+            >
+              3D 가이드 열기
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // 6.1 모바일(~767px): 2D/정적 폴백 — 3D 캔버스 대신 정적/2D 가이드 표시
+  if (viewportMode === 'mobile') {
+    return (
+      <div
+        className="relative w-full overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-rose-50 via-white to-sky-50 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
+        style={{ height: 'clamp(420px, 72vh, 680px)' }}
+      >
+        <div className="grid h-full place-items-center">
+          <div className="w-full max-w-md text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide · Mobile</p>
+            <div className="mt-4 rounded-2xl border border-line bg-white/80 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)]">
+              <p className="text-lg font-extrabold leading-snug text-ink">정적 가이드 (모바일 2D 폴백)</p>
+              <ol className="mt-3 space-y-2 text-sm text-muted">
+                {STEP_LABELS.map((label, i) => (
+                  <li key={label} className="flex items-start gap-2">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[11px] font-bold text-rose-700">
+                      {i + 1}
+                    </span>
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                모바일에서는 성능을 위해 3D 대신 정적 가이드를 표시합니다. 데스크톱/태블릿에서 3D를 체험할 수 있습니다.
+              </p>
+            </div>
             <a
               href={`${import.meta.env.BASE_URL}mannequin.html`}
               target="_blank"
