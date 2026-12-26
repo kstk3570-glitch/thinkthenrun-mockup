@@ -19,6 +19,15 @@ const THEME_META: Record<ThemeKey, { primary: string; secondary: string; label: 
   mint: { primary: '#2dd4bf', secondary: '#fb923c', label: '민트 & 피치' }
 }
 
+function supportsWebGL() {
+  try {
+    const probe = document.createElement('canvas')
+    return !!(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
 const STEP_LABELS = ['인사 · Welcome', '안내 · Point', '설명 · Explain', '강조 · Highlight']
 const STEP_SHORT = ['인사', '안내', '설명', '강조']
 const CAMERAS: { key: CamPreset; label: string }[] = [
@@ -50,9 +59,16 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
   const [speed, setSpeed] = useState(1)
   const [themeKey, setThemeKey] = useState<ThemeKey>('peach')
   const [camPreset, setCamPreset] = useState<CamPreset>('front')
+  const [webglSupported, setWebglSupported] = useState(() =>
+    typeof window === 'undefined' ? true : supportsWebGL()
+  )
 
   useEffect(() => {
     if (!mountRef.current) return
+    if (!supportsWebGL()) {
+      setWebglSupported(false)
+      return
+    }
     const cleanup = (function () {
 
       const container = mountRef.current as HTMLDivElement;
@@ -1157,6 +1173,33 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
 
   const theme = THEME_META[themeKey]
   const stepLabel = STEP_LABELS[stepIndex]
+
+  if (!webglSupported) {
+    return (
+      <div
+        className="relative w-full overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-rose-50 via-white to-sky-50 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
+        style={{ height: 'clamp(420px, 72vh, 680px)' }}
+      >
+        <div className="grid h-full place-items-center text-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide</p>
+            <p className="mt-3 text-lg font-extrabold leading-snug text-ink">이 브라우저에서는 3D 뷰어를 표시할 수 없습니다.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              인사 → 안내 → 설명 → 강조 단계를 순서대로 확인하세요.
+            </p>
+            <a
+              href={`${import.meta.env.BASE_URL}mannequin.html`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-ink"
+            >
+              3D 가이드 열기
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div
