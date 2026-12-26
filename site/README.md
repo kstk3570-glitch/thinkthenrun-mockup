@@ -44,11 +44,10 @@ npm run preview   # 빌드 결과 미리보기
 - 상세: `site/docs/automation.md`
 - 실행 결과(2026-12-26): `RSS_URL` 시크릿 설정 후 워크플로 실행 → GitHub 1개, ArXiv 10편, RSS 10건 수집. AI 요약/초안은 AI 키/URL이 없어 skipped
 
-## 배포 (GitHub Pages)
+## 배포/도메인
 
-- `.github/workflows/deploy-pages.yml`: `master` push 시 `site` 빌드 → `gh-pages` 브랜치 배포.
-- GitHub Pages source: `gh-pages` / `/`.
-- 라이브: https://kstk3570-glitch.github.io/thinkthenrun-mockup/
-- 하위 경로 배포를 위해 `base=/thinkthenrun-mockup/`, 라우터 `basename`, `404.html` SPA 폴백을 사용합니다.
-- Cloudflare Pages: `https://thinkthenrun.pages.dev/` 배포 완료. SPA fallback(`/insights`, `/services`, unknown) 200, assets/robots/sitemap 200, missing `/assets` 404. 커스텀 도메인 `thinkthenrun.com`은 Pages 프로젝트에 연결됐으나 Cloudflare zone/DNS 미확인으로 기존 사이트가 응답; nameservers/DNS 이동 필요.
-- 커스텀 도메인은 Cloudflare zone/DNS 이동 후 연결(현재 대기).
+- GitHub Pages: 레거시 mockup(`https://kstk3570-glitch.github.io/thinkthenrun-mockup/`)용으로 유지.
+- Cloudflare Pages: `https://thinkthenrun.pages.dev/` 배포 완료. `www.thinkthenrun.com`(Pages) 공개, SPA fallback(`/insights`, `/services`, unknown) 200, assets/robots/sitemap 200, missing `/assets` 404.
+- 서비스: `https://thinkthenrun.com`(apex) → Vercel 서비스 전용. 홈페이지에서 서비스로, 서비스에서 홈페이지로 링크(상호 리디렉션 없음).
+- 홈/서비스는 서로 다른 호스트를 사용하므로 상호 리디렉션/루프가 없어야 함. 단순 링크면 CORS/쿠키 추가 설정 없음.
+- Pages 프로젝트의 apex 연결(pending)은 실제 서비스(DNS: Vercel)에 영향 없음. 정리하려면 해제 가능.
