@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 16:50 KST
+- 마지막 갱신: 2026-12-26 17:00 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -57,6 +57,7 @@
 - `<noscript>` 폴백 추가: 홈은 “JavaScript가 필요합니다” 안내, `/mannequin.html`은 동일 안내 + JS 없을 때 캔버스/헤더/도킹 컨트롤 숨김. JS 비활성 390×844에서 두 페이지 안내만 표시 확인. 커밋 `a18f73d`, `685781f`, 워크플로 `51909224775`, `51909386568` 성공.
 - ContactForm 전송 완료 메시지에 `role="status"`/`aria-live="polite"` 추가. 유효 입력 제출 테스트: 상태 메시지 표시, 콘솔 오류 0. 커밋 `b978d31`, 워크플로 `51909978283` 성공.
 - 전역 `prefers-reduced-motion` 규칙 추가: 애니메이션/전환/스크롤을 0.01ms로 축소. 헤드리스 390×844에서 reduce 모드 버튼/카드 전환 0.01s, no-preference 0.15s 및 html `scroll-behavior:auto` 확인. 커밋 `1dddde2`, 워크플로 `51910388457` 성공.
+- 404 페이지에 홈/서비스/인사이트 링크 3개 추가. 390×844에서 링크 3개와 axe violations 0 확인. 커밋 `e4f522d`, 워크플로 `51910655861` 성공.
 
 ## 3. 검증/명령
 ```bash
