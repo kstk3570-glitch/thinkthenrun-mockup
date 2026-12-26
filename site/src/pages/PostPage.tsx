@@ -15,6 +15,22 @@ export default function PostPage() {
   const post = posts.find((item) => item.slug === slug)
   const contentRef = useRef<HTMLDivElement>(null)
   const [shareLabel, setShareLabel] = useState('공유')
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (!post) return
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [post])
 
   useEffect(() => {
     if (!post) return
@@ -132,6 +148,9 @@ export default function PostPage() {
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-5 py-12">
+      <div aria-hidden="true" data-reading-progress="true" className="fixed inset-x-0 top-0 z-50 h-1 bg-line">
+        <div className="h-full bg-rose-600 transition-[width] duration-150 ease-out" style={{ width: `${progress}%` }} />
+      </div>
       <PageMeta
         title={`${post.title} | ThinkThenRun`}
         description={post.summary || post.title}
