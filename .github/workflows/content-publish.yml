@@ -1,0 +1,56 @@
+name: content-publish
+
+# 7.1 주간 스케줄: 월/수/금/일 자동 실행 (UTC 기준; KST는 +9)
+# 월=0, 수=3, 금=5, 일=0 (day-of-week: 0=Sun,1=Mon,3=Wed,5=Fri)
+on:
+  schedule:
+    - cron: '0 18 * * 1'   # 월 03:00 KST (18:00 UTC)
+    - cron: '0 18 * * 3'   # 수 03:00 KST
+    - cron: '0 18 * * 5'   # 금 03:00 KST
+    - cron: '0 18 * * 0'   # 일 03:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        working-directory: site
+        run: npm ci
+      - name: Prepare artifacts
+        working-directory: site
+        run: mkdir -p ../artifacts
+      - name: Collect GitHub
+        working-directory: site
+        run: node scripts/collect-github.mjs > ../artifacts/github.json
+      - name: Collect ArXiv
+        working-directory: site
+        run: node scripts/collect-arxiv.mjs > ../artifacts/arxiv.json
+      - name: Summarize (optional)
+        if: env.AI_API_URL != ''
+        working-directory: site
+        env:
+          AI_API_URL: ${{ secrets.AI_API_URL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+        run: node scripts/ai-summarize.mjs ../artifacts/github.json ../artifacts/summary.json
+      - name: Make draft (optional)
+        if: ${{ hashFiles('artifacts/summary.json') != '' }}
+        working-directory: site
+        run: node scripts/make-draft.mjs ../artifacts/summary.json
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-publish-output
+          path: |
+            artifacts/*.json
+            site/content/_drafts
+          if-no-files-found: ignore
