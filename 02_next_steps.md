@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 18:23 KST
+- 마지막 갱신: 2026-12-26 18:27 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -18,6 +18,7 @@
    - 인사이트 필터 URL 연동: `q`/`category`/`tag`/`page` 동기화, 필터 변경/무효 page 제거, 페이지 이동 `?page=N`; 프로덕션 입력/조합/초기화/빈 상태/페이지 정리 확인. 로컬은 임시 `PAGE_SIZE=2`로 1/2→2/2→1/2 확인. 커밋 `fa3fb58`, 워크플로 `51925279769`.
    - 게시글별 OG 이미지: `site/public/og/` 4개(1200×630) + frontmatter thumbnail, `PageMeta.imageAlt`/`BlogPosting.image` 연결. 4개 200/메타 일치, alt 중복 제거, axe 0; `/insights` URL 동기화 유지. 커밋 `dbb2fc4`, 워크플로 `51926610196`.
    - 게시글 카테고리/태그 링크: `PostPage` 메타데이터에서 category/tags를 `/insights?category=`/`?tag=` 링크로 연결(다중 단어 인코딩). 4개 게시물 링크/클릭 확인, axe 0. 커밋 `81e514e`, 워크플로 `51927495851`.
+   - 주요 라우트 OG: `/og/home|services|insights|mannequin.png` 4개(1200×630) + PageMeta/정적 HTML 메타·JSON-LD 연결. 4개 라우트 200/메타 일치, axe 0. 커밋 `d6eddda`, 워크플로 `51928013829`.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.

@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 18:23 KST
+- 마지막 갱신: 2026-12-26 18:27 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -71,6 +71,7 @@
 - 인사이트 필터 URL 연동: `q`/`category`/`tag`/`page`를 `useSearchParams`로 읽고 쓰기. 필터 변경 시 page 제거, `page > pageCount`면 page 제거, 페이지 이동은 `?page=N`. 390px 프로덕션에서 `/insights?q=3D`(1개/입력 3D), category+tag 조합, 초기화/빈 상태/초기화, page2 정리, JSON-LD 4항목, axe 0 확인. 로컬은 임시 `PAGE_SIZE=2`로 1/2→2/2→1/2 및 페이지 변경 시 page 제거/초기화 확인. 커밋 `fa3fb58`, 워크플로 `51925279769` 배포 성공.
 - 게시글별 OG 이미지: `site/public/og/`에 4개(1200×630 PNG) 추가, 각 Markdown `thumbnail`에 연결. `PageMeta`에 `imageAlt` 추가 후 게시글에서 post.title 전달(alt 중복 제거), `BlogPosting.image`/`og:image`도 개별 이미지 사용. 4개 페이지 200/`image/png`/메타·JSON-LD 이미지 일치, h1/오버플로 0/axe 0; `/insights` URL 동기화와 6개 라우트 axe 0 유지. 커밋 `dbb2fc4`, 워크플로 `51926610196` 배포 성공.
 - 게시글 카테고리/태그 링크: `PostPage` 메타데이터의 category/tags를 `/insights?category=`/`?tag=` 링크로 변경(다중 단어 태그 URL 인코딩). 4개 게시물의 링크/클릭 확인(카테고리 1개, 태그 1개, `도구 가이드` 1개), 390px 오버플로 0/axe 0. 커밋 `81e514e`, 워크플로 `51927495851` 배포 성공.
+- 주요 라우트 OG: `site/public/og/`에 home/services/insights/mannequin 1200×630 PNG 추가. Home/Services/Insights는 `PageMeta image/imageAlt`, `/mannequin.html`은 OG/Twitter/JSON-LD CreativeWork 이미지를 개별 PNG로 교체. 프로덕션 4개 라우트 200/`image/png`, 메타·JSON-LD 이미지 일치, axe 0(mannequin 그래디언트 incomplete 1). 커밋 `d6eddda`, 워크플로 `51928013829` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
