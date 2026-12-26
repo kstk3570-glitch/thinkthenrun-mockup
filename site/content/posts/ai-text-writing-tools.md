@@ -3,6 +3,9 @@ title: "AI 글쓰기 도구 비교: ChatGPT vs Claude vs Gemini"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "writing"
+format: "comparison"
+ai: true
 tags: ["ChatGPT", "Claude", "Gemini", "글쓰기"]
 summary: "AI 텍스트/글쓰기 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
 thumbnail: "/og-default.png"

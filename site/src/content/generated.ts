@@ -5,6 +5,9 @@ export type Post = {
   date: string
   updated: string
   category: string
+  subcategory: string
+  format: string
+  ai: boolean
   tags: string[]
   summary: string
   thumbnail: string
@@ -20,6 +23,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "agent",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "LangChain",
       "CrewAI",
@@ -64,6 +70,9 @@ export const posts: Post[] = [
     "date": "2026-12-25",
     "updated": "2026-12-25",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI",
       "트렌드",
@@ -107,6 +116,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI 에이전트",
       "고객 지원",
@@ -260,6 +272,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "design",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "Figma",
       "Canva",
@@ -304,13 +319,16 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "graphics-3d",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "Midjourney",
       "DALL-E",
       "ComfyUI",
       "3D"
     ],
-    "summary": "AI 그래픽/3D 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
+    "summary": "AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 'AI 그래픽 & 3D' 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.",
     "thumbnail": "/og-default.png",
     "readingTime": 1,
     "toc": [
@@ -321,8 +339,8 @@ export const posts: Post[] = [
       },
       {
         "level": 2,
-        "text": "주요 도구 비교",
-        "id": "주요-도구-비교"
+        "text": "주요 도구 비교 (3D/그래픽)",
+        "id": "주요-도구-비교-3d그래픽"
       },
       {
         "level": 2,
@@ -340,7 +358,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &#39;AI 그래픽 &amp; 3D&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Midjourney</td>\n<td>품질, 스타일</td>\n<td>워크플로우 제한</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>DALL-E 3</td>\n<td>사용 편의</td>\n<td>커스터마이징 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>ComfyUI</td>\n<td>유연성, 커스터마이징</td>\n<td>학습 곡선</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>빠른 이미지 생성</strong>: DALL-E 3</li>\n<li><strong>고품질/스타일</strong>: Midjourney</li>\n<li><strong>복잡한 워크플로우</strong>: ComfyUI</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성물의 라이선스/상업 사용 정책을 확인하세요</li>\n<li>3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>워크플로와 예산에 맞는 도구를 선택하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &#39;AI 그래픽 &amp; 3D&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<blockquote>\n<p>2D 이미지 생성 도구 비교는 <a href=\"/insights/ai-image-generation-tools\">AI 이미지 생성 도구 비교</a>를 참고하세요. 이 글은 3D/그래픽 파이프라인에 초점을 둡니다.</p>\n</blockquote>\n<h2 id=\"주요-도구-비교-3d그래픽\">주요 도구 비교 (3D/그래픽)</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ComfyUI + 3D 노드</td>\n<td>유연한 3D/텍스처 워크플로우</td>\n<td>학습 곡선</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n<tr>\n<td>Three.js + R3F</td>\n<td>웹 3D 씬/인터랙션</td>\n<td>3D 제작 별도 필요</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Blender + AI 플러그인</td>\n<td>모델링/렌더 자동화</td>\n<td>설치/학습 부담</td>\n<td>유료/무료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>웹 3D 씬/인터랙션</strong>: Three.js + R3F</li>\n<li><strong>복잡한 3D/텍스처 워크플로우</strong>: ComfyUI + 3D 노드</li>\n<li><strong>모델링/렌더 자동화</strong>: Blender + AI 플러그인</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성물의 라이선스/상업 사용 정책을 확인하세요</li>\n<li>3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>워크플로와 예산에 맞는 도구를 선택하세요.</p>\n"
   },
   {
     "slug": "ai-image-generation-tools",
@@ -348,6 +366,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "image",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "Midjourney",
       "DALL-E",
@@ -512,6 +533,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "infra",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Hugging Face",
       "Vercel",
@@ -556,6 +580,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "ChatGPT",
       "Claude",
@@ -720,6 +747,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "GitHub Actions",
       "RSS",
@@ -878,6 +908,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "productivity",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "Zapier",
       "Make",
@@ -922,6 +955,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "specialized",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "특화 도구",
       "트레이딩",
@@ -944,11 +980,6 @@ export const posts: Post[] = [
       },
       {
         "level": 2,
-        "text": "3D 특화",
-        "id": "3d-특화"
-      },
-      {
-        "level": 2,
         "text": "주의사항",
         "id": "주의사항"
       },
@@ -958,7 +989,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>5.1의 &#39;특화 도구(트레이딩, 3D 등)&#39; 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.</p>\n<h2 id=\"트레이딩-특화\">트레이딩 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Binance API + CCXT</td>\n<td>자동매매 봇</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>TradingView + AI 알림</td>\n<td>신호/알림</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"3d-특화\">3D 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Three.js + R3F</td>\n<td>3D 웹</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>ComfyUI + 3D 플러그인</td>\n<td>3D 생성/텍스처</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>트레이딩은 리스크/규제/보안 검토가 필요합니다</li>\n<li>3D는 렌더/파이프라인 제약을 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>5.1의 &#39;특화 도구(트레이딩, 3D 등)&#39; 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.</p>\n<h2 id=\"트레이딩-특화\">트레이딩 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Binance API + CCXT</td>\n<td>자동매매 봇</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>TradingView + AI 알림</td>\n<td>신호/알림</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<blockquote>\n<p>3D 도구/워크플로는 <a href=\"/insights/ai-graphics-3d-tools\">AI 그래픽 &amp; 3D 도구 비교</a>를 참고하세요.</p>\n</blockquote>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>트레이딩은 리스크/규제/보안 검토가 필요합니다</li>\n<li>3D는 렌더/파이프라인 제약을 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.</p>\n"
   },
   {
     "slug": "ai-text-writing-tools",
@@ -966,6 +997,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "writing",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "ChatGPT",
       "Claude",
@@ -1010,6 +1044,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "video",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "Sora",
       "Runway",
@@ -1054,6 +1091,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "voice",
+    "format": "comparison",
+    "ai": true,
     "tags": [
       "ElevenLabs",
       "Play.ht",
@@ -1183,6 +1223,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI 뉴스",
       "자동화",
@@ -1227,6 +1270,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "GitHub 트렌딩",
       "자동화",
@@ -1271,6 +1317,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "모델 업데이트",
       "실시간",
@@ -1315,6 +1364,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "논문 요약",
       "자동화",
@@ -1359,6 +1411,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "가격 트래커",
       "자동화",
@@ -1403,6 +1458,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "트렌드 대시보드",
       "자동화",
@@ -1447,6 +1505,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI 도구",
       "자동화",
@@ -1491,6 +1552,9 @@ export const posts: Post[] = [
     "date": "2026-12-18",
     "updated": "2026-12-18",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Binance",
       "자동매매",
@@ -1534,6 +1598,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "updates",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "CI/CD",
       "GitHub Actions",
@@ -1687,6 +1754,9 @@ export const posts: Post[] = [
     "date": "2026-12-22",
     "updated": "2026-12-22",
     "category": "tools",
+    "subcategory": "coding",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "Claude",
       "AI",
@@ -1740,6 +1810,9 @@ export const posts: Post[] = [
     "date": "2026-12-26",
     "updated": "2026-12-26",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "코인",
       "자동매매",
@@ -1783,6 +1856,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Cloudflare",
       "배포",
@@ -1827,6 +1903,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Docker",
       "개발 환경",
@@ -1871,6 +1950,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "FastAPI",
       "PostgreSQL",
@@ -1915,6 +1997,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Obsidian",
       "지식 관리",
@@ -1959,6 +2044,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Three.js",
       "R3F",
@@ -2003,6 +2091,9 @@ export const posts: Post[] = [
     "date": "2026-12-26",
     "updated": "2026-12-26",
     "category": "dev",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI 에이전트",
       "Hermes",
@@ -2151,6 +2242,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "3D",
       "Three.js",
@@ -2195,6 +2289,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "에이전트",
       "오케스트레이션",
@@ -2239,6 +2336,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "스타트업",
       "AI",
@@ -2283,6 +2383,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "코인",
       "트레이딩",
@@ -2327,6 +2430,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI",
       "개발",
@@ -2371,6 +2477,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "MCP",
       "에이전트",
@@ -2415,6 +2524,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "오픈소스",
       "LLM",
@@ -2459,6 +2571,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "trends",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "바이브코딩",
       "AI",
@@ -2503,6 +2618,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "dev-tutorial",
+    "format": "tutorial",
+    "ai": false,
     "tags": [
       "CCXT",
       "거래소",
@@ -2547,6 +2665,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "workflow",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "ComfyUI",
       "워크플로우",
@@ -2591,6 +2712,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "coding",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "Cursor",
       "IDE",
@@ -2635,6 +2759,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "dev-tutorial",
+    "format": "tutorial",
+    "ai": false,
     "tags": [
       "FastAPI",
       "CRUD",
@@ -2679,6 +2806,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "dev-tutorial",
+    "format": "tutorial",
+    "ai": false,
     "tags": [
       "GSAP",
       "ScrollTrigger",
@@ -2723,6 +2853,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "agent",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "Hermes",
       "스킬",
@@ -2767,6 +2900,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "workflow",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "Midjourney",
       "프롬프트",
@@ -2811,6 +2947,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "llm",
+    "format": "tutorial",
+    "ai": true,
     "tags": [
       "Ollama",
       "로컬 LLM",
@@ -2855,6 +2994,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "tools",
+    "subcategory": "dev-tutorial",
+    "format": "tutorial",
+    "ai": false,
     "tags": [
       "Three.js",
       "R3F",
@@ -2899,6 +3041,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "3D",
       "Three.js",
@@ -2938,6 +3083,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "글쓰기",
       "AI",
@@ -2977,6 +3125,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "코드 리뷰",
       "자동화",
@@ -3016,6 +3167,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "코인",
       "자동매매",
@@ -3055,6 +3209,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "로고",
       "디자인",
@@ -3094,6 +3251,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "마케팅",
       "카피",
@@ -3133,6 +3293,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "Obsidian",
       "지식 관리",
@@ -3172,6 +3335,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "논문",
       "요약",
@@ -3211,6 +3377,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "AI 비서",
       "자동화",
@@ -3250,6 +3419,9 @@ export const posts: Post[] = [
     "date": "2026-12-27",
     "updated": "2026-12-27",
     "category": "use-cases",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
     "tags": [
       "MVP",
       "사이드 프로젝트",

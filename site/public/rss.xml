@@ -6,7 +6,7 @@
     <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 20:39:03 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:31:34 GMT</lastBuildDate>
   <item>
     <title>AI 에이전트 오케스트레이션 도구 비교: LangChain vs CrewAI vs AutoGen</title>
     <link>https://www.thinkthenrun.com/insights/ai-agent-orchestration-tools</link>
@@ -483,14 +483,17 @@ for doc in documents:
     <link>https://www.thinkthenrun.com/insights/ai-graphics-3d-tools</link>
     <guid isPermaLink="true">https://www.thinkthenrun.com/insights/ai-graphics-3d-tools</guid>
     <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
-    <description>AI 그래픽/3D 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.</description>
+    <description>AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &apos;AI 그래픽 &amp; 3D&apos; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</description>
     <content:encoded>&lt;h2 id=&quot;개요&quot;&gt;개요&lt;/h2&gt;
 &lt;p&gt;AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &amp;#39;AI 그래픽 &amp;amp; 3D&amp;#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.&lt;/p&gt;
-&lt;h2 id=&quot;주요-도구-비교&quot;&gt;주요 도구 비교&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;2D 이미지 생성 도구 비교는 &lt;a href=&quot;/insights/ai-image-generation-tools&quot;&gt;AI 이미지 생성 도구 비교&lt;/a&gt;를 참고하세요. 이 글은 3D/그래픽 파이프라인에 초점을 둡니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;주요-도구-비교-3d그래픽&quot;&gt;주요 도구 비교 (3D/그래픽)&lt;/h2&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;도구/접근&lt;/th&gt;
 &lt;th&gt;강점&lt;/th&gt;
 &lt;th&gt;약점&lt;/th&gt;
 &lt;th&gt;가격(시작)&lt;/th&gt;
@@ -498,32 +501,32 @@ for doc in documents:
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;Midjourney&lt;/td&gt;
-&lt;td&gt;품질, 스타일&lt;/td&gt;
-&lt;td&gt;워크플로우 제한&lt;/td&gt;
-&lt;td&gt;유료&lt;/td&gt;
-&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;td&gt;ComfyUI + 3D 노드&lt;/td&gt;
+&lt;td&gt;유연한 3D/텍스처 워크플로우&lt;/td&gt;
+&lt;td&gt;학습 곡선&lt;/td&gt;
+&lt;td&gt;오픈소스&lt;/td&gt;
+&lt;td&gt;★★★☆☆&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;DALL-E 3&lt;/td&gt;
-&lt;td&gt;사용 편의&lt;/td&gt;
-&lt;td&gt;커스터마이징 제한&lt;/td&gt;
+&lt;td&gt;Three.js + R3F&lt;/td&gt;
+&lt;td&gt;웹 3D 씬/인터랙션&lt;/td&gt;
+&lt;td&gt;3D 제작 별도 필요&lt;/td&gt;
 &lt;td&gt;무료/유료&lt;/td&gt;
 &lt;td&gt;★★★★☆&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;ComfyUI&lt;/td&gt;
-&lt;td&gt;유연성, 커스터마이징&lt;/td&gt;
-&lt;td&gt;학습 곡선&lt;/td&gt;
-&lt;td&gt;오픈소스&lt;/td&gt;
+&lt;td&gt;Blender + AI 플러그인&lt;/td&gt;
+&lt;td&gt;모델링/렌더 자동화&lt;/td&gt;
+&lt;td&gt;설치/학습 부담&lt;/td&gt;
+&lt;td&gt;유료/무료&lt;/td&gt;
 &lt;td&gt;★★★☆☆&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
 &lt;h2 id=&quot;용도별-추천&quot;&gt;용도별 추천&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;빠른 이미지 생성&lt;/strong&gt;: DALL-E 3&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;고품질/스타일&lt;/strong&gt;: Midjourney&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;복잡한 워크플로우&lt;/strong&gt;: ComfyUI&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;웹 3D 씬/인터랙션&lt;/strong&gt;: Three.js + R3F&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;복잡한 3D/텍스처 워크플로우&lt;/strong&gt;: ComfyUI + 3D 노드&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;모델링/렌더 자동화&lt;/strong&gt;: Blender + AI 플러그인&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
 &lt;ul&gt;
@@ -2400,26 +2403,9 @@ cd ai-news-collector
 &lt;td&gt;★★★☆☆&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
-&lt;h2 id=&quot;3d-특화&quot;&gt;3D 특화&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;도구/접근&lt;/th&gt;
-&lt;th&gt;용도&lt;/th&gt;
-&lt;th&gt;추천도&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;Three.js + R3F&lt;/td&gt;
-&lt;td&gt;3D 웹&lt;/td&gt;
-&lt;td&gt;★★★★☆&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;ComfyUI + 3D 플러그인&lt;/td&gt;
-&lt;td&gt;3D 생성/텍스처&lt;/td&gt;
-&lt;td&gt;★★★☆☆&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;
+&lt;blockquote&gt;
+&lt;p&gt;3D 도구/워크플로는 &lt;a href=&quot;/insights/ai-graphics-3d-tools&quot;&gt;AI 그래픽 &amp;amp; 3D 도구 비교&lt;/a&gt;를 참고하세요.&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;h2 id=&quot;주의사항&quot;&gt;주의사항&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;트레이딩은 리스크/규제/보안 검토가 필요합니다&lt;/li&gt;

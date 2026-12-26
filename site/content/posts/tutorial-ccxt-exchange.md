@@ -3,6 +3,9 @@ title: "CCXT로 암호화폐 거래소 연동"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "dev-tutorial"
+format: "tutorial"
+ai: false
 tags: ["CCXT", "거래소", "API", "튜토리얼"]
 summary: "CCXT로 거래소 API에 연동하는 튜토리얼을 정리합니다."
 thumbnail: "/og-default.png"

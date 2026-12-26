@@ -3,6 +3,9 @@ title: "AI 특화 도구: 트레이딩·3D·생체인식 등 실사용 가이드
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "specialized"
+format: "guide"
+ai: true
 tags: ["특화 도구", "트레이딩", "3D", "AI"]
 summary: "트레이딩, 3D 등 특화 AI 도구 가이드를 정리하고, 용도별 추천과 사용 팁을 제공합니다."
 thumbnail: "/og-default.png"
@@ -19,12 +22,7 @@ thumbnail: "/og-default.png"
 | Binance API + CCXT | 자동매매 봇 | ★★★★☆ |
 | TradingView + AI 알림 | 신호/알림 | ★★★☆☆ |
 
-## 3D 특화
-
-| 도구/접근 | 용도 | 추천도 |
-|-----------|------|--------|
-| Three.js + R3F | 3D 웹 | ★★★★☆ |
-| ComfyUI + 3D 플러그인 | 3D 생성/텍스처 | ★★★☆☆ |
+> 3D 도구/워크플로는 [AI 그래픽 & 3D 도구 비교](/insights/ai-graphics-3d-tools)를 참고하세요.
 
 ## 주의사항
 

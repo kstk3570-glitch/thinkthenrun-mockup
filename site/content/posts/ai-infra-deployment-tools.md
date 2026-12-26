@@ -3,6 +3,9 @@ title: "AI 인프라 & 배포 도구: Hugging Face vs Vercel AI SDK vs Fly.io"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "infra"
+format: "guide"
+ai: true
 tags: ["Hugging Face", "Vercel", "Fly.io", "AI 인프라"]
 summary: "AI 인프라/배포 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
 thumbnail: "/og-default.png"

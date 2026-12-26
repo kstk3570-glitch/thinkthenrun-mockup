@@ -3,6 +3,9 @@ title: "FastAPI 비동기 CRUD 완전 가이드"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "dev-tutorial"
+format: "tutorial"
+ai: false
 tags: ["FastAPI", "CRUD", "비동기", "튜토리얼"]
 summary: "FastAPI 비동기 CRUD를 완전 가이드 형식으로 정리합니다."
 thumbnail: "/og-default.png"

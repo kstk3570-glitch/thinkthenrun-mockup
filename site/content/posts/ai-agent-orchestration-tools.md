@@ -3,6 +3,9 @@ title: "AI 에이전트 오케스트레이션 도구 비교: LangChain vs CrewAI
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "agent"
+format: "comparison"
+ai: true
 tags: ["LangChain", "CrewAI", "AutoGen", "에이전트"]
 summary: "AI 에이전트 오케스트레이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
 thumbnail: "/og-default.png"

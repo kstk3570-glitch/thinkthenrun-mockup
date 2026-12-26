@@ -3,6 +3,9 @@ title: "Hermes Agent 스킬 작성 튜토리얼"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "agent"
+format: "tutorial"
+ai: true
 tags: ["Hermes", "스킬", "에이전트", "튜토리얼"]
 summary: "Hermes Agent에서 스킬을 작성/등록/테스트하는 튜토리얼을 정리합니다."
 thumbnail: "/og-default.png"

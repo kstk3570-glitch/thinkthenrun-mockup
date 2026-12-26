@@ -3,6 +3,9 @@ title: "Three.js + R3F 시작 가이드"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "dev-tutorial"
+format: "tutorial"
+ai: false
 tags: ["Three.js", "R3F", "3D", "튜토리얼"]
 summary: "Three.js와 React Three Fiber를 시작하는 가이드를 정리합니다."
 thumbnail: "/og-default.png"

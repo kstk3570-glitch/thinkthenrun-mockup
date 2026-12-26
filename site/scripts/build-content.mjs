@@ -66,6 +66,9 @@ for (const file of files) {
     date: date.toISOString().slice(0, 10),
     updated: updated.toISOString().slice(0, 10),
     category,
+    subcategory: String(data.subcategory ?? ''),
+    format: String(data.format ?? 'guide'),
+    ai: data.ai === undefined ? true : Boolean(data.ai),
     tags,
     summary: String(data.summary ?? ''),
     thumbnail: String(data.thumbnail ?? ''),
@@ -141,6 +144,9 @@ const body = `export type Post = {
   date: string
   updated: string
   category: string
+  subcategory: string
+  format: string
+  ai: boolean
   tags: string[]
   summary: string
   thumbnail: string

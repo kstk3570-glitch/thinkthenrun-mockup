@@ -3,6 +3,9 @@ title: "Ollama로 로컬 LLM 실행"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "llm"
+format: "tutorial"
+ai: true
 tags: ["Ollama", "로컬 LLM", "오픈소스", "튜토리얼"]
 summary: "Ollama로 로컬 LLM을 실행하는 가이드를 정리합니다."
 thumbnail: "/og-default.png"

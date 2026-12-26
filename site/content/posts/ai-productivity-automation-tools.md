@@ -3,6 +3,9 @@ title: "AI 생산성/자동화 도구 비교: Zapier vs Make vs n8n"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "productivity"
+format: "comparison"
+ai: true
 tags: ["Zapier", "Make", "n8n", "자동화"]
 summary: "AI 생산성/자동화 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
 thumbnail: "/og-default.png"

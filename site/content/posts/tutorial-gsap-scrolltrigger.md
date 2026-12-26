@@ -3,6 +3,9 @@ title: "GSAP ScrollTrigger 마스터하기"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "dev-tutorial"
+format: "tutorial"
+ai: false
 tags: ["GSAP", "ScrollTrigger", "애니메이션", "튜토리얼"]
 summary: "GSAP ScrollTrigger로 스크롤 애니메이션을 구현하는 가이드를 정리합니다."
 thumbnail: "/og-default.png"

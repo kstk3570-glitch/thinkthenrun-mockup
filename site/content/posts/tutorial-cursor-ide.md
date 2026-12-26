@@ -3,6 +3,9 @@ title: "Cursor IDE 시작하기"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "coding"
+format: "tutorial"
+ai: true
 tags: ["Cursor", "IDE", "AI", "튜토리얼"]
 summary: "Cursor IDE의 설치/설정/기본 사용법/고급 팁/주의사항을 완전 가이드 형식으로 정리합니다."
 thumbnail: "/og-default.png"

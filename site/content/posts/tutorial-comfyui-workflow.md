@@ -3,6 +3,9 @@ title: "ComfyUI 워크플로우 완전 정복"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "workflow"
+format: "tutorial"
+ai: true
 tags: ["ComfyUI", "워크플로우", "이미지", "튜토리얼"]
 summary: "ComfyUI 워크플로우를 구성/사용/확장하는 가이드를 정리합니다."
 thumbnail: "/og-default.png"

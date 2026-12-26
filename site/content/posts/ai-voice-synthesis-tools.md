@@ -3,6 +3,9 @@ title: "AI 음성 합성 도구 비교: ElevenLabs vs Play.ht vs Murf.ai"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+subcategory: "voice"
+format: "comparison"
+ai: true
 tags: [ElevenLabs, Play.ht, Murf.ai, AI 음성]
 thumbnail: /og-default.png
 toc:
