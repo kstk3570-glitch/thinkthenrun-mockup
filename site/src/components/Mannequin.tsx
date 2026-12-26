@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
+import type * as THREE_TYPE from 'three'
 
 type ThemeKey = 'peach' | 'lavender' | 'mint'
 type CamPreset = 'front' | 'face' | 'angle' | 'orbit'
@@ -69,7 +69,13 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
       setWebglSupported(false)
       return
     }
-    const cleanup = (function () {
+    
+    let THREE: typeof THREE_TYPE;
+    let cleanupFn: (() => void) | undefined;
+    
+    import('three').then((module) => {
+      THREE = module;
+      const cleanup = (function () {
 
       const container = mountRef.current as HTMLDivElement;
 
@@ -1162,8 +1168,13 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
         renderer.dispose();
         container.innerHTML = '';
       };
-        })()
-    return cleanup
+        })();
+        cleanupFn = cleanup;
+    });
+    
+    return () => {
+      cleanupFn?.();
+    };
   }, [])
 
   useEffect(() => {
