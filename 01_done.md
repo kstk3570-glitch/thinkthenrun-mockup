@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 15:10 KST
+- 마지막 갱신: 2026-12-26 15:20 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -47,6 +47,7 @@
 - `Mannequin`에 WebGL 사전 검사 추가: 미지원이면 렌더러 생성 전에 폴백 표시. 헤드리스(no WebGL)에서 콘솔 오류 0·폴백 표시, 모바일은 스크롤 후 로드/플레이스홀더 유지, 데스크톱은 초기 레이아웃상 조기 로드되나 오류 없음. 커밋 `af0a669`, 워크플로 `51904517268` 성공.
 - ContactForm 입력/텍스트영역 `w-full` 추가로 390/320 홈 가로 스크롤 제거: 390/320 기준 `/`, `/services`, `/insights`, 글, 404, `/mannequin` 모두 `scrollWidth == innerWidth`. 카드/장식 요소는 스크롤/오버플로 컨테이너 내부 클리핑으로 페이지 오버플로 아님. 커밋 `f5b68ba`, 워크플로 `51905016392` 성공.
 - ContactForm 필드/오류를 `id` + `aria-describedby`/`aria-errormessage`/`role="alert"`로 연결. 빈 제출 테스트: 3개 필드 `aria-invalid=true`, 설명/오류 ID 일치, 메시지 표시, 콘솔 오류 0, 가로 스크롤 없음. 커밋 `9d61044`, 워크플로 `51905337361` 성공.
+- ContactForm 입력 3개와 Insights 검색창에 `focus-visible:ring-2/rose-400/offset-2` 추가. 키보드 포커스용 링 클래스 적용 확인(프로그램matic 포커스는 브라우저 기본 블루 링 표시). 커밋 `7eaf1d6`, 워크플로 `51905582638` 성공.
 
 ## 3. 검증/명령
 ```bash
