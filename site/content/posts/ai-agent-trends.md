@@ -2,8 +2,8 @@
 title: "AI 에이전트 트렌드 — 도구에서 업무로"
 date: 2026-12-25
 updated: 2026-12-25
-category: trends
-tags: [트렌드, AI]
+category: ai-trends
+tags: [AI, 트렌드, 에이전트]
 summary: "AI 에이전트를 도구 호출/워크플로/평가/관측 관점에서 정리하고 실무 적용 팁을 다룹니다."
 thumbnail: "/og/ai-agent-trends.png"
 ---

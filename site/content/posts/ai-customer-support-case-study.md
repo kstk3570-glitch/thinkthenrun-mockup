@@ -2,8 +2,8 @@
 title: "AI 에이전트로 고객 지원 자동화: 실제 사례와 교훈"
 date: 2026-12-27
 updated: 2026-12-27
-category: use-cases
-tags: [AI 에이전트, 고객 지원, 자동화, 실전 사례]
+category: ai-usecases
+tags: [AI 에이전트, 고객 지원, 자동화]
 thumbnail: /og-default.png
 toc:
   - id: intro

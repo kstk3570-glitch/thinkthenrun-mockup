@@ -2,8 +2,8 @@
 title: "Binance 자동매매 봇 개발기 — 테스트넷에서 시작하는 이유"
 date: 2026-12-18
 updated: 2026-12-18
-category: dev
-tags: [개발 경험, 자동매매]
+category: engineering
+tags: [Binance, 자동매매, Python]
 summary: "실계좌 전에 테스트넷/페이퍼 트레이딩으로 전략·리스크·실행 흐름을 검증하는 방법을 정리합니다."
 thumbnail: "/og/binance-bot-devlog.png"
 ---

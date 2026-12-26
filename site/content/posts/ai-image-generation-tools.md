@@ -2,8 +2,8 @@
 title: "AI 이미지 생성 도구 비교: Midjourney vs DALL-E 3 vs Stable Diffusion"
 date: 2026-12-27
 updated: 2026-12-27
-category: review
-tags: [AI 이미지, Midjourney, DALL-E, Stable Diffusion, 비교 리뷰]
+category: ai-reviews
+tags: [Midjourney, DALL-E, Stable Diffusion, AI 이미지]
 thumbnail: /og-default.png
 toc:
   - id: intro
