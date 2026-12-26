@@ -3,6 +3,7 @@ title: "AI 뉴스 자동 수집 시스템: GitHub Actions로 만드는 실시간
 date: 2026-12-27
 updated: 2026-12-27
 category: updates
+taxonomy: "2"
 tags: [GitHub Actions, RSS, 자동화]
 thumbnail: /og-default.png
 toc:

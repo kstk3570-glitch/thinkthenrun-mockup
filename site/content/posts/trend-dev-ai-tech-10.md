@@ -3,6 +3,7 @@ title: "2025년 개발자가 알아야 할 AI 기술 10가지"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["AI", "개발", "기술", "트렌드"]
 summary: "개발자가 알아야 할 AI 기술 10가지에 대한 분석 글을 정리합니다."
 thumbnail: "/og-default.png"

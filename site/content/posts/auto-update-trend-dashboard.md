@@ -3,6 +3,7 @@ title: "AI 트렌드 대시보드 (매주)"
 date: 2026-12-27
 updated: 2026-12-27
 category: updates
+taxonomy: "2"
 tags: ["트렌드 대시보드", "자동화", "트렌드", "업데이트"]
 summary: "매주 AI 트렌드를 집계/시각화하는 자동화 콘텐츠를 구현합니다."
 thumbnail: "/og-default.png"

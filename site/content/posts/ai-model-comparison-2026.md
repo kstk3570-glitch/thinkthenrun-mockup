@@ -3,6 +3,7 @@ title: "ChatGPT vs Claude vs Gemini: 2026년 AI 모델 비교 리뷰"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: [ChatGPT, Claude, Gemini, AI 모델]
 thumbnail: /og-default.png
 toc:

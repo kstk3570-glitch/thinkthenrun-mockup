@@ -3,6 +3,7 @@ title: "AI 이미지 생성 도구 비교: Midjourney vs DALL-E 3 vs Stable Diff
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "image"
 format: "comparison"
 ai: true

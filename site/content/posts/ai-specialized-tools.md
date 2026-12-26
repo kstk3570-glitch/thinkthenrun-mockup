@@ -3,6 +3,7 @@ title: "AI 특화 도구: 트레이딩·3D·생체인식 등 실사용 가이드
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "specialized"
 format: "guide"
 ai: true
@@ -13,7 +14,7 @@ thumbnail: "/og-default.png"
 
 ## 개요
 
-5.1의 '특화 도구(트레이딩, 3D 등)' 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.
+분류체계 1의 '특화 도구(트레이딩, 3D 등)'에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.
 
 ## 트레이딩 특화
 

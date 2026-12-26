@@ -3,17 +3,18 @@ title: "AI 그래픽 & 3D 도구 비교: Midjourney vs DALL-E 3 vs ComfyUI"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "graphics-3d"
 format: "comparison"
 ai: true
 tags: [Midjourney, DALL-E, ComfyUI, 3D]
-summary: "AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 'AI 그래픽 & 3D' 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다."
+summary: "AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 'AI 그래픽 & 3D'에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다."
 thumbnail: "/og-default.png"
 ---
 
 ## 개요
 
-AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 'AI 그래픽 & 3D' 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.
+AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 'AI 그래픽 & 3D'에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.
 
 > 2D 이미지 생성 도구 비교는 [AI 이미지 생성 도구 비교](/insights/ai-image-generation-tools)를 참고하세요. 이 글은 3D/그래픽 파이프라인에 초점을 둡니다.
 

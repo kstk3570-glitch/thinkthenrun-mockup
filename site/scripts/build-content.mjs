@@ -69,6 +69,7 @@ for (const file of files) {
     subcategory: String(data.subcategory ?? ''),
     format: String(data.format ?? 'guide'),
     ai: data.ai === undefined ? true : Boolean(data.ai),
+    taxonomy: category === 'tools' ? '1' : '2',
     tags,
     summary: String(data.summary ?? ''),
     thumbnail: String(data.thumbnail ?? ''),
@@ -147,6 +148,7 @@ const body = `export type Post = {
   subcategory: string
   format: string
   ai: boolean
+  taxonomy: '1' | '2'
   tags: string[]
   summary: string
   thumbnail: string

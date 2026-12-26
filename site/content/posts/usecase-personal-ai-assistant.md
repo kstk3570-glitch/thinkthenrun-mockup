@@ -3,6 +3,7 @@ title: "개인 AI 비서 구축: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["AI 비서", "자동화", "에이전트", "사례"]
 summary: "개인 AI 비서를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

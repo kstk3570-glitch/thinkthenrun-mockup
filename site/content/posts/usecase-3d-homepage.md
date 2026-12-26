@@ -3,6 +3,7 @@ title: "3D 인터랙티브 홈페이지: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["3D", "Three.js", "R3F", "사례"]
 summary: "3D 인터랙티브 홈페이지를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

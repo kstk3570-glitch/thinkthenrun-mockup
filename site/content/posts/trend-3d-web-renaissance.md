@@ -3,6 +3,7 @@ title: "3D 웹의 르네상스: AI + Three.js"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["3D", "Three.js", "웹", "트렌드"]
 summary: "3D 웹의 부상과 AI+Three.js에 대한 분석 글을 정리합니다."
 thumbnail: "/og-default.png"

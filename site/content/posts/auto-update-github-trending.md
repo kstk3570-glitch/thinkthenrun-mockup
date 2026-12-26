@@ -3,6 +3,7 @@ title: "GitHub AI 프로젝트 트렌딩 (매주)"
 date: 2026-12-27
 updated: 2026-12-27
 category: updates
+taxonomy: "2"
 tags: ["GitHub 트렌딩", "자동화", "프로젝트", "업데이트"]
 summary: "매주 GitHub AI 프로젝트 트렌딩을 수집/소개하는 자동화 콘텐츠를 구현합니다."
 thumbnail: "/og-default.png"

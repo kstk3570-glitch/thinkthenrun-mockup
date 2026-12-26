@@ -3,6 +3,7 @@ title: "Cursor IDE 시작하기"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "coding"
 format: "tutorial"
 ai: true

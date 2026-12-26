@@ -3,6 +3,7 @@ title: "Claude Code 완전 가이드 — 설치부터 워크플로까지"
 date: 2026-12-22
 updated: 2026-12-22
 category: tools
+taxonomy: "1"
 subcategory: "coding"
 format: "tutorial"
 ai: true

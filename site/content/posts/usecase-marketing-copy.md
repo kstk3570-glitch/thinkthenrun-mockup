@@ -3,6 +3,7 @@ title: "마케팅 카피 대량 생성: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["마케팅", "카피", "AI", "사례"]
 summary: "마케팅 카피를 대량 생성하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

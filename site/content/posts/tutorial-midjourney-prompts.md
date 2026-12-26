@@ -3,6 +3,7 @@ title: "Midjourney 프롬프트 엔지니어링"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "workflow"
 format: "tutorial"
 ai: true

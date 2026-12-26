@@ -1,8 +1,11 @@
-// AI 도구 가이드 분류 체계 (단일 기준)
-// - 13개 AI 하위 카테고리 + 비AI 개발 튜토리얼(dev-tutorial)
-// - 한 글은 하나의 하위 카테고리에만 배정 (중복 방지)
-// - format: comparison(비교) | guide(가이드) | tutorial(튜토리얼)
-// - ai: true=AI 도구, false=비AI 개발 튜토리얼
+// AI 인사이트 분류 체계 (단일 기준)
+// - 분류체계 1: AI 도구/가이드 (tools 카테고리)
+// - 분류체계 2: AI 활용/인사이트 (dev/trends/updates/use-cases)
+// - 한 글은 하나의 분류체계에만 배정 (중복 방지)
+// - 하위 카테고리는 표시/탐색용이며, 상위 분류체계는 2개뿐입니다.
+
+export type TaxonomyId = '1' | '2'
+
 export type ToolFormat = 'comparison' | 'guide' | 'tutorial'
 
 export type ToolCategory = {
@@ -13,6 +16,21 @@ export type ToolCategory = {
   desc: string
   ai: boolean
 }
+
+export type InsightCategory = {
+  id: string
+  group: string
+  icon: string
+  title: string
+  desc: string
+}
+
+export const TAXONOMIES: { id: TaxonomyId; no: number; title: string; desc: string; icon: string }[] = [
+  { id: '1', no: 1, title: 'AI 도구/가이드', desc: 'AI 도구 비교·가이드·튜토리얼', icon: '🧰' },
+  { id: '2', no: 2, title: 'AI 활용/인사이트', desc: '개발 경험·트렌드·업데이트·활용 사례', icon: '💡' },
+]
+
+export const TAXONOMY_BY_ID = new Map(TAXONOMIES.map((t) => [t.id, t]))
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
   // 콘텐츠 제작
@@ -34,8 +52,19 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   { id: 'specialized', group: '자동화 & 생산성', icon: '🎯', title: '특화 도구', desc: '트레이딩/생체인식 등 특화 가이드', ai: true },
 ]
 
+export const INSIGHT_CATEGORIES: InsightCategory[] = [
+  { id: 'dev', group: '개발 경험', icon: '💻', title: '개발 경험', desc: 'AI 개발/운영/워크플로 경험' },
+  { id: 'trends', group: '트렌드/인사이트', icon: '📈', title: '트렌드/인사이트', desc: 'AI 기술/시장 동향 분석' },
+  { id: 'updates', group: '자동 업데이트', icon: '🔄', title: '자동 업데이트', desc: '뉴스/트렌드/가격 자동 수집' },
+  { id: 'use-cases', group: '활용 사례', icon: '🎯', title: '활용 사례', desc: '실제 업무/프로젝트 적용 사례' },
+]
+
 export const CATEGORY_BY_ID = new Map(TOOL_CATEGORIES.map((c) => [c.id, c]))
 
 export function categoryLabel(id: string): string {
   return CATEGORY_BY_ID.get(id)?.title ?? id
+}
+
+export function taxonomyLabel(id: string): string {
+  return TAXONOMY_BY_ID.get(id as TaxonomyId)?.title ?? id
 }

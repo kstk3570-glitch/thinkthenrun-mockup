@@ -8,6 +8,7 @@ export type Post = {
   subcategory: string
   format: string
   ai: boolean
+  taxonomy: '1' | '2'
   tags: string[]
   summary: string
   thumbnail: string
@@ -26,6 +27,7 @@ export const posts: Post[] = [
     "subcategory": "agent",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "LangChain",
       "CrewAI",
@@ -62,7 +64,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 에이전트 오케스트레이션 도구 비교 가이드입니다. 5.1의 &#39;AI 에이전트 &amp; 오케스트레이션&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>LangChain</td>\n<td>생태계, 유연성</td>\n<td>학습 곡선</td>\n<td>오픈소스/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>CrewAI</td>\n<td>역할 기반 협업</td>\n<td>초기 학습</td>\n<td>오픈소스</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>AutoGen</td>\n<td>멀티에이전트</td>\n<td>복잡도</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로토타이핑</strong>: LangChain (빠른 시작)</li>\n<li><strong>팀 협업 시뮬레이션</strong>: CrewAI (역할 기반)</li>\n<li><strong>복잡한 멀티에이전트</strong>: AutoGen (유연성)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>프레임워크/버전이 빠르게 변경됩니다</li>\n<li>프로덕션 도입 전 평가를 권장합니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>프로젝트 성격과 팀 역량에 맞는 도구를 선택하세요. 오픈소스 우선, 필요하면 상용 서비스로 확장하는 전략이 좋습니다.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 에이전트 오케스트레이션 도구 비교 가이드입니다. 분류체계 1의 &#39;AI 에이전트 &amp; 오케스트레이션&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>LangChain</td>\n<td>생태계, 유연성</td>\n<td>학습 곡선</td>\n<td>오픈소스/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>CrewAI</td>\n<td>역할 기반 협업</td>\n<td>초기 학습</td>\n<td>오픈소스</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>AutoGen</td>\n<td>멀티에이전트</td>\n<td>복잡도</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로토타이핑</strong>: LangChain (빠른 시작)</li>\n<li><strong>팀 협업 시뮬레이션</strong>: CrewAI (역할 기반)</li>\n<li><strong>복잡한 멀티에이전트</strong>: AutoGen (유연성)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>프레임워크/버전이 빠르게 변경됩니다</li>\n<li>프로덕션 도입 전 평가를 권장합니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>프로젝트 성격과 팀 역량에 맞는 도구를 선택하세요. 오픈소스 우선, 필요하면 상용 서비스로 확장하는 전략이 좋습니다.</p>\n"
   },
   {
     "slug": "ai-agent-trends",
@@ -73,6 +75,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI",
       "트렌드",
@@ -119,6 +122,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI 에이전트",
       "고객 지원",
@@ -275,6 +279,7 @@ export const posts: Post[] = [
     "subcategory": "design",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Figma",
       "Canva",
@@ -311,7 +316,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 디자인/프레젠테이션 도구 비교 가이드입니다. 5.1의 &#39;디자인/프레젠테이션 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Figma AI</td>\n<td>디자인 워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Canva Magic</td>\n<td>빠른 제작</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gamma</td>\n<td>프레젠테이션 자동화</td>\n<td>디자인 자유도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로덕트 디자인</strong>: Figma AI</li>\n<li><strong>마케팅/소셜</strong>: Canva Magic</li>\n<li><strong>발표 자료</strong>: Gamma</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>템플릿/라이선스 정책을 확인하세요</li>\n<li>브랜드 가이드와의 일관성을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>사용 목적과 팀 역량에 맞는 도구를 선택하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 디자인/프레젠테이션 도구 비교 가이드입니다. 분류체계 1의 &#39;디자인/프레젠테이션 도구&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Figma AI</td>\n<td>디자인 워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Canva Magic</td>\n<td>빠른 제작</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gamma</td>\n<td>프레젠테이션 자동화</td>\n<td>디자인 자유도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>프로덕트 디자인</strong>: Figma AI</li>\n<li><strong>마케팅/소셜</strong>: Canva Magic</li>\n<li><strong>발표 자료</strong>: Gamma</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>템플릿/라이선스 정책을 확인하세요</li>\n<li>브랜드 가이드와의 일관성을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>사용 목적과 팀 역량에 맞는 도구를 선택하세요.</p>\n"
   },
   {
     "slug": "ai-graphics-3d-tools",
@@ -322,13 +327,14 @@ export const posts: Post[] = [
     "subcategory": "graphics-3d",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Midjourney",
       "DALL-E",
       "ComfyUI",
       "3D"
     ],
-    "summary": "AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 'AI 그래픽 & 3D' 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.",
+    "summary": "AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 'AI 그래픽 & 3D'에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.",
     "thumbnail": "/og-default.png",
     "readingTime": 1,
     "toc": [
@@ -358,7 +364,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 그래픽/3D 도구 비교 가이드입니다. 5.1의 &#39;AI 그래픽 &amp; 3D&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<blockquote>\n<p>2D 이미지 생성 도구 비교는 <a href=\"/insights/ai-image-generation-tools\">AI 이미지 생성 도구 비교</a>를 참고하세요. 이 글은 3D/그래픽 파이프라인에 초점을 둡니다.</p>\n</blockquote>\n<h2 id=\"주요-도구-비교-3d그래픽\">주요 도구 비교 (3D/그래픽)</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ComfyUI + 3D 노드</td>\n<td>유연한 3D/텍스처 워크플로우</td>\n<td>학습 곡선</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n<tr>\n<td>Three.js + R3F</td>\n<td>웹 3D 씬/인터랙션</td>\n<td>3D 제작 별도 필요</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Blender + AI 플러그인</td>\n<td>모델링/렌더 자동화</td>\n<td>설치/학습 부담</td>\n<td>유료/무료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>웹 3D 씬/인터랙션</strong>: Three.js + R3F</li>\n<li><strong>복잡한 3D/텍스처 워크플로우</strong>: ComfyUI + 3D 노드</li>\n<li><strong>모델링/렌더 자동화</strong>: Blender + AI 플러그인</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성물의 라이선스/상업 사용 정책을 확인하세요</li>\n<li>3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>워크플로와 예산에 맞는 도구를 선택하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 &#39;AI 그래픽 &amp; 3D&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<blockquote>\n<p>2D 이미지 생성 도구 비교는 <a href=\"/insights/ai-image-generation-tools\">AI 이미지 생성 도구 비교</a>를 참고하세요. 이 글은 3D/그래픽 파이프라인에 초점을 둡니다.</p>\n</blockquote>\n<h2 id=\"주요-도구-비교-3d그래픽\">주요 도구 비교 (3D/그래픽)</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ComfyUI + 3D 노드</td>\n<td>유연한 3D/텍스처 워크플로우</td>\n<td>학습 곡선</td>\n<td>오픈소스</td>\n<td>★★★☆☆</td>\n</tr>\n<tr>\n<td>Three.js + R3F</td>\n<td>웹 3D 씬/인터랙션</td>\n<td>3D 제작 별도 필요</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Blender + AI 플러그인</td>\n<td>모델링/렌더 자동화</td>\n<td>설치/학습 부담</td>\n<td>유료/무료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>웹 3D 씬/인터랙션</strong>: Three.js + R3F</li>\n<li><strong>복잡한 3D/텍스처 워크플로우</strong>: ComfyUI + 3D 노드</li>\n<li><strong>모델링/렌더 자동화</strong>: Blender + AI 플러그인</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성물의 라이선스/상업 사용 정책을 확인하세요</li>\n<li>3D 워크플로우는 별도 툴 체인이 필요할 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>워크플로와 예산에 맞는 도구를 선택하세요.</p>\n"
   },
   {
     "slug": "ai-image-generation-tools",
@@ -369,6 +375,7 @@ export const posts: Post[] = [
     "subcategory": "image",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Midjourney",
       "DALL-E",
@@ -536,6 +543,7 @@ export const posts: Post[] = [
     "subcategory": "infra",
     "format": "guide",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Hugging Face",
       "Vercel",
@@ -572,7 +580,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 인프라/배포 도구 비교 가이드입니다. 5.1의 &#39;AI 인프라 &amp; 배포&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Hugging Face</td>\n<td>모델 허브, 추론</td>\n<td>커스터마이징</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Vercel AI SDK</td>\n<td>프론트엔드 통합</td>\n<td>플랫폼 종속</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Fly.io</td>\n<td>유연 배포</td>\n<td>학습 필요</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>모델 탐색/실험</strong>: Hugging Face</li>\n<li><strong>웹 앱 통합</strong>: Vercel AI SDK</li>\n<li><strong>컨테이너 배포</strong>: Fly.io</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/정책은 플랫폼별로 다릅니다</li>\n<li>데이터 위치/프라이버시를 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>통합 방식/비용/제약에 맞는 배포 경로를 선택하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 인프라/배포 도구 비교 가이드입니다. 분류체계 1의 &#39;AI 인프라 &amp; 배포&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Hugging Face</td>\n<td>모델 허브, 추론</td>\n<td>커스터마이징</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Vercel AI SDK</td>\n<td>프론트엔드 통합</td>\n<td>플랫폼 종속</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Fly.io</td>\n<td>유연 배포</td>\n<td>학습 필요</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>모델 탐색/실험</strong>: Hugging Face</li>\n<li><strong>웹 앱 통합</strong>: Vercel AI SDK</li>\n<li><strong>컨테이너 배포</strong>: Fly.io</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/정책은 플랫폼별로 다릅니다</li>\n<li>데이터 위치/프라이버시를 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>통합 방식/비용/제약에 맞는 배포 경로를 선택하세요.</p>\n"
   },
   {
     "slug": "ai-model-comparison-2026",
@@ -583,6 +591,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "ChatGPT",
       "Claude",
@@ -750,6 +759,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "GitHub Actions",
       "RSS",
@@ -911,6 +921,7 @@ export const posts: Post[] = [
     "subcategory": "productivity",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Zapier",
       "Make",
@@ -947,7 +958,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 생산성/자동화 도구 비교 가이드입니다. 5.1의 &#39;생산성/자동화 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Zapier</td>\n<td>사용 편의, 생태계</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Make</td>\n<td>시각적 워크플로우</td>\n<td>학습 곡선</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>n8n</td>\n<td>셀프호스팅/유연성</td>\n<td>운영 부담</td>\n<td>오픈소스/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>비개발자/간단 자동화</strong>: Zapier</li>\n<li><strong>시각적 워크플로</strong>: Make</li>\n<li><strong>데이터/보안 요구</strong>: n8n</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>사용량/실행 수 제한을 확인하세요</li>\n<li>데이터 전송/보관을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>자동화 복잡도/보안/비용에 맞는 도구를 선택하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 생산성/자동화 도구 비교 가이드입니다. 분류체계 1의 &#39;생산성/자동화 도구&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Zapier</td>\n<td>사용 편의, 생태계</td>\n<td>고급 기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Make</td>\n<td>시각적 워크플로우</td>\n<td>학습 곡선</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>n8n</td>\n<td>셀프호스팅/유연성</td>\n<td>운영 부담</td>\n<td>오픈소스/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>비개발자/간단 자동화</strong>: Zapier</li>\n<li><strong>시각적 워크플로</strong>: Make</li>\n<li><strong>데이터/보안 요구</strong>: n8n</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>사용량/실행 수 제한을 확인하세요</li>\n<li>데이터 전송/보관을 검토하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>자동화 복잡도/보안/비용에 맞는 도구를 선택하세요.</p>\n"
   },
   {
     "slug": "ai-specialized-tools",
@@ -958,6 +969,7 @@ export const posts: Post[] = [
     "subcategory": "specialized",
     "format": "guide",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "특화 도구",
       "트레이딩",
@@ -989,7 +1001,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>5.1의 &#39;특화 도구(트레이딩, 3D 등)&#39; 하위 카테고리에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.</p>\n<h2 id=\"트레이딩-특화\">트레이딩 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Binance API + CCXT</td>\n<td>자동매매 봇</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>TradingView + AI 알림</td>\n<td>신호/알림</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<blockquote>\n<p>3D 도구/워크플로는 <a href=\"/insights/ai-graphics-3d-tools\">AI 그래픽 &amp; 3D 도구 비교</a>를 참고하세요.</p>\n</blockquote>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>트레이딩은 리스크/규제/보안 검토가 필요합니다</li>\n<li>3D는 렌더/파이프라인 제약을 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>분류체계 1의 &#39;특화 도구(트레이딩, 3D 등)&#39;에 해당합니다. 특화 용도별 AI 도구와 사용 팁을 정리합니다.</p>\n<h2 id=\"트레이딩-특화\">트레이딩 특화</h2>\n<table>\n<thead>\n<tr>\n<th>도구/접근</th>\n<th>용도</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Binance API + CCXT</td>\n<td>자동매매 봇</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>TradingView + AI 알림</td>\n<td>신호/알림</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<blockquote>\n<p>3D 도구/워크플로는 <a href=\"/insights/ai-graphics-3d-tools\">AI 그래픽 &amp; 3D 도구 비교</a>를 참고하세요.</p>\n</blockquote>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>트레이딩은 리스크/규제/보안 검토가 필요합니다</li>\n<li>3D는 렌더/파이프라인 제약을 확인하세요</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>특화 용도별 도구를 선택하고, 리스크/보안/데이터 정책을 검토하세요.</p>\n"
   },
   {
     "slug": "ai-text-writing-tools",
@@ -1000,6 +1012,7 @@ export const posts: Post[] = [
     "subcategory": "writing",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "ChatGPT",
       "Claude",
@@ -1036,7 +1049,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 텍스트/글쓰기 도구 비교 가이드입니다. 5.1의 &#39;텍스트/글쓰기 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ChatGPT</td>\n<td>범용성, 생태계</td>\n<td>한국어 뉘앙스</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Claude</td>\n<td>긴 문서, 한국어</td>\n<td>기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gemini</td>\n<td>Google 연동</td>\n<td>워크플로우 복잡</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>블로그/마케팅</strong>: ChatGPT (빠른 초안), Claude (톤 조정)</li>\n<li><strong>논문/장문</strong>: Claude (긴 컨텍스트)</li>\n<li><strong>번역/요약</strong>: Gemini (Google 생태계 연동)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/기능은 빠르게 변경됩니다</li>\n<li>데이터 프라이버시 정책을 확인하세요</li>\n<li>한국어 품질은 사용 시점마다 다를 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도와 예산에 맞는 도구를 선택하세요. 대부분의 경우 무료 티어로 시작하고, 필요한 기능만 유료로 전환하는 것이 좋습니다.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 텍스트/글쓰기 도구 비교 가이드입니다. 분류체계 1의 &#39;텍스트/글쓰기 도구&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ChatGPT</td>\n<td>범용성, 생태계</td>\n<td>한국어 뉘앙스</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Claude</td>\n<td>긴 문서, 한국어</td>\n<td>기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gemini</td>\n<td>Google 연동</td>\n<td>워크플로우 복잡</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>블로그/마케팅</strong>: ChatGPT (빠른 초안), Claude (톤 조정)</li>\n<li><strong>논문/장문</strong>: Claude (긴 컨텍스트)</li>\n<li><strong>번역/요약</strong>: Gemini (Google 생태계 연동)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/기능은 빠르게 변경됩니다</li>\n<li>데이터 프라이버시 정책을 확인하세요</li>\n<li>한국어 품질은 사용 시점마다 다를 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도와 예산에 맞는 도구를 선택하세요. 대부분의 경우 무료 티어로 시작하고, 필요한 기능만 유료로 전환하는 것이 좋습니다.</p>\n"
   },
   {
     "slug": "ai-video-generation-tools",
@@ -1047,6 +1060,7 @@ export const posts: Post[] = [
     "subcategory": "video",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Sora",
       "Runway",
@@ -1083,7 +1097,7 @@ export const posts: Post[] = [
         "id": "결론"
       }
     ],
-    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 비디오 생성 도구 비교 가이드입니다. 5.1의 &#39;비디오 생성 도구&#39; 하위 카테고리에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sora</td>\n<td>품질, 해상도</td>\n<td>접근성 제한</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Runway</td>\n<td>워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Pika</td>\n<td>빠른 프로토타이핑</td>\n<td>해상도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>광고/마케팅</strong>: Sora (고품질)</li>\n<li><strong>프로토타이핑</strong>: Pika (빠른 반복)</li>\n<li><strong>영화/영상</strong>: Runway (워크플로우)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성 영상의 저작권/사용 정책을 확인하세요</li>\n<li>가격/기능은 빠르게 변경됩니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도에 맞는 도구를 선택하세요. 고품질이 필요하면 유료, 빠른 반복이 필요하면 무료/저가 티어부터 시작하세요.</p>\n"
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 비디오 생성 도구 비교 가이드입니다. 분류체계 1의 &#39;비디오 생성 도구&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sora</td>\n<td>품질, 해상도</td>\n<td>접근성 제한</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Runway</td>\n<td>워크플로우</td>\n<td>학습 곡선</td>\n<td>유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Pika</td>\n<td>빠른 프로토타이핑</td>\n<td>해상도 제한</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>광고/마케팅</strong>: Sora (고품질)</li>\n<li><strong>프로토타이핑</strong>: Pika (빠른 반복)</li>\n<li><strong>영화/영상</strong>: Runway (워크플로우)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>생성 영상의 저작권/사용 정책을 확인하세요</li>\n<li>가격/기능은 빠르게 변경됩니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도에 맞는 도구를 선택하세요. 고품질이 필요하면 유료, 빠른 반복이 필요하면 무료/저가 티어부터 시작하세요.</p>\n"
   },
   {
     "slug": "ai-voice-synthesis-tools",
@@ -1094,6 +1108,7 @@ export const posts: Post[] = [
     "subcategory": "voice",
     "format": "comparison",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "ElevenLabs",
       "Play.ht",
@@ -1226,6 +1241,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI 뉴스",
       "자동화",
@@ -1273,6 +1289,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "GitHub 트렌딩",
       "자동화",
@@ -1320,6 +1337,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "모델 업데이트",
       "실시간",
@@ -1367,6 +1385,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "논문 요약",
       "자동화",
@@ -1414,6 +1433,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "가격 트래커",
       "자동화",
@@ -1461,6 +1481,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "트렌드 대시보드",
       "자동화",
@@ -1508,6 +1529,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI 도구",
       "자동화",
@@ -1547,208 +1569,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"개요\">개요</h2>\n<p>주간에 새로운 AI 도구를 수집/소개/비교하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>도구 소스 수집 → 메타데이터/가격 수집 → 요약/소개 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>도구 레지스트리, 릴리스/가격 소스</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>중복/품질/가격/라이선스 검증</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
   },
   {
-    "slug": "binance-bot-devlog",
-    "title": "Binance 자동매매 봇 개발기 — 테스트넷에서 시작하는 이유",
-    "date": "2026-12-18",
-    "updated": "2026-12-18",
-    "category": "dev",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "Binance",
-      "자동매매",
-      "Python"
-    ],
-    "summary": "실계좌 전에 테스트넷/페이퍼 트레이딩으로 전략·리스크·실행 흐름을 검증하는 방법을 정리합니다.",
-    "thumbnail": "/og/binance-bot-devlog.png",
-    "readingTime": 3,
-    "toc": [
-      {
-        "level": 2,
-        "text": "왜 바로 실계좌가 아니라 테스트넷/페이퍼인가",
-        "id": "왜-바로-실계좌가-아니라-테스트넷페이퍼인가"
-      },
-      {
-        "level": 2,
-        "text": "최소 구조",
-        "id": "최소-구조"
-      },
-      {
-        "level": 2,
-        "text": "의사 코드 예시",
-        "id": "의사-코드-예시"
-      },
-      {
-        "level": 2,
-        "text": "리스크 규칙을 먼저 코드화하기",
-        "id": "리스크-규칙을-먼저-코드화하기"
-      },
-      {
-        "level": 2,
-        "text": "다음 단계",
-        "id": "다음-단계"
-      }
-    ],
-    "content": "<h2 id=\"왜-바로-실계좌가-아니라-테스트넷페이퍼인가\">왜 바로 실계좌가 아니라 테스트넷/페이퍼인가</h2>\n<p>자동매매에서 가장 비싼 실수는 전략이 틀린 것보다 <strong>실행과 리스크가 검증되지 않은 상태에서 주문이 나가는 것</strong>입니다. 실제 주문에는 수수료, 슬리피지, 부분 체결, 주문 거부, 네트워크 지연, 잔액 부족 같은 변수가 붙습니다. 처음에는 실제 돈을 쓰지 않고 거래소 테스트넷이나 자체 페이퍼 트레이딩으로 같은 흐름을 반복해 보는 편이 안전합니다.</p>\n<p>테스트넷 지원 여부와 모드 설정은 거래소·계정·시기마다 다를 수 있으므로 항상 공식 문서를 확인해야 합니다. 테스트넷이 없으면 모의 주문을 실행하는 페이퍼 트레이딩이라도 좋습니다. 중요한 것은 &quot;신호를 계산했다&quot;보다 <strong>주문→체결→포지션/잔고 반영→리스크 확인</strong>의 전체 루프가 실제로 도는지 확인하는 것입니다.</p>\n<h2 id=\"최소-구조\">최소 구조</h2>\n<ul>\n<li><strong>데이터</strong>: 시세, 체결, 잔고, 주문 상태</li>\n<li><strong>전략</strong>: 진입/청산 신호 계산 (가능하면 백테스트와 동일 로직)</li>\n<li><strong>리스크</strong>: 주문 전 사이즈, 일일 손실 한도, 최대 포지션, 킬스위치</li>\n<li><strong>실행</strong>: 주문, 재시도, 멱등성, 부분 처리</li>\n<li><strong>운영</strong>: 구조화 로그, 알림, 상태 대시보드</li>\n</ul>\n<p>처음부터 모든 기능을 넣기보다 &quot;한 심볼, 한 전략, 고정 시간/가격 조건&quot;으로 좁히는 편이 좋습니다. 예를 들어 이동평균 교차 같은 단순한 규칙으로 주문 크기와 리스크 한도만 붙여도 실행 흐름을 검증하기에 충분합니다.</p>\n<h2 id=\"의사-코드-예시\">의사 코드 예시</h2>\n<p>아래는 흐름을 이해하기 위한 아주 단순한 예시이며, 실제 주문 전에는 테스트넷에서 검증해야 합니다. API 키는 코드/저장소에 넣지 말고 환경변수나 시크릿 매니저를 사용합니다.</p>\n<pre><code class=\"language-python\">import os\nimport ccxt\n\n# 예시: 거래소/모드는 거래소 공식 문서를 확인해 설정\nexchange = ccxt.binance({\n    &quot;apiKey&quot;: os.environ[&quot;BINANCE_API_KEY&quot;],\n    &quot;secret&quot;: os.environ[&quot;BINANCE_API_SECRET&quot;],\n    &quot;enableRateLimit&quot;: True,\n})\n\n# 실제로는 심볼/수량/가격/손절/거래기간을 설정에서 읽고,\n# 주문 전 잔고·최소 주문 단위·가격을 확인해야 합니다.\ndef try_order(symbol, side, amount, price):\n    try:\n        # 클라이언트 주문 ID 등으로 중복 주문을 막는 설계를 먼저 고민\n        return exchange.create_order(symbol, &quot;limit&quot;, side, amount, price)\n    except Exception as exc:\n        # 재시도/중단/알림을 구분해서 처리\n        print(&quot;order failed:&quot;, exc)\n        return None\n</code></pre>\n<p>여기서 중요한 것은 코드보다 <strong>순서</strong>입니다. 주문 전에 잔액을 확인하고, 주문 후 상태를 다시 읽고, 실패/부분 체결/거부된 주문을 구분해 기록합니다. 같은 요청이 중복으로 나가지 않도록 멱등성 키를 설계할 수 있으면 좋습니다. 거래소가 허용하지 않는 권한(예: 출금)은 API 키에서 아예 빼는 것이 안전합니다.</p>\n<h2 id=\"리스크-규칙을-먼저-코드화하기\">리스크 규칙을 먼저 코드화하기</h2>\n<ul>\n<li>주문당 최대 명목 금액</li>\n<li>심볼/포트폴리오 최대 노출</li>\n<li>일일 손실 한도와 도달 시 자동 중단(킬스위치)</li>\n<li>연속 실패/주문 거부 시 중단</li>\n<li>최소 주문 단위/호가 단위/수수료 반영</li>\n<li>시간대/거래 중단 조건(예: 변동성 급등)</li>\n</ul>\n<p>이 규칙들은 전략 코드보다 <strong>실행 레이어</strong>에 두는 편이 좋습니다. 전략이 무엇을 하든 실행 레이어가 막아야 하기 때문입니다.</p>\n<h2 id=\"다음-단계\">다음 단계</h2>\n<ol>\n<li>백테스트와 실시간 신호의 로직 일치 확인</li>\n<li>테스트넷/페이퍼에서 최소 1~2주 기록(체결/지연/실패 포함)</li>\n<li>알림과 로그로 &quot;지금 무엇을 하는지&quot; 확인</li>\n<li>작은 금액으로 실계좌 전환 후 한도/모니터링 강화</li>\n</ol>\n<p>자동매매는 수익을 보장하는 도구가 아니라 <strong>규칙을 반복 실행하는 시스템</strong>입니다. 검증 없이 규모를 키우는 것이 가장 큰 리스크입니다.</p>\n"
-  },
-  {
-    "slug": "cicd-pipeline-github-actions",
-    "title": "CI/CD 파이프라인 구축: GitHub Actions로 자동 배포하기",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "updates",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "CI/CD",
-      "GitHub Actions",
-      "DevOps"
-    ],
-    "summary": "",
-    "thumbnail": "/og-default.png",
-    "readingTime": 11,
-    "toc": [
-      {
-        "level": 2,
-        "text": "서론: CI/CD가 중요한 이유 {#intro}",
-        "id": "서론-cicd가-중요한-이유-intro"
-      },
-      {
-        "level": 3,
-        "text": "수동 배포의 문제",
-        "id": "수동-배포의-문제"
-      },
-      {
-        "level": 3,
-        "text": "CI/CD의 이점",
-        "id": "cicd의-이점"
-      },
-      {
-        "level": 2,
-        "text": "CI/CD 개념 이해 {#concepts}",
-        "id": "cicd-개념-이해-concepts"
-      },
-      {
-        "level": 3,
-        "text": "CI (Continuous Integration)",
-        "id": "ci-continuous-integration"
-      },
-      {
-        "level": 3,
-        "text": "CD (Continuous Delivery/Deployment)",
-        "id": "cd-continuous-deliverydeployment"
-      },
-      {
-        "level": 2,
-        "text": "GitHub Actions 기초 {#github-actions}",
-        "id": "github-actions-기초-github-actions"
-      },
-      {
-        "level": 3,
-        "text": "워크플로 구조",
-        "id": "워크플로-구조"
-      },
-      {
-        "level": 3,
-        "text": "주요 개념",
-        "id": "주요-개념"
-      },
-      {
-        "level": 2,
-        "text": "빌드 자동화 {#build}",
-        "id": "빌드-자동화-build"
-      },
-      {
-        "level": 3,
-        "text": "Node.js 프로젝트",
-        "id": "nodejs-프로젝트"
-      },
-      {
-        "level": 3,
-        "text": "Docker 이미지 빌드",
-        "id": "docker-이미지-빌드"
-      },
-      {
-        "level": 2,
-        "text": "테스트 자동화 {#test}",
-        "id": "테스트-자동화-test"
-      },
-      {
-        "level": 3,
-        "text": "단위 테스트",
-        "id": "단위-테스트"
-      },
-      {
-        "level": 3,
-        "text": "E2E 테스트",
-        "id": "e2e-테스트"
-      },
-      {
-        "level": 2,
-        "text": "배포 자동화 {#deploy}",
-        "id": "배포-자동화-deploy"
-      },
-      {
-        "level": 3,
-        "text": "Cloudflare Pages",
-        "id": "cloudflare-pages"
-      },
-      {
-        "level": 3,
-        "text": "AWS S3 + CloudFront",
-        "id": "aws-s3-cloudfront"
-      },
-      {
-        "level": 3,
-        "text": "Vercel",
-        "id": "vercel"
-      },
-      {
-        "level": 2,
-        "text": "고급 기능 {#advanced}",
-        "id": "고급-기능-advanced"
-      },
-      {
-        "level": 3,
-        "text": "환경별 배포",
-        "id": "환경별-배포"
-      },
-      {
-        "level": 3,
-        "text": "Slack 알림",
-        "id": "slack-알림"
-      },
-      {
-        "level": 3,
-        "text": "캐시 최적화",
-        "id": "캐시-최적화"
-      },
-      {
-        "level": 2,
-        "text": "결론: 자동화의 이점 {#conclusion}",
-        "id": "결론-자동화의-이점-conclusion"
-      },
-      {
-        "level": 3,
-        "text": "핵심 원칙",
-        "id": "핵심-원칙"
-      },
-      {
-        "level": 3,
-        "text": "체크리스트",
-        "id": "체크리스트"
-      },
-      {
-        "level": 3,
-        "text": "추가 자료",
-        "id": "추가-자료"
-      }
-    ],
-    "content": "<p>CI/CD는 현대 소프트웨어 개발의 핵심입니다. 수동 배포의 위험과 번거로움을 제거하고, 빠르고 안정적인 배포를 가능하게 합니다. 이번 글에서는 GitHub Actions로 CI/CD 파이프라인을 구축하는 방법을 다룹니다.</p>\n<h2 id=\"서론-cicd가-중요한-이유-intro\">서론: CI/CD가 중요한 이유 {#intro}</h2>\n<h3 id=\"수동-배포의-문제\">수동 배포의 문제</h3>\n<p><strong>위험</strong>:</p>\n<ul>\n<li>인간 실수 가능성</li>\n<li>일관성 부족</li>\n<li>배포 시간 길음</li>\n<li>롤백 어려움</li>\n</ul>\n<p><strong>비용</strong>:</p>\n<ul>\n<li>개발자 시간 낭비</li>\n<li>배포 지연</li>\n<li>버그 발견 지연</li>\n<li>고객 불만</li>\n</ul>\n<p><strong>실제 사례</strong>:</p>\n<pre><code>수동 배포:\n- 배포 시간: 30분\n- 실패율: 15%\n- 롤백 시간: 1시간\n\nCI/CD 도입 후:\n- 배포 시간: 5분\n- 실패율: 2%\n- 롤백 시간: 1분\n</code></pre>\n<h3 id=\"cicd의-이점\">CI/CD의 이점</h3>\n<p><strong>개발 속도</strong>:</p>\n<ul>\n<li>자동 빌드/테스트/배포</li>\n<li>빠른 피드백</li>\n<li>지속적인 통합</li>\n</ul>\n<p><strong>품질 향상</strong>:</p>\n<ul>\n<li>자동 테스트</li>\n<li>코드 품질 검사</li>\n<li>보안 취약점 검사</li>\n</ul>\n<p><strong>안정성</strong>:</p>\n<ul>\n<li>일관된 배포</li>\n<li>빠른 롤백</li>\n<li>모니터링 통합</li>\n</ul>\n<h2 id=\"cicd-개념-이해-concepts\">CI/CD 개념 이해 {#concepts}</h2>\n<h3 id=\"ci-continuous-integration\">CI (Continuous Integration)</h3>\n<p><strong>정의</strong>: 코드 변경을 자동으로 빌드하고 테스트</p>\n<p><strong>과정</strong>:</p>\n<pre><code>코드 푸시 → 빌드 → 테스트 → 코드 품질 검사\n</code></pre>\n<p><strong>이점</strong>:</p>\n<ul>\n<li>버그 조기 발견</li>\n<li>통합 문제 감소</li>\n<li>코드 품질 유지</li>\n</ul>\n<h3 id=\"cd-continuous-deliverydeployment\">CD (Continuous Delivery/Deployment)</h3>\n<p><strong>Continuous Delivery</strong>:</p>\n<pre><code>코드 푸시 → 빌드 → 테스트 → 스테이징 배포 → (수동 승인) → 프로덕션 배포\n</code></pre>\n<p><strong>Continuous Deployment</strong>:</p>\n<pre><code>코드 푸시 → 빌드 → 테스트 → 프로덕션 자동 배포\n</code></pre>\n<h2 id=\"github-actions-기초-github-actions\">GitHub Actions 기초 {#github-actions}</h2>\n<h3 id=\"워크플로-구조\">워크플로 구조</h3>\n<pre><code class=\"language-yaml\">name: CI/CD Pipeline\n\non:\n  push:\n    branches: [main, develop]\n  pull_request:\n    branches: [main]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Build\n        run: npm run build\n</code></pre>\n<h3 id=\"주요-개념\">주요 개념</h3>\n<p><strong>Workflow</strong>: 자동화 작업 흐름\n<strong>Event</strong>: 워크플로 트리거 (push, pull_request 등)\n<strong>Job</strong>: 워크플로 내 작업 단위\n<strong>Step</strong>: Job 내 개별 단계\n<strong>Action</strong>: 재사용 가능한 단계</p>\n<h2 id=\"빌드-자동화-build\">빌드 자동화 {#build}</h2>\n<h3 id=\"nodejs-프로젝트\">Node.js 프로젝트</h3>\n<pre><code class=\"language-yaml\">name: Build\n\non: [push, pull_request]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    \n    strategy:\n      matrix:\n        node-version: [18.x, 20.x]\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Use Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n          cache: &#39;npm&#39;\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Build\n        run: npm run build\n      \n      - name: Upload build artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: build-output\n          path: dist/\n</code></pre>\n<h3 id=\"docker-이미지-빌드\">Docker 이미지 빌드</h3>\n<pre><code class=\"language-yaml\">name: Docker Build\n\non:\n  push:\n    branches: [main]\n    tags: [&#39;v*&#39;]\n\njobs:\n  docker:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Set up Docker Buildx\n        uses: docker/setup-buildx-action@v3\n      \n      - name: Login to Docker Hub\n        uses: docker/login-action@v3\n        with:\n          username: ${{ secrets.DOCKERHUB_USERNAME }}\n          password: ${{ secrets.DOCKERHUB_TOKEN }}\n      \n      - name: Build and push\n        uses: docker/build-push-action@v5\n        with:\n          context: .\n          push: true\n          tags: |\n            user/app:latest\n            user/app:${{ github.sha }}\n          cache-from: type=gha\n          cache-to: type=gha,mode=max\n</code></pre>\n<h2 id=\"테스트-자동화-test\">테스트 자동화 {#test}</h2>\n<h3 id=\"단위-테스트\">단위 테스트</h3>\n<pre><code class=\"language-yaml\">name: Test\n\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 20\n          cache: &#39;npm&#39;\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Run tests\n        run: npm test\n      \n      - name: Upload coverage\n        uses: actions/upload-artifact@v4\n        with:\n          name: coverage\n          path: coverage/\n</code></pre>\n<h3 id=\"e2e-테스트\">E2E 테스트</h3>\n<pre><code class=\"language-yaml\">name: E2E Tests\n\non:\n  push:\n    branches: [main]\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Install Playwright\n        run: npx playwright install --with-deps\n      \n      - name: Run E2E tests\n        run: npm run test:e2e\n      \n      - name: Upload test results\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: playwright-report\n          path: playwright-report/\n</code></pre>\n<h2 id=\"배포-자동화-deploy\">배포 자동화 {#deploy}</h2>\n<h3 id=\"cloudflare-pages\">Cloudflare Pages</h3>\n<pre><code class=\"language-yaml\">name: Deploy to Cloudflare Pages\n\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 20\n          cache: &#39;npm&#39;\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Build\n        run: npm run build\n      \n      - name: Deploy to Cloudflare Pages\n        uses: cloudflare/pages-action@v1\n        with:\n          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}\n          projectName: my-project\n          directory: dist\n</code></pre>\n<h3 id=\"aws-s3-cloudfront\">AWS S3 + CloudFront</h3>\n<pre><code class=\"language-yaml\">name: Deploy to AWS\n\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      \n      - name: Build\n        run: |\n          npm ci\n          npm run build\n      \n      - name: Configure AWS credentials\n        uses: aws-actions/configure-aws-credentials@v4\n        with:\n          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}\n          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}\n          aws-region: us-east-1\n      \n      - name: Deploy to S3\n        run: |\n          aws s3 sync dist/ s3://my-bucket/ --delete\n      \n      - name: Invalidate CloudFront cache\n        run: |\n          aws cloudfront create-invalidation \\\n            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \\\n            --paths &quot;/*&quot;\n</code></pre>\n<h3 id=\"vercel\">Vercel</h3>\n<pre><code class=\"language-yaml\">name: Deploy to Vercel\n\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Deploy to Vercel\n        uses: amondnet/vercel-action@v25\n        with:\n          vercel-token: ${{ secrets.VERCEL_TOKEN }}\n          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}\n          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}\n          vercel-args: &#39;--prod&#39;\n</code></pre>\n<h2 id=\"고급-기능-advanced\">고급 기능 {#advanced}</h2>\n<h3 id=\"환경별-배포\">환경별 배포</h3>\n<pre><code class=\"language-yaml\">name: Deploy\n\non:\n  push:\n    branches:\n      - main    # 프로덕션\n      - staging # 스테이징\n      - develop # 개발\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    \n    environment: ${{ github.ref_name }}\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Deploy\n        run: |\n          if [ &quot;${{ github.ref_name }}&quot; = &quot;main&quot; ]; then\n            echo &quot;Deploying to production&quot;\n            # 프로덕션 배포\n          elif [ &quot;${{ github.ref_name }}&quot; = &quot;staging&quot; ]; then\n            echo &quot;Deploying to staging&quot;\n            # 스테이징 배포\n          else\n            echo &quot;Deploying to development&quot;\n            # 개발 배포\n          fi\n</code></pre>\n<h3 id=\"slack-알림\">Slack 알림</h3>\n<pre><code class=\"language-yaml\">name: Notify\n\non:\n  workflow_run:\n    workflows: [&quot;CI/CD Pipeline&quot;]\n    types: [completed]\n\njobs:\n  notify:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - name: Notify Slack\n        uses: 8398a7/action-slack@v3\n        with:\n          status: ${{ job.status }}\n          channel: &#39;#deployments&#39;\n        env:\n          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}\n</code></pre>\n<h3 id=\"캐시-최적화\">캐시 최적화</h3>\n<pre><code class=\"language-yaml\">name: Build with Cache\n\non: [push]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    \n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Cache node modules\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: ${{ runner.os }}-node-${{ hashFiles(&#39;**/package-lock.json&#39;) }}\n          restore-keys: |\n            ${{ runner.os }}-node-\n      \n      - name: Install dependencies\n        run: npm ci\n      \n      - name: Build\n        run: npm run build\n</code></pre>\n<h2 id=\"결론-자동화의-이점-conclusion\">결론: 자동화의 이점 {#conclusion}</h2>\n<h3 id=\"핵심-원칙\">핵심 원칙</h3>\n<ol>\n<li><strong>자동화</strong>: 모든 것을 자동화</li>\n<li><strong>빠른 피드백</strong>: 테스트는 빠르게</li>\n<li><strong>일관성</strong>: 동일한 과정 반복</li>\n<li><strong>모니터링</strong>: 배포 후 모니터링</li>\n</ol>\n<h3 id=\"체크리스트\">체크리스트</h3>\n<pre><code>□ GitHub Actions 워크플로 작성\n□ 빌드 자동화\n□ 테스트 자동화 (단위, E2E)\n□ 코드 품질 검사 (ESLint, Prettier)\n□ 보안 취약점 검사\n□ 배포 자동화\n□ 환경별 배포 설정\n□ 알림 설정 (Slack, Email)\n□ 캐시 최적화\n□ 롤백 전략 수립\n</code></pre>\n<h3 id=\"추가-자료\">추가 자료</h3>\n<ul>\n<li><a href=\"https://docs.github.com/en/actions\">GitHub Actions Documentation</a></li>\n<li><a href=\"https://github.com/marketplace?type=actions\">GitHub Actions Marketplace</a></li>\n<li><a href=\"https://github.com/sdras/awesome-actions\">Awesome Actions</a></li>\n</ul>\n<p>CI/CD는 한 번 설정하면 계속해서 이점을 제공합니다. 지금 바로 시작하세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/docker-optimization\">Docker 컨테이너 최적화</a></li>\n<li><a href=\"/insights/git-advanced-commands\">Git 고급 명령어</a></li>\n<li><a href=\"/insights/startup-tech-stack-guide\">스타트업 기술 스택 선택 가이드</a></li>\n</ul>\n"
-  },
-  {
     "slug": "claude-code-guide",
     "title": "Claude Code 완전 가이드 — 설치부터 워크플로까지",
     "date": "2026-12-22",
@@ -1757,6 +1577,7 @@ export const posts: Post[] = [
     "subcategory": "coding",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Claude",
       "AI",
@@ -1805,146 +1626,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"이-글의-범위\">이 글의 범위</h2>\n<p>Claude Code는 터미널에서 코드/저장소 작업을 돕는 AI 코딩 도구입니다. 설치 방법과 기능, 가격은 버전과 플랜에 따라 바뀔 수 있으므로 <strong>공식 문서의 최신 안내를 우선</strong>하세요. 이 글은 워크플로와 습관 중심으로 정리합니다.</p>\n<h2 id=\"설치확인\">설치/확인</h2>\n<ul>\n<li>공식 설치 문서에서 운영체제에 맞는 방법을 확인합니다.</li>\n<li>사전 요구사항(런타임 버전 등)을 확인하고 설치합니다.</li>\n<li>설치 후 버전이 제대로 나오는지, 인증/로그인이 되어 있는지 확인합니다.</li>\n<li>회사/개인 환경, 네트워크, 저장소 접근 권한에 따라 설정이 달라질 수 있습니다.</li>\n</ul>\n<blockquote>\n<p>구체적인 설치 명령과 옵션 버전은 공식 문서를 기준으로 하세요. 이 글의 예시는 개념 이해용입니다.</p>\n</blockquote>\n<h2 id=\"권한승인을-먼저-이해하기\">권한/승인을 먼저 이해하기</h2>\n<p>AI 도구는 파일을 읽고, 명령을 실행하고, 변경을 만들 수 있습니다. 그래서 무엇을 어디까지 허용할지 먼저 정하는 것이 중요합니다.</p>\n<ul>\n<li>읽기 전용으로 시작할지, 테스트 명령까지 허용할지 결정</li>\n<li>파괴적인 명령(삭제, 강제 푸시, 마이그레이션)은 별도 승인/제한</li>\n<li>저장소/시크릿/민감 파일 접근 범위 최소화</li>\n<li>자동 실행 범위는 작은 프로젝트부터 점진적으로 확대</li>\n</ul>\n<p>권한을 넓게 주는 것이 편해 보일 수 있지만, 실수로 인한 비용이 커집니다. &quot;검토 후 적용&quot;이 가능한 워크플로가 안전합니다.</p>\n<h2 id=\"추천-워크플로\">추천 워크플로</h2>\n<ol>\n<li><strong>작업 정의</strong>: 목표, 범위, 제약, 완료 조건을 한 문단으로 정리</li>\n<li><strong>계획/탐색</strong>: 관련 파일과 기존 패턴을 먼저 확인하게 하기</li>\n<li><strong>작은 변경</strong>: 한 번에 큰 변경을 몰아넣지 말고 작은 단위로</li>\n<li><strong>테스트/검증</strong>: 테스트, 린트, 빌드 등 프로젝트의 검증을 요청</li>\n<li><strong>리뷰/커밋</strong>: diff를 직접 확인하고, 필요한 부분만 정리</li>\n<li><strong>기록</strong>: 배운 점/프로젝트 규칙을 문서화해 다음 작업에 재사용</li>\n</ol>\n<p>큰 작업은 &quot;기능 하나 → 테스트 하나 → 커밋 하나&quot;처럼 쪼개면 리뷰와 롤백이 쉬워집니다. AI가 만든 코드도 <strong>내 코드</strong>입니다. 이해하지 못한 부분을 그대로 배포하지 마세요.</p>\n<h2 id=\"프로젝트-맥락을-남기기\">프로젝트 맥락을 남기기</h2>\n<p>AI가 매번 같은 맥락을 다시 설명하지 않도록 프로젝트 규칙을 파일로 남기는 것이 좋습니다. 예를 들어 빌드/테스트 명령, 코드 스타일, 아키텍처, 금지 사항, 자주 쓰는 경로를 문서화합니다. 파일명/형식은 도구 공식 문서를 확인하고, 저장소에는 필요한 범위의 문서만 커밋합니다.</p>\n<h2 id=\"실전-팁\">실전 팁</h2>\n<ul>\n<li>요구사항은 &quot;무엇을/왜/어떻게 검증&quot;까지 구체적으로</li>\n<li>예시 입력/출력, 에러 메시지, 실패 케이스를 함께 주기</li>\n<li>&quot;먼저 계획만&quot;, &quot;테스트부터&quot;, &quot;리팩터링만&quot;처럼 범위를 좁히기</li>\n<li>생성된 코드는 보안/성능/엣지 케이스를 직접 확인</li>\n<li>민감 정보(키/토큰)는 프롬프트/로그/저장소에 넣지 않기</li>\n<li>큰 컨텍스트는 요약/분할하고, 중요한 결정은 문서로 남기기</li>\n</ul>\n<h2 id=\"문제-해결-체크\">문제 해결 체크</h2>\n<ul>\n<li>버전/인증/네트워크 문제인지 확인</li>\n<li>권한이 부족해 실패하는지 확인</li>\n<li>저장소 경로/브랜치/작업 디렉터리가 맞는지 확인</li>\n<li>컨텍스트가 너무 길거나 오래된 정보는 아닌지 확인</li>\n<li>같은 문제가 반복되면 프롬프트/프로젝트 규칙을 수정</li>\n</ul>\n<p>도구는 빠르게 바뀌므로, 특정 명령/UI보다 **&quot;목표를 명확히 → 작은 실행 → 검증 → 기록&quot;**의 루프를 익히는 것이 오래 갑니다.</p>\n"
   },
   {
-    "slug": "coin-bot-principles",
-    "title": "코인 자동매매: 자동화 전에 정할 5가지",
-    "date": "2026-12-26",
-    "updated": "2026-12-26",
-    "category": "dev",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "코인",
-      "자동매매",
-      "보안"
-    ],
-    "summary": "목표와 손실 한도, 시장/데이터 규칙, 주문과 비용, 테스트와 모니터링, 운영과 중단까지 자동매매 봇을 만들기 전에 정리할 5가지.",
-    "thumbnail": "/og/coin-bot-principles.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "1. 목표와 손실 한도",
-        "id": "1-목표와-손실-한도"
-      },
-      {
-        "level": 2,
-        "text": "2. 시장/데이터 규칙",
-        "id": "2-시장데이터-규칙"
-      },
-      {
-        "level": 2,
-        "text": "3. 주문과 비용",
-        "id": "3-주문과-비용"
-      },
-      {
-        "level": 2,
-        "text": "4. 테스트와 모니터링",
-        "id": "4-테스트와-모니터링"
-      },
-      {
-        "level": 2,
-        "text": "5. 운영과 중단",
-        "id": "5-운영과-중단"
-      }
-    ],
-    "content": "<h2 id=\"1-목표와-손실-한도\">1. 목표와 손실 한도</h2>\n<p>자동매매의 첫 목표는 수익 극대화가 아니라 &quot;정해진 위험을 넘지 않는 것&quot;입니다. 자산, 기간, 전략, 최대 손실/일일 손실 한도, 성공 기준을 먼저 적으세요. 수익이 나지 않을 때 자동으로 더 넣는 규칙은 특히 위험합니다.</p>\n<ul>\n<li>전체 자산과 단일 포지션 한도를 분리</li>\n<li>일일/월간 손실 한도와 중단 조건 정의</li>\n<li>성공 기준에 시간/표본/비용 포함</li>\n</ul>\n<h2 id=\"2-시장데이터-규칙\">2. 시장/데이터 규칙</h2>\n<p>어떤 시장, 주기, 데이터 소스를 쓰는지 정해야 합니다. 백테스트는 과거 데이터에만 맞춰지기 쉬우므로 미래 정보 누출(lookahead), 생존 편향, 데이터 누락/재시작을 점검하세요. 실시간과 백테스트의 차이(체결, 지연, 수수료)도 명시합니다.</p>\n<h2 id=\"3-주문과-비용\">3. 주문과 비용</h2>\n<p>주문 유형, 수량 계산, 최소 주문 단위, 수수료/슬리피지를 먼저 이해하세요. API 오류/부분 체결/중복 주문을 어떻게 처리할지(재시도, 멱등성, 상태 확인)도 정해야 합니다. 주문이 성공할 때만 자금을 움직이는 흐름인지 확인합니다.</p>\n<pre><code class=\"language-text\">if (risk &gt; limit || order_status != confirmed) {\n  stop_or_reduce();\n}\n</code></pre>\n<h2 id=\"4-테스트와-모니터링\">4. 테스트와 모니터링</h2>\n<p>테스트넷/백테스트/소액 실행을 단계적으로 구분하고, 로그에 주문 상태/응답/실패를 남깁니다. 알림은 &quot;봇이 죽었다&quot;와 &quot;한도에 근접했다&quot;를 구분해 설계하세요. API 키는 최소 권한/별도 환경/2FA로 관리하고, 자동화가 접근하지 말아야 할 권한을 주지 않습니다.</p>\n<h2 id=\"5-운영과-중단\">5. 운영과 중단</h2>\n<p>자동화는 중단 가능해야 합니다. 킬 스위치, 수동 중단, 자본/포지션 백업, 정기 리뷰 일정을 준비하세요. 실계좌는 소액으로 시작하고, 세금/규제/거래소 정책도 확인합니다. 이 글은 일반적인 엔지니어링 체크리스트이며 투자/법률 조언이 아닙니다.</p>\n"
-  },
-  {
-    "slug": "dev-cloudflare-edge-deployment",
-    "title": "Cloudflare Pages + Workers로 엣지 배포",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "Cloudflare",
-      "배포",
-      "엣지",
-      "개발기"
-    ],
-    "summary": "Cloudflare 엣지 배포 구성 개발기를 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 프로젝트 개요",
-        "id": "프로젝트-개요"
-      },
-      {
-        "level": 2,
-        "text": "🏗️ 아키텍처 설계",
-        "id": "아키텍처-설계"
-      },
-      {
-        "level": 2,
-        "text": "⚙️ 구현 과정",
-        "id": "구현-과정"
-      },
-      {
-        "level": 2,
-        "text": "📊 결과 및 성과",
-        "id": "결과-및-성과"
-      },
-      {
-        "level": 2,
-        "text": "💡 팁",
-        "id": "팁"
-      }
-    ],
-    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>정적 사이트/엣지 함수를 Cloudflare로 배포하고 글로벌/보안/자동화를 구성하는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Pages(사이트), Workers(엣지 함수), DNS/SSL, 캐시/헤더, 자동화 파이프라인</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>빌드/배포, 라우트/캐시 설정, 모니터링/롤백</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>글로벌 배포와 안정적 운영/모니터링</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>캐시/헤더 정책과 롤백/모니터링을 먼저 정의하고, 시크릿은 최소 권한으로 관리하세요.</p>\n"
-  },
-  {
-    "slug": "dev-docker-standardization",
-    "title": "Docker로 개발 환경 표준화",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "Docker",
-      "개발 환경",
-      "표준화",
-      "개발기"
-    ],
-    "summary": "Docker 기반 개발 환경 표준화 개발기를 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 프로젝트 개요",
-        "id": "프로젝트-개요"
-      },
-      {
-        "level": 2,
-        "text": "🏗️ 아키텍처 설계",
-        "id": "아키텍처-설계"
-      },
-      {
-        "level": 2,
-        "text": "⚙️ 구현 과정",
-        "id": "구현-과정"
-      },
-      {
-        "level": 2,
-        "text": "📊 결과 및 성과",
-        "id": "결과-및-성과"
-      },
-      {
-        "level": 2,
-        "text": "💡 팁",
-        "id": "팁"
-      }
-    ],
-    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>팀/개인이 동일한 개발/실행 환경을 사용하도록 컨테이너로 표준화하는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Dockerfile/Compose, 이미지/볼륨/네트워크, CI 통합, 보안/캐시</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>이미지 구성, 오케스트레이션, CI/자동화, 최적화</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>재현 가능한 개발/배포 환경</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>이미지는 최소 베이스/다단계 빌드/보안 스캔을 적용하고, 재현성을 검증하세요.</p>\n"
-  },
-  {
     "slug": "dev-fastapi-backend",
     "title": "FastAPI + PostgreSQL로 AI 서비스 백엔드 구축",
     "date": "2026-12-27",
@@ -1953,6 +1634,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "FastAPI",
       "PostgreSQL",
@@ -2000,6 +1682,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "Obsidian",
       "지식 관리",
@@ -2039,53 +1722,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>노트/문헌/아이디어를 AI로 태깅/요약/연결해 검색/활용을 개선하는 지식 관리 시스템 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Obsidian 플러그인/템플릿, LLM 요약/태깅, 링크 변환, 동기화/백업</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>플러그인 동작, 자동 태깅/요약, 정기 리뷰/검증</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>구조화/연결된 지식 베이스와 반복 리뷰 루틴</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>프라이버시/동기화 정책을 확인하고, 자동 결과는 검증 단계를 두세요.</p>\n"
   },
   {
-    "slug": "dev-threejs-portfolio",
-    "title": "Three.js + R3F로 3D 포트폴리오 사이트 구축",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "",
-    "format": "guide",
-    "ai": true,
-    "tags": [
-      "Three.js",
-      "R3F",
-      "3D",
-      "개발기"
-    ],
-    "summary": "3D 포트폴리오 사이트를 구축하는 개발기를 아키텍처/구현/결과/팁 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 프로젝트 개요",
-        "id": "프로젝트-개요"
-      },
-      {
-        "level": 2,
-        "text": "🏗️ 아키텍처 설계",
-        "id": "아키텍처-설계"
-      },
-      {
-        "level": 2,
-        "text": "⚙️ 구현 과정",
-        "id": "구현-과정"
-      },
-      {
-        "level": 2,
-        "text": "📊 결과 및 성과",
-        "id": "결과-및-성과"
-      },
-      {
-        "level": 2,
-        "text": "💡 팁",
-        "id": "팁"
-      }
-    ],
-    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>개인/프로젝트 사이트에 몰입감 있는 3D 경험을 제공하는 포트폴리오 사이트를 만드는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>React + R3F 씬, 카메라 프리셋, 카드 동기화, 반응형 분기(DPR/모션 감소/모바일 폴백), lazy 로딩</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>씬/오브젝트 구성, 카드↔3D 단계 동기화, 성능 최적화, 접근성 게이트</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>데스크톱 풀 3D/태블릿 경량/모바일 정적 폴백, 성능 예산 내 동작</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>성능/접근성 게이트를 먼저 정의하고, 3D는 별도 청크로 분리하세요.</p>\n"
-  },
-  {
     "slug": "hermes-agent-workflow",
     "title": "Hermes Agent로 개발 워크플로우 자동화하기",
     "date": "2026-12-26",
@@ -2094,6 +1730,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI 에이전트",
       "Hermes",
@@ -2245,6 +1882,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "3D",
       "Three.js",
@@ -2292,6 +1930,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "에이전트",
       "오케스트레이션",
@@ -2339,6 +1978,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "스타트업",
       "AI",
@@ -2386,6 +2026,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "코인",
       "트레이딩",
@@ -2433,6 +2074,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI",
       "개발",
@@ -2480,6 +2122,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "MCP",
       "에이전트",
@@ -2527,6 +2170,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "오픈소스",
       "LLM",
@@ -2574,6 +2218,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "바이브코딩",
       "AI",
@@ -2613,53 +2258,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>바이브코딩은 자연어 의도로 AI를 활용해 빠르게 프로토타이핑하는 개발 방식</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>도구/모델 접근성 증가로 비개발자/소규모 팀의 프로토타이핑이 확산</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>검증/보안/유지보수 역량의 중요성이 커지고, 인간-AI 협업 워크플로가 표준화</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>속도보다 검증/리뷰/유지보수 설계 역량이 경쟁력</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>작은 프로토타입→검증→확장 순서로, 사람과 자동화의 경계를 명확히</p>\n"
   },
   {
-    "slug": "tutorial-ccxt-exchange",
-    "title": "CCXT로 암호화폐 거래소 연동",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "dev-tutorial",
-    "format": "tutorial",
-    "ai": false,
-    "tags": [
-      "CCXT",
-      "거래소",
-      "API",
-      "튜토리얼"
-    ],
-    "summary": "CCXT로 거래소 API에 연동하는 튜토리얼을 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 이 글에서 다루는 것",
-        "id": "이-글에서-다루는-것"
-      },
-      {
-        "level": 2,
-        "text": "📦 설치 및 설정",
-        "id": "설치-및-설정"
-      },
-      {
-        "level": 2,
-        "text": "🔧 기본 사용법",
-        "id": "기본-사용법"
-      },
-      {
-        "level": 2,
-        "text": "💡 고급 팁",
-        "id": "고급-팁"
-      },
-      {
-        "level": 2,
-        "text": "⚠️ 주의사항",
-        "id": "주의사항"
-      }
-    ],
-    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>CCXT로 암호화폐 거래소 API에 연결하고 시세/주문/계정을 다루는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/키 관리/테스트넷</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>시세/주문/잔고/에러 처리</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>시크릿 관리/레이트 리밋/재시도/테스트넷 우선</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>보안/규제/키 권한/실수 방지</p>\n"
-  },
-  {
     "slug": "tutorial-comfyui-workflow",
     "title": "ComfyUI 워크플로우 완전 정복",
     "date": "2026-12-27",
@@ -2668,6 +2266,7 @@ export const posts: Post[] = [
     "subcategory": "workflow",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "ComfyUI",
       "워크플로우",
@@ -2715,6 +2314,7 @@ export const posts: Post[] = [
     "subcategory": "coding",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Cursor",
       "IDE",
@@ -2754,100 +2354,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Cursor IDE를 설치하고 AI 코딩 보조를 기본 워크플로에 통합하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/계정/모델 설정/확장/초기 설정</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>채팅/인라인 편집/터미널/리팩터링 기본 사용</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>맥락/지시/검증 루프를 설계하고, 자동 수정은 검토 후 적용</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>라이선스/데이터 정책/모델 선택/비용</p>\n"
   },
   {
-    "slug": "tutorial-fastapi-crud",
-    "title": "FastAPI 비동기 CRUD 완전 가이드",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "dev-tutorial",
-    "format": "tutorial",
-    "ai": false,
-    "tags": [
-      "FastAPI",
-      "CRUD",
-      "비동기",
-      "튜토리얼"
-    ],
-    "summary": "FastAPI 비동기 CRUD를 완전 가이드 형식으로 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 이 글에서 다루는 것",
-        "id": "이-글에서-다루는-것"
-      },
-      {
-        "level": 2,
-        "text": "📦 설치 및 설정",
-        "id": "설치-및-설정"
-      },
-      {
-        "level": 2,
-        "text": "🔧 기본 사용법",
-        "id": "기본-사용법"
-      },
-      {
-        "level": 2,
-        "text": "💡 고급 팁",
-        "id": "고급-팁"
-      },
-      {
-        "level": 2,
-        "text": "⚠️ 주의사항",
-        "id": "주의사항"
-      }
-    ],
-    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>FastAPI로 비동기 CRUD API를 만드는 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/프로젝트/모델/스키마</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>생성/조회/수정/삭제/검증/에러</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>의존성/트랜잭션/페이지네이션/관찰 가능성</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>보안/인증/데이터 마이그레이션/부하</p>\n"
-  },
-  {
-    "slug": "tutorial-gsap-scrolltrigger",
-    "title": "GSAP ScrollTrigger 마스터하기",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "dev-tutorial",
-    "format": "tutorial",
-    "ai": false,
-    "tags": [
-      "GSAP",
-      "ScrollTrigger",
-      "애니메이션",
-      "튜토리얼"
-    ],
-    "summary": "GSAP ScrollTrigger로 스크롤 애니메이션을 구현하는 가이드를 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 이 글에서 다루는 것",
-        "id": "이-글에서-다루는-것"
-      },
-      {
-        "level": 2,
-        "text": "📦 설치 및 설정",
-        "id": "설치-및-설정"
-      },
-      {
-        "level": 2,
-        "text": "🔧 기본 사용법",
-        "id": "기본-사용법"
-      },
-      {
-        "level": 2,
-        "text": "💡 고급 팁",
-        "id": "고급-팁"
-      },
-      {
-        "level": 2,
-        "text": "⚠️ 주의사항",
-        "id": "주의사항"
-      }
-    ],
-    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>GSAP ScrollTrigger로 스크롤 기반 애니메이션을 구현하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/기본 트윈/스크롤 트리거</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>핀/타임라인/반응형/리사이즈</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>prefers-reduced-motion/성능/접근성</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>모션 민감 사용자/레이아웃 시프트/성능</p>\n"
-  },
-  {
     "slug": "tutorial-hermes-agent-skills",
     "title": "Hermes Agent 스킬 작성 튜토리얼",
     "date": "2026-12-27",
@@ -2856,6 +2362,7 @@ export const posts: Post[] = [
     "subcategory": "agent",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Hermes",
       "스킬",
@@ -2903,6 +2410,7 @@ export const posts: Post[] = [
     "subcategory": "workflow",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Midjourney",
       "프롬프트",
@@ -2950,6 +2458,7 @@ export const posts: Post[] = [
     "subcategory": "llm",
     "format": "tutorial",
     "ai": true,
+    "taxonomy": "1",
     "tags": [
       "Ollama",
       "로컬 LLM",
@@ -2989,53 +2498,6 @@ export const posts: Post[] = [
     "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Ollama로 로컬 LLM을 설치하고 실행하는 기본 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/모델 다운로드/서버</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>CLI/API/앱 연동</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>모델/하드웨어/비용/프라이버시 균형</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>자원/정확도/업데이트/보안</p>\n"
   },
   {
-    "slug": "tutorial-threejs-r3f-guide",
-    "title": "Three.js + R3F 시작 가이드",
-    "date": "2026-12-27",
-    "updated": "2026-12-27",
-    "category": "dev",
-    "subcategory": "dev-tutorial",
-    "format": "tutorial",
-    "ai": false,
-    "tags": [
-      "Three.js",
-      "R3F",
-      "3D",
-      "튜토리얼"
-    ],
-    "summary": "Three.js와 React Three Fiber를 시작하는 가이드를 정리합니다.",
-    "thumbnail": "/og-default.png",
-    "readingTime": 1,
-    "toc": [
-      {
-        "level": 2,
-        "text": "🎯 이 글에서 다루는 것",
-        "id": "이-글에서-다루는-것"
-      },
-      {
-        "level": 2,
-        "text": "📦 설치 및 설정",
-        "id": "설치-및-설정"
-      },
-      {
-        "level": 2,
-        "text": "🔧 기본 사용법",
-        "id": "기본-사용법"
-      },
-      {
-        "level": 2,
-        "text": "💡 고급 팁",
-        "id": "고급-팁"
-      },
-      {
-        "level": 2,
-        "text": "⚠️ 주의사항",
-        "id": "주의사항"
-      }
-    ],
-    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Three.js와 R3F로 3D 씬을 시작하는 기본 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/프로젝트 구성/씬/카메라/렌더러</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>오브젝트/라이트/애니메이션/인터랙션</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>성능 예산/DPR/모션 감소/지연 로딩/Suspense</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>WebGL 지원/메모리/접근성/모바일 폴백</p>\n"
-  },
-  {
     "slug": "usecase-3d-homepage",
     "title": "3D 인터랙티브 홈페이지: 상황→도구→결과",
     "date": "2026-12-27",
@@ -3044,6 +2506,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "3D",
       "Three.js",
@@ -3086,6 +2549,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "글쓰기",
       "AI",
@@ -3128,6 +2592,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "코드 리뷰",
       "자동화",
@@ -3170,6 +2635,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "코인",
       "자동매매",
@@ -3212,6 +2678,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "로고",
       "디자인",
@@ -3254,6 +2721,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "마케팅",
       "카피",
@@ -3296,6 +2764,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "Obsidian",
       "지식 관리",
@@ -3338,6 +2807,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "논문",
       "요약",
@@ -3380,6 +2850,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "AI 비서",
       "자동화",
@@ -3422,6 +2893,7 @@ export const posts: Post[] = [
     "subcategory": "",
     "format": "guide",
     "ai": true,
+    "taxonomy": "2",
     "tags": [
       "MVP",
       "사이드 프로젝트",

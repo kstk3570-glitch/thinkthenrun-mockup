@@ -3,6 +3,7 @@ title: "ComfyUI 워크플로우 완전 정복"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "workflow"
 format: "tutorial"
 ai: true

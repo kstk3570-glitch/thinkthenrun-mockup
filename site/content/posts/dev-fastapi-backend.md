@@ -3,6 +3,7 @@ title: "FastAPI + PostgreSQL로 AI 서비스 백엔드 구축"
 date: 2026-12-27
 updated: 2026-12-27
 category: dev
+taxonomy: "2"
 tags: ["FastAPI", "PostgreSQL", "백엔드", "개발기"]
 summary: "FastAPI/PostgreSQL 기반 AI 서비스 백엔드 구축 개발기를 정리합니다."
 thumbnail: "/og-default.png"

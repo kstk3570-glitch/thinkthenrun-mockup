@@ -3,6 +3,7 @@ title: "로고 디자인 10분 만에: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["로고", "디자인", "이미지", "사례"]
 summary: "AI로 로고/그래픽을 빠르게 제작하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

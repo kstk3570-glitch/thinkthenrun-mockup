@@ -3,6 +3,7 @@ title: "개인 개발자가 AI로 스타트업 만들기"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["스타트업", "AI", "개인 개발", "트렌드"]
 summary: "개인 개발자가 AI로 스타트업을 만드는 과정과 인사이트에 대한 분석 글"
 thumbnail: "/og-default.png"

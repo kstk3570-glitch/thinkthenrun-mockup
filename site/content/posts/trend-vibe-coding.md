@@ -3,6 +3,7 @@ title: "바이브코딩: AI와 함께하는 개발의 미래"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["바이브코딩", "AI", "개발", "트렌드"]
 summary: "바이브코딩의 개념과 미래에 대한 분석 글을 정리합니다."
 thumbnail: "/og-default.png"

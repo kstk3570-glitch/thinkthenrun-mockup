@@ -3,6 +3,7 @@ title: "사이드 프로젝트 MVP: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["MVP", "사이드 프로젝트", "AI", "사례"]
 summary: "사이드 프로젝트 MVP를 AI 도구로 빠르게 만드는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

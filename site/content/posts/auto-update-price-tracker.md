@@ -3,6 +3,7 @@ title: "AI 도구 가격 트래커 (매일)"
 date: 2026-12-27
 updated: 2026-12-27
 category: updates
+taxonomy: "2"
 tags: ["가격 트래커", "자동화", "가격", "업데이트"]
 summary: "매일 AI 도구 가격을 추적/비교하는 자동화 콘텐츠를 구현합니다."
 thumbnail: "/og-default.png"

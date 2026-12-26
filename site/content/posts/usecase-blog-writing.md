@@ -3,6 +3,7 @@ title: "블로그 글 1시간 만에 쓰기: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["글쓰기", "AI", "블로그", "사례"]
 summary: "AI로 블로그 글을 1시간 만에 작성하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

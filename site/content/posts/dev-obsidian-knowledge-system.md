@@ -3,6 +3,7 @@ title: "Obsidian + AI로 지식 관리 시스템 구축"
 date: 2026-12-27
 updated: 2026-12-27
 category: dev
+taxonomy: "2"
 tags: ["Obsidian", "지식 관리", "AI", "개발기"]
 summary: "Obsidian + AI 지식 관리 시스템 구축 개발기를 정리합니다."
 thumbnail: "/og-default.png"

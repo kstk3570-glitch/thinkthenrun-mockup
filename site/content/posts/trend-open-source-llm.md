@@ -3,6 +3,7 @@ title: "AI 모델의 민주화: 오픈소스 LLM의 부상"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["오픈소스", "LLM", "민주화", "트렌드"]
 summary: "오픈소스 LLM의 부상과 민주화에 대한 분석 글을 정리합니다."
 thumbnail: "/og-default.png"

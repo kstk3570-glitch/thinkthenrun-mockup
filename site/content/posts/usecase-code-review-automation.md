@@ -3,6 +3,7 @@ title: "코드 리뷰 자동화: 상황→도구→결과"
 date: 2026-12-27
 updated: 2026-12-27
 category: use-cases
+taxonomy: "2"
 tags: ["코드 리뷰", "자동화", "CI/CD", "사례"]
 summary: "코드 리뷰를 자동화하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
 thumbnail: "/og-default.png"

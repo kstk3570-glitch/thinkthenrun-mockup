@@ -3,6 +3,7 @@ title: "코인 트레이딩에 AI 적용하기"
 date: 2026-12-27
 updated: 2026-12-27
 category: trends
+taxonomy: "2"
 tags: ["코인", "트레이딩", "AI", "트렌드"]
 summary: "코인 트레이딩에 AI를 적용하는 분석과 인사이트를 정리합니다."
 thumbnail: "/og-default.png"

@@ -3,6 +3,7 @@ title: "Hermes Agent 스킬 작성 튜토리얼"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "agent"
 format: "tutorial"
 ai: true

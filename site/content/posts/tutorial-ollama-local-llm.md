@@ -3,6 +3,7 @@ title: "Ollama로 로컬 LLM 실행"
 date: 2026-12-27
 updated: 2026-12-27
 category: tools
+taxonomy: "1"
 subcategory: "llm"
 format: "tutorial"
 ai: true

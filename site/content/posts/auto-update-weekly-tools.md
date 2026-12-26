@@ -3,6 +3,7 @@ title: "새로운 AI 도구 주간 소개 (매주)"
 date: 2026-12-27
 updated: 2026-12-27
 category: updates
+taxonomy: "2"
 tags: ["AI 도구", "자동화", "주간", "업데이트"]
 summary: "매주 새로운 AI 도구를 소개/비교하는 자동화 콘텐츠를 구현합니다."
 thumbnail: "/og-default.png"
