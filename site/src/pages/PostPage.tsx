@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
@@ -14,6 +14,7 @@ export default function PostPage() {
   const { slug } = useParams()
   const post = posts.find((item) => item.slug === slug)
   const contentRef = useRef<HTMLDivElement>(null)
+  const [shareLabel, setShareLabel] = useState('공유')
 
   useEffect(() => {
     if (!post) return
@@ -69,6 +70,20 @@ export default function PostPage() {
       .slice(0, 2)
   const relatedPosts = related.length > 0 ? related : posts.filter((item) => item.slug !== post.slug).slice(0, 2)
   const postUrl = `${SITE_URL}/insights/${post.slug}`
+  const sharePost = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: post.title, url: postUrl })
+        return
+      }
+      await navigator.clipboard.writeText(postUrl)
+      setShareLabel('링크 복사됨')
+      window.setTimeout(() => setShareLabel('공유'), 2000)
+    } catch {
+      setShareLabel('복사 실패')
+      window.setTimeout(() => setShareLabel('공유'), 2000)
+    }
+  }
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -182,6 +197,16 @@ export default function PostPage() {
           <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             {post.title}
           </h1>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={sharePost}
+              data-share-button="true"
+              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line bg-white/80 px-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              {shareLabel === '링크 복사됨' ? '✓ 링크 복사됨' : shareLabel === '복사 실패' ? '복사 실패' : '링크 공유'}
+            </button>
+          </div>
 
           <div
             ref={contentRef}
