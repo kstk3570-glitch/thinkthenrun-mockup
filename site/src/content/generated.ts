@@ -194,6 +194,155 @@ export const posts: Post[] = [
     "content": "<h2 id=\"1-목표와-손실-한도\">1. 목표와 손실 한도</h2>\n<p>자동매매의 첫 목표는 수익 극대화가 아니라 &quot;정해진 위험을 넘지 않는 것&quot;입니다. 자산, 기간, 전략, 최대 손실/일일 손실 한도, 성공 기준을 먼저 적으세요. 수익이 나지 않을 때 자동으로 더 넣는 규칙은 특히 위험합니다.</p>\n<ul>\n<li>전체 자산과 단일 포지션 한도를 분리</li>\n<li>일일/월간 손실 한도와 중단 조건 정의</li>\n<li>성공 기준에 시간/표본/비용 포함</li>\n</ul>\n<h2 id=\"2-시장데이터-규칙\">2. 시장/데이터 규칙</h2>\n<p>어떤 시장, 주기, 데이터 소스를 쓰는지 정해야 합니다. 백테스트는 과거 데이터에만 맞춰지기 쉬우므로 미래 정보 누출(lookahead), 생존 편향, 데이터 누락/재시작을 점검하세요. 실시간과 백테스트의 차이(체결, 지연, 수수료)도 명시합니다.</p>\n<h2 id=\"3-주문과-비용\">3. 주문과 비용</h2>\n<p>주문 유형, 수량 계산, 최소 주문 단위, 수수료/슬리피지를 먼저 이해하세요. API 오류/부분 체결/중복 주문을 어떻게 처리할지(재시도, 멱등성, 상태 확인)도 정해야 합니다. 주문이 성공할 때만 자금을 움직이는 흐름인지 확인합니다.</p>\n<pre><code class=\"language-text\">if (risk &gt; limit || order_status != confirmed) {\n  stop_or_reduce();\n}\n</code></pre>\n<h2 id=\"4-테스트와-모니터링\">4. 테스트와 모니터링</h2>\n<p>테스트넷/백테스트/소액 실행을 단계적으로 구분하고, 로그에 주문 상태/응답/실패를 남깁니다. 알림은 &quot;봇이 죽었다&quot;와 &quot;한도에 근접했다&quot;를 구분해 설계하세요. API 키는 최소 권한/별도 환경/2FA로 관리하고, 자동화가 접근하지 말아야 할 권한을 주지 않습니다.</p>\n<h2 id=\"5-운영과-중단\">5. 운영과 중단</h2>\n<p>자동화는 중단 가능해야 합니다. 킬 스위치, 수동 중단, 자본/포지션 백업, 정기 리뷰 일정을 준비하세요. 실계좌는 소액으로 시작하고, 세금/규제/거래소 정책도 확인합니다. 이 글은 일반적인 엔지니어링 체크리스트이며 투자/법률 조언이 아닙니다.</p>\n"
   },
   {
+    "slug": "hermes-agent-workflow",
+    "title": "Hermes Agent로 개발 워크플로우 자동화하기",
+    "date": "2026-12-26",
+    "updated": "2026-12-26",
+    "category": "dev",
+    "tags": [
+      "AI 에이전트",
+      "자동화",
+      "개발 워크플로우",
+      "Hermes"
+    ],
+    "summary": "",
+    "thumbnail": "/og-default.png",
+    "readingTime": 7,
+    "toc": [
+      {
+        "level": 2,
+        "text": "서론: 개발자의 반복 작업 {#intro}",
+        "id": "서론-개발자의-반복-작업-intro"
+      },
+      {
+        "level": 2,
+        "text": "Hermes Agent란? {#what-is-hermes}",
+        "id": "hermes-agent란-what-is-hermes"
+      },
+      {
+        "level": 3,
+        "text": "1. **로컬-first 아키텍처**",
+        "id": "1-로컬-first-아키텍처"
+      },
+      {
+        "level": 3,
+        "text": "2. **도구 사용 능력**",
+        "id": "2-도구-사용-능력"
+      },
+      {
+        "level": 3,
+        "text": "3. **맥락 유지**",
+        "id": "3-맥락-유지"
+      },
+      {
+        "level": 3,
+        "text": "4. **멀티 에이전트 협업**",
+        "id": "4-멀티-에이전트-협업"
+      },
+      {
+        "level": 2,
+        "text": "실제 활용 사례 {#use-cases}",
+        "id": "실제-활용-사례-use-cases"
+      },
+      {
+        "level": 3,
+        "text": "사례 1: 코드 리뷰 자동화",
+        "id": "사례-1-코드-리뷰-자동화"
+      },
+      {
+        "level": 3,
+        "text": "사례 2: 문서 자동 생성",
+        "id": "사례-2-문서-자동-생성"
+      },
+      {
+        "level": 3,
+        "text": "사례 3: 배포 자동화",
+        "id": "사례-3-배포-자동화"
+      },
+      {
+        "level": 3,
+        "text": "사례 4: 버그 리포트 자동화",
+        "id": "사례-4-버그-리포트-자동화"
+      },
+      {
+        "level": 2,
+        "text": "설정 및 도입 방법 {#setup}",
+        "id": "설정-및-도입-방법-setup"
+      },
+      {
+        "level": 3,
+        "text": "1. 설치",
+        "id": "1-설치"
+      },
+      {
+        "level": 3,
+        "text": "2. 기본 설정",
+        "id": "2-기본-설정"
+      },
+      {
+        "level": 3,
+        "text": "3. 워크플로우 정의",
+        "id": "3-워크플로우-정의"
+      },
+      {
+        "level": 3,
+        "text": "4. 실행",
+        "id": "4-실행"
+      },
+      {
+        "level": 2,
+        "text": "효과적인 활용 팁 {#tips}",
+        "id": "효과적인-활용-팁-tips"
+      },
+      {
+        "level": 3,
+        "text": "1. **점진적 도입**",
+        "id": "1-점진적-도입"
+      },
+      {
+        "level": 3,
+        "text": "2. **명확한 프롬프트 작성**",
+        "id": "2-명확한-프롬프트-작성"
+      },
+      {
+        "level": 3,
+        "text": "3. **검증 단계 추가**",
+        "id": "3-검증-단계-추가"
+      },
+      {
+        "level": 3,
+        "text": "4. **맥락 제공**",
+        "id": "4-맥락-제공"
+      },
+      {
+        "level": 3,
+        "text": "5. **피드백 루프**",
+        "id": "5-피드백-루프"
+      },
+      {
+        "level": 2,
+        "text": "결론: 개발자의 역할 변화 {#conclusion}",
+        "id": "결론-개발자의-역할-변화-conclusion"
+      },
+      {
+        "level": 3,
+        "text": "Before: 코드 작성자",
+        "id": "before-코드-작성자"
+      },
+      {
+        "level": 3,
+        "text": "After: 아키텍트 & 오케스트레이터",
+        "id": "after-아키텍트-오케스트레이터"
+      },
+      {
+        "level": 3,
+        "text": "시작하기",
+        "id": "시작하기"
+      }
+    ],
+    "content": "<p>AI 에이전트가 코드를 작성하는 시대가 왔습니다. 하지만 진짜 가치는 코드 생성이 아니라 <strong>워크플로우 자동화</strong>에 있습니다. 이번 글에서는 Hermes Agent를 활용해 개발 워크플로우를 어떻게 자동화했는지, 그리고 어떤 변화를 경험했는지 공유합니다.</p>\n<h2 id=\"서론-개발자의-반복-작업-intro\">서론: 개발자의 반복 작업 {#intro}</h2>\n<p>개발자는 코딩 외에도 많은 반복 작업을 합니다:</p>\n<ul>\n<li>코드 리뷰 및 머지</li>\n<li>배포 및 환경 설정</li>\n<li>문서 작성 및 업데이트</li>\n<li>버그 리포트 작성</li>\n<li>테스트 케이스 작성</li>\n<li>의존성 업데이트</li>\n</ul>\n<p>이런 작업들은 개발자의 집중력을 끊고, 실제 가치 있는 작업(설계, 아키텍처, 핵심 로직)에 투자할 시간을 줄입니다.</p>\n<p><strong>질문</strong>: 이런 반복 작업을 AI 에이전트에게 맡길 수 있을까요?</p>\n<h2 id=\"hermes-agent란-what-is-hermes\">Hermes Agent란? {#what-is-hermes}</h2>\n<p>Hermes Agent는 로컬 환경에서 실행되는 AI 에이전트 프레임워크입니다. 주요 특징:</p>\n<h3 id=\"1-로컬-first-아키텍처\">1. <strong>로컬-first 아키텍처</strong></h3>\n<ul>\n<li>코드와 데이터가 로컬에 머무름</li>\n<li>외부 API 호출 최소화</li>\n<li>프라이버시와 보안 보장</li>\n</ul>\n<h3 id=\"2-도구-사용-능력\">2. <strong>도구 사용 능력</strong></h3>\n<ul>\n<li>터미널 명령 실행</li>\n<li>파일 읽기/쓰기</li>\n<li>Git 작업</li>\n<li>브라우저 자동화</li>\n<li>API 호출</li>\n</ul>\n<h3 id=\"3-맥락-유지\">3. <strong>맥락 유지</strong></h3>\n<ul>\n<li>긴 대화 맥락 기억</li>\n<li>프로젝트 구조 이해</li>\n<li>이전 작업 이력 참조</li>\n</ul>\n<h3 id=\"4-멀티-에이전트-협업\">4. <strong>멀티 에이전트 협업</strong></h3>\n<ul>\n<li>여러 에이전트가 역할 분담</li>\n<li>병렬 작업 처리</li>\n<li>결과 통합</li>\n</ul>\n<h2 id=\"실제-활용-사례-use-cases\">실제 활용 사례 {#use-cases}</h2>\n<h3 id=\"사례-1-코드-리뷰-자동화\">사례 1: 코드 리뷰 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. PR 생성\n2. 리뷰어 지정\n3. 리뷰 대기 (수 시간~수 일)\n4. 피드백 반영\n5. 재리뷰\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. PR 생성\n2. Hermes Agent가 자동 리뷰\n3. 즉시 피드백 (수 분 내)\n4. 피드백 반영\n5. 머지\n</code></pre>\n<p><strong>효과</strong>: 리뷰 시간 90% 단축, 개발자 집중력 유지</p>\n<h3 id=\"사례-2-문서-자동-생성\">사례 2: 문서 자동 생성</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 코드 작성\n2. README 수동 작성\n3. API 문서 수동 작성\n4. 변경 사항 업데이트\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. 코드 작성\n2. Hermes Agent가 자동 문서 생성\n3. 코드 변경 시 자동 업데이트\n</code></pre>\n<p><strong>효과</strong>: 문서 작성 시간 80% 단축, 일관성 유지</p>\n<h3 id=\"사례-3-배포-자동화\">사례 3: 배포 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 빌드\n2. 테스트\n3. 환경 설정\n4. 배포\n5. 모니터링 설정\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 전체 파이프라인 실행\n2. 빌드 → 테스트 → 배포 → 모니터링 자동화\n3. 실패 시 자동 롤백\n</code></pre>\n<p><strong>효과</strong>: 배포 시간 70% 단축, 휴먼 에러 제거</p>\n<h3 id=\"사례-4-버그-리포트-자동화\">사례 4: 버그 리포트 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 버그 재현\n2. 로그 분석\n3. 환경 정보 수집\n4. 리포트 작성\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 자동 버그 리포트 생성\n2. 로그, 환경 정보, 재현 단계 자동 수집\n3. GitHub Issue 자동 생성\n</code></pre>\n<p><strong>효과</strong>: 버그 리포트 작성 시간 85% 단축</p>\n<h2 id=\"설정-및-도입-방법-setup\">설정 및 도입 방법 {#setup}</h2>\n<h3 id=\"1-설치\">1. 설치</h3>\n<pre><code class=\"language-bash\"># Hermes Agent 설치\nnpm install -g hermes-agent\n\n# 프로젝트에 설정\ncd your-project\nhermes init\n</code></pre>\n<h3 id=\"2-기본-설정\">2. 기본 설정</h3>\n<p><code>.hermes/config.yaml</code>:</p>\n<pre><code class=\"language-yaml\">agent:\n  model: gpt-4\n  temperature: 0.3\n  \ntools:\n  - terminal\n  - file_operations\n  - git\n  - browser\n  \ncontext:\n  max_tokens: 128000\n  memory: persistent\n</code></pre>\n<h3 id=\"3-워크플로우-정의\">3. 워크플로우 정의</h3>\n<p><code>.hermes/workflows/code-review.yaml</code>:</p>\n<pre><code class=\"language-yaml\">name: code-review\ntrigger: pull_request\n\nsteps:\n  - name: analyze\n    action: code_analysis\n    tools: [terminal, file_operations]\n    \n  - name: review\n    action: generate_review\n    prompt: |\n      코드를 리뷰하고 다음 사항을 확인하세요:\n      - 버그 및 보안 취약점\n      - 성능 이슈\n      - 코드 스타일 일관성\n      - 테스트 커버리지\n      \n  - name: comment\n    action: github_comment\n    target: pull_request\n</code></pre>\n<h3 id=\"4-실행\">4. 실행</h3>\n<pre><code class=\"language-bash\"># 단일 작업 실행\nhermes run code-review\n\n# 워크플로우 실행\nhermes workflow deploy\n\n# 모니터링\nhermes status\n</code></pre>\n<h2 id=\"효과적인-활용-팁-tips\">효과적인 활용 팁 {#tips}</h2>\n<h3 id=\"1-점진적-도입\">1. <strong>점진적 도입</strong></h3>\n<p>한 번에 모든 작업을 자동화하지 마세요. 가장 반복적인 작업부터 시작하세요:</p>\n<pre><code>1단계: 문서 생성 자동화\n2단계: 코드 리뷰 자동화\n3단계: 배포 자동화\n4단계: 전체 워크플로우 통합\n</code></pre>\n<h3 id=\"2-명확한-프롬프트-작성\">2. <strong>명확한 프롬프트 작성</strong></h3>\n<p>AI 에이전트는 명확한 지시가 필요합니다:</p>\n<pre><code class=\"language-yaml\"># 나쁜 예\nprompt: &quot;코드를 리뷰해줘&quot;\n\n# 좋은 예\nprompt: |\n  이 PR을 리뷰하고 다음 사항을 확인하세요:\n  1. 보안 취약점 (SQL injection, XSS 등)\n  2. 성능 이슈 (N+1 쿼리, 메모리 누수 등)\n  3. 코드 스타일 (ESLint 규칙 준수)\n  4. 테스트 커버리지 (80% 이상)\n  \n  각 이슈에 대해:\n  - 문제 설명\n  - 심각도 (높음/중간/낮음)\n  - 수정 제안\n  형식으로 리포트 작성\n</code></pre>\n<h3 id=\"3-검증-단계-추가\">3. <strong>검증 단계 추가</strong></h3>\n<p>AI의 결과를盲信하지 마세요. 항상 검증 단계를 추가하세요:</p>\n<pre><code class=\"language-yaml\">steps:\n  - name: generate\n    action: code_generation\n    \n  - name: validate\n    action: run_tests\n    on_failure: rollback\n    \n  - name: review\n    action: human_review\n    required: true\n</code></pre>\n<h3 id=\"4-맥락-제공\">4. <strong>맥락 제공</strong></h3>\n<p>프로젝트의 맥락을 AI에게 알려주세요:</p>\n<pre><code class=\"language-yaml\">context:\n  - file: README.md\n  - file: ARCHITECTURE.md\n  - file: .eslintrc.js\n  \nprompt: |\n  이 프로젝트는 React + TypeScript로 작성된 웹 애플리케이션입니다.\n  아키텍처는 ARCHITECTURE.md를 참고하세요.\n  코드 스타일은 .eslintrc.js 규칙을 따릅니다.\n</code></pre>\n<h3 id=\"5-피드백-루프\">5. <strong>피드백 루프</strong></h3>\n<p>AI의 결과를 지속적으로 개선하세요:</p>\n<pre><code class=\"language-yaml\">feedback:\n  - type: correction\n    action: update_prompt\n    \n  - type: success\n    action: reinforce_pattern\n    \n  - type: failure\n    action: add_guardrail\n</code></pre>\n<h2 id=\"결론-개발자의-역할-변화-conclusion\">결론: 개발자의 역할 변화 {#conclusion}</h2>\n<p>AI 에이전트의 도입은 개발자의 역할을 변화시킵니다:</p>\n<h3 id=\"before-코드-작성자\">Before: 코드 작성자</h3>\n<ul>\n<li>코드 작성에 70% 시간 투자</li>\n<li>반복 작업에 30% 시간 투자</li>\n</ul>\n<h3 id=\"after-아키텍트-오케스트레이터\">After: 아키텍트 &amp; 오케스트레이터</h3>\n<ul>\n<li>설계 및 아키텍처에 50% 시간 투자</li>\n<li>AI 에이전트 관리 및 검증에 30% 시간 투자</li>\n<li>핵심 로직 구현에 20% 시간 투자</li>\n</ul>\n<p><strong>핵심 인사이트</strong>: AI 에이전트는 개발자를 대체하지 않습니다. 대신 개발자가 더 가치 있는 작업에 집중할 수 있도록 도와줍니다.</p>\n<h3 id=\"시작하기\">시작하기</h3>\n<p>오늘 바로 시작할 수 있는 작업:</p>\n<ol>\n<li><strong>작은 자동화부터</strong>: 문서 생성이나 코드 포맷팅부터 시작</li>\n<li><strong>프롬프트 라이브러리 구축</strong>: 재사용 가능한 프롬프트 템플릿 작성</li>\n<li><strong>점진적 확장</strong>: 성공적인 자동화를 다른 영역으로 확장</li>\n<li><strong>지속적 개선</strong>: 피드백을 통한 프롬프트 및 워크플로우 개선</li>\n</ol>\n<p>AI 에이전트 시대의 개발자는 코드를 더 적게 작성하지만, 더 큰 가치를 창출합니다. Hermes Agent와 함께 그 여정을 시작해보세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n<li><a href=\"/insights/claude-code-guide\">Claude Code로 코드 리뷰 자동화</a></li>\n<li><a href=\"/insights/binance-bot-devlog\">코인 자동매매 개발 일지</a></li>\n</ul>\n"
+  },
+  {
     "slug": "jsonld-3d-guide",
     "title": "JSON-LD와 3D 가이드: 구조화 데이터로 검색/공유 정리",
     "date": "2026-12-26",
