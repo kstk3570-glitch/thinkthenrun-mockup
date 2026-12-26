@@ -1,13 +1,13 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 17:40 KST
+- 마지막 갱신: 2026-12-26 18:00 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
 ## 1. 우선순위
-1. **링크/배포 검증** — 부분 완료
+1. **링크/배포 검증** — 완료
    - `www`의 `/services` `한줄모임 서비스 열기` → apex 200/“모임초대” 이동 확인(새 탭).
-   - 서비스 쪽 홈/로고 → `www` 복귀 링크는 아직 없음(apex `🏠 홈`은 `/`). 사용자가 저장소 URL/브랜치를 모르다고 답해 접근 불가; 추후 제공 시 구현.
+   - WslRun 서비스 `SiteTabs`에 `🌐 홈페이지` 탭 추가 → `www` 새 탭 이동 확인(390/1280, 44px, 오버플로 0). 서비스 홈(`🏠 홈`)은 `/`로 유지. 커밋 `df2a7f8`, 원격 master 반영.
    - `/services` 내부 페이지 정상, 상호 리디렉션/루프 없음.
    - 모바일/새 탭/쿠키/로그인 흐름이 있으면 확인.
 2. **`/services` 페이지 링크 정책** — 완료
@@ -30,7 +30,7 @@
    - 작업 종료 시 `01_done.md`와 `02_next_steps.md`를 함께 갱신(아래 규칙).
 
 ## 2. 열린 질문/결정 필요
-- 한줄모임초대 서비스 코드의 홈/로고 복귀 링크를 어디에 둘지. 사용자가 저장소 URL/브랜치를 모른다고 답해 접근 불가; 확인 경로: Vercel 대시보드 → 해당 프로젝트 → Settings → Git(저장소 URL/Production Branch), 배포 상세의 Commit/Branch. 사용자가 제공한 `https://wsl-run-git-master-frog-2dd7.vercel.app/`는 Vercel SSO 로그인/보호 배포(프로젝트 `wsl-run`)이고 한줄모임초대 서비스가 아니므로 이 URL로는 수정 불가; 서비스 URL/저장소/브랜치 필요. Git 미연동/직접 업로드면 브랜치가 없으므로 소스/배포 폴더 필요. 추후 제공 시 구현. 현재 홈 → 서비스 링크는 확인됨; apex 홈의 `🏠 홈`은 apex `/`로, `www` 복귀 링크는 없음.
+- 한줄모임초대 서비스 복귀 링크: 저장소 `git@github.com:stkim-frog/WslRun.git`, 브랜치 master 확인. `SiteTabs`에 `🌐 홈페이지` 탭을 추가해 `www` 복귀 링크를 구현(`df2a7f8`, master 반영/프로덕션 확인). 서비스 홈 탭은 `/`로 유지. Obsidian `30_Projects/WslRun/` 문서 경로는 환경에서 찾지 못해 미갱신.
 - sitemap `lastmod` 커밋 완료(`802e71b`); 이후 빌드에서 갱신되는 생성물임을 유지.
 - Pages의 pending apex 도메인을 해제할지. 실제 서비스는 Vercel이므로 필수는 아님.
 - 앞으로 홈페이지/서비스를 통합할지, 계속 분리할지. 현재는 분리 유지가 안전.
