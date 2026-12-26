@@ -5,6 +5,7 @@ updated: 2026-12-25
 category: trends
 tags: [트렌드, AI]
 summary: "AI 에이전트를 도구 호출/워크플로/평가/관측 관점에서 정리하고 실무 적용 팁을 다룹니다."
+thumbnail: "/og/ai-agent-trends.png"
 ---
 
 ## 에이전트란 무엇인가

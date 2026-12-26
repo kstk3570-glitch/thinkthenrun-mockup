@@ -5,6 +5,7 @@ updated: 2026-12-18
 category: dev
 tags: [개발 경험, 자동매매]
 summary: "실계좌 전에 테스트넷/페이퍼 트레이딩으로 전략·리스크·실행 흐름을 검증하는 방법을 정리합니다."
+thumbnail: "/og/binance-bot-devlog.png"
 ---
 
 ## 왜 바로 실계좌가 아니라 테스트넷/페이퍼인가

@@ -6,6 +6,7 @@ type Props = {
   title: string
   description: string
   image?: string
+  imageAlt?: string
   type?: string
   noindex?: boolean
   jsonLd?: Record<string, unknown>
@@ -25,6 +26,7 @@ export default function PageMeta({
   title,
   description,
   image = '/og-default.png',
+  imageAlt,
   type = 'website',
   noindex = false,
   jsonLd
@@ -41,12 +43,12 @@ export default function PageMeta({
     setMeta('property', 'og:image', `${BASE_URL}${image}`)
     setMeta('property', 'og:image:width', '1200')
     setMeta('property', 'og:image:height', '630')
-    setMeta('property', 'og:image:alt', `${title} — ThinkThenRun`)
+    setMeta('property', 'og:image:alt', imageAlt ?? `${title} — ThinkThenRun`)
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
     setMeta('name', 'twitter:image', `${BASE_URL}${image}`)
-    setMeta('name', 'twitter:image:alt', `${title} — ThinkThenRun`)
+    setMeta('name', 'twitter:image:alt', imageAlt ?? `${title} — ThinkThenRun`)
     setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
@@ -56,7 +58,7 @@ export default function PageMeta({
       document.head.appendChild(canonical)
     }
     canonical.setAttribute('href', `${BASE_URL}${window.location.pathname}`)
-  }, [title, description, image, type, noindex])
+  }, [title, description, image, imageAlt, type, noindex])
 
   useEffect(() => {
     let script = document.head.querySelector<HTMLScriptElement>('script[data-json-ld]')

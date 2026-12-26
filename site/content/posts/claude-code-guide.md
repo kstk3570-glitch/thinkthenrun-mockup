@@ -5,6 +5,7 @@ updated: 2026-12-22
 category: tools
 tags: [도구 가이드, AI]
 summary: "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리."
+thumbnail: "/og/claude-code-guide.png"
 ---
 
 ## 이 글의 범위

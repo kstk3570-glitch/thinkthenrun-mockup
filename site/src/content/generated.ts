@@ -25,7 +25,7 @@ export const posts: Post[] = [
       "AI"
     ],
     "summary": "AI 에이전트를 도구 호출/워크플로/평가/관측 관점에서 정리하고 실무 적용 팁을 다룹니다.",
-    "thumbnail": "",
+    "thumbnail": "/og/ai-agent-trends.png",
     "readingTime": 2,
     "toc": [
       {
@@ -67,7 +67,7 @@ export const posts: Post[] = [
       "자동매매"
     ],
     "summary": "실계좌 전에 테스트넷/페이퍼 트레이딩으로 전략·리스크·실행 흐름을 검증하는 방법을 정리합니다.",
-    "thumbnail": "",
+    "thumbnail": "/og/binance-bot-devlog.png",
     "readingTime": 3,
     "toc": [
       {
@@ -109,7 +109,7 @@ export const posts: Post[] = [
       "AI"
     ],
     "summary": "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리.",
-    "thumbnail": "",
+    "thumbnail": "/og/claude-code-guide.png",
     "readingTime": 2,
     "toc": [
       {
@@ -162,7 +162,7 @@ export const posts: Post[] = [
       "3D"
     ],
     "summary": "JSON-LD의 공통 타입, 홈/서비스/인사이트/게시글/3D 가이드에 적용한 구조, 클라이언트 이동 시 stale JSON-LD 제거, 검증 기준을 정리합니다.",
-    "thumbnail": "",
+    "thumbnail": "/og/jsonld-3d-guide.png",
     "readingTime": 3,
     "toc": [
       {

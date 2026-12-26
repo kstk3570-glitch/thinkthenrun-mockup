@@ -121,6 +121,7 @@ export default function PostPage() {
         title={`${post.title} | ThinkThenRun`}
         description={post.summary || post.title}
         image={post.thumbnail || '/og-default.png'}
+        imageAlt={post.title}
         type="article"
         jsonLd={jsonLd}
       />

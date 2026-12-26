@@ -5,6 +5,7 @@ updated: 2026-12-26
 category: guide
 tags: [SEO, JSON-LD, 3D]
 summary: "JSON-LD의 공통 타입, 홈/서비스/인사이트/게시글/3D 가이드에 적용한 구조, 클라이언트 이동 시 stale JSON-LD 제거, 검증 기준을 정리합니다."
+thumbnail: "/og/jsonld-3d-guide.png"
 ---
 
 ## 왜 구조화 데이터인가
