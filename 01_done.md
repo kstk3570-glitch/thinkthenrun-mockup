@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 15:30 KST
+- 마지막 갱신: 2026-12-26 15:40 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -49,6 +49,7 @@
 - ContactForm 필드/오류를 `id` + `aria-describedby`/`aria-errormessage`/`role="alert"`로 연결. 빈 제출 테스트: 3개 필드 `aria-invalid=true`, 설명/오류 ID 일치, 메시지 표시, 콘솔 오류 0, 가로 스크롤 없음. 커밋 `9d61044`, 워크플로 `51905337361` 성공.
 - ContactForm 입력 3개와 Insights 검색창에 `focus-visible:ring-2/rose-400/offset-2` 추가. 키보드 포커스용 링 클래스 적용 확인(프로그램matic 포커스는 브라우저 기본 블루 링 표시). 커밋 `7eaf1d6`, 워크플로 `51905582638` 성공.
 - 전역 스킵 링크(`#main`)와 모든 `<main>`에 `id="main" tabIndex={-1}` 추가. 홈/서비스에서 Tab → 스킵 링크 → Enter 시 main으로 포커스 이동, 각 페이지 main 1개, 콘솔 오류 0. 커밋 `e8647d0`, 워크플로 `51905854093` 성공.
+- 모바일 메뉴에 Escape 닫기/토글 버튼 포커스 복귀 추가. 390px에서 열기(`aria-expanded=true`, 링크 4개) 후 Escape 시 닫기·포커스 복귀, 콘솔 오류 0. 커밋 `9c5e003`, 워크플로 `51906089002` 성공.
 
 ## 3. 검증/명령
 ```bash
