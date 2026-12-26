@@ -222,7 +222,7 @@ export default function PostPage() {
         <div>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted">
             <Link
-              to={`/insights?category=${encodeURIComponent(post.category)}`}
+              to={post.category === 'tools' ? '/ai-guide' : '/insights'}
               className="inline-flex min-h-6 items-center rounded underline underline-offset-2 hover:text-rose-700"
             >
               {post.category}
@@ -232,7 +232,7 @@ export default function PostPage() {
               <span key={tag} className="inline-flex items-center gap-2">
                 {index > 0 && <span aria-hidden="true">·</span>}
                 <Link
-                  to={`/insights?tag=${encodeURIComponent(tag)}`}
+                  to={`/insights?q=${encodeURIComponent(tag)}`}
                   className="rounded underline underline-offset-2 hover:text-rose-700"
                 >
                   {tag}
