@@ -13,7 +13,7 @@ export default function Home() {
     <main>
       <PageMeta
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
-        description="AI 도구, 코인 자동매매 개발기, 3D 인터랙션 웹을 만들고 기록합니다."
+        description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."
       />
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
@@ -30,7 +30,7 @@ export default function Home() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             AI 기술로 실용적인 서비스를 만들고, 3D 인터랙션과 자동화로 직접 운영합니다.
-            코인 자동매매부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
+            한줄모임 서비스부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -45,7 +45,7 @@ export default function Home() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
             >
-              실제 서비스 열기 <span aria-hidden>→</span>
+              한줄모임 서비스 열기 <span aria-hidden>→</span>
             </a>
             <a
               href={`${import.meta.env.BASE_URL}mannequin.html`}
@@ -69,7 +69,7 @@ export default function Home() {
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI로 만들고 직접 운영하는 개발자</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
               AI 도구를 실제 서비스/자동화까지 연결해 보고, 그 과정을 기록합니다.
-              코인 자동매매, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
+              한줄모임 서비스, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {['Python', 'FastAPI', 'CCXT', 'Three.js', 'React', 'TypeScript', 'AI 에이전트'].map((skill) => (
@@ -144,7 +144,7 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-300">Contact</p>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">함께 만들어가요</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
-            프로젝트 제안, 협업, 자동매매 관련 질문까지 언제든 환영합니다.
+            프로젝트 제안, 협업, 한줄모임 서비스 관련 질문까지 언제든 환영합니다.
           </p>
           <ContactForm />
         </div>

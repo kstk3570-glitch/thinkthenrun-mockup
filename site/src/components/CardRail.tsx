@@ -20,7 +20,7 @@ const cards: Card[] = [
     id: 'services',
     step: 'STEP 02 · GUIDE',
     title: '서비스',
-    desc: '코인 자동매매, AI 도구 리뷰, 3D 웹.',
+    desc: '한줄모임 서비스, AI 도구 리뷰, 3D 웹.',
     cta: '인사이트 보기'
   },
   {

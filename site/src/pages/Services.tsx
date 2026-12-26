@@ -2,11 +2,17 @@ import PageMeta from '../components/PageMeta'
 
 const services = [
   {
-    title: '코인 자동매매',
-    desc: 'Binance 기반 자동매매. 테스트넷/페이퍼 트레이딩으로 전략을 검증하고, 리스크 관리와 모니터링을 갖춘 서비스로 운영합니다.',
+    title: '한줄모임초대',
+    desc: '모임/초대 관련 한 줄 서비스. 현재 운영 중입니다.',
     tag: '서비스',
     status: '운영 중',
-    cta: { href: 'https://thinkthenrun.com', label: '실제 서비스 열기' }
+    cta: { href: 'https://thinkthenrun.com', label: '한줄모임 서비스 열기' }
+  },
+  {
+    title: '코인 자동매매',
+    desc: 'Binance 기반 자동매매 시스템을 준비하고 있습니다. 아직 개발 전입니다.',
+    tag: '개발 예정',
+    status: '개발 전'
   },
   {
     title: 'AI 도구 가이드',
@@ -27,7 +33,7 @@ export default function Services() {
     <main className="mx-auto max-w-6xl px-5 py-12">
       <PageMeta
         title="서비스 | ThinkThenRun"
-        description="코인 자동매매, AI 도구 가이드, 3D 인터랙션 웹을 준비하고 소개합니다."
+        description="한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
       />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>
