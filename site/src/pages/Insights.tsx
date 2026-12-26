@@ -44,6 +44,14 @@ export default function Insights() {
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = Math.min(page, pageCount)
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+  const hasFilters = query.trim() !== '' || category !== '전체' || tag !== '전체'
+
+  const resetFilters = () => {
+    setQuery('')
+    setCategory('전체')
+    setTag('전체')
+    setPage(1)
+  }
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
@@ -91,6 +99,7 @@ export default function Insights() {
               setPage(1)
             }}
             placeholder="제목/요약/태그 검색"
+            aria-label="인사이트 검색"
             className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
           />
           <select
@@ -122,7 +131,20 @@ export default function Insights() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span>{filtered.length}개 글</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span role="status" aria-live="polite">
+              {filtered.length}개 글
+            </span>
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="rounded-lg border border-line px-2 py-1 font-semibold text-ink hover:bg-white"
+              >
+                필터 초기화
+              </button>
+            )}
+          </div>
           {pageCount > 1 && (
             <div className="flex items-center gap-2">
               <button
@@ -150,9 +172,21 @@ export default function Insights() {
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-line bg-white/70 p-4 text-sm text-muted">
-          조건에 맞는 글이 없습니다. 검색어나 필터를 조정해 보세요.
-        </p>
+        <div
+          role="status"
+          className="mt-6 rounded-2xl border border-line bg-white/70 p-4 text-sm text-muted"
+        >
+          <p>조건에 맞는 글이 없습니다. 검색어나 필터를 조정해 보세요.</p>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-2 rounded-lg border border-line px-2 py-1 font-semibold text-ink hover:bg-white"
+            >
+              필터 초기화
+            </button>
+          )}
+        </div>
       ) : (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {visible.map((post) => (
