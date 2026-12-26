@@ -92,7 +92,7 @@ export default function PostPage() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">목차</p>
           {post.toc.length > 0 ? (
-            <nav className="mt-2 space-y-1 text-sm">
+            <nav aria-label="글 목차" className="mt-2 space-y-1 text-sm">
               {post.toc.map((item) => (
                 <a
                   key={item.id}

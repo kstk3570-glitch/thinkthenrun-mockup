@@ -22,7 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </Link>
 
           <div className="flex items-center gap-2">
-            <nav className="hidden items-center gap-1 md:flex">
+            <nav aria-label="주요 메뉴" className="hidden items-center gap-1 md:flex">
               {nav.map((item) => (
                 <Link
                   key={item.to}
@@ -47,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
 
         {open && (
-          <nav id="mobile-nav" className="border-t border-line bg-white/95 px-5 py-2 md:hidden">
+          <nav aria-label="모바일 메뉴" id="mobile-nav" className="border-t border-line bg-white/95 px-5 py-2 md:hidden">
             {nav.map((item) => (
               <Link
                 key={item.to}
