@@ -474,7 +474,10 @@
       if (!supportsWebGL()) {
         const fallback = document.getElementById('fallback');
         if (fallback) fallback.hidden = false;
-        if (container) container.style.display = 'none';
+        ['#canvas-container', '.header-badge', '.status-pill', '.dock-wrapper'].forEach((selector) => {
+          const el = document.querySelector(selector);
+          if (el) el.style.display = 'none';
+        });
         return;
       }
 
