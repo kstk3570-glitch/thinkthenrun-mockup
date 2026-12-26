@@ -114,12 +114,13 @@ const rssItems = rssPosts
     <guid isPermaLink="true">${BASE_URL}/insights/${encodeURI(post.slug)}</guid>
     <pubDate>${new Date(`${post.updated}T00:00:00Z`).toUTCString()}</pubDate>
     <description>${xmlEscape(post.summary)}</description>
+    <content:encoded>${xmlEscape(post.content)}</content:encoded>
   </item>`
   )
   .join('\n')
 
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>ThinkThenRun 인사이트</title>
     <link>${BASE_URL}/insights</link>
