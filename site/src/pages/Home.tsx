@@ -6,6 +6,7 @@ const Mannequin = lazy(() => import('../components/Mannequin'))
 import ContactForm from '../components/ContactForm'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
+import { organization, webPage, website } from '../lib/structured-data'
 
 export default function Home() {
   const [stepIndex, setStepIndex] = useState(0)
@@ -38,11 +39,16 @@ export default function Home() {
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
         description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."
         jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "ThinkThenRun",
-          url: "https://www.thinkthenrun.com/",
-          description: "AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록하는 개인 홈페이지입니다."
+          '@context': 'https://schema.org',
+          '@graph': [
+            website,
+            webPage(
+              '/',
+              'ThinkThenRun | AI로 만들고 운영하는 개발자',
+              'AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록하는 개인 홈페이지입니다.'
+            ),
+            organization
+          ]
         }}
       />
       <section className="relative overflow-hidden">

@@ -2,6 +2,13 @@ import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbList,
+  organization
+} from '../lib/structured-data'
 
 export default function PostPage() {
   const { slug } = useParams()
@@ -61,6 +68,52 @@ export default function PostPage() {
       .filter((item) => item.slug !== post.slug && item.tags.some((tag) => post.tags.includes(tag)))
       .slice(0, 2)
   const relatedPosts = related.length > 0 ? related : posts.filter((item) => item.slug !== post.slug).slice(0, 2)
+  const postUrl = `${SITE_URL}/insights/${post.slug}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#blog`,
+        url: postUrl,
+        headline: post.title,
+        description: post.summary || post.title,
+        image: absoluteUrl(post.thumbnail || '/og-default.png'),
+        datePublished: post.date,
+        dateModified: post.updated,
+        author: { '@type': 'Person', name: 'ThinkThenRun', url: SITE_URL },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+        isPartOf: { '@id': `${SITE_URL}/insights#blog` },
+        inLanguage: 'ko',
+        articleSection: post.category,
+        keywords: post.tags
+      },
+      {
+        '@type': 'WebPage',
+        '@id': postUrl,
+        url: postUrl,
+        name: post.title,
+        description: post.summary || post.title,
+        inLanguage: 'ko',
+        isPartOf: { '@id': `${SITE_URL}/insights#blog` },
+        publisher: { '@id': ORGANIZATION_ID }
+      },
+      {
+        '@type': 'Blog',
+        '@id': `${SITE_URL}/insights#blog`,
+        name: 'ThinkThenRun 인사이트',
+        url: `${SITE_URL}/insights`,
+        inLanguage: 'ko'
+      },
+      organization,
+      breadcrumbList([
+        { name: '홈', url: `${SITE_URL}/` },
+        { name: '인사이트', url: `${SITE_URL}/insights` },
+        { name: post.title, url: postUrl }
+      ])
+    ]
+  }
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-5 py-12">
@@ -69,20 +122,7 @@ export default function PostPage() {
         description={post.summary || post.title}
         image={post.thumbnail || '/og-default.png'}
         type="article"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: post.title,
-          description: post.summary || post.title,
-          datePublished: post.date,
-          dateModified: post.updated,
-          author: { '@type': 'Person', name: 'ThinkThenRun' },
-          publisher: { '@type': 'Organization', name: 'ThinkThenRun' },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': `https://www.thinkthenrun.com/insights/${post.slug}`
-          }
-        }}
+        jsonLd={jsonLd}
       />
       <Link to="/insights" className="inline-flex min-h-6 items-center gap-1 text-sm font-bold text-muted hover:text-ink">
         ← 인사이트

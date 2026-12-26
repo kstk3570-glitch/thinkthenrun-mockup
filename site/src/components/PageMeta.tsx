@@ -59,8 +59,11 @@ export default function PageMeta({
   }, [title, description, image, type, noindex])
 
   useEffect(() => {
-    if (!jsonLd) return
     let script = document.head.querySelector<HTMLScriptElement>('script[data-json-ld]')
+    if (!jsonLd) {
+      script?.remove()
+      return
+    }
     if (!script) {
       script = document.createElement('script')
       script.setAttribute('type', 'application/ld+json')

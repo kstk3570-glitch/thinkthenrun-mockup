@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
+import { collectionPage, organization, website } from '../lib/structured-data'
 
 const PAGE_SIZE = 6
 
@@ -17,6 +18,10 @@ export default function Insights() {
   )
   const allTags = useMemo(
     () => ['전체', ...Array.from(new Set(posts.flatMap((post) => post.tags)))],
+    []
+  )
+  const orderedPosts = useMemo(
+    () => [...posts].sort((a, b) => b.date.localeCompare(a.date)),
     []
   )
 
@@ -45,6 +50,19 @@ export default function Insights() {
       <PageMeta
         title="인사이트 | ThinkThenRun"
         description="AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            website,
+            collectionPage(
+              '/insights',
+              '인사이트 | ThinkThenRun',
+              'AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다.',
+              orderedPosts.map(({ slug, title }) => ({ slug, title }))
+            ),
+            organization
+          ]
+        }}
       />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">인사이트</h1>
