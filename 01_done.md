@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 16:00 KST
+- 마지막 갱신: 2026-12-26 16:10 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -52,6 +52,7 @@
 - 모바일 메뉴에 Escape 닫기/토글 버튼 포커스 복귀 추가. 390px에서 열기(`aria-expanded=true`, 링크 4개) 후 Escape 시 닫기·포커스 복귀, 콘솔 오류 0. 커밋 `9c5e003`, 워크플로 `51906089002` 성공.
 - 주요/모바일 내비게이션 현재 경로에 `aria-current="page"` 적용. `/`, `/services`, `/insights`, 글, 404에서 데스크톱/모바일 모두 해당 링크만 page, 404는 없음, 콘솔 오류 0. 커밋 `42b671f`, 워크플로 `51906486570` 성공.
 - axe WCAG 2.0/2.1 A/AA 감사: `/`, `/services`, `/insights`, 글, 404, `/mannequin.html` 모두 violations 0. 홈은 gradient 배경 때문에 color-contrast 14개, 3D 폴백은 3개가 incomplete(위반 아님; 그래디언트로 배경색 미판별). 커밋/배포 코드 변경 없음, 검증만. 문서 커밋 `112fb9c` 이후 갱신.
+- `/mannequin.html`에 `prefers-reduced-motion` 반영: 미지원 시 자동 재생/자동 순환 대신 정지 상태로 시작(버튼 `재생`, 자동 순환 비활성). 헤드리스 390×844에서 상태값 확인(WebGL 미지원이라 폴백 표시, 컨트롤 숨김). 커밋 `b5b4801`, 워크플로 `51907819006` 성공.
 
 ## 3. 검증/명령
 ```bash
