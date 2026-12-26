@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 15:50 KST
+- 마지막 갱신: 2026-12-26 16:00 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -17,7 +17,7 @@
 3. **한줄모임초대 서비스 상세/홈페이지 문구 확인** — 완료
    - apex 서비스의 E2EE/AI 원클릭/감성·정성 초대/초대·카드 모아보기 기능을 확인해 `/services`와 홈 문구에 반영. 커밋 `db51470`, 워크플로 `51888252104` 배포/검증 성공.
 4. **홈페이지 개발 계속**
-   - SEO/JSON-LD(`WebSite` + `한줄모임초대` `Service` `@graph`) 완료. 접근성/대비/ARIA 수정 완료(`:`, `/services`, `/insights`, `/insights/ai-agent-trends`, 404 axe 0 violations; nav 랜드마크 레이블 추가; `/mannequin.html` 랜드마크/role 수정 및 axe 0). 모바일 390x844 점검 완료; 3D 실패 폴백/높이 고정 및 CLS 0. 콘텐츠/Insights, 디자인/모바일/3D 폴백/성능 계속. three.js 청크 >500KB 경고 있음(실패 아님; named import 트리셰이킹은 0.128 타입 문제로 롤백). 카드 점 터치 타깃 32×32px 확대/클릭 확인; 터치 타깃 감사 3개 페이지 0; PostPage 목차/뒤로가기 확대 및 5개 페이지 0; `/mannequin.html` WebGL 폴백/컨트롤 숨김 확인; 홈 3D 섹션 뷰포트 진입 시 지연 로드/CLS 0; Mannequin WebGL 사전 검사로 미지원 시 렌더 전 폴백/콘솔 오류 0; 390/320 가로 오버플로 감사 6페이지 0; ContactForm 오류 연결/빈 제출 검증; 폼 입력 포커스 링 추가; 스킵 링크/main 포커스 검증; 모바일 메뉴 Escape/포커스 복귀 검증; 현재 경로 aria-current 검증).
+   - SEO/JSON-LD(`WebSite` + `한줄모임초대` `Service` `@graph`) 완료. 접근성/대비/ARIA 수정 완료(`:`, `/services`, `/insights`, `/insights/ai-agent-trends`, 404 axe 0 violations; nav 랜드마크 레이블 추가; `/mannequin.html` 랜드마크/role 수정 및 axe 0). 모바일 390x844 점검 완료; 3D 실패 폴백/높이 고정 및 CLS 0. 콘텐츠/Insights, 디자인/모바일/3D 폴백/성능 계속. three.js 청크 >500KB 경고 있음(실패 아님; named import 트리셰이킹은 0.128 타입 문제로 롤백). 카드 점 터치 타깃 32×32px 확대/클릭 확인; 터치 타깃 감사 3개 페이지 0; PostPage 목차/뒤로가기 확대 및 5개 페이지 0; `/mannequin.html` WebGL 폴백/컨트롤 숨김 확인; 홈 3D 섹션 뷰포트 진입 시 지연 로드/CLS 0; Mannequin WebGL 사전 검사로 미지원 시 렌더 전 폴백/콘솔 오류 0; 390/320 가로 오버플로 감사 6페이지 0; ContactForm 오류 연결/빈 제출 검증; 폼 입력 포커스 링 추가; 스킵 링크/main 포커스 검증; 모바일 메뉴 Escape/포커스 복귀 검증; 현재 경로 aria-current 검증; axe 6페이지 violations 0/그래디언트 contrast incomplete 기록).
    - 새 콘텐츠/글 추가 시 sitemap/robots/PageMeta/canonical 일관성 확인.
 5. **도메인/배포 정책 유지**
    - 서비스는 apex(Vercel), 홈은 www(Pages) 유지. 서비스 운영 중 apex를 Pages로 옮기지 말 것.
