@@ -3,7 +3,7 @@ import PageMeta from '../components/PageMeta'
 const services = [
   {
     title: '한줄모임초대',
-    desc: '모임/초대 관련 한 줄 서비스. 현재 운영 중입니다.',
+    desc: '한 줄만 적으면 AI가 초대장을 완성하는 모임/초대 서비스. E2EE 암호화, AI 원클릭/감성/정성 초대, 초대·카드 모아보기. 현재 운영 중.',
     tag: '서비스',
     status: '운영 중',
     cta: { href: 'https://thinkthenrun.com', label: '한줄모임 서비스 열기' }
@@ -33,7 +33,7 @@ export default function Services() {
     <main className="mx-auto max-w-6xl px-5 py-12">
       <PageMeta
         title="서비스 | ThinkThenRun"
-        description="한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
+        description="한 줄 입력으로 초대장을 만드는 한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
       />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose">Services</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">서비스</h1>

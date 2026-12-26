@@ -30,7 +30,7 @@ export default function Home() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             AI 기술로 실용적인 서비스를 만들고, 3D 인터랙션과 자동화로 직접 운영합니다.
-            한줄모임 서비스부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
+            한줄모임초대부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -69,7 +69,7 @@ export default function Home() {
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI로 만들고 직접 운영하는 개발자</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
               AI 도구를 실제 서비스/자동화까지 연결해 보고, 그 과정을 기록합니다.
-              한줄모임 서비스, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
+              한줄모임초대, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {['Python', 'FastAPI', 'CCXT', 'Three.js', 'React', 'TypeScript', 'AI 에이전트'].map((skill) => (
