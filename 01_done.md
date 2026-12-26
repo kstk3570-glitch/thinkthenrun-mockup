@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 16:20 KST
+- 마지막 갱신: 2026-12-26 16:30 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -54,6 +54,7 @@
 - axe WCAG 2.0/2.1 A/AA 감사: `/`, `/services`, `/insights`, 글, 404, `/mannequin.html` 모두 violations 0. 홈은 gradient 배경 때문에 color-contrast 14개, 3D 폴백은 3개가 incomplete(위반 아님; 그래디언트로 배경색 미판별). 커밋/배포 코드 변경 없음, 검증만. 문서 커밋 `112fb9c` 이후 갱신.
 - `/mannequin.html`에 `prefers-reduced-motion` 반영: 미지원 시 자동 재생/자동 순환 대신 정지 상태로 시작(버튼 `재생`, 자동 순환 비활성). 헤드리스 390×844에서 상태값 확인(WebGL 미지원이라 폴백 표시, 컨트롤 숨김). 커밋 `b5b4801`, 워크플로 `51907819006` 성공.
 - OG 이미지를 1200×630 PNG로 생성하고 `og-default.png` 기본 사용; PageMeta에 `og:site_name/locale/image width/height/alt`, Twitter image/alt 추가. 글 페이지 폴백도 PNG로 변경. `/`, 글에서 OG/Twitter 이미지 `image/png` 200과 1200×630/alt 확인. 커밋 `4396bc0`, `4a16e57`, 워크플로 `51908131965`, `51908332740` 성공.
+- `<noscript>` 폴백 추가: 홈은 “JavaScript가 필요합니다” 안내, `/mannequin.html`은 동일 안내 + JS 없을 때 캔버스/헤더/도킹 컨트롤 숨김. JS 비활성 390×844에서 두 페이지 안내만 표시 확인. 커밋 `a18f73d`, `685781f`, 워크플로 `51909224775`, `51909386568` 성공.
 
 ## 3. 검증/명령
 ```bash
