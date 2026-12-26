@@ -451,9 +451,10 @@
         { key: 'highlight', label: '강조 · Highlight', title: 'STEP 04 · COMPLETE',  desc: '모든 안내가 완료되었습니다!',    kpi: '100%',    kpiLabel: '완료율',   bar: 1.0,  lookX: -0.22,lookY: 0.06, browTilt: 0.12, browLift: 0.022, smile: 1.25 }
       ];
 
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       let state = {
-        playing: true,
-        autoSeq: true,
+        playing: !prefersReduced,
+        autoSeq: !prefersReduced,
         speed: 1.0,
         stepIndex: 0,
         stepTimer: 0,
@@ -461,6 +462,9 @@
         themeKey: 'peach',
         camPreset: 'front'
       };
+
+      playPauseBtn.textContent = state.playing ? '일시정지' : '재생';
+      autoSeqBtn.classList.toggle('active', state.autoSeq);
 
       function supportsWebGL() {
         try {
