@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 17:30 KST
+- 마지막 갱신: 2026-12-26 17:40 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -61,6 +61,7 @@
 - sitemap 생성기(`build-content.mjs`)에 `/mannequin.html` 추가. 빌드 후 `dist/sitemap.xml`과 배포된 `/sitemap.xml`(200, application/xml)에 7개 URL 포함 확인. 초기 수동 public 수정은 생성 스크립트가 덮어써서 생성기 쪽으로 고침. 커밋 `432ba6c`, 워크플로 `51911127505` 성공.
 - SVG 파비콘 추가: 홈/3D 페이지 `<link rel="icon">` 연결. 두 페이지 `/favicon.svg` 200 `image/svg+xml`, 4xx 응답 0 확인. 커밋 `94b5cab`, `d51a314`, 워크플로 `51911396111`, `51911563487` 성공.
 - `/services`의 `한줄모임 서비스 열기` → `https://thinkthenrun.com/` 이동 확인(새 탭, 200, 제목 “모임초대”). 단, apex 홈의 `🏠 홈`은 `/`(apex)뿐이고 `www.thinkthenrun.com` 복귀 링크는 없음. 서비스 코드/저장소 접근 권한이 없어 수정은 보류(승인 필요). 커밋/배포 코드 변경 없음, 검증만.
+- 기본 보안 응답 헤더 추가(`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy` 카메라/마이크/위치 차단). `/`, `/mannequin.html`, `/services`, 404에서 4개 헤더 확인. 커밋 `67062d5`, 워크플로 `51912212883` 성공.
 
 ## 3. 검증/명령
 ```bash
