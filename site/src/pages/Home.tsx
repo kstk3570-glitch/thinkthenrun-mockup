@@ -40,6 +40,14 @@ export default function Home() {
               서비스 보기 <span aria-hidden>→</span>
             </Link>
             <a
+              href="https://thinkthenrun.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              실제 서비스 열기 <span aria-hidden>→</span>
+            </a>
+            <a
               href={`${import.meta.env.BASE_URL}mannequin.html`}
               target="_blank"
               rel="noreferrer"
