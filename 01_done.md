@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 11:40 KST
+- 마지막 갱신: 2026-12-26 11:57 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + Binance 코인자동매매 서비스
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -27,6 +27,7 @@
   - 내부 `서비스 보기` → `/services` 유지.
   - 외부 `실제 서비스 열기` → `https://thinkthenrun.com`, `target="_blank"`, `rel="noreferrer"`.
   - 빌드 성공. 배포된 홈 JS에 라벨/href 포함 확인. 홈 200, apex 200.
+- `/services` 페이지 코인 카드에 실제 서비스 외부 링크 추가: `site/src/pages/Services.tsx`; 커밋 `aa44531`; 워크플로 `51886689102` 성공. `/services` 200, `운영 중`/링크/href 확인.
 - 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
 
 ## 3. 검증/명령
