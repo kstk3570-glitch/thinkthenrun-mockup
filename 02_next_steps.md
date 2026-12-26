@@ -1,10 +1,10 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-27 04:15 KST
+- 마지막 갱신: 2026-12-27 04:22 KST
 - SNS 공유 버튼 및 콘텐츠 추가 workflow 최종 검증 완료.
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
-- 마지막 배포: 워크플로 `51995434090`(React 성능 최적화 가이드 게시글) 성공; 문서 커밋 `ebfec17`.
+- 마지막 배포: 워크플로 `51996347788`(3개 새 게시글: use-cases/review/updates) 성공; 문서 커밋 `95e88f3`.
 - SNS 공유 버튼(Web Share API/클립보드 폴백) 프로덕션 검증 완료: 클립보드/버튼/오버플로 0/axe 0.
 - 작업 트리: 추적 파일 clean, 미추적 5개(`.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip`)만 남음.
 
@@ -15,6 +15,7 @@
    - three.js dynamic import 최적화: `Mannequin.tsx`에서 dynamic import 적용, three.js 별도 청크 분리. 빌드: three 588K/Mannequin 27K/index 282K. 커밋 `4b4ab6d`, 워크플로 `51961244649`.
    - 새 게시글 `vite-bundle-optimization`: 9카드/9이미지, 페이지 200/메타·JSON-LD/TOC 8/오버플로 0/axe 0, RSS 9/9 content, sitemap 13. 커밋 `87a281b`, 워크플로 `51994989048`.
    - 새 게시글 `react-performance-optimization`: 10카드/10이미지, 페이지 200/메타·JSON-LD/TOC 8/오버플로 0/axe 0, RSS 10/10 content, sitemap 14. 커밋 `ebfec17`, 워크플로 `51995434090`.
+   - 새 게시글 3개 추가: `ai-customer-support-case-study` (use-cases), `ai-model-comparison-2026` (review), `ai-news-automation-system` (updates). 13카드/13이미지, RSS 13/13 content, sitemap 17. 커밋 `95e88f3`, 워크플로 `51996347788`.
    - `www`의 `/services` `한줄모임 서비스 열기` → apex 200/“모임초대” 이동 확인(새 탭).
    - WslRun 서비스 `SiteTabs`에 `🌐 홈페이지` 탭 추가 → `www` 새 탭 이동 확인(390/1280, 44px, 오버플로 0). 서비스 홈(`🏠 홈`)은 `/`로 유지. 커밋 `df2a7f8`, 원격 master 반영.
    - `/services` 내부 페이지 정상, 상호 리디렉션/루프 없음.
