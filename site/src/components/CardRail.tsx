@@ -109,10 +109,14 @@ export default function CardRail({ active, onActive }: { active: number; onActiv
             type="button"
             aria-label={`${i + 1}번 카드`}
             onClick={() => onActive(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === active ? 'w-7 bg-gradient-to-r from-rose to-sky' : 'w-2 bg-slate-300'
-            }`}
-          />
+            className="relative h-8 w-8 transition-transform duration-300"
+          >
+            <span
+              className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ${
+                i === active ? 'w-7 bg-gradient-to-r from-rose to-sky' : 'w-2 bg-slate-300'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>
