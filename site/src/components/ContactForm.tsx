@@ -41,7 +41,7 @@ export default function ContactForm() {
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
             aria-errormessage={errors.name ? 'contact-name-error' : undefined}
             {...register('name', { required: '이름을 입력해 주세요.' })}
-            className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
+            className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
           />
           {errors.name && (
             <span id="contact-name-error" role="alert" className="text-[11px] font-medium text-rose-600">
@@ -63,7 +63,7 @@ export default function ContactForm() {
               required: '이메일을 입력해 주세요.',
               pattern: { value: /^\S+@\S+\.\S+$/, message: '올바른 이메일 형식이 아닙니다.' }
             })}
-            className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
+            className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
           />
           {errors.email && (
             <span id="contact-email-error" role="alert" className="text-[11px] font-medium text-rose-600">
@@ -85,7 +85,7 @@ export default function ContactForm() {
             required: '문의 내용을 입력해 주세요.',
             minLength: { value: 10, message: '10자 이상 입력해 주세요.' }
           })}
-          className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
+          className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
         />
         {errors.message && (
           <span id="contact-message-error" role="alert" className="text-[11px] font-medium text-rose-600">

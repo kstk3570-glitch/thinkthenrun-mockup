@@ -62,7 +62,7 @@ export default function Insights() {
               setPage(1)
             }}
             placeholder="제목/요약/태그 검색"
-            className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
+            className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
           />
           <select
             value={category}
