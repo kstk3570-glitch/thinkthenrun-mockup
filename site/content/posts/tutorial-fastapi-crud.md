@@ -2,7 +2,7 @@
 title: "FastAPI 비동기 CRUD 완전 가이드"
 date: 2026-12-27
 updated: 2026-12-27
-category: tools
+category: dev
 subcategory: "dev-tutorial"
 format: "tutorial"
 ai: false

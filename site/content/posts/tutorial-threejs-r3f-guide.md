@@ -2,7 +2,7 @@
 title: "Three.js + R3F 시작 가이드"
 date: 2026-12-27
 updated: 2026-12-27
-category: tools
+category: dev
 subcategory: "dev-tutorial"
 format: "tutorial"
 ai: false

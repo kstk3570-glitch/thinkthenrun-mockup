@@ -20,7 +20,6 @@ function formatBadge(format: string) {
 
 export default function ToolsGuide() {
   const aiPosts = posts.filter((p) => p.category === 'tools' && p.ai !== false)
-  const devPosts = posts.filter((p) => p.category === 'tools' && p.ai === false)
   const covered = new Set(TOOL_CATEGORIES.map((c) => c.id))
   const unclassified = aiPosts.filter((p) => !covered.has((p as Post & { subcategory?: string }).subcategory ?? ''))
 
@@ -56,8 +55,6 @@ export default function ToolsGuide() {
         <Link to="/insights" className="font-semibold text-rose-700 underline underline-offset-2">← 인사이트 전체</Link>
         <span className="text-muted">·</span>
         <span className="text-muted">AI 도구 글 {aiPosts.length}개</span>
-        <span className="text-muted">·</span>
-        <span className="text-muted">비AI 개발 튜토리얼 {devPosts.length}개</span>
       </div>
 
       {unclassified.length > 0 && (
@@ -115,37 +112,11 @@ export default function ToolsGuide() {
         )
       })}
 
-      {devPosts.length > 0 && (
-        <section className="mt-10">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold">
-            <span aria-hidden>🛠️</span> 개발 튜토리얼 (비AI)
-            <span className="text-sm font-semibold text-muted">({devPosts.length})</span>
-          </h2>
-          <p className="mt-2 text-xs leading-relaxed text-muted">
-            AI 도구가 아닌 개발/툴 튜토리얼입니다. AI 도구 가이드와 혼동하지 않도록 분리했습니다.
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {devPosts.map((post) => (
-              <article key={post.slug} className="rounded-2xl border border-line bg-white/70 p-5">
-                <h3 className="text-sm font-extrabold">{post.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted">{post.summary}</p>
-                <p className="mt-3">
-                  <Link to={`/insights/${post.slug}`} className="text-xs font-semibold text-ink hover:underline">
-                    읽기 <span aria-hidden>→</span>
-                  </Link>
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className="mt-10 rounded-2xl border border-line bg-white/70 p-5">
         <h2 className="text-sm font-extrabold">분류 기준</h2>
         <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
           <li>· 하나의 글은 하나의 하위 카테고리에만 배정합니다 (중복 방지).</li>
           <li>· 형식: 비교(도구 간 비교) / 가이드(설치·사용법) / 튜토리얼(단계별 실습).</li>
-          <li>· AI 도구와 비AI 개발 튜토리얼은 ai 플래그로 구분하며, 후자는 별도 섹션에 표시합니다.</li>
           <li>· 가격/추천은 시점·플랜에 따라 달라질 수 있어 각 글의 최신 정보를 확인하세요.</li>
         </ul>
       </section>

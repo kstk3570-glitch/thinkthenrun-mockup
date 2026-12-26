@@ -2,7 +2,7 @@
 title: "CCXT로 암호화폐 거래소 연동"
 date: 2026-12-27
 updated: 2026-12-27
-category: tools
+category: dev
 subcategory: "dev-tutorial"
 format: "tutorial"
 ai: false

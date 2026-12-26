@@ -32,8 +32,6 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   // 자동화 & 생산성
   { id: 'productivity', group: '자동화 & 생산성', icon: '📈', title: '생산성/자동화', desc: '자동화/워크플로 도구 비교', ai: true },
   { id: 'specialized', group: '자동화 & 생산성', icon: '🎯', title: '특화 도구', desc: '트레이딩/생체인식 등 특화 가이드', ai: true },
-  // 비AI 개발 튜토리얼
-  { id: 'dev-tutorial', group: '개발 튜토리얼 (비AI)', icon: '🛠️', title: '개발 튜토리얼', desc: 'AI와 무관한 개발/툴 튜토리얼', ai: false },
 ]
 
 export const CATEGORY_BY_ID = new Map(TOOL_CATEGORIES.map((c) => [c.id, c]))
