@@ -1,10 +1,10 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-27 05:10 KST
+- 마지막 갱신: 2026-12-27 05:25 KST
 - SNS 공유 버튼 및 콘텐츠 추가 workflow 최종 검증 완료.
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
-- 마지막 배포: 워크플로 `52001665285`(구현기술서 5.1~5.6 분류 기준 반영: tools/use-cases/dev/review/trends/updates) 성공; 문서 커밋 `e4fa8a0`.
+- 마지막 배포: 워크플로 `52003207546`(구현기술서 5.1 AI 도구 가이드 구현: tools 12개 하위 카테고리) 성공; 문서 커밋 `b2c844b`.
 - SNS 공유 버튼(Web Share API/클립보드 폴백) 프로덕션 검증 완료: 클립보드/버튼/오버플로 0/axe 0.
 - 작업 트리: 추적 파일 clean, 미추적 5개(`.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip`)만 남음.
 
