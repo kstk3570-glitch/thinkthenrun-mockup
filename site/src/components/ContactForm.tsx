@@ -34,43 +34,64 @@ export default function ContactForm() {
         <label className="grid gap-1 text-xs font-semibold text-muted">
           이름
           <input
+            id="contact-name"
             type="text"
             autoComplete="name"
             aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
+            aria-errormessage={errors.name ? 'contact-name-error' : undefined}
             {...register('name', { required: '이름을 입력해 주세요.' })}
             className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
           />
-          {errors.name && <span className="text-[11px] font-medium text-rose-600">{errors.name.message}</span>}
+          {errors.name && (
+            <span id="contact-name-error" role="alert" className="text-[11px] font-medium text-rose-600">
+              {errors.name.message}
+            </span>
+          )}
         </label>
 
         <label className="grid gap-1 text-xs font-semibold text-muted">
           이메일
           <input
+            id="contact-email"
             type="email"
             autoComplete="email"
             aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
+            aria-errormessage={errors.email ? 'contact-email-error' : undefined}
             {...register('email', {
               required: '이메일을 입력해 주세요.',
               pattern: { value: /^\S+@\S+\.\S+$/, message: '올바른 이메일 형식이 아닙니다.' }
             })}
             className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
           />
-          {errors.email && <span className="text-[11px] font-medium text-rose-600">{errors.email.message}</span>}
+          {errors.email && (
+            <span id="contact-email-error" role="alert" className="text-[11px] font-medium text-rose-600">
+              {errors.email.message}
+            </span>
+          )}
         </label>
       </div>
 
       <label className="grid gap-1 text-xs font-semibold text-muted">
         문의 내용
         <textarea
+          id="contact-message"
           rows={4}
           aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
+          aria-errormessage={errors.message ? 'contact-message-error' : undefined}
           {...register('message', {
             required: '문의 내용을 입력해 주세요.',
             minLength: { value: 10, message: '10자 이상 입력해 주세요.' }
           })}
           className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400"
         />
-        {errors.message && <span className="text-[11px] font-medium text-rose-600">{errors.message.message}</span>}
+        {errors.message && (
+          <span id="contact-message-error" role="alert" className="text-[11px] font-medium text-rose-600">
+            {errors.message.message}
+          </span>
+        )}
       </label>
 
       <button
