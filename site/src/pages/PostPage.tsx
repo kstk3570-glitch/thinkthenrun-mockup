@@ -254,6 +254,24 @@ export default function PostPage() {
             >
               {shareLabel === '링크 복사됨' ? '✓ 링크 복사됨' : shareLabel === '복사 실패' ? '복사 실패' : '링크 공유'}
             </button>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X(Twitter)로 공유"
+              className="inline-flex min-h-9 items-center rounded-full border border-line bg-white/80 px-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              X
+            </a>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn으로 공유"
+              className="inline-flex min-h-9 items-center rounded-full border border-line bg-white/80 px-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              LinkedIn
+            </a>
           </div>
 
           <div

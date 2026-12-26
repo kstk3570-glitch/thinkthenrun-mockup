@@ -12,6 +12,7 @@ export default defineConfig({
           three: ['three']
         }
       }
-    }
+    },
+    chunkSizeWarningLimit: 1000
   }
 })

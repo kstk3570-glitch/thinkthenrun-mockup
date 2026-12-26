@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 20:18 KST
+- 마지막 갱신: 2026-12-26 21:13 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -82,6 +82,7 @@
 - 읽기 진행 바: 게시글 상단에 고정 1px 진행률 바 추가, 스크롤/리사이즈로 0~100% 갱신. 프로덕션 상단 0%/하단 100%/390px 오버플로 0/axe 0. 커밋 `5e676d7`, 워크플로 `51936227248` 배포 성공. 문서 커밋 `f2137f0`.
 - 인사이트 페이지 번호: 1/2 페이지 버튼과 `aria-current`, `?page=2` URL 동기화. 프로덕션 1페이지 6카드/2페이지 1카드, 왕복 이동/오버플로 0/axe 0. 커밋 `0faa71b`, 워크플로 `51936801179` 배포 성공. 문서 커밋 `057bf85`.
 - 게시글 이미지 확대: `PostPage` 본문 이미지에 클릭 확대 모달, ESC/배경 클릭 닫기, body overflow hidden, `cursor: zoom-in`. `web-accessibility`에 이미지 추가. 프로덕션 확대/ESC/배경 닫기/오버플로 0/axe 0. 커밋 `a78a549`, 워크플로 `51939365477` 배포 성공.
+- SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
