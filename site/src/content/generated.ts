@@ -555,7 +555,7 @@ export const posts: Post[] = [
     "title": "ChatGPT vs Claude vs Gemini: 2026년 AI 모델 비교 리뷰",
     "date": "2026-12-27",
     "updated": "2026-12-27",
-    "category": "tools",
+    "category": "trends",
     "tags": [
       "ChatGPT",
       "Claude",
@@ -1178,6 +1178,314 @@ export const posts: Post[] = [
     "content": "<p>AI 음성 합성 기술은 2023년 이후 폭발적으로 발전했습니다. 이제 AI 음성은 인간과 구별하기 어려울 정도로 자연스러워졌습니다. 이번 리뷰에서는 세 가지 주요 도구를 비교 분석합니다.</p>\n<h2 id=\"서론-ai-음성-합성의-발전-intro\">서론: AI 음성 합성의 발전 {#intro}</h2>\n<p><strong>시장 현황</strong>:</p>\n<ul>\n<li>ElevenLabs: 100만 명 이상 사용자</li>\n<li>Play.ht: 50만 명 이상 사용자</li>\n<li>Murf.ai: 30만 명 이상 사용자</li>\n</ul>\n<p><strong>주요 발전</strong>:</p>\n<ul>\n<li>음성 자연스러움: 인간과 구별 불가</li>\n<li>다국어 지원: 50개 이상 언어</li>\n<li>음성 복제: 30초 샘플로 복제</li>\n<li>실시간 합성: 스트리밍 지원</li>\n</ul>\n<h2 id=\"elevenlabs-자연스러움의-기준-elevenlabs\">ElevenLabs: 자연스러움의 기준 {#elevenlabs}</h2>\n<h3 id=\"강점\">강점</h3>\n<p><strong>1. 최고의 자연스러움</strong></p>\n<ul>\n<li>감정 표현 우수</li>\n<li>억양, 속도 자연스러움</li>\n<li>숨소리, 미세한 표현까지 구현</li>\n</ul>\n<p><strong>2. 음성 복제</strong></p>\n<pre><code>30초 샘플로 음성 복제\n- 95% 이상 정확도\n- 다국어 지원\n- 실시간 복제\n</code></pre>\n<p><strong>3. 다국어 지원</strong></p>\n<ul>\n<li>32개 언어</li>\n<li>한국어 지원</li>\n<li>자동 언어 감지</li>\n</ul>\n<h3 id=\"단점\">단점</h3>\n<p><strong>1. 가격</strong></p>\n<pre><code>Free: 10,000자/월\nStarter: $5/월 (30,000자)\nCreator: $22/월 (100,000자)\nPro: $99/월 (500,000자)\nScale: $330/월 (2,000,000자)\n</code></pre>\n<p><strong>2. API 제한</strong></p>\n<ul>\n<li>동시 요청 제한</li>\n<li>Rate limiting 엄격</li>\n</ul>\n<h3 id=\"실제-사용-후기\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;음성이 정말 자연스러움&quot;</li>\n<li>&quot;감정 표현이 뛰어남&quot;</li>\n<li>&quot;한국어 발음 정확&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;가격이 비쌈&quot;</li>\n<li>&quot;대량 생성 시 비용 부담&quot;</li>\n</ul>\n<h2 id=\"playht-다양성의-강자-playht\">Play.ht: 다양성의 강자 {#playht}</h2>\n<h3 id=\"강점-7\">강점</h3>\n<p><strong>1. 다양한 음성</strong></p>\n<ul>\n<li>900개 이상 음성</li>\n<li>142개 언어</li>\n<li>다양한 억양, 스타일</li>\n</ul>\n<p><strong>2. 합리적인 가격</strong></p>\n<pre><code>Free: 250단어\nBasic: $14.25/월 (90,000단어)\nProfessional: $39/월 (무제한)\n</code></pre>\n<p><strong>3. 빠른 처리</strong></p>\n<ul>\n<li>실시간 합성</li>\n<li>빠른 렌더링</li>\n</ul>\n<h3 id=\"단점-8\">단점</h3>\n<p><strong>1. 자연스러움</strong></p>\n<ul>\n<li>ElevenLabs보다 약간 떨어짐</li>\n<li>일부 음성 기계적</li>\n</ul>\n<p><strong>2. 음성 복제</strong></p>\n<ul>\n<li>제한적 기능</li>\n<li>정확도 낮음</li>\n</ul>\n<h3 id=\"실제-사용-후기-9\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;다양한 음성 선택 가능&quot;</li>\n<li>&quot;가격이 합리적&quot;</li>\n<li>&quot;처리 속도 빠름&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;자연스러움이 약간 부족&quot;</li>\n<li>&quot;음성 복제 기능 제한적&quot;</li>\n</ul>\n<h2 id=\"murfai-비즈니스-특화-murf\">Murf.ai: 비즈니스 특화 {#murf}</h2>\n<h3 id=\"강점-11\">강점</h3>\n<p><strong>1. 비즈니스 특화</strong></p>\n<ul>\n<li>프레젠테이션 음성</li>\n<li>교육 콘텐츠 최적화</li>\n<li>기업 브랜드 음성</li>\n</ul>\n<p><strong>2. 팀 협업</strong></p>\n<ul>\n<li>팀 워크스페이스</li>\n<li>공동 작업</li>\n<li>브랜드 보이스 관리</li>\n</ul>\n<p><strong>3. 합리적 가격</strong></p>\n<pre><code>Basic: $19/월 (120분)\nPro: $65/월 (480분)\nEnterprise: 맞춤 견적\n</code></pre>\n<h3 id=\"단점-12\">단점</h3>\n<p><strong>1. 음성 다양성</strong></p>\n<ul>\n<li>120개 음성 (상대적 부족)</li>\n<li>20개 언어</li>\n</ul>\n<p><strong>2. 자연스러움</strong></p>\n<ul>\n<li>평균적 품질</li>\n<li>감정 표현 제한</li>\n</ul>\n<h3 id=\"실제-사용-후기-13\">실제 사용 후기</h3>\n<p><strong>좋았던 점</strong>:</p>\n<ul>\n<li>&quot;비즈니스 콘텐츠에 적합&quot;</li>\n<li>&quot;팀 협업 기능 우수&quot;</li>\n<li>&quot;브랜드 보이스 관리 편리&quot;</li>\n</ul>\n<p><strong>아쉬운 점</strong>:</p>\n<ul>\n<li>&quot;음성 다양성 부족&quot;</li>\n<li>&quot;자연스러움 평균적&quot;</li>\n</ul>\n<h2 id=\"종합-비교-comparison\">종합 비교 {#comparison}</h2>\n<table>\n<thead>\n<tr>\n<th>기준</th>\n<th>ElevenLabs</th>\n<th>Play.ht</th>\n<th>Murf.ai</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>자연스러움</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>음성 다양성</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>다국어</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>음성 복제</td>\n<td>⭐⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>가격</td>\n<td>⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>API</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n</tr>\n<tr>\n<td>팀 협업</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐</td>\n<td>⭐⭐⭐⭐⭐</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천-use-cases\">용도별 추천 {#use-cases}</h2>\n<h3 id=\"콘텐츠-크리에이터에게-추천\">콘텐츠 크리에이터에게 추천</h3>\n<p><strong>1순위: ElevenLabs</strong></p>\n<ul>\n<li>최고의 자연스러움</li>\n<li>감정 표현 우수</li>\n<li>YouTube, 팟캐스트에 적합</li>\n</ul>\n<p><strong>2순위: Play.ht</strong></p>\n<ul>\n<li>다양한 음성 선택</li>\n<li>합리적 가격</li>\n<li>대량 콘텐츠에 적합</li>\n</ul>\n<h3 id=\"비즈니스기업에게-추천\">비즈니스/기업에게 추천</h3>\n<p><strong>1순위: Murf.ai</strong></p>\n<ul>\n<li>비즈니스 특화</li>\n<li>팀 협업 기능</li>\n<li>브랜드 보이스 관리</li>\n</ul>\n<p><strong>2순위: ElevenLabs</strong></p>\n<ul>\n<li>고품질 음성</li>\n<li>브랜드 이미지 향상</li>\n</ul>\n<h3 id=\"개발자에게-추천\">개발자에게 추천</h3>\n<p><strong>1순위: ElevenLabs</strong></p>\n<ul>\n<li>우수한 API</li>\n<li>안정적인 서비스</li>\n<li>풍부한 문서</li>\n</ul>\n<p><strong>2순위: Play.ht</strong></p>\n<ul>\n<li>합리적 가격</li>\n<li>빠른 처리 속도</li>\n</ul>\n<h2 id=\"결론-선택-가이드-conclusion\">결론: 선택 가이드 {#conclusion}</h2>\n<h3 id=\"최종-추천\">최종 추천</h3>\n<p><strong>최고 품질</strong>: ElevenLabs\n<strong>최고 가성비</strong>: Play.ht\n<strong>비즈니스 특화</strong>: Murf.ai</p>\n<h3 id=\"상황별-선택\">상황별 선택</h3>\n<pre><code>1. &quot;나는 최고의 자연스러움이 필요하다&quot;\n   → ElevenLabs\n\n2. &quot;나는 다양한 음성이 필요하다&quot;\n   → Play.ht\n\n3. &quot;나는 비즈니스 콘텐츠를 만든다&quot;\n   → Murf.ai\n\n4. &quot;나는 예산이 제한적이다&quot;\n   → Play.ht\n\n5. &quot;나는 음성 복제가 필요하다&quot;\n   → ElevenLabs\n\n6. &quot;나는 팀과 협업해야 한다&quot;\n   → Murf.ai\n</code></pre>\n<h3 id=\"향후-전망\">향후 전망</h3>\n<p><strong>2026년 트렌드</strong>:</p>\n<ul>\n<li>실시간 음성 합성</li>\n<li>감정 표현 향상</li>\n<li>다국어 지원 확대</li>\n<li>음성 복제 정확도 향상</li>\n</ul>\n<p>AI 음성 합성 도구는 빠르게 발전하고 있습니다. 여러 도구를 시도해보고 자신에게 맞는 도구를 찾으세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-image-generation-tools\">AI 이미지 생성 도구 비교</a></li>\n<li><a href=\"/insights/ai-model-comparison-2026\">ChatGPT vs Claude vs Gemini</a></li>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n</ul>\n"
   },
   {
+    "slug": "auto-update-daily-news",
+    "title": "일일 AI 뉴스 다이제스트 (매일)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "AI 뉴스",
+      "자동화",
+      "데일리",
+      "업데이트"
+    ],
+    "summary": "매일 갱신되는 AI 뉴스 다이제스트 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>매일 AI 뉴스/이벤트를 수집/요약/발행하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>RSS/API 수집 → 요약/필터 → Markdown 생성 → 커밋/배포</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>RSS, 뉴스 API, 트렌드 소스</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>중복/스팸/사실 검증, 요약 신뢰도 표시</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-github-trending",
+    "title": "GitHub AI 프로젝트 트렌딩 (매주)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "GitHub 트렌딩",
+      "자동화",
+      "프로젝트",
+      "업데이트"
+    ],
+    "summary": "매주 GitHub AI 프로젝트 트렌딩을 수집/소개하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>주간에 GitHub AI 프로젝트 트렌딩을 수집/소개하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>GitHub API 수집 → 랭킹/필터 → 요약/소개 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>GitHub API</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>중복/품질/라이선스/안전성 검증</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-model-tracking",
+    "title": "AI 모델 업데이트 추적 (실시간)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "모델 업데이트",
+      "실시간",
+      "추적",
+      "업데이트"
+    ],
+    "summary": "AI 모델 업데이트를 실시간으로 추적/알림하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 모델/릴리스 업데이트를 실시간에 가깝게 추적/알림하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>릴리스/모델 소스 모니터링 → 변경 감지 → 요약/알림 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>모델 허브/릴리스/공식 소스</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>변경/버전/호환성/비용 검증</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>실시간/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-paper-summary",
+    "title": "AI 논문 주간 요약 (매주)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "논문 요약",
+      "자동화",
+      "학술",
+      "업데이트"
+    ],
+    "summary": "매주 AI 논문을 요약/정리하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>주간에 AI 논문을 수집/요약/정리하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>논문 소스 수집 → 요약/태깅 → 큐레이션 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>ArXiv, 논문 API</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>인용/원문 대조/요약 신뢰도</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-price-tracker",
+    "title": "AI 도구 가격 트래커 (매일)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "가격 트래커",
+      "자동화",
+      "가격",
+      "업데이트"
+    ],
+    "summary": "매일 AI 도구 가격을 추적/비교하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>매일 AI 도구 가격을 수집/추적/비교해 변화를 알리는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>가격 소스 수집 → 정규화/비교 → 변화 감지 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>도구 가격 페이지/API</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>가격/통화/플랜 매핑, 변화 알림 규칙</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-trend-dashboard",
+    "title": "AI 트렌드 대시보드 (매주)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "트렌드 대시보드",
+      "자동화",
+      "트렌드",
+      "업데이트"
+    ],
+    "summary": "매주 AI 트렌드를 집계/시각화하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>주간에 AI 트렌드를 집계/시각화하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>소스 수집 → 트렌드 집계/태깅 → 시각화/요약 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>뉴스/논문/도구/커뮤니티 소스</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>중복/편향/출처/검증</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
+    "slug": "auto-update-weekly-tools",
+    "title": "새로운 AI 도구 주간 소개 (매주)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "updates",
+    "tags": [
+      "AI 도구",
+      "자동화",
+      "주간",
+      "업데이트"
+    ],
+    "summary": "매주 새로운 AI 도구를 소개/비교하는 자동화 콘텐츠를 구현합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "개요",
+        "id": "개요"
+      },
+      {
+        "level": 2,
+        "text": "자동화 파이프라인",
+        "id": "자동화-파이프라인"
+      },
+      {
+        "level": 2,
+        "text": "콘텐츠/데이터 소스",
+        "id": "콘텐츠데이터-소스"
+      },
+      {
+        "level": 2,
+        "text": "품질/검증",
+        "id": "품질검증"
+      },
+      {
+        "level": 2,
+        "text": "운영/모니터링",
+        "id": "운영모니터링"
+      }
+    ],
+    "content": "<h2 id=\"개요\">개요</h2>\n<p>주간에 새로운 AI 도구를 수집/소개/비교하는 자동화 콘텐츠</p>\n<h2 id=\"자동화-파이프라인\">자동화 파이프라인</h2>\n<p>도구 소스 수집 → 메타데이터/가격 수집 → 요약/소개 → 발행</p>\n<h2 id=\"콘텐츠데이터-소스\">콘텐츠/데이터 소스</h2>\n<p>도구 레지스트리, 릴리스/가격 소스</p>\n<h2 id=\"품질검증\">품질/검증</h2>\n<p>중복/품질/가격/라이선스 검증</p>\n<h2 id=\"운영모니터링\">운영/모니터링</h2>\n<p>스케줄/모니터링/실패 재시도</p>\n"
+  },
+  {
     "slug": "binance-bot-devlog",
     "title": "Binance 자동매매 봇 개발기 — 테스트넷에서 시작하는 이유",
     "date": "2026-12-18",
@@ -1470,6 +1778,226 @@ export const posts: Post[] = [
     "content": "<h2 id=\"1-목표와-손실-한도\">1. 목표와 손실 한도</h2>\n<p>자동매매의 첫 목표는 수익 극대화가 아니라 &quot;정해진 위험을 넘지 않는 것&quot;입니다. 자산, 기간, 전략, 최대 손실/일일 손실 한도, 성공 기준을 먼저 적으세요. 수익이 나지 않을 때 자동으로 더 넣는 규칙은 특히 위험합니다.</p>\n<ul>\n<li>전체 자산과 단일 포지션 한도를 분리</li>\n<li>일일/월간 손실 한도와 중단 조건 정의</li>\n<li>성공 기준에 시간/표본/비용 포함</li>\n</ul>\n<h2 id=\"2-시장데이터-규칙\">2. 시장/데이터 규칙</h2>\n<p>어떤 시장, 주기, 데이터 소스를 쓰는지 정해야 합니다. 백테스트는 과거 데이터에만 맞춰지기 쉬우므로 미래 정보 누출(lookahead), 생존 편향, 데이터 누락/재시작을 점검하세요. 실시간과 백테스트의 차이(체결, 지연, 수수료)도 명시합니다.</p>\n<h2 id=\"3-주문과-비용\">3. 주문과 비용</h2>\n<p>주문 유형, 수량 계산, 최소 주문 단위, 수수료/슬리피지를 먼저 이해하세요. API 오류/부분 체결/중복 주문을 어떻게 처리할지(재시도, 멱등성, 상태 확인)도 정해야 합니다. 주문이 성공할 때만 자금을 움직이는 흐름인지 확인합니다.</p>\n<pre><code class=\"language-text\">if (risk &gt; limit || order_status != confirmed) {\n  stop_or_reduce();\n}\n</code></pre>\n<h2 id=\"4-테스트와-모니터링\">4. 테스트와 모니터링</h2>\n<p>테스트넷/백테스트/소액 실행을 단계적으로 구분하고, 로그에 주문 상태/응답/실패를 남깁니다. 알림은 &quot;봇이 죽었다&quot;와 &quot;한도에 근접했다&quot;를 구분해 설계하세요. API 키는 최소 권한/별도 환경/2FA로 관리하고, 자동화가 접근하지 말아야 할 권한을 주지 않습니다.</p>\n<h2 id=\"5-운영과-중단\">5. 운영과 중단</h2>\n<p>자동화는 중단 가능해야 합니다. 킬 스위치, 수동 중단, 자본/포지션 백업, 정기 리뷰 일정을 준비하세요. 실계좌는 소액으로 시작하고, 세금/규제/거래소 정책도 확인합니다. 이 글은 일반적인 엔지니어링 체크리스트이며 투자/법률 조언이 아닙니다.</p>\n"
   },
   {
+    "slug": "dev-cloudflare-edge-deployment",
+    "title": "Cloudflare Pages + Workers로 엣지 배포",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "Cloudflare",
+      "배포",
+      "엣지",
+      "개발기"
+    ],
+    "summary": "Cloudflare 엣지 배포 구성 개발기를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 프로젝트 개요",
+        "id": "프로젝트-개요"
+      },
+      {
+        "level": 2,
+        "text": "🏗️ 아키텍처 설계",
+        "id": "아키텍처-설계"
+      },
+      {
+        "level": 2,
+        "text": "⚙️ 구현 과정",
+        "id": "구현-과정"
+      },
+      {
+        "level": 2,
+        "text": "📊 결과 및 성과",
+        "id": "결과-및-성과"
+      },
+      {
+        "level": 2,
+        "text": "💡 팁",
+        "id": "팁"
+      }
+    ],
+    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>정적 사이트/엣지 함수를 Cloudflare로 배포하고 글로벌/보안/자동화를 구성하는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Pages(사이트), Workers(엣지 함수), DNS/SSL, 캐시/헤더, 자동화 파이프라인</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>빌드/배포, 라우트/캐시 설정, 모니터링/롤백</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>글로벌 배포와 안정적 운영/모니터링</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>캐시/헤더 정책과 롤백/모니터링을 먼저 정의하고, 시크릿은 최소 권한으로 관리하세요.</p>\n"
+  },
+  {
+    "slug": "dev-docker-standardization",
+    "title": "Docker로 개발 환경 표준화",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "Docker",
+      "개발 환경",
+      "표준화",
+      "개발기"
+    ],
+    "summary": "Docker 기반 개발 환경 표준화 개발기를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 프로젝트 개요",
+        "id": "프로젝트-개요"
+      },
+      {
+        "level": 2,
+        "text": "🏗️ 아키텍처 설계",
+        "id": "아키텍처-설계"
+      },
+      {
+        "level": 2,
+        "text": "⚙️ 구현 과정",
+        "id": "구현-과정"
+      },
+      {
+        "level": 2,
+        "text": "📊 결과 및 성과",
+        "id": "결과-및-성과"
+      },
+      {
+        "level": 2,
+        "text": "💡 팁",
+        "id": "팁"
+      }
+    ],
+    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>팀/개인이 동일한 개발/실행 환경을 사용하도록 컨테이너로 표준화하는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Dockerfile/Compose, 이미지/볼륨/네트워크, CI 통합, 보안/캐시</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>이미지 구성, 오케스트레이션, CI/자동화, 최적화</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>재현 가능한 개발/배포 환경</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>이미지는 최소 베이스/다단계 빌드/보안 스캔을 적용하고, 재현성을 검증하세요.</p>\n"
+  },
+  {
+    "slug": "dev-fastapi-backend",
+    "title": "FastAPI + PostgreSQL로 AI 서비스 백엔드 구축",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "백엔드",
+      "개발기"
+    ],
+    "summary": "FastAPI/PostgreSQL 기반 AI 서비스 백엔드 구축 개발기를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 프로젝트 개요",
+        "id": "프로젝트-개요"
+      },
+      {
+        "level": 2,
+        "text": "🏗️ 아키텍처 설계",
+        "id": "아키텍처-설계"
+      },
+      {
+        "level": 2,
+        "text": "⚙️ 구현 과정",
+        "id": "구현-과정"
+      },
+      {
+        "level": 2,
+        "text": "📊 결과 및 성과",
+        "id": "결과-및-성과"
+      },
+      {
+        "level": 2,
+        "text": "💡 팁",
+        "id": "팁"
+      }
+    ],
+    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>AI 기능을 제공하는 서비스의 API/데이터/인증/모니터링을 구축하는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>FastAPI, PostgreSQL, ORM/마이그레이션, 인증/검증, 로깅/메트릭</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>엔드포인트 설계, 데이터 모델, 검증/에러 처리, 배포/헬스체크</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>확장 가능한 백엔드와 배포 파이프라인</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>계약(스키마)/검증/관찰 가능성을 초기부터 설계하고, 시크릿은 환경변수로 관리하세요.</p>\n"
+  },
+  {
+    "slug": "dev-obsidian-knowledge-system",
+    "title": "Obsidian + AI로 지식 관리 시스템 구축",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "Obsidian",
+      "지식 관리",
+      "AI",
+      "개발기"
+    ],
+    "summary": "Obsidian + AI 지식 관리 시스템 구축 개발기를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 프로젝트 개요",
+        "id": "프로젝트-개요"
+      },
+      {
+        "level": 2,
+        "text": "🏗️ 아키텍처 설계",
+        "id": "아키텍처-설계"
+      },
+      {
+        "level": 2,
+        "text": "⚙️ 구현 과정",
+        "id": "구현-과정"
+      },
+      {
+        "level": 2,
+        "text": "📊 결과 및 성과",
+        "id": "결과-및-성과"
+      },
+      {
+        "level": 2,
+        "text": "💡 팁",
+        "id": "팁"
+      }
+    ],
+    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>노트/문헌/아이디어를 AI로 태깅/요약/연결해 검색/활용을 개선하는 지식 관리 시스템 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>Obsidian 플러그인/템플릿, LLM 요약/태깅, 링크 변환, 동기화/백업</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>플러그인 동작, 자동 태깅/요약, 정기 리뷰/검증</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>구조화/연결된 지식 베이스와 반복 리뷰 루틴</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>프라이버시/동기화 정책을 확인하고, 자동 결과는 검증 단계를 두세요.</p>\n"
+  },
+  {
+    "slug": "dev-threejs-portfolio",
+    "title": "Three.js + R3F로 3D 포트폴리오 사이트 구축",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "dev",
+    "tags": [
+      "Three.js",
+      "R3F",
+      "3D",
+      "개발기"
+    ],
+    "summary": "3D 포트폴리오 사이트를 구축하는 개발기를 아키텍처/구현/결과/팁 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 프로젝트 개요",
+        "id": "프로젝트-개요"
+      },
+      {
+        "level": 2,
+        "text": "🏗️ 아키텍처 설계",
+        "id": "아키텍처-설계"
+      },
+      {
+        "level": 2,
+        "text": "⚙️ 구현 과정",
+        "id": "구현-과정"
+      },
+      {
+        "level": 2,
+        "text": "📊 결과 및 성과",
+        "id": "결과-및-성과"
+      },
+      {
+        "level": 2,
+        "text": "💡 팁",
+        "id": "팁"
+      }
+    ],
+    "content": "<h2 id=\"프로젝트-개요\">🎯 프로젝트 개요</h2>\n<p>개인/프로젝트 사이트에 몰입감 있는 3D 경험을 제공하는 포트폴리오 사이트를 만드는 프로젝트입니다.</p>\n<h2 id=\"아키텍처-설계\">🏗️ 아키텍처 설계</h2>\n<p>React + R3F 씬, 카메라 프리셋, 카드 동기화, 반응형 분기(DPR/모션 감소/모바일 폴백), lazy 로딩</p>\n<h2 id=\"구현-과정\">⚙️ 구현 과정</h2>\n<p>씬/오브젝트 구성, 카드↔3D 단계 동기화, 성능 최적화, 접근성 게이트</p>\n<h2 id=\"결과-및-성과\">📊 결과 및 성과</h2>\n<p>데스크톱 풀 3D/태블릿 경량/모바일 정적 폴백, 성능 예산 내 동작</p>\n<h2 id=\"팁\">💡 팁</h2>\n<p>성능/접근성 게이트를 먼저 정의하고, 3D는 별도 청크로 분리하세요.</p>\n"
+  },
+  {
     "slug": "hermes-agent-workflow",
     "title": "Hermes Agent로 개발 워크플로우 자동화하기",
     "date": "2026-12-26",
@@ -1616,5 +2144,1143 @@ export const posts: Post[] = [
       }
     ],
     "content": "<p>AI 에이전트가 코드를 작성하는 시대가 왔습니다. 하지만 진짜 가치는 코드 생성이 아니라 <strong>워크플로우 자동화</strong>에 있습니다. 이번 글에서는 Hermes Agent를 활용해 개발 워크플로우를 어떻게 자동화했는지, 그리고 어떤 변화를 경험했는지 공유합니다.</p>\n<h2 id=\"서론-개발자의-반복-작업-intro\">서론: 개발자의 반복 작업 {#intro}</h2>\n<p>개발자는 코딩 외에도 많은 반복 작업을 합니다:</p>\n<ul>\n<li>코드 리뷰 및 머지</li>\n<li>배포 및 환경 설정</li>\n<li>문서 작성 및 업데이트</li>\n<li>버그 리포트 작성</li>\n<li>테스트 케이스 작성</li>\n<li>의존성 업데이트</li>\n</ul>\n<p>이런 작업들은 개발자의 집중력을 끊고, 실제 가치 있는 작업(설계, 아키텍처, 핵심 로직)에 투자할 시간을 줄입니다.</p>\n<p><strong>질문</strong>: 이런 반복 작업을 AI 에이전트에게 맡길 수 있을까요?</p>\n<h2 id=\"hermes-agent란-what-is-hermes\">Hermes Agent란? {#what-is-hermes}</h2>\n<p>Hermes Agent는 로컬 환경에서 실행되는 AI 에이전트 프레임워크입니다. 주요 특징:</p>\n<h3 id=\"1-로컬-first-아키텍처\">1. <strong>로컬-first 아키텍처</strong></h3>\n<ul>\n<li>코드와 데이터가 로컬에 머무름</li>\n<li>외부 API 호출 최소화</li>\n<li>프라이버시와 보안 보장</li>\n</ul>\n<h3 id=\"2-도구-사용-능력\">2. <strong>도구 사용 능력</strong></h3>\n<ul>\n<li>터미널 명령 실행</li>\n<li>파일 읽기/쓰기</li>\n<li>Git 작업</li>\n<li>브라우저 자동화</li>\n<li>API 호출</li>\n</ul>\n<h3 id=\"3-맥락-유지\">3. <strong>맥락 유지</strong></h3>\n<ul>\n<li>긴 대화 맥락 기억</li>\n<li>프로젝트 구조 이해</li>\n<li>이전 작업 이력 참조</li>\n</ul>\n<h3 id=\"4-멀티-에이전트-협업\">4. <strong>멀티 에이전트 협업</strong></h3>\n<ul>\n<li>여러 에이전트가 역할 분담</li>\n<li>병렬 작업 처리</li>\n<li>결과 통합</li>\n</ul>\n<h2 id=\"실제-활용-사례-use-cases\">실제 활용 사례 {#use-cases}</h2>\n<h3 id=\"사례-1-코드-리뷰-자동화\">사례 1: 코드 리뷰 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. PR 생성\n2. 리뷰어 지정\n3. 리뷰 대기 (수 시간~수 일)\n4. 피드백 반영\n5. 재리뷰\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. PR 생성\n2. Hermes Agent가 자동 리뷰\n3. 즉시 피드백 (수 분 내)\n4. 피드백 반영\n5. 머지\n</code></pre>\n<p><strong>효과</strong>: 리뷰 시간 90% 단축, 개발자 집중력 유지</p>\n<h3 id=\"사례-2-문서-자동-생성\">사례 2: 문서 자동 생성</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 코드 작성\n2. README 수동 작성\n3. API 문서 수동 작성\n4. 변경 사항 업데이트\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. 코드 작성\n2. Hermes Agent가 자동 문서 생성\n3. 코드 변경 시 자동 업데이트\n</code></pre>\n<p><strong>효과</strong>: 문서 작성 시간 80% 단축, 일관성 유지</p>\n<h3 id=\"사례-3-배포-자동화\">사례 3: 배포 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 빌드\n2. 테스트\n3. 환경 설정\n4. 배포\n5. 모니터링 설정\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 전체 파이프라인 실행\n2. 빌드 → 테스트 → 배포 → 모니터링 자동화\n3. 실패 시 자동 롤백\n</code></pre>\n<p><strong>효과</strong>: 배포 시간 70% 단축, 휴먼 에러 제거</p>\n<h3 id=\"사례-4-버그-리포트-자동화\">사례 4: 버그 리포트 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 버그 재현\n2. 로그 분석\n3. 환경 정보 수집\n4. 리포트 작성\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 자동 버그 리포트 생성\n2. 로그, 환경 정보, 재현 단계 자동 수집\n3. GitHub Issue 자동 생성\n</code></pre>\n<p><strong>효과</strong>: 버그 리포트 작성 시간 85% 단축</p>\n<h2 id=\"설정-및-도입-방법-setup\">설정 및 도입 방법 {#setup}</h2>\n<h3 id=\"1-설치\">1. 설치</h3>\n<pre><code class=\"language-bash\"># Hermes Agent 설치\nnpm install -g hermes-agent\n\n# 프로젝트에 설정\ncd your-project\nhermes init\n</code></pre>\n<h3 id=\"2-기본-설정\">2. 기본 설정</h3>\n<p><code>.hermes/config.yaml</code>:</p>\n<pre><code class=\"language-yaml\">agent:\n  model: gpt-4\n  temperature: 0.3\n  \ntools:\n  - terminal\n  - file_operations\n  - git\n  - browser\n  \ncontext:\n  max_tokens: 128000\n  memory: persistent\n</code></pre>\n<h3 id=\"3-워크플로우-정의\">3. 워크플로우 정의</h3>\n<p><code>.hermes/workflows/code-review.yaml</code>:</p>\n<pre><code class=\"language-yaml\">name: code-review\ntrigger: pull_request\n\nsteps:\n  - name: analyze\n    action: code_analysis\n    tools: [terminal, file_operations]\n    \n  - name: review\n    action: generate_review\n    prompt: |\n      코드를 리뷰하고 다음 사항을 확인하세요:\n      - 버그 및 보안 취약점\n      - 성능 이슈\n      - 코드 스타일 일관성\n      - 테스트 커버리지\n      \n  - name: comment\n    action: github_comment\n    target: pull_request\n</code></pre>\n<h3 id=\"4-실행\">4. 실행</h3>\n<pre><code class=\"language-bash\"># 단일 작업 실행\nhermes run code-review\n\n# 워크플로우 실행\nhermes workflow deploy\n\n# 모니터링\nhermes status\n</code></pre>\n<h2 id=\"효과적인-활용-팁-tips\">효과적인 활용 팁 {#tips}</h2>\n<h3 id=\"1-점진적-도입\">1. <strong>점진적 도입</strong></h3>\n<p>한 번에 모든 작업을 자동화하지 마세요. 가장 반복적인 작업부터 시작하세요:</p>\n<pre><code>1단계: 문서 생성 자동화\n2단계: 코드 리뷰 자동화\n3단계: 배포 자동화\n4단계: 전체 워크플로우 통합\n</code></pre>\n<h3 id=\"2-명확한-프롬프트-작성\">2. <strong>명확한 프롬프트 작성</strong></h3>\n<p>AI 에이전트는 명확한 지시가 필요합니다:</p>\n<pre><code class=\"language-yaml\"># 나쁜 예\nprompt: &quot;코드를 리뷰해줘&quot;\n\n# 좋은 예\nprompt: |\n  이 PR을 리뷰하고 다음 사항을 확인하세요:\n  1. 보안 취약점 (SQL injection, XSS 등)\n  2. 성능 이슈 (N+1 쿼리, 메모리 누수 등)\n  3. 코드 스타일 (ESLint 규칙 준수)\n  4. 테스트 커버리지 (80% 이상)\n  \n  각 이슈에 대해:\n  - 문제 설명\n  - 심각도 (높음/중간/낮음)\n  - 수정 제안\n  형식으로 리포트 작성\n</code></pre>\n<h3 id=\"3-검증-단계-추가\">3. <strong>검증 단계 추가</strong></h3>\n<p>AI의 결과를盲信하지 마세요. 항상 검증 단계를 추가하세요:</p>\n<pre><code class=\"language-yaml\">steps:\n  - name: generate\n    action: code_generation\n    \n  - name: validate\n    action: run_tests\n    on_failure: rollback\n    \n  - name: review\n    action: human_review\n    required: true\n</code></pre>\n<h3 id=\"4-맥락-제공\">4. <strong>맥락 제공</strong></h3>\n<p>프로젝트의 맥락을 AI에게 알려주세요:</p>\n<pre><code class=\"language-yaml\">context:\n  - file: README.md\n  - file: ARCHITECTURE.md\n  - file: .eslintrc.js\n  \nprompt: |\n  이 프로젝트는 React + TypeScript로 작성된 웹 애플리케이션입니다.\n  아키텍처는 ARCHITECTURE.md를 참고하세요.\n  코드 스타일은 .eslintrc.js 규칙을 따릅니다.\n</code></pre>\n<h3 id=\"5-피드백-루프\">5. <strong>피드백 루프</strong></h3>\n<p>AI의 결과를 지속적으로 개선하세요:</p>\n<pre><code class=\"language-yaml\">feedback:\n  - type: correction\n    action: update_prompt\n    \n  - type: success\n    action: reinforce_pattern\n    \n  - type: failure\n    action: add_guardrail\n</code></pre>\n<h2 id=\"결론-개발자의-역할-변화-conclusion\">결론: 개발자의 역할 변화 {#conclusion}</h2>\n<p>AI 에이전트의 도입은 개발자의 역할을 변화시킵니다:</p>\n<h3 id=\"before-코드-작성자\">Before: 코드 작성자</h3>\n<ul>\n<li>코드 작성에 70% 시간 투자</li>\n<li>반복 작업에 30% 시간 투자</li>\n</ul>\n<h3 id=\"after-아키텍트-오케스트레이터\">After: 아키텍트 &amp; 오케스트레이터</h3>\n<ul>\n<li>설계 및 아키텍처에 50% 시간 투자</li>\n<li>AI 에이전트 관리 및 검증에 30% 시간 투자</li>\n<li>핵심 로직 구현에 20% 시간 투자</li>\n</ul>\n<p><strong>핵심 인사이트</strong>: AI 에이전트는 개발자를 대체하지 않습니다. 대신 개발자가 더 가치 있는 작업에 집중할 수 있도록 도와줍니다.</p>\n<h3 id=\"시작하기\">시작하기</h3>\n<p>오늘 바로 시작할 수 있는 작업:</p>\n<ol>\n<li><strong>작은 자동화부터</strong>: 문서 생성이나 코드 포맷팅부터 시작</li>\n<li><strong>프롬프트 라이브러리 구축</strong>: 재사용 가능한 프롬프트 템플릿 작성</li>\n<li><strong>점진적 확장</strong>: 성공적인 자동화를 다른 영역으로 확장</li>\n<li><strong>지속적 개선</strong>: 피드백을 통한 프롬프트 및 워크플로우 개선</li>\n</ol>\n<p>AI 에이전트 시대의 개발자는 코드를 더 적게 작성하지만, 더 큰 가치를 창출합니다. Hermes Agent와 함께 그 여정을 시작해보세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n<li><a href=\"/insights/claude-code-guide\">Claude Code로 코드 리뷰 자동화</a></li>\n<li><a href=\"/insights/binance-bot-devlog\">코인 자동매매 개발 일지</a></li>\n</ul>\n"
+  },
+  {
+    "slug": "trend-3d-web-renaissance",
+    "title": "3D 웹의 르네상스: AI + Three.js",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "3D",
+      "Three.js",
+      "웹",
+      "트렌드"
+    ],
+    "summary": "3D 웹의 부상과 AI+Three.js에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>3D 웹은 성능/접근성/비용 개선과 AI 생성으로 재부상</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>3D/웹/GPU 접근성 개선, AI 콘텐츠 생성 확산</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>표준/성능/접근성 향상과 모바일/웹 3D 통합</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>몰입감보다 성능/접근성/유지보수/비용이 중요</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>성능 예산/반응형 분기/모션 감소/폴백 설계</p>\n"
+  },
+  {
+    "slug": "trend-agent-orchestration-future",
+    "title": "AI 에이전트 오케스트레이션의 미래",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "에이전트",
+      "오케스트레이션",
+      "미래",
+      "트렌드"
+    ],
+    "summary": "AI 에이전트 오케스트레이션의 미래에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>에이전트 오케스트레이션은 멀티에이전트/도구/상태의 통합 운영</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>프레임워크/표준/평가/관찰 가능성 요구 증가</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>표준/보안/비용/신뢰성 중심의 플랫폼화</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>복잡성보다 단순/관찰/복구 가능성이 중요</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>평가 세트/로그/권한/복구 계획을 설계하고 단순화</p>\n"
+  },
+  {
+    "slug": "trend-ai-startup",
+    "title": "개인 개발자가 AI로 스타트업 만들기",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "스타트업",
+      "AI",
+      "개인 개발",
+      "트렌드"
+    ],
+    "summary": "개인 개발자가 AI로 스타트업을 만드는 과정과 인사이트에 대한 분석 글",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>개인 개발자가 AI 도구를 활용해 소규모 팀을 빠르게 만들고 검증/확장하는 방법</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>AI로 기획/프로토타이핑/코드/마케팅의 초기 비용이 낮아지고, 배포/자동화 도구가 성숙</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>소규모 팀이 빠르게 실험/학습/피벗하는 속도와 거버넌스의 균형</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>아이디어보다 검증/고객/단위경제/신뢰성이 중요</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>작은 MVP→검증→피벗/확장, 비용/보안/데이터 정책 먼저</p>\n"
+  },
+  {
+    "slug": "trend-crypto-ai",
+    "title": "코인 트레이딩에 AI 적용하기",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "코인",
+      "트레이딩",
+      "AI",
+      "트렌드"
+    ],
+    "summary": "코인 트레이딩에 AI를 적용하는 분석과 인사이트를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>AI/자동화는 트레이딩의 규칙/리스크/모니터링을 체계화하는 데 활용 가능</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>API/데이터 접근성 증가로 봇/전략 검증/리스크 관리 도구 확산</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>모델/데이터/리스크 관리의 결합과 규제/보안 요구 강화</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>모델 성능보다 리스크/비용/신뢰성/거버넌스가 중요</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>테스트넷/백테스트/리스크 한도/모니터링부터 시작</p>\n"
+  },
+  {
+    "slug": "trend-dev-ai-tech-10",
+    "title": "2025년 개발자가 알아야 할 AI 기술 10가지",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "AI",
+      "개발",
+      "기술",
+      "트렌드"
+    ],
+    "summary": "개발자가 알아야 할 AI 기술 10가지에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>개발자가 알아야 할 핵심 AI 기술 10가지 요약</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>모델/도구/인프라/표준/보안/평가의 요구 증가</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>통합/자동화/관찰/거버넌스 중심</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>도구 암기보다 원칙/평가/보안/비용 이해</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>작은 실험으로 평가/검증/도입 결정</p>\n"
+  },
+  {
+    "slug": "trend-mcp",
+    "title": "MCP(Model Context Protocol)",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "MCP",
+      "에이전트",
+      "표준",
+      "트렌드"
+    ],
+    "summary": "MCP(Model Context Protocol)의 개념과 영향에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>MCP는 AI가 외부 도구/데이터에 접근하는 표준 인터페이스를 제공</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>에이전트/도구 통합의 표준화 요구 증가</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>도구/데이터 생태계의 상호운용성 확대, 보안/권한 표준화</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>표준화는 통합 비용을 낮추지만 보안/권한 설계가 중요</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>도구/데이터 접근 권한을 최소화하고 표준을 활용한 통합 설계</p>\n"
+  },
+  {
+    "slug": "trend-open-source-llm",
+    "title": "AI 모델의 민주화: 오픈소스 LLM의 부상",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "오픈소스",
+      "LLM",
+      "민주화",
+      "트렌드"
+    ],
+    "summary": "오픈소스 LLM의 부상과 민주화에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>오픈소스 LLM의 확산으로 모델/인프라 선택지와 프라이버시가 확대</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>오픈 모델/툴 생태계 성숙, 하드웨어/배포 비용 변화</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>벤더/모델/데이터 주권 선택지의 다양화, 통합/평가 중요</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>라이선스/성능/비용/데이터 정책을 함께 평가해야</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>용도/데이터 요구에 맞는 오픈소스/상용 조합 평가</p>\n"
+  },
+  {
+    "slug": "trend-vibe-coding",
+    "title": "바이브코딩: AI와 함께하는 개발의 미래",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "trends",
+    "tags": [
+      "바이브코딩",
+      "AI",
+      "개발",
+      "트렌드"
+    ],
+    "summary": "바이브코딩의 개념과 미래에 대한 분석 글을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🔍 핵심 요약",
+        "id": "핵심-요약"
+      },
+      {
+        "level": 2,
+        "text": "📊 현재 상황",
+        "id": "현재-상황"
+      },
+      {
+        "level": 2,
+        "text": "🔮 미래 전망",
+        "id": "미래-전망"
+      },
+      {
+        "level": 2,
+        "text": "💡 개발자 관점 인사이트",
+        "id": "개발자-관점-인사이트"
+      },
+      {
+        "level": 2,
+        "text": "🎯 Actionable Takeaway",
+        "id": "actionable-takeaway"
+      }
+    ],
+    "content": "<h2 id=\"핵심-요약\">🔍 핵심 요약</h2>\n<p>바이브코딩은 자연어 의도로 AI를 활용해 빠르게 프로토타이핑하는 개발 방식</p>\n<h2 id=\"현재-상황\">📊 현재 상황</h2>\n<p>도구/모델 접근성 증가로 비개발자/소규모 팀의 프로토타이핑이 확산</p>\n<h2 id=\"미래-전망\">🔮 미래 전망</h2>\n<p>검증/보안/유지보수 역량의 중요성이 커지고, 인간-AI 협업 워크플로가 표준화</p>\n<h2 id=\"개발자-관점-인사이트\">💡 개발자 관점 인사이트</h2>\n<p>속도보다 검증/리뷰/유지보수 설계 역량이 경쟁력</p>\n<h2 id=\"actionable-takeaway\">🎯 Actionable Takeaway</h2>\n<p>작은 프로토타입→검증→확장 순서로, 사람과 자동화의 경계를 명확히</p>\n"
+  },
+  {
+    "slug": "tutorial-ccxt-exchange",
+    "title": "CCXT로 암호화폐 거래소 연동",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "CCXT",
+      "거래소",
+      "API",
+      "튜토리얼"
+    ],
+    "summary": "CCXT로 거래소 API에 연동하는 튜토리얼을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>CCXT로 암호화폐 거래소 API에 연결하고 시세/주문/계정을 다루는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/키 관리/테스트넷</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>시세/주문/잔고/에러 처리</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>시크릿 관리/레이트 리밋/재시도/테스트넷 우선</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>보안/규제/키 권한/실수 방지</p>\n"
+  },
+  {
+    "slug": "tutorial-comfyui-workflow",
+    "title": "ComfyUI 워크플로우 완전 정복",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "ComfyUI",
+      "워크플로우",
+      "이미지",
+      "튜토리얼"
+    ],
+    "summary": "ComfyUI 워크플로우를 구성/사용/확장하는 가이드를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>ComfyUI에서 노드 기반 이미지 생성 워크플로우를 구성/사용하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/모델/워크플로우</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>노드 구성/입출력/배치/커스터마이징</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>재현성/버전/자원/출력 관리</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>라이선스/보안/자원/모델 정책</p>\n"
+  },
+  {
+    "slug": "tutorial-cursor-ide",
+    "title": "Cursor IDE 시작하기",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Cursor",
+      "IDE",
+      "AI",
+      "튜토리얼"
+    ],
+    "summary": "Cursor IDE의 설치/설정/기본 사용법/고급 팁/주의사항을 완전 가이드 형식으로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Cursor IDE를 설치하고 AI 코딩 보조를 기본 워크플로에 통합하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/계정/모델 설정/확장/초기 설정</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>채팅/인라인 편집/터미널/리팩터링 기본 사용</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>맥락/지시/검증 루프를 설계하고, 자동 수정은 검토 후 적용</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>라이선스/데이터 정책/모델 선택/비용</p>\n"
+  },
+  {
+    "slug": "tutorial-fastapi-crud",
+    "title": "FastAPI 비동기 CRUD 완전 가이드",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "FastAPI",
+      "CRUD",
+      "비동기",
+      "튜토리얼"
+    ],
+    "summary": "FastAPI 비동기 CRUD를 완전 가이드 형식으로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>FastAPI로 비동기 CRUD API를 만드는 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/프로젝트/모델/스키마</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>생성/조회/수정/삭제/검증/에러</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>의존성/트랜잭션/페이지네이션/관찰 가능성</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>보안/인증/데이터 마이그레이션/부하</p>\n"
+  },
+  {
+    "slug": "tutorial-gsap-scrolltrigger",
+    "title": "GSAP ScrollTrigger 마스터하기",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "GSAP",
+      "ScrollTrigger",
+      "애니메이션",
+      "튜토리얼"
+    ],
+    "summary": "GSAP ScrollTrigger로 스크롤 애니메이션을 구현하는 가이드를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>GSAP ScrollTrigger로 스크롤 기반 애니메이션을 구현하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/기본 트윈/스크롤 트리거</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>핀/타임라인/반응형/리사이즈</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>prefers-reduced-motion/성능/접근성</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>모션 민감 사용자/레이아웃 시프트/성능</p>\n"
+  },
+  {
+    "slug": "tutorial-hermes-agent-skills",
+    "title": "Hermes Agent 스킬 작성 튜토리얼",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Hermes",
+      "스킬",
+      "에이전트",
+      "튜토리얼"
+    ],
+    "summary": "Hermes Agent에서 스킬을 작성/등록/테스트하는 튜토리얼을 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Hermes Agent에서 스킬을 정의하고 등록/실행/테스트하는 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>스킬 구조/메타데이터/등록</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>스킬 호출/입력/출력/에러 처리</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>최소 권한/로그/평가를 설계하고, 실패 시 사람 개입 경로를 둡니다</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>보안/프라이버시/버전/비용</p>\n"
+  },
+  {
+    "slug": "tutorial-midjourney-prompts",
+    "title": "Midjourney 프롬프트 엔지니어링",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Midjourney",
+      "프롬프트",
+      "이미지",
+      "튜토리얼"
+    ],
+    "summary": "Midjourney 프롬프트를 설계/개선하는 엔지니어링을 다룹니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Midjourney에서 원하는 결과를 얻기 위한 프롬프트 설계/개선 방법을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>계정/모델/파라미터</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>프롬프트 구조/변형/리믹스</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>목표/스타일/제약/반복/평가</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>라이선스/상업 사용/정책</p>\n"
+  },
+  {
+    "slug": "tutorial-ollama-local-llm",
+    "title": "Ollama로 로컬 LLM 실행",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Ollama",
+      "로컬 LLM",
+      "오픈소스",
+      "튜토리얼"
+    ],
+    "summary": "Ollama로 로컬 LLM을 실행하는 가이드를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Ollama로 로컬 LLM을 설치하고 실행하는 기본 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/모델 다운로드/서버</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>CLI/API/앱 연동</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>모델/하드웨어/비용/프라이버시 균형</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>자원/정확도/업데이트/보안</p>\n"
+  },
+  {
+    "slug": "tutorial-threejs-r3f-guide",
+    "title": "Three.js + R3F 시작 가이드",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "tools",
+    "tags": [
+      "Three.js",
+      "R3F",
+      "3D",
+      "튜토리얼"
+    ],
+    "summary": "Three.js와 React Three Fiber를 시작하는 가이드를 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "🎯 이 글에서 다루는 것",
+        "id": "이-글에서-다루는-것"
+      },
+      {
+        "level": 2,
+        "text": "📦 설치 및 설정",
+        "id": "설치-및-설정"
+      },
+      {
+        "level": 2,
+        "text": "🔧 기본 사용법",
+        "id": "기본-사용법"
+      },
+      {
+        "level": 2,
+        "text": "💡 고급 팁",
+        "id": "고급-팁"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ 주의사항",
+        "id": "주의사항"
+      }
+    ],
+    "content": "<h2 id=\"이-글에서-다루는-것\">🎯 이 글에서 다루는 것</h2>\n<p>Three.js와 R3F로 3D 씬을 시작하는 기본 흐름을 다룹니다.</p>\n<h2 id=\"설치-및-설정\">📦 설치 및 설정</h2>\n<p>설치/프로젝트 구성/씬/카메라/렌더러</p>\n<h2 id=\"기본-사용법\">🔧 기본 사용법</h2>\n<p>오브젝트/라이트/애니메이션/인터랙션</p>\n<h2 id=\"고급-팁\">💡 고급 팁</h2>\n<p>성능 예산/DPR/모션 감소/지연 로딩/Suspense</p>\n<h2 id=\"주의사항\">⚠️ 주의사항</h2>\n<p>WebGL 지원/메모리/접근성/모바일 폴백</p>\n"
+  },
+  {
+    "slug": "usecase-3d-homepage",
+    "title": "3D 인터랙티브 홈페이지: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "3D",
+      "Three.js",
+      "R3F",
+      "사례"
+    ],
+    "summary": "3D 인터랙티브 홈페이지를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>포트폴리오/브랜드 사이트에 몰입감 있는 3D 경험을 추가하고 싶은 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>Three.js, React Three Fiber, GSAP, DPR 캡핑/모션 감소 대응</p>\n<h2 id=\"결과\">결과</h2>\n<p>데스크톱 풀 3D, 태블릿 경량 셰이더, 모바일 정적 폴백으로 반응형 분기</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>성능 예산/접근성 게이트를 먼저 정하고, 3D는 지연 로딩+Suspense로 분리.</p>\n"
+  },
+  {
+    "slug": "usecase-blog-writing",
+    "title": "블로그 글 1시간 만에 쓰기: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "글쓰기",
+      "AI",
+      "블로그",
+      "사례"
+    ],
+    "summary": "AI로 블로그 글을 1시간 만에 작성하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>기획/초안/편집/검수를 반복하며 시간을 줄이는 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 글쓰기 도구, 프롬프트 템플릿, 사실 검증 체크리스트</p>\n<h2 id=\"결과\">결과</h2>\n<p>개요→초안→편집→검수를 자동화한 워크플로로 1시간 내 초안 확보</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>사실/인용 검증과 톤 조정 단계를 생략하지 말고, 사람 리뷰를 최종 단계에 둡니다.</p>\n"
+  },
+  {
+    "slug": "usecase-code-review-automation",
+    "title": "코드 리뷰 자동화: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "코드 리뷰",
+      "자동화",
+      "CI/CD",
+      "사례"
+    ],
+    "summary": "코드 리뷰를 자동화하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>리뷰 부담을 줄이고, 일관성/체크리스트를 자동화하려는 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 리뷰, GitHub Actions, 이슈/PR 자동화</p>\n<h2 id=\"결과\">결과</h2>\n<p>PR에서 자동 리뷰/체크리스트/라벨링 후 사람은 핵심 검토에 집중</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>오탐/보안/프라이버시를 검토하고, 자동 제안은 승인 가능하게 설계하세요.</p>\n"
+  },
+  {
+    "slug": "usecase-coin-bot-development",
+    "title": "코인자동매매 봇 개발: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "코인",
+      "자동매매",
+      "Binance",
+      "사례"
+    ],
+    "summary": "코인 자동매매 봇을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>수동 매매의 시간/감정적 한계를 극복하고, 규칙을 코드로 재현하고 싶은 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>Binance API, CCXT, Python, 테스트넷, 리스크 관리 로직</p>\n<h2 id=\"결과\">결과</h2>\n<p>테스트넷에서 전략 검증 후 소액 실계좌로 확장하는 파이프라인</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>백테스트/리스크 한도/주문 실패 처리를 먼저 설계하고, 실계좌 전환은 단계적으로.</p>\n"
+  },
+  {
+    "slug": "usecase-logo-design",
+    "title": "로고 디자인 10분 만에: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "로고",
+      "디자인",
+      "이미지",
+      "사례"
+    ],
+    "summary": "AI로 로고/그래픽을 빠르게 제작하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>스타트업/프로젝트 초기 로고/브랜드 초안을 빠르게 탐색하고 싶은 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>AI 이미지 생성 도구, 벡터 변환, 브랜드 가이드</p>\n<h2 id=\"결과\">결과</h2>\n<p>스타일/변형 후보를 빠르게 생성하고 선별해 벡터화/정리</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>상업 사용/라이선스 정책을 확인하고, 최종 디자인은 인간 아티스트와 검토하세요.</p>\n"
+  },
+  {
+    "slug": "usecase-marketing-copy",
+    "title": "마케팅 카피 대량 생성: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "마케팅",
+      "카피",
+      "AI",
+      "사례"
+    ],
+    "summary": "마케팅 카피를 대량 생성하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>채널/타깃별 카피 변형을 빠르게 제작하려는 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 카피 생성, 브랜드 톤 가이드, 품질/중복 검사</p>\n<h2 id=\"결과\">결과</h2>\n<p>채널별 카피 세트/변형/검수를 자동화한 파이프라인</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>사실/광고 문구 규제와 브랜드 일관성을 검토하고, 최종 선택은 사람이 합니다.</p>\n"
+  },
+  {
+    "slug": "usecase-obsidian-knowledge",
+    "title": "Obsidian + AI 지식 관리: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "Obsidian",
+      "지식 관리",
+      "AI",
+      "사례"
+    ],
+    "summary": "Obsidian과 AI로 지식 관리 시스템을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>노트/문헌/아이디어가 흩어져 검색/연결이 어려운 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>Obsidian, 플러그인, LLM 요약/태깅/연결 제안</p>\n<h2 id=\"결과\">결과</h2>\n<p>태깅/요약/링크가 강화된 지식 베이스와 정기 리뷰 루틴</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>개인정보/동기화 정책을 확인하고, 자동 태깅은 검증 단계를 둡니다.</p>\n"
+  },
+  {
+    "slug": "usecase-paper-reading",
+    "title": "논문 10배 빠르게 읽기: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "논문",
+      "요약",
+      "LLM",
+      "사례"
+    ],
+    "summary": "논문/문서를 빠르게 읽고 요약하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>많은 논문을 빠르게 훑고 핵심/주장/한계/적용점을 파악해야 하는 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 요약/질의 도구, PDF 파싱, 인용 검증</p>\n<h2 id=\"결과\">결과</h2>\n<p>핵심 주장/근거/한계/적용점을 구조화한 읽기 노트</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>원문 대조와 인용 검증을 거치고, 요약의 신뢰도 표시를 남깁니다.</p>\n"
+  },
+  {
+    "slug": "usecase-personal-ai-assistant",
+    "title": "개인 AI 비서 구축: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "AI 비서",
+      "자동화",
+      "에이전트",
+      "사례"
+    ],
+    "summary": "개인 AI 비서를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>일정/메일/메모/리서치를 한 곳에서 처리하고 싶은 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 에이전트, 도구 호출(캘린더/메일/메모), 오케스트레이션 프레임워크</p>\n<h2 id=\"결과\">결과</h2>\n<p>반복 작업을 자동화하고, 민감한 작업은 사람 승인을 두는 비서</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>권한 최소화/로그/평가를 설계하고, 되돌리기 어려운 행동은 승인 경로를 둡니다.</p>\n"
+  },
+  {
+    "slug": "usecase-side-project-mvp",
+    "title": "사이드 프로젝트 MVP: 상황→도구→결과",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "use-cases",
+    "tags": [
+      "MVP",
+      "사이드 프로젝트",
+      "AI",
+      "사례"
+    ],
+    "summary": "사이드 프로젝트 MVP를 AI 도구로 빠르게 만드는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "상황",
+        "id": "상황"
+      },
+      {
+        "level": 2,
+        "text": "도구",
+        "id": "도구"
+      },
+      {
+        "level": 2,
+        "text": "결과",
+        "id": "결과"
+      },
+      {
+        "level": 2,
+        "text": "배울 점",
+        "id": "배울-점"
+      }
+    ],
+    "content": "<h2 id=\"상황\">상황</h2>\n<p>아이디어를 빠르게 검증 가능한 최소 제품으로 만들고 싶은 상황입니다.</p>\n<h2 id=\"도구\">도구</h2>\n<p>LLM 기획/코드 생성, 프론트/백엔드 스택, 배포 플랫폼</p>\n<h2 id=\"결과\">결과</h2>\n<p>핵심 흐름만 구현한 MVP와 배포/모니터링</p>\n<h2 id=\"배울-점\">배울 점</h2>\n<p>범위 최소화/피드백 루프/비용 예산을 정하고, 검증 지표를 먼저 정하세요.</p>\n"
   }
 ]
