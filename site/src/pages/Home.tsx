@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CardRail from '../components/CardRail'
+import MannequinErrorBoundary from '../components/MannequinErrorBoundary'
 const Mannequin = lazy(() => import('../components/Mannequin'))
 import ContactForm from '../components/ContactForm'
 import { posts } from '../content/generated'
@@ -116,7 +117,32 @@ export default function Home() {
             </div>
           }
         >
-          <Mannequin stepIndex={stepIndex} onStepChange={setStepIndex} />
+          <MannequinErrorBoundary
+            fallback={
+              <div
+                className="grid place-items-center rounded-3xl border border-line bg-white/70 p-6 text-center text-sm text-muted"
+                style={{ height: 'clamp(420px, 72vh, 680px)' }}
+              >
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide</p>
+                  <p className="mt-3 font-bold text-ink">이 브라우저에서는 3D 뷰어를 표시할 수 없습니다.</p>
+                  <p className="mt-2 leading-relaxed">
+                    인사 → 안내 → 설명 → 강조 단계를 순서대로 확인하세요.
+                  </p>
+                  <a
+                    href={`${import.meta.env.BASE_URL}mannequin.html`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-ink"
+                  >
+                    3D 가이드 열기
+                  </a>
+                </div>
+              </div>
+            }
+          >
+            <Mannequin stepIndex={stepIndex} onStepChange={setStepIndex} />
+          </MannequinErrorBoundary>
         </Suspense>
         <p className="mt-3 text-xs leading-relaxed text-muted">
           인사 → 안내 → 설명 → 강조 단계를 안내합니다. 카드를 바꾸면 3D 단계도 함께 전환되며,
