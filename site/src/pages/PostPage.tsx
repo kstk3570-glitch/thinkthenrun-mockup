@@ -37,7 +37,7 @@ export default function PostPage() {
 
   if (!post) {
     return (
-      <main className="mx-auto max-w-2xl px-5 py-20 text-center">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-2xl px-5 py-20 text-center">
         <PageMeta
           title="글을 찾을 수 없습니다 | ThinkThenRun"
           description="요청한 글을 찾을 수 없습니다."
@@ -63,7 +63,7 @@ export default function PostPage() {
   const relatedPosts = related.length > 0 ? related : posts.filter((item) => item.slug !== post.slug).slice(0, 2)
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-12">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-5 py-12">
       <PageMeta
         title={`${post.title} | ThinkThenRun`}
         description={post.summary || post.title}

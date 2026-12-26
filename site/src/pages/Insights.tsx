@@ -41,7 +41,7 @@ export default function Insights() {
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-12">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
       <PageMeta
         title="인사이트 | ThinkThenRun"
         description="AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례를 모읍니다."

@@ -33,7 +33,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <PageMeta
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
         description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."

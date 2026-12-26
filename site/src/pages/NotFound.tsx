@@ -3,7 +3,7 @@ import PageMeta from '../components/PageMeta'
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-20 text-center">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-2xl px-5 py-20 text-center">
       <PageMeta
         title="페이지를 찾을 수 없습니다 | ThinkThenRun"
         description="요청한 페이지를 찾을 수 없습니다."
