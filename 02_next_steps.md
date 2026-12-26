@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 17:37 KST
+- 마지막 갱신: 2026-12-26 17:45 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -10,9 +10,10 @@
    - WslRun 서비스 `SiteTabs`에 `🌐 홈페이지` 탭 추가 → `www` 새 탭 이동 확인(390/1280, 44px, 오버플로 0). 서비스 홈(`🏠 홈`)은 `/`로 유지. 커밋 `df2a7f8`, 원격 master 반영.
    - `/services` 내부 페이지 정상, 상호 리디렉션/루프 없음.
    - 모바일/새 탭/쿠키/로그인 흐름이 있으면 확인.
-   - 인사이트 RSS 피드: `public/rss.xml`(3개 글, 최신순) 생성, `index.html` alternate 링크/`/insights` RSS 링크. 커밋 `e50e00c`, 워크플로 `51920009921`; 프로덕션 `/rss.xml` 200 `application/xml`, 항목/게시글 200, `/insights` 24px/오버플로 0/axe 0.
+   - 인사이트 RSS 피드: `public/rss.xml`(4개 글, 최신순) 생성, `index.html` alternate 링크/`/insights` RSS 링크. 커밋 `e50e00c`, 워크플로 `51920009921`; 프로덕션 `/rss.xml` 200 `application/xml`, 항목/게시글 200, `/insights` 24px/오버플로 0/axe 0.
    - JSON-LD 보강: 공통 `structured-data.ts` + 홈/서비스/인사이트/게시글 타입 확장, `PageMeta`의 stale JSON-LD 제거. 커밋 `a87a563`, 워크플로 `51922057284`; 프로덕션 타입/순서 검증, 404 JSON-LD 0, axe 0(그래디언트 incomplete 1).
    - 3D 가이드 메타데이터/JSON-LD 정적 삽입: `/mannequin.html`에 OG/Twitter/Canonical/WebPage/CreativeWork/WebSite/Organization 추가. 프로덕션 200, 4개 노드/ID, axe 0(그래디언트 incomplete 1). 커밋 `d507437`, 워크플로 `51922638146`.
+   - 새 글 추가: `jsonld-3d-guide.md` → `/insights/jsonld-3d-guide`, `/insights` 4개 최신순/새 글 1번, RSS 4항목/sitemap 8URL, 게시글 JSON-LD/TOC/axe 0. 커밋 `4877566`, 워크플로 `51923236976`.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.

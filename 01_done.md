@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 17:37 KST
+- 마지막 갱신: 2026-12-26 17:45 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -66,6 +66,7 @@
 - 인사이트 RSS 피드: `site/scripts/build-content.mjs`가 `public/rss.xml`(3개 글, 최신순) 생성, `index.html`에 `<link rel="alternate">`, `/insights`에 RSS 링크 추가. 커밋 `e50e00c`, 워크플로 `51920009921` 배포 성공. 프로덕션 `/rss.xml` 200 `application/xml`, 3개 항목/링크 200 확인; `/insights` 링크 24px/오버플로 0/axe 0.
 - JSON-LD 보강: 공통 `site/src/lib/structured-data.ts`(WebSite/WebPage/Organization/CollectionPage/BreadcrumbList) 추가. 홈 WebSite+WebPage+Organization, `/services` WebPage+Service(한줄모임초대)+CreativeWork(3D), `/insights` CollectionPage+ItemList(최신순), 게시글 BlogPosting+WebPage+Blog+Organization+BreadcrumbList. `PageMeta`는 jsonLd 없으면 스크립트 제거(404/클라이언트 이동 시 stale 제거). 커밋 `a87a563`, 워크플로 `51922057284` 배포 성공. 프로덕션 타입/순서 검증, `/does-not-exist` JSON-LD 0, axe 0(홈/서비스/mannequin은 그래디언트 incomplete 1).
 - 3D 가이드 메타데이터: `site/public/mannequin.html`에 description/canonical/OG/Twitter 및 정적 JSON-LD(WebPage+CreativeWork+WebSite+Organization) 삽입. 빌드/프로덕션 `/mannequin.html` 200, 4개 노드/ID 확인, h1 2, 오버플로 0, axe 0(그래디언트 incomplete 1). 커밋 `d507437`, 워크플로 `51922638146` 배포 성공.
+- 새 글: `site/content/posts/jsonld-3d-guide.md` 추가(JSON-LD/3D 가이드 정리). `npm run build`가 `src/content/generated.ts` 4개 글, RSS 4항목, sitemap 8개 URL로 갱신. `/insights` 최신순 4개/새 글 position 1, 게시글 BlogPosting+WebPage+Blog+Organization+Breadcrumb, TOC 5개/클릭 이동 확인, 390px 오버플로 0/axe 0(그래디언트 incomplete 1). 프로덕션 `/insights/jsonld-3d-guide` 200, `/rss.xml` 200 4항목, `/sitemap.xml` 200 8URL. 커밋 `4877566`, 워크플로 `51923236976` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
