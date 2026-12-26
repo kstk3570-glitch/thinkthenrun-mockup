@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 19:00 KST
+- 마지막 갱신: 2026-12-26 19:43 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -26,6 +26,7 @@
    - 새 게시글 `web-accessibility` + `/og/web-accessibility.png`: 6카드/6이미지, 페이지 200/메타·JSON-LD/TOC 6/공유/axe 0, RSS 6/6 content, sitemap 10. 커밋 `4272525`, 워크플로 `51930552833`.
    - 새 게시글 `coin-bot-principles` + `/og/coin-bot-principles.png`: 7글/1페이지 6카드+2페이지 1카드, 페이지 200/메타·JSON-LD/TOC 5/공유/axe 0, RSS 7/7 content, sitemap 11. 커밋 `c003c3c`, 워크플로 `51931074832`.
    - 사이트 로고/피드/스키마: `/logo.png` 512×512 + Organization `logo` + RSS `<image>`; 프로덕션 홈/로고/RSS 이미지 확인, axe 0. 커밋 `683f97c`, 워크플로 `51931482755`.
+   - 읽기 진행 바: 고정 1px 바 + 스크롤/리사이즈 갱신; 프로덕션 0/중간/100%, 390px/axe 0. 커밋 `5e676d7`, 워크플로 `51936227248`.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.

@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 19:00 KST
+- 마지막 갱신: 2026-12-26 19:43 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -79,6 +79,7 @@
 - 새 게시글: `web-accessibility`(2026-12-26, category guide, tags 웹/접근성/HTML) 추가 및 OG `/og/web-accessibility.png`. 프로덕션 `/insights` 6카드/6이미지, 새 페이지 200/메타·JSON-LD·OG/TOC 6/공유 버튼/오버플로 0/axe 0, RSS 6항목/6 content, sitemap 10개. 커밋 `4272525`, 워크플로 `51930552833` 배포 성공.
 - 새 게시글: `coin-bot-principles`(2026-12-26, category dev, tags 코인/자동매매/보안) 추가 및 OG `/og/coin-bot-principles.png`. 프로덕션 `/insights` 7개 글(1페이지 6카드/2페이지 1카드), 새 페이지 200/메타·JSON-LD·OG/TOC 5/공유/오버플로 0/axe 0, RSS 7항목/7 content, sitemap 11개. 커밋 `c003c3c`, 워크플로 `51931074832` 배포 성공.
 - 사이트 로고/피드/스키마: `/logo.png`(512×512 PNG) 추가, Organization JSON-LD `logo`, RSS `<image>`(url/title/link) 연결. 프로덕션 홈 200/axe 0, 로고 200/`image/png`/512×512, RSS 이미지 필드 확인. 커밋 `683f97c`, 워크플로 `51931482755` 배포 성공.
+- 읽기 진행 바: 게시글 상단에 고정 1px 진행률 바 추가, 스크롤/리사이즈로 0~100% 갱신. 프로덕션 상단 0%/하단 100%/390px 오버플로 0/axe 0. 커밋 `5e676d7`, 워크플로 `51936227248` 배포 성공.
 
 ## 3. 검증/명령
 ```bash
