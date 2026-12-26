@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-26 13:25 KST
+- 마지막 갱신: 2026-12-26 13:40 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -38,6 +38,7 @@
 - 3D 실패 대비: `MannequinErrorBoundary` 추가, 3D 캔버스 실패 시 동일 높이의 폴백/안내/링크 표시. 3D 폴백 높이 고정 커밋 `012b6b8`, 경계/폴백 커밋 `7eb1ce5`, 워크플로 `51896301448` 성공. 헤드리스 WebGL 환경에서는 전체 오류 대신 폴백이 뜨고 모바일 CLS 0.
 - `site/public/sitemap.xml`의 `lastmod` 2026-12-26 변경 커밋: `802e71b` (빌드 생성물).
 - 빌드 경고: three.js 청크 >500KB. 실패 아님(성능 개선 여지).
+- three.js named import 트리셰이킹 시도는 0.128의 타입/내보내기 문제로 빌드 실패하여 `import * as THREE`로 롤백. 배포/기존 빌드에는 영향 없음.
 
 ## 3. 검증/명령
 ```bash
