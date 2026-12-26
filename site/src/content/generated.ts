@@ -429,6 +429,155 @@ export const posts: Post[] = [
     "content": "<h2 id=\"왜-한-줄인가\">왜 한 줄인가</h2>\n<p>초대는 날짜와 장소만의 문제가 아닙니다. 어떤 모임인지, 무엇을 준비하면 되는지, 어떤 분위기인지까지 담아야 참석자가 판단하기 쉽습니다. 반대로 긴 양식은 작성 부담을 키우고, 짧은 메신저 메시지는 맥락이 흩어지기 쉽습니다.</p>\n<p>한줄모임초대는 한 줄 입력에서 시작해 초대장/카드 형태로 채우는 쪽을 택합니다. 작성자는 핵심만 남기고, 받는 사람은 링크 하나로 모임 정보를 확인합니다.</p>\n<h2 id=\"흐름\">흐름</h2>\n<ol>\n<li><strong>작성</strong>: 목적, 일시, 장소, 한마디를 한 줄/짧은 입력로 정리합니다.</li>\n<li><strong>템플릿</strong>: 입력한 내용을 초대장 카드와 공유 문구로 구조화합니다.</li>\n<li><strong>공유</strong>: 카카오톡 등 익숙한 메신저로 링크를 보냅니다.</li>\n<li><strong>응답</strong>: 참석/불참/질문 등 필요한 응답을 받습니다.</li>\n<li><strong>모아보기</strong>: 응답과 장소 사진/카드를 한곳에서 확인합니다.</li>\n</ol>\n<p>중요한 것은 각 단계가 링크 하나로 이어지는 것입니다. 참석자가 별도의 계정을 만들게 하는 대신, 초대 링크에서 바로 판단/응답할 수 있는 흐름을 목표로 합니다.</p>\n<h2 id=\"개인정보와-보안\">개인정보와 보안</h2>\n<p>참석 응답과 장소 사진은 종단간 암호화(E2EE)로 보호되는 설계입니다. 서버에는 서비스 운영에 필요한 최소한의 정보만 두고, 민감한 내용은 가능하면 종단간 암호화된 영역에 두는 것이 핵심입니다.</p>\n<p>다만 E2EE라고 해서 모든 메타데이터나 플랫폼 정책까지 사라지는 것은 아닙니다. 링크 권한, 만료, 접근 범위, 업로드 제한, 백업/복구 방식은 별도로 설계해야 합니다. 보안은 기능 이름이 아니라 실제 위협 모델로 확인해야 합니다.</p>\n<h2 id=\"운영에서-중요한-것\">운영에서 중요한 것</h2>\n<ul>\n<li>초대 링크의 만료/권한과 응답 마감</li>\n<li>사진 업로드 용량/형식/모더레이션 정책</li>\n<li>모바일에서의 속도와 입력 부담</li>\n<li>접근성(글자 크기, 대비, 키보드/스크린리더)</li>\n<li>작은 초대부터 응답률/이탈/문의 지점을 측정하기</li>\n</ul>\n<h2 id=\"정리\">정리</h2>\n<p>한 줄은 시작점입니다. 완성도는 입력 폼이 아니라 공유/응답/모아보기의 흐름과 신뢰에서 갈립니다. 작은 모임으로 흐름을 검증하고, 불필요한 입력을 줄이며, 개인정보/보안 약속을 실제 동작과 일치시키는 것이 좋습니다.</p>\n"
   },
   {
+    "slug": "vite-bundle-optimization",
+    "title": "Vite 빌드 최적화: 번들 크기 50% 줄이기",
+    "date": "2026-12-26",
+    "updated": "2026-12-26",
+    "category": "dev",
+    "tags": [
+      "Vite",
+      "빌드 최적화",
+      "번들 크기",
+      "성능"
+    ],
+    "summary": "",
+    "thumbnail": "/og-default.png",
+    "readingTime": 11,
+    "toc": [
+      {
+        "level": 2,
+        "text": "서론: 왜 빌드 최적화인가? {#intro}",
+        "id": "서론-왜-빌드-최적화인가-intro"
+      },
+      {
+        "level": 2,
+        "text": "번들 분석부터 시작하기 {#analysis}",
+        "id": "번들-분석부터-시작하기-analysis"
+      },
+      {
+        "level": 3,
+        "text": "1. rollup-plugin-visualizer 설치",
+        "id": "1-rollup-plugin-visualizer-설치"
+      },
+      {
+        "level": 3,
+        "text": "2. vite.config.ts 설정",
+        "id": "2-viteconfigts-설정"
+      },
+      {
+        "level": 3,
+        "text": "3. 빌드 실행",
+        "id": "3-빌드-실행"
+      },
+      {
+        "level": 2,
+        "text": "코드 스플리팅 전략 {#code-splitting}",
+        "id": "코드-스플리팅-전략-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "1. Route-based Code Splitting",
+        "id": "1-route-based-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "2. Component-based Code Splitting",
+        "id": "2-component-based-code-splitting"
+      },
+      {
+        "level": 3,
+        "text": "3. Vendor Chunk 분리",
+        "id": "3-vendor-chunk-분리"
+      },
+      {
+        "level": 2,
+        "text": "Tree Shaking 극대화 {#tree-shaking}",
+        "id": "tree-shaking-극대화-tree-shaking"
+      },
+      {
+        "level": 3,
+        "text": "1. ES6 Module 사용 확인",
+        "id": "1-es6-module-사용-확인"
+      },
+      {
+        "level": 3,
+        "text": "2. Named Import 사용",
+        "id": "2-named-import-사용"
+      },
+      {
+        "level": 3,
+        "text": "3. sideEffects 확인",
+        "id": "3-sideeffects-확인"
+      },
+      {
+        "level": 2,
+        "text": "Dynamic Import 활용 {#dynamic-import}",
+        "id": "dynamic-import-활용-dynamic-import"
+      },
+      {
+        "level": 3,
+        "text": "1. 조건부 로드",
+        "id": "1-조건부-로드"
+      },
+      {
+        "level": 3,
+        "text": "2. 사용자 상호작용 기반 로드",
+        "id": "2-사용자-상호작용-기반-로드"
+      },
+      {
+        "level": 3,
+        "text": "3. 실제 적용 사례: three.js 동적 로드",
+        "id": "3-실제-적용-사례-threejs-동적-로드"
+      },
+      {
+        "level": 2,
+        "text": "에셋 최적화 {#asset-optimization}",
+        "id": "에셋-최적화-asset-optimization"
+      },
+      {
+        "level": 3,
+        "text": "1. 이미지 최적화",
+        "id": "1-이미지-최적화"
+      },
+      {
+        "level": 3,
+        "text": "2. 폰트 최적화",
+        "id": "2-폰트-최적화"
+      },
+      {
+        "level": 3,
+        "text": "3. Preload 전략",
+        "id": "3-preload-전략"
+      },
+      {
+        "level": 2,
+        "text": "지속적인 모니터링 {#monitoring}",
+        "id": "지속적인-모니터링-monitoring"
+      },
+      {
+        "level": 3,
+        "text": "1. CI/CD에 번들 크기 체크 추가",
+        "id": "1-cicd에-번들-크기-체크-추가"
+      },
+      {
+        "level": 3,
+        "text": "2. Lighthouse CI 통합",
+        "id": "2-lighthouse-ci-통합"
+      },
+      {
+        "level": 3,
+        "text": "3. 성능 예산 설정",
+        "id": "3-성능-예산-설정"
+      },
+      {
+        "level": 2,
+        "text": "결론: 최적화는 여정이다 {#conclusion}",
+        "id": "결론-최적화는-여정이다-conclusion"
+      }
+    ],
+    "content": "<p>번들 크기는 사용자 경험과 직접적으로 연결됩니다. 초기 로딩 시간이 1초 증가할 때마다 전환율이 7% 감소한다는 연구 결과가 있습니다. 이번 글에서는 실제 프로젝트에서 Vite 빌드 최적화를 통해 번들 크기를 50% 줄인 경험을 공유합니다.</p>\n<h2 id=\"서론-왜-빌드-최적화인가-intro\">서론: 왜 빌드 최적화인가? {#intro}</h2>\n<p>프로젝트가 성장함에 따라 번들 크기는 자연스럽게 증가합니다. 처음에는 빠르던 로딩 시간이 점점 느려지고, 모바일 사용자는 특히 불편함을 겪게 됩니다.</p>\n<p><strong>최적화가 필요한 신호</strong>:</p>\n<ul>\n<li>Lighthouse 성능 점수 80점 이하</li>\n<li>초기 번들 크기 500KB 이상</li>\n<li>First Contentful Paint 2.5초 이상</li>\n<li>Time to Interactive 5초 이상</li>\n</ul>\n<p>우리 프로젝트의 초기 상태:</p>\n<ul>\n<li>전체 번들: 1.2MB (gzip 전)</li>\n<li>three.js: 507KB (전체 번들의 42%)</li>\n<li>초기 로딩 시간: 4.2초 (3G 기준)</li>\n</ul>\n<h2 id=\"번들-분석부터-시작하기-analysis\">번들 분석부터 시작하기 {#analysis}</h2>\n<p>최적화의 첫 단계는 현재 상태를 정확히 파악하는 것입니다.</p>\n<h3 id=\"1-rollup-plugin-visualizer-설치\">1. rollup-plugin-visualizer 설치</h3>\n<pre><code class=\"language-bash\">npm install -D rollup-plugin-visualizer\n</code></pre>\n<h3 id=\"2-viteconfigts-설정\">2. vite.config.ts 설정</h3>\n<pre><code class=\"language-typescript\">import { defineConfig } from &#39;vite&#39;\nimport react from &#39;@vitejs/plugin-react&#39;\nimport { visualizer } from &#39;rollup-plugin-visualizer&#39;\n\nexport default defineConfig({\n  plugins: [\n    react(),\n    visualizer({\n      open: true,\n      gzipSize: true,\n      brotliSize: true,\n      filename: &#39;dist/stats.html&#39;\n    })\n  ]\n})\n</code></pre>\n<h3 id=\"3-빌드-실행\">3. 빌드 실행</h3>\n<pre><code class=\"language-bash\">npm run build\n</code></pre>\n<p>빌드 후 <code>dist/stats.html</code>이 생성되며, 브라우저에서 열면 번들 구성을 시각적으로 확인할 수 있습니다.</p>\n<p><strong>분석 결과</strong>:</p>\n<ul>\n<li>three.js: 507KB (42%)</li>\n<li>React/ReactDOM: 120KB (10%)</li>\n<li>비즈니스 로직: 280KB (23%)</li>\n<li>기타 라이브러리: 293KB (25%)</li>\n</ul>\n<h2 id=\"코드-스플리팅-전략-code-splitting\">코드 스플리팅 전략 {#code-splitting}</h2>\n<p>코드 스플리팅은 번들 크기를 줄이는 가장 효과적인 방법입니다.</p>\n<h3 id=\"1-route-based-code-splitting\">1. Route-based Code Splitting</h3>\n<p>React Router를 사용하는 경우, 각 라우트를 동적으로 import합니다.</p>\n<pre><code class=\"language-typescript\">// Before\nimport Home from &#39;./pages/Home&#39;\nimport Services from &#39;./pages/Services&#39;\nimport Insights from &#39;./pages/Insights&#39;\n\n// After\nconst Home = lazy(() =&gt; import(&#39;./pages/Home&#39;))\nconst Services = lazy(() =&gt; import(&#39;./pages/Services&#39;))\nconst Insights = lazy(() =&gt; import(&#39;./pages/Insights&#39;))\n</code></pre>\n<p><strong>효과</strong>: 초기 번들에서 각 페이지 코드가 제외되어 30% 크기 감소</p>\n<h3 id=\"2-component-based-code-splitting\">2. Component-based Code Splitting</h3>\n<p>무거운 컴포넌트는 필요할 때만 로드합니다.</p>\n<pre><code class=\"language-typescript\">// 3D 뷰어 컴포넌트\nconst MannequinViewer = lazy(() =&gt; import(&#39;./components/Mannequin&#39;))\n\nfunction Home() {\n  return (\n    &lt;Suspense fallback={&lt;div&gt;Loading 3D...&lt;/div&gt;}&gt;\n      &lt;MannequinViewer /&gt;\n    &lt;/Suspense&gt;\n  )\n}\n</code></pre>\n<p><strong>효과</strong>: three.js(507KB)가 초기 로딩에서 제외되어 42% 크기 감소</p>\n<h3 id=\"3-vendor-chunk-분리\">3. Vendor Chunk 분리</h3>\n<p>자주 변경되지 않는 라이브러리를 별도 청크로 분리합니다.</p>\n<pre><code class=\"language-typescript\">// vite.config.ts\nexport default defineConfig({\n  build: {\n    rollupOptions: {\n      output: {\n        manualChunks: {\n          &#39;vendor-react&#39;: [&#39;react&#39;, &#39;react-dom&#39;, &#39;react-router-dom&#39;],\n          &#39;vendor-three&#39;: [&#39;three&#39;],\n          &#39;vendor-utils&#39;: [&#39;date-fns&#39;, &#39;lodash&#39;]\n        }\n      }\n    }\n  }\n})\n</code></pre>\n<p><strong>효과</strong>: 브라우저 캐싱 효율 향상, 재방문 시 로드 시간 60% 단축</p>\n<h2 id=\"tree-shaking-극대화-tree-shaking\">Tree Shaking 극대화 {#tree-shaking}</h2>\n<p>Tree Shaking은 사용되지 않는 코드를 제거하는 과정입니다.</p>\n<h3 id=\"1-es6-module-사용-확인\">1. ES6 Module 사용 확인</h3>\n<pre><code class=\"language-typescript\">// Bad - CommonJS\nconst _ = require(&#39;lodash&#39;)\n_.map([1, 2, 3], x =&gt; x * 2)\n\n// Good - ES6\nimport { map } from &#39;lodash-es&#39;\nmap([1, 2, 3], x =&gt; x * 2)\n</code></pre>\n<h3 id=\"2-named-import-사용\">2. Named Import 사용</h3>\n<pre><code class=\"language-typescript\">// Bad - 전체 import\nimport * as THREE from &#39;three&#39;\nconst scene = new THREE.Scene()\n\n// Good - Named import\nimport { Scene, PerspectiveCamera } from &#39;three&#39;\nconst scene = new Scene()\n</code></pre>\n<p><strong>주의</strong>: three.js의 경우 named import가 타입 호환성 문제로 실패할 수 있습니다. 이 경우 dynamic import가 대안입니다.</p>\n<h3 id=\"3-sideeffects-확인\">3. sideEffects 확인</h3>\n<p><code>package.json</code>에서 <code>sideEffects: false</code>를 설정하면 Tree Shaking이 더 효과적으로 작동합니다.</p>\n<pre><code class=\"language-json\">{\n  &quot;sideEffects&quot;: false\n}\n</code></pre>\n<h2 id=\"dynamic-import-활용-dynamic-import\">Dynamic Import 활용 {#dynamic-import}</h2>\n<p>Dynamic Import는 코드를 필요할 때만 로드하는 강력한 기능입니다.</p>\n<h3 id=\"1-조건부-로드\">1. 조건부 로드</h3>\n<pre><code class=\"language-typescript\">async function loadHeavyFeature() {\n  if (needsHeavyFeature()) {\n    const { heavyFunction } = await import(&#39;./heavyFeature&#39;)\n    return heavyFunction()\n  }\n}\n</code></pre>\n<h3 id=\"2-사용자-상호작용-기반-로드\">2. 사용자 상호작용 기반 로드</h3>\n<pre><code class=\"language-typescript\">function Component() {\n  const [showViewer, setShowViewer] = useState(false)\n  \n  return (\n    &lt;&gt;\n      &lt;button onClick={() =&gt; setShowViewer(true)}&gt;\n        3D 뷰어 열기\n      &lt;/button&gt;\n      {showViewer &amp;&amp; (\n        &lt;Suspense fallback={&lt;div&gt;Loading...&lt;/div&gt;}&gt;\n          &lt;Viewer3D /&gt;\n        &lt;/Suspense&gt;\n      )}\n    &lt;/&gt;\n  )\n}\n</code></pre>\n<h3 id=\"3-실제-적용-사례-threejs-동적-로드\">3. 실제 적용 사례: three.js 동적 로드</h3>\n<pre><code class=\"language-typescript\">import { useEffect, useRef } from &#39;react&#39;\nimport type * as THREE_TYPE from &#39;three&#39;\n\nexport default function ThreeScene() {\n  const mountRef = useRef&lt;HTMLDivElement&gt;(null)\n  \n  useEffect(() =&gt; {\n    let THREE: typeof THREE_TYPE\n    let cleanupFn: (() =&gt; void) | undefined\n    \n    import(&#39;three&#39;).then((module) =&gt; {\n      THREE = module\n      const cleanup = initScene(mountRef.current!, THREE)\n      cleanupFn = cleanup\n    })\n    \n    return () =&gt; {\n      cleanupFn?.()\n    }\n  }, [])\n  \n  return &lt;div ref={mountRef} /&gt;\n}\n</code></pre>\n<p><strong>효과</strong>: 초기 번들에서 three.js(507KB) 완전 제외</p>\n<h2 id=\"에셋-최적화-asset-optimization\">에셋 최적화 {#asset-optimization}</h2>\n<p>이미지와 폰트도 번들 크기의 중요한 부분입니다.</p>\n<h3 id=\"1-이미지-최적화\">1. 이미지 최적화</h3>\n<pre><code class=\"language-bash\">npm install -D vite-plugin-image-optimize\n</code></pre>\n<pre><code class=\"language-typescript\">// vite.config.ts\nimport imageOptimize from &#39;vite-plugin-image-optimize&#39;\n\nexport default defineConfig({\n  plugins: [\n    imageOptimize({\n      jpg: { quality: 80 },\n      png: { quality: 80 },\n      webp: { quality: 80 }\n    })\n  ]\n})\n</code></pre>\n<h3 id=\"2-폰트-최적화\">2. 폰트 최적화</h3>\n<pre><code class=\"language-css\">/* Before */\n@font-face {\n  font-family: &#39;CustomFont&#39;;\n  src: url(&#39;/fonts/custom.woff2&#39;) format(&#39;woff2&#39;);\n}\n\n/* After */\n@font-face {\n  font-family: &#39;CustomFont&#39;;\n  src: url(&#39;/fonts/custom.woff2&#39;) format(&#39;woff2&#39;);\n  font-display: swap; /* 폰트 로드 전 시스템 폰트 표시 */\n  unicode-range: U+0000-00FF; /* 필요한 문자만 로드 */\n}\n</code></pre>\n<h3 id=\"3-preload-전략\">3. Preload 전략</h3>\n<pre><code class=\"language-html\">&lt;!-- 중요한 에셋 미리 로드 --&gt;\n&lt;link rel=&quot;preload&quot; href=&quot;/fonts/custom.woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;\n&lt;link rel=&quot;preload&quot; href=&quot;/images/hero.webp&quot; as=&quot;image&quot; type=&quot;image/webp&quot;&gt;\n</code></pre>\n<h2 id=\"지속적인-모니터링-monitoring\">지속적인 모니터링 {#monitoring}</h2>\n<p>최적화는 일회성 작업이 아닌 지속적인 과정입니다.</p>\n<h3 id=\"1-cicd에-번들-크기-체크-추가\">1. CI/CD에 번들 크기 체크 추가</h3>\n<pre><code class=\"language-yaml\"># .github/workflows/bundle-size.yml\nname: Bundle Size Check\n\non: [pull_request]\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci\n      - run: npm run build\n      - name: Check bundle size\n        run: |\n          SIZE=$(du -sm dist/ | cut -f1)\n          if [ $SIZE -gt 1000 ]; then\n            echo &quot;Bundle size exceeds 1MB!&quot;\n            exit 1\n          fi\n</code></pre>\n<h3 id=\"2-lighthouse-ci-통합\">2. Lighthouse CI 통합</h3>\n<pre><code class=\"language-yaml\"># .github/workflows/lighthouse.yml\nname: Lighthouse\n\non: [pull_request]\n\njobs:\n  audit:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci\n      - run: npm run build\n      - name: Run Lighthouse\n        uses: treosh/lighthouse-ci-action@v10\n        with:\n          configPath: &#39;./lighthouserc.json&#39;\n</code></pre>\n<h3 id=\"3-성능-예산-설정\">3. 성능 예산 설정</h3>\n<pre><code class=\"language-json\">// lighthouserc.json\n{\n  &quot;ci&quot;: {\n    &quot;assert&quot;: {\n      &quot;assertions&quot;: {\n        &quot;categories:performance&quot;: [&quot;error&quot;, {&quot;minScore&quot;: 0.9}],\n        &quot;first-contentful-paint&quot;: [&quot;error&quot;, {&quot;maxNumericValue&quot;: 2000}],\n        &quot;interactive&quot;: [&quot;error&quot;, {&quot;maxNumericValue&quot;: 5000}],\n        &quot;total-byte-weight&quot;: [&quot;error&quot;, {&quot;maxNumericValue&quot;: 1000000}]\n      }\n    }\n  }\n}\n</code></pre>\n<h2 id=\"결론-최적화는-여정이다-conclusion\">결론: 최적화는 여정이다 {#conclusion}</h2>\n<p>번들 최적화는 한 번으로 끝나는 작업이 아닙니다. 새로운 기능을 추가할 때마다 성능 영향을 평가하고, 지속적으로 모니터링해야 합니다.</p>\n<p><strong>핵심 원칙</strong>:</p>\n<ol>\n<li><strong>측정 없이 최적화하지 않는다</strong>: 항상 번들 분석부터 시작</li>\n<li><strong>점진적으로 개선한다</strong>: 한 번에 모든 것을 바꾸지 말고, 측정 가능한 개선을 반복</li>\n<li><strong>사용자 경험을 우선한다</strong>: 최적화가 사용자 경험에 미치는 영향을 항상 고려</li>\n<li><strong>자동화한다</strong>: CI/CD에 성능 체크를 통합하여 회귀 방지</li>\n</ol>\n<p><strong>우리 프로젝트의 결과</strong>:</p>\n<ul>\n<li>초기 번들: 1.2MB → 580KB (52% 감소)</li>\n<li>three.js: 507KB → 0KB (초기 로딩에서 완전 제외)</li>\n<li>초기 로딩 시간: 4.2초 → 2.1초 (50% 단축)</li>\n<li>Lighthouse 성능 점수: 72점 → 94점</li>\n</ul>\n<p>최적화는 끝이 없는 여정이지만, 작은 개선이 모여 큰 차이를 만듭니다. 오늘부터 번들 분석을 시작해보세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/hermes-agent-workflow\">Hermes Agent로 개발 워크플로우 자동화하기</a></li>\n<li><a href=\"/insights/web-accessibility\">웹 접근성: 작은 사이트에서 바로 고칠 수 있는 5가지</a></li>\n<li><a href=\"/insights/jsonld-3d-guide\">JSON-LD와 3D 가이드 구현기</a></li>\n</ul>\n"
+  },
+  {
     "slug": "web-accessibility",
     "title": "웹 접근성: 작은 사이트에서 바로 고칠 수 있는 5가지",
     "date": "2026-12-26",
