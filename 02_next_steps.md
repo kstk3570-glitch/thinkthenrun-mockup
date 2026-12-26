@@ -1,6 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
-- 마지막 갱신: 2026-12-26 17:57 KST
+- 마지막 갱신: 2026-12-26 18:04 KST
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
 - 이 파일은 인수인계용입니다. 모든 작업 종료 시 `01_done.md`와 함께 갱신하세요.
 
@@ -15,6 +15,7 @@
    - 3D 가이드 메타데이터/JSON-LD 정적 삽입: `/mannequin.html`에 OG/Twitter/Canonical/WebPage/CreativeWork/WebSite/Organization 추가. 프로덕션 200, 4개 노드/ID, axe 0(그래디언트 incomplete 1). 커밋 `d507437`, 워크플로 `51922638146`.
    - 새 글 추가: `jsonld-3d-guide.md` → `/insights/jsonld-3d-guide`, `/insights` 4개 최신순/새 글 1번, RSS 4항목/sitemap 8URL, 게시글 JSON-LD/TOC/axe 0. 커밋 `4877566`, 워크플로 `51923236976`.
    - 인사이트 필터 UX: 검색 `aria-label`, 결과 수 `role=status`/aria-live, 필터 초기화(결과/빈 상태), 빈 상태 `role=status`; 390px 4→1→4/0→4, 오버플로 0/axe 0. 커밋 `2c855e6`, 워크플로 `51924733224`.
+   - 인사이트 필터 URL 연동: `q`/`category`/`tag`/`page` 동기화, 필터 변경/무효 page 제거, 페이지 이동 `?page=N`; 프로덕션 입력/조합/초기화/빈 상태/페이지 정리 확인. 로컬은 임시 `PAGE_SIZE=2`로 1/2→2/2→1/2 확인. 커밋 `fa3fb58`, 워크플로 `51925279769`.
 2. **`/services` 페이지 링크 정책** — 완료
    - `/services` 한줄모임초대 카드에 `한줄모임 서비스 열기`(apex 외부 링크) 추가. 내부 페이지는 내부 유지, `Link` 대신 `<a>` 사용.
    - 코인 자동매매 카드는 `개발 예정/개발 전`으로 표시하고 링크 없음.
