@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 05:55 KST
+- 마지막 갱신: 2026-12-27 06:00 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -96,6 +96,7 @@
 - 구현기술서 6번 섹션(반응형 그래픽 규칙) 반영: Mannequin.tsx에 6.1 뷰포트 분기(데스크톱 풀 3D/태블릿 경량 렌더/모바일 2D 정적 폴백), 6.2 DPR 캡핑(이미 존재), 6.3 접근성(prefers-reduced-motion 런타임 대응/webglcontextlost/contextrestored 복구 핸들러) 구현. 프로덕션 / 200, /insights/ 200. 커밋 `e411560`, 워크플로 `52004244978` 배포 성공.
 - 구현기술서 7번 섹션(콘텐츠 발행 전략) 반영: Obsidian vault `200_PROJECT/Homepage/content-calendar.md` 생성(7.1 주간 스케줄 월/수/금/일 + 발행 체크리스트, 7.2 Phase 로드맵 Phase1~4 현황 표기). GitHub Actions `content-publish.yml` 추가(주간 스케줄 cron 월/수/금/일 03:00 KST + 수동 실행, 수집/요약/초안 생성). 커밋 `a31cc9f`.
 - 구현기술서 8번 섹션(Obsidian 폴더 구조) 반영: vault `100_HOME/Insights/` 하위 7개 폴더(01_ai-tools-guide/02_use-cases/03_dev-experience/{drafts,published,ideas}/04_tool-reviews/05_trends-insights/06_auto-updates/_templates) 생성, `_templates/`에 5개 템플릿(dev-experience/tool-guide/use-case/trend-insight/auto-update) 작성, `200_PROJECT/Homepage/tech-stack.md` 생성(3장 기술 스택 상세). 폴더/템플릿/문서 모두 검증 완료.
+- 구현기술서 9번 섹션(전체 구현 순서/단계별 로드맵) 반영: vault `200_PROJECT/Homepage/implementation-plan.md` 생성(로드맵 개요 + Phase1~8 체크리스트/완료 기준/우선순위 요약/현재 상태 매핑). 커밋 없음, vault 로컬.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
