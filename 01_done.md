@@ -1,6 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
-- 마지막 갱신: 2026-12-27 07:25 KST
+- 마지막 갱신: 2026-12-27 07:40 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`
 - 원격: `kstk3570-glitch/thinkthenrun-mockup`
@@ -107,6 +107,7 @@
 - 서비스 AI 도구 가이드 카드 정리(질문 대응): 서비스 카드/인사이트 실제 구현 확인 — tools 카테고리 20개(도구 가이드 10: 텍스트/이미지/비디오/음성/에이전트/디자인/그래픽3D/인프라/생산성/특화 + 튜토리얼 10). 카드 status '작성 예정'→'인사이트 제공', CTA '/insights?category=tools'(내부 Link) 추가, 빌드/배포 성공(`fa22312`, `52008807391`). /insights?category=tools·/services 200.
 - 13개 카테고리 통합 페이지 구현: `site/src/pages/ToolsGuide.tsx` 신규(4개 대분류/13개 세부 카테고리 카드 + '기타 도구/튜토리얼' 3개), `App.tsx`에 `/insights/tools` 라우트, Services CTA를 `/insights/tools`로 변경. 빌드/배포 성공(`79f6b00`, `52010280328`). 브라우저 검증: h1 'AI 도구 가이드 (13개 카테고리)', 카드 13개, 13개 카테고리 키워드 전부 존재, 나머지 3개(Claude Code/FastAPI/GSAP)는 '기타'로 표시.
 - 분류체계 재설계(중복/모호 해소): `site/src/lib/toolsTaxonomy.ts` 신규(13 AI 카테고리 + 비AI dev-tutorial), `ToolsGuide.tsx`를 데이터 기반으로 재작성(하위 카테고리/형식/ai 플래그 렌더, '기타' 제거). 20개 tools 글에 frontmatter `subcategory`/`format`/`ai` 부여(`build-content.mjs`도 필드 출력). 중복 해소: 그래픽&3D는 3D/그래픽 파이프라인으로 범위 한정(2D 이미지 비교는 image로 일원화), 특화 도구는 트레이딩/생체인식 중심으로 좁히고 3D는 그래픽&3D로 이동(CCXT는 비AI 튜토리얼). 비AI 4개는 `ai:false`로 하단 별도 섹션. 배포(`fdbc9ca`, `52011724109`) 후 브라우저 검증: 카드 17개(AI 13 카테고리 + 비AI 4), 그룹 5개, 미배정 AI 0.
+- AI 가이드 전용으로 재설계: 비AI 튜토리얼 4개(Three.js/CCXT/FastAPI/GSAP)를 `category: dev`로 이동(`ed0c4f7`, 배포 `52013221668`). `toolsTaxonomy.ts`에서 dev-tutorial 제거, `ToolsGuide.tsx`에서 비AI 섹션/변수 제거. 브라우저 검증: `/insights/tools` 카드 13개, 그룹 4개(콘텐츠 제작 5/개발 4/디자인 2/자동화 2), 비AI 섹션 미표시. tools=16(전부 AI), dev=12.
 - SNS 공유 버튼 추가: `/services` 게시글 하단에 X(Twitter) 및 LinkedIn 공유 버튼 추가. `data-share-button` 컴포넌트 확장, Web Share API 및 클립보드 폴백 포함. 프로덕션 클립보드/버튼/오버플로 0/axe 0. 커밋 `c884b48`, 워크플로 `51945857701` 배포 성공.
 
 ## 3. 검증/명령
