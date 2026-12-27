@@ -151,25 +151,58 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-white/70 p-5">
-            <div className="flex items-center gap-2">
-              <span aria-hidden className="text-lg">💻</span>
-              <h3 className="text-lg font-extrabold">코딩/IDE</h3>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">도구</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                💻
+              </span>
             </div>
-            <p className="mt-2 text-sm text-muted">Cursor, Claude Code, Codex 등</p>
+            <h3 className="mt-2 text-lg font-extrabold">코딩/IDE</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Cursor, Claude Code, Codex 등 AI 코딩 도구 비교 및 가이드.
+            </p>
+            <Link
+              to="/ai-guide"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              도구 보기 <span aria-hidden>→</span>
+            </Link>
           </div>
           <div className="rounded-2xl border border-line bg-white/70 p-5">
-            <div className="flex items-center gap-2">
-              <span aria-hidden className="text-lg">🤖</span>
-              <h3 className="text-lg font-extrabold">에이전트</h3>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">도구</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                🤖
+              </span>
             </div>
-            <p className="mt-2 text-sm text-muted">Hermes, MCP, 자동화 도구</p>
+            <h3 className="mt-2 text-lg font-extrabold">에이전트</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Hermes, MCP, 자동화 도구 등 AI 에이전트 활용 가이드.
+            </p>
+            <Link
+              to="/ai-guide"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              도구 보기 <span aria-hidden>→</span>
+            </Link>
           </div>
           <div className="rounded-2xl border border-line bg-white/70 p-5">
-            <div className="flex items-center gap-2">
-              <span aria-hidden className="text-lg">🎨</span>
-              <h3 className="text-lg font-extrabold">디자인/이미지</h3>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">도구</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                🎨
+              </span>
             </div>
-            <p className="mt-2 text-sm text-muted">Midjourney, DALL-E, ComfyUI</p>
+            <h3 className="mt-2 text-lg font-extrabold">디자인/이미지</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Midjourney, DALL-E, ComfyUI 등 AI 이미지 생성 도구 비교.
+            </p>
+            <Link
+              to="/ai-guide"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              도구 보기 <span aria-hidden>→</span>
+            </Link>
           </div>
         </div>
       </section>
