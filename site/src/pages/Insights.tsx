@@ -1,13 +1,16 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
 import { collectionPage, organization, website } from '../lib/structured-data'
-import { DOMAINS, domainFor } from '../lib/domains'
+import { DOMAINS, domainFor, type DomainId } from '../lib/domains'
 import { TAXONOMIES } from '../lib/toolsTaxonomy'
+
+type DomainFilter = 'all' | DomainId
 
 export default function Insights() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [selectedDomain, setSelectedDomain] = useState<DomainFilter>('all')
 
   const orderedPosts = useMemo(
     () => [...posts].sort((a, b) => b.date.localeCompare(a.date)),
@@ -17,15 +20,29 @@ export default function Insights() {
   const query = searchParams.get('q') ?? ''
 
   const filtered = useMemo(() => {
+    let result = orderedPosts
     const q = query.trim().toLowerCase()
-    if (!q) return orderedPosts
-    return orderedPosts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(q) ||
-        post.summary.toLowerCase().includes(q) ||
-        post.tags.some((item) => item.toLowerCase().includes(q))
-    )
-  }, [query, orderedPosts])
+    if (q) {
+      result = result.filter(
+        (post) =>
+          post.title.toLowerCase().includes(q) ||
+          post.summary.toLowerCase().includes(q) ||
+          post.tags.some((item) => item.toLowerCase().includes(q))
+      )
+    }
+    if (selectedDomain !== 'all') {
+      result = result.filter((post) => domainFor(post) === selectedDomain)
+    }
+    return result
+  }, [query, orderedPosts, selectedDomain])
+
+  const domainCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: orderedPosts.length }
+    DOMAINS.forEach((domain) => {
+      counts[domain.id] = orderedPosts.filter((post) => domainFor(post) === domain.id).length
+    })
+    return counts
+  }, [orderedPosts])
 
   const taxonomyGroups = useMemo(() => {
     return TAXONOMIES.map((taxonomy) => {
@@ -39,10 +56,43 @@ export default function Insights() {
         posts: taxonomyPosts,
         domainGroups,
       }
-    })
+    }).filter((group) => group.posts.length > 0)
   }, [filtered])
 
   const clearQuery = () => setSearchParams(new URLSearchParams(), { replace: true })
+
+  const renderPostCard = (post: typeof posts[number]) => (
+    <Link
+      key={post.slug}
+      to={`/insights/${post.slug}`}
+      className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
+    >
+      <img
+        src={post.thumbnail || '/og-default.png'}
+        alt=""
+        width={1200}
+        height={630}
+        loading="lazy"
+        decoding="async"
+        className="mb-3 h-32 w-full rounded-xl object-cover"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
+        <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">
+          {post.category}
+        </span>
+        <span>{post.tags.join(' · ')}</span>
+        <span>{post.date}</span>
+      </div>
+      <h4 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h4>
+      <p className="mt-1 text-sm text-muted">{post.summary}</p>
+      <p className="mt-2 text-[11px] font-semibold text-muted">
+        {post.readingTime}분 읽기 · 수정 {post.updated}
+      </p>
+      <span className="mt-2 inline-block text-sm font-bold text-ink group-hover:underline">
+        읽기 →
+      </span>
+    </Link>
+  )
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
@@ -70,7 +120,7 @@ export default function Insights() {
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">인사이트</h1>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
         AI 도구 가이드부터 개발 경험, 트렌드, 자동 업데이트, 활용 사례까지 {posts.length}개를
-        분류체계와 도메인별로 정리했습니다. 콘텐츠는 Markdown에서 작성하고 빌드 파이프라인으로 발행합니다.
+        분류체계와 도메인별로 정리했습니다. 목록을 클릭하면 해당 분류의 카드만 표시됩니다.
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -115,9 +165,44 @@ export default function Insights() {
           )}
         </div>
 
+        <div className="mt-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="인사이트 도메인 필터">
+            <button
+              type="button"
+              onClick={() => setSelectedDomain('all')}
+              aria-pressed={selectedDomain === 'all'}
+              className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                selectedDomain === 'all'
+                  ? 'border-rose-400 bg-rose-50 text-rose-700'
+                  : 'border-line bg-white/80 text-muted hover:bg-white hover:text-ink'
+              }`}
+            >
+              전체 ({domainCounts.all})
+            </button>
+            {DOMAINS.map((domain) => (
+              <button
+                key={domain.id}
+                type="button"
+                onClick={() => setSelectedDomain(domain.id)}
+                aria-pressed={selectedDomain === domain.id}
+                className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                  selectedDomain === domain.id
+                    ? 'border-rose-400 bg-rose-50 text-rose-700'
+                    : 'border-line bg-white/80 text-muted hover:bg-white hover:text-ink'
+                }`}
+              >
+                {domain.title} ({domainCounts[domain.id]})
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <span>
-            {filtered.length}개 글 · {taxonomyGroups.length}개 분류체계
+            {filtered.length}개 글
+            {selectedDomain !== 'all' && (
+              <span> · {DOMAINS.find((d) => d.id === selectedDomain)?.title}</span>
+            )}
           </span>
           {query && <span className="font-semibold text-ink">검색 결과</span>}
         </div>
@@ -137,7 +222,7 @@ export default function Insights() {
             검색 지우기
           </button>
         </div>
-      ) : (
+      ) : selectedDomain === 'all' ? (
         <div className="mt-6 space-y-12">
           {taxonomyGroups.map((taxonomy) => (
             <section key={taxonomy.id} aria-labelledby={`taxonomy-${taxonomy.id}`}>
@@ -165,38 +250,7 @@ export default function Insights() {
                       <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{domain.desc}</p>
 
                       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {domain.posts.map((post) => (
-                          <Link
-                            key={post.slug}
-                            to={`/insights/${post.slug}`}
-                            className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
-                          >
-                            <img
-                              src={post.thumbnail || '/og-default.png'}
-                              alt=""
-                              width={1200}
-                              height={630}
-                              loading="lazy"
-                              decoding="async"
-                              className="mb-3 h-32 w-full rounded-xl object-cover"
-                            />
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
-                              <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">
-                                {post.category}
-                              </span>
-                              <span>{post.tags.join(' · ')}</span>
-                              <span>{post.date}</span>
-                            </div>
-                            <h4 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h4>
-                            <p className="mt-1 text-sm text-muted">{post.summary}</p>
-                            <p className="mt-2 text-[11px] font-semibold text-muted">
-                              {post.readingTime}분 읽기 · 수정 {post.updated}
-                            </p>
-                            <span className="mt-2 inline-block text-sm font-bold text-ink group-hover:underline">
-                              읽기 →
-                            </span>
-                          </Link>
-                        ))}
+                        {domain.posts.map(renderPostCard)}
                       </div>
                     </div>
                   ))}
@@ -206,6 +260,19 @@ export default function Insights() {
               )}
             </section>
           ))}
+        </div>
+      ) : (
+        <div className="mt-6">
+          <h2 className="text-2xl font-extrabold">
+            {DOMAINS.find((d) => d.id === selectedDomain)?.title}
+          </h2>
+          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">
+            선택한 도메인의 카드만 표시됩니다.
+          </p>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {filtered.map(renderPostCard)}
+          </div>
         </div>
       )}
     </main>
