@@ -1,0 +1,136 @@
+export type Candle = { time: number; open: number; close: number }
+export type Fill = { time: number; side: 'buy' | 'sell'; price: number; quantity: number; fee: number; realized: number }
+export type Portfolio = { cash: number; quantity: number; cost: number; lastTime: number; fills: Fill[] }
+export type Settings = { initial: number; allocation: number; fast: number; slow: number }
+export const defaults: Settings = { initial: 1000, allocation: 25, fast: 7, slow: 25 }
+export const feeRate = 0.001
+export const slippage = 0.0005
+
+export function createPortfolio(initial: number): Portfolio {
+  return { cash: initial, quantity: 0, cost: 0, lastTime: 0, fills: [] }
+}
+
+export function signal(candles: Candle[], index: number, settings: Settings): 'buy' | 'sell' | null {
+  if (index < settings.slow) return null
+  const average = (end: number, period: number) => {
+    let total = 0
+    for (let i = end - period + 1; i <= end; i++) total += candles[i].close
+    return total / period
+  }
+  const before = average(index - 1, settings.fast) - average(index - 1, settings.slow)
+  const now = average(index, settings.fast) - average(index, settings.slow)
+  return before <= 0 && now > 0 ? 'buy' : before >= 0 && now < 0 ? 'sell' : null
+}
+
+export function step(portfolio: Portfolio, candles: Candle[], index: number, settings: Settings): Portfolio {
+  const candle = candles[index]
+  if (!candle || candle.time <= portfolio.lastTime) return portfolio
+  const next = { ...portfolio, lastTime: candle.time }
+  const side = index > 0 ? signal(candles, index - 1, settings) : null
+  if (side === 'buy' && next.quantity === 0 && next.cash > 0) {
+    const budget = Math.min(next.cash, settings.initial * settings.allocation / 100)
+    const price = candle.open * (1 + slippage)
+    const quantity = budget / (price * (1 + feeRate))
+    const fee = quantity * price * feeRate
+    return { ...next, cash: next.cash - budget, quantity, cost: budget,
+      fills: [{ time: candle.time, side, price, quantity, fee, realized: 0 }, ...next.fills] }
+  }
+  if (side === 'sell' && next.quantity > 0) {
+    const price = candle.open * (1 - slippage)
+    const fee = next.quantity * price * feeRate
+    const proceeds = next.quantity * price - fee
+    return { ...next, cash: next.cash + proceeds, quantity: 0, cost: 0,
+      fills: [{ time: candle.time, side, price, quantity: next.quantity, fee, realized: proceeds - next.cost }, ...next.fills] }
+  }
+  return next
+}
+
+export function backtest(candles: Candle[], settings: Settings): { portfolio: Portfolio; equity: number; drawdown: number } {
+  let portfolio = createPortfolio(settings.initial)
+  let peak = settings.initial
+  let drawdown = 0
+  for (let i = 0; i < candles.length; i++) {
+    portfolio = step(portfolio, candles, i, settings)
+    const equity = portfolio.cash + portfolio.quantity * candles[i].close
+    peak = Math.max(peak, equity)
+    drawdown = Math.max(drawdown, (peak - equity) / peak * 100)
+  }
+  const equity = portfolio.cash + portfolio.quantity * (candles[candles.length - 1]?.close ?? 0)
+  return { portfolio, equity, drawdown }
+}
+
+
+export type EvaluationWindow = {
+  start: number
+  end: number
+  bars: number
+  strategyReturn: number
+  strategyDrawdown: number
+  trades: number
+  holdReturn: number
+  holdDrawdown: number
+}
+
+export function evaluateWindow(candles: Candle[], settings: Settings, start: number, end: number): EvaluationWindow {
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > candles.length || start >= end) {
+    throw new Error('Invalid evaluation window')
+  }
+  if (!Number.isFinite(settings.initial) || settings.initial <= 0 ||
+    !Number.isFinite(settings.allocation) || settings.allocation <= 0 || settings.allocation > 100 ||
+    !Number.isInteger(settings.fast) || !Number.isInteger(settings.slow) ||
+    settings.fast < 2 || settings.slow <= settings.fast || settings.slow > 100) {
+    throw new Error('Invalid evaluation settings')
+  }
+  const warmup = Math.max(0, start - settings.slow - 1)
+  for (let i = warmup; i < end; i++) {
+    const candle = candles[i]
+    if (![candle.time, candle.open, candle.close].every(Number.isFinite) || candle.open <= 0 || candle.close <= 0 ||
+      (i > warmup && candle.time - candles[i - 1].time !== 900000)) {
+      throw new Error('Invalid or missing 15-minute candle')
+    }
+  }
+  let portfolio = createPortfolio(settings.initial)
+  let peak = settings.initial
+  let drawdown = 0
+  let holdPeak = settings.initial
+  let holdDrawdown = 0
+  let holdCash = settings.initial
+  let holdQuantity = 0
+  const firstTradable = Math.max(start, settings.slow + 1)
+  for (let i = start; i < end; i++) {
+    portfolio = step(portfolio, candles, i, settings)
+    if (i === firstTradable) {
+      const budget = settings.initial * settings.allocation / 100
+      holdQuantity = budget / (candles[i].open * (1 + slippage) * (1 + feeRate))
+      holdCash -= budget
+    }
+    const equity = portfolio.cash + portfolio.quantity * candles[i].close
+    const holdEquity = holdCash + holdQuantity * candles[i].close
+    peak = Math.max(peak, equity)
+    holdPeak = Math.max(holdPeak, holdEquity)
+    drawdown = Math.max(drawdown, (peak - equity) / peak * 100)
+    holdDrawdown = Math.max(holdDrawdown, (holdPeak - holdEquity) / holdPeak * 100)
+  }
+  const close = candles[end - 1].close
+  const equity = portfolio.cash + portfolio.quantity * close
+  const holdEquity = holdCash + holdQuantity * close
+  return {
+    start: candles[start].time, end: candles[end - 1].time, bars: end - start,
+    strategyReturn: (equity / settings.initial - 1) * 100, strategyDrawdown: drawdown,
+    trades: portfolio.fills.length, holdReturn: (holdEquity / settings.initial - 1) * 100,
+    holdDrawdown
+  }
+}
+
+export function evaluate(candles: Candle[], settings: Settings) {
+  if (candles.length <= settings.slow + 1) throw new Error('Insufficient candles')
+  const overall = evaluateWindow(candles, settings, 0, candles.length)
+  const minimum = settings.slow + 2
+  if (candles.length < minimum * 2) return { overall, training: null, validation: null }
+  const split = Math.min(candles.length - minimum, Math.max(minimum, Math.floor(candles.length * 0.7)))
+  return {
+    overall,
+    training: evaluateWindow(candles, settings, 0, split),
+    validation: evaluateWindow(candles, settings, split, candles.length)
+  }
+}

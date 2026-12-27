@@ -1,0 +1,381 @@
+{
+  "normal": {
+    "scenario": "normal",
+    "cash": 812.3127809222262,
+    "quantity": 0,
+    "realized": -187.6872190777738,
+    "blocked": false,
+    "events": [
+      {
+        "id": "demo-6300000-buy",
+        "time": 6300000,
+        "side": "buy",
+        "filled": 31.203179628966737,
+        "price": 8.004,
+        "fee": 0.24975024975024973,
+        "realized": 0.0,
+        "outcome": "filled"
+      },
+      {
+        "id": "demo-8100000-sell",
+        "time": 8100000,
+        "side": "sell",
+        "filled": 31.203179628966737,
+        "price": 1.999,
+        "fee": 0.06237515607830452,
+        "realized": -187.6872190777738,
+        "outcome": "filled"
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 2,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 3,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 4,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 5,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 6,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "settled",
+        "cash": 750.0,
+        "quantity": 31.203179628966737
+      },
+      {
+        "index": 8,
+        "phase": "settled",
+        "cash": 750.0,
+        "quantity": 31.203179628966737
+      },
+      {
+        "index": 9,
+        "phase": "settled",
+        "cash": 812.3127809222262,
+        "quantity": 0
+      },
+      {
+        "index": 10,
+        "phase": "settled",
+        "cash": 812.3127809222262,
+        "quantity": 0
+      }
+    ]
+  },
+  "partial": {
+    "scenario": "partial",
+    "cash": 812.3127809222262,
+    "quantity": 0,
+    "realized": -187.6872190777738,
+    "blocked": false,
+    "events": [
+      {
+        "id": "demo-6300000-buy",
+        "time": 6300000,
+        "side": "buy",
+        "filled": 31.203179628966737,
+        "price": 8.004,
+        "fee": 0.24975024975024973,
+        "realized": 0.0,
+        "outcome": "filled"
+      },
+      {
+        "id": "demo-8100000-sell",
+        "time": 8100000,
+        "side": "sell",
+        "filled": 31.203179628966737,
+        "price": 1.999,
+        "fee": 0.06237515607830452,
+        "realized": -187.6872190777738,
+        "outcome": "filled"
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 2,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 3,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 4,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 5,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 6,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "partial",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "settled",
+        "cash": 750.0,
+        "quantity": 31.203179628966737
+      },
+      {
+        "index": 8,
+        "phase": "settled",
+        "cash": 750.0,
+        "quantity": 31.203179628966737
+      },
+      {
+        "index": 9,
+        "phase": "settled",
+        "cash": 812.3127809222262,
+        "quantity": 0
+      },
+      {
+        "index": 10,
+        "phase": "settled",
+        "cash": 812.3127809222262,
+        "quantity": 0
+      }
+    ]
+  },
+  "canceled": {
+    "scenario": "canceled",
+    "cash": 906.1563904611131,
+    "quantity": 0,
+    "realized": -93.8436095388869,
+    "blocked": false,
+    "events": [
+      {
+        "id": "demo-6300000-buy",
+        "time": 6300000,
+        "side": "buy",
+        "filled": 15.601589814483368,
+        "price": 8.004,
+        "fee": 0.12487512487512487,
+        "realized": 0.0,
+        "outcome": "canceled"
+      },
+      {
+        "id": "demo-8100000-sell",
+        "time": 8100000,
+        "side": "sell",
+        "filled": 15.601589814483368,
+        "price": 1.999,
+        "fee": 0.03118757803915226,
+        "realized": -93.8436095388869,
+        "outcome": "filled"
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 2,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 3,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 4,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 5,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 6,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "canceled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "settled",
+        "cash": 875.0,
+        "quantity": 15.601589814483368
+      },
+      {
+        "index": 8,
+        "phase": "settled",
+        "cash": 875.0,
+        "quantity": 15.601589814483368
+      },
+      {
+        "index": 9,
+        "phase": "settled",
+        "cash": 906.1563904611131,
+        "quantity": 0
+      },
+      {
+        "index": 10,
+        "phase": "settled",
+        "cash": 906.1563904611131,
+        "quantity": 0
+      }
+    ]
+  },
+  "timeout": {
+    "scenario": "timeout",
+    "cash": 1000,
+    "quantity": 0.0,
+    "realized": 0.0,
+    "blocked": true,
+    "events": [],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 2,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 3,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 4,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 5,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 6,
+        "phase": "settled",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "unknown",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 7,
+        "phase": "blocked",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 8,
+        "phase": "unknown",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 8,
+        "phase": "blocked",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 9,
+        "phase": "unknown",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 9,
+        "phase": "blocked",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 10,
+        "phase": "unknown",
+        "cash": 1000,
+        "quantity": 0.0
+      },
+      {
+        "index": 10,
+        "phase": "blocked",
+        "cash": 1000,
+        "quantity": 0.0
+      }
+    ]
+  }
+}
