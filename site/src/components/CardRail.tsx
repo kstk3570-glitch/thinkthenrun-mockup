@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 type Card = {
   id: string
@@ -39,7 +39,14 @@ const cards: Card[] = [
   }
 ]
 
-export default function CardRail({ active, onActive }: { active: number; onActive: (index: number) => void }) {
+type CardRailProps = {
+  active: number
+  onActive: (index: number) => void
+  embedded?: boolean
+}
+
+export default function CardRail({ active, onActive, embedded = false }: CardRailProps) {
+  const railRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,6 +56,61 @@ export default function CardRail({ active, onActive }: { active: number; onActiv
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [active, onActive])
+
+  useEffect(() => {
+    if (!embedded || !railRef.current) return
+    const el = railRef.current
+    const activeCard = el.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+    if (!activeCard) return
+    const left = activeCard.offsetLeft - (el.clientWidth - activeCard.offsetWidth) / 2
+    el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
+  }, [active, embedded])
+
+  if (embedded) {
+    return (
+      <div className="mx-auto max-w-[900px] rounded-2xl border border-line bg-white/85 p-2 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
+        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto pb-1">
+            {cards.map((card, i) => {
+              const isActive = i === active
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => onActive(i)}
+                  aria-pressed={isActive}
+                  className={`snap-center w-[190px] shrink-0 rounded-2xl border p-3 text-left transition-all duration-500 sm:w-[230px] ${
+                    isActive
+                      ? 'translate-y-4 scale-100 border-ink bg-white shadow-[0_18px_40px_rgba(15,23,42,0.22)]'
+                      : 'translate-y-1 scale-95 border-line bg-white opacity-75'
+                  }`}
+                >
+                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-rose-700">{card.step}</p>
+                  <h3 className="mt-1 text-sm font-extrabold tracking-tight">{card.title}</h3>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted">{card.desc}</p>
+                </button>
+              )
+            })}
+          </div>
+          <div className="mt-1 flex items-center justify-center gap-1">
+            {cards.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-label={`${i + 1}번 카드`}
+                onClick={() => onActive(i)}
+                className="relative h-7 w-7 transition-transform duration-300"
+              >
+                <span
+                  className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ${
+                    i === active ? 'w-6 bg-gradient-to-r from-rose to-sky' : 'w-1.5 bg-slate-300'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+    )
+  }
 
   return (
     <section className="relative mx-auto max-w-6xl px-5 py-10">

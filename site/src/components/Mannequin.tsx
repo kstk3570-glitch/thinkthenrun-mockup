@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type * as THREE_TYPE from 'three'
+import CardRail from './CardRail'
 
 type ThemeKey = 'peach' | 'lavender' | 'mint'
 type CamPreset = 'front' | 'face' | 'angle' | 'orbit'
@@ -39,7 +40,6 @@ function supportsWebGL() {
 }
 
 const STEP_LABELS = ['인사 · Welcome', '안내 · Point', '설명 · Explain', '강조 · Highlight']
-const STEP_SHORT = ['인사', '안내', '설명', '강조']
 const CAMERAS: { key: CamPreset; label: string }[] = [
   { key: 'front', label: '정면' },
   { key: 'face', label: '얼굴' },
@@ -1328,8 +1328,8 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
         단계: <span className="ml-1 font-bold text-ink">{stepLabel}</span>
       </div>
 
-      <div className="absolute bottom-3 left-1/2 z-10 w-[calc(100%-16px)] max-w-[800px] -translate-x-1/2 sm:bottom-4">
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line bg-white/85 px-2 py-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:gap-2 sm:px-3 sm:py-2">
+      <div className="absolute bottom-2 left-1/2 z-20 w-[calc(100%-16px)] max-w-[900px] -translate-x-1/2 sm:bottom-3">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line bg-white/85 px-2 py-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:gap-2 sm:px-3 sm:py-2">
           <button
             type="button"
             onClick={() => controlsRef.current?.setPlaying(!playing)}
@@ -1338,21 +1338,6 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
           >
             {playing ? '일시정지' : '재생'}
           </button>
-
-          <div className="flex items-center gap-1 rounded-xl bg-slate-500/10 p-1">
-            {STEP_SHORT.map((label, i) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => controlsRef.current?.setStep(i)}
-                className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition sm:px-2.5 sm:text-xs ${
-                  i === stepIndex ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
 
           <button
             type="button"
@@ -1416,6 +1401,11 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
             ))}
           </div>
         </div>
+
+        <div className="mt-2 rounded-2xl border border-line bg-white/70 px-2 py-1 text-center text-[10px] font-semibold text-muted backdrop-blur sm:text-[11px]">
+          카드 선택 → 손 동작 · 3D 하단에서 카드를 고르면 해당 단계로 이동합니다
+        </div>
+        <CardRail active={stepIndex} onActive={(i) => controlsRef.current?.setStep(i)} embedded />
         <p className="mt-1 hidden text-center text-[11px] text-muted sm:block">
           드래그하여 회전 · 스크롤/핀치하여 확대/축소
         </p>
