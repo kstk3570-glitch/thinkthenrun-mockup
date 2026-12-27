@@ -171,13 +171,6 @@ export default function Home() {
             </div>
             <p className="mt-2 text-xs text-muted">Midjourney, DALL-E, ComfyUI</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
-            <div className="flex items-center gap-2">
-              <span aria-hidden className="text-lg">📝</span>
-              <h3 className="text-sm font-extrabold">글쓰기</h3>
-            </div>
-            <p className="mt-2 text-xs text-muted">AI 텍스트 생성 도구</p>
-          </div>
         </div>
       </section>
 
