@@ -75,7 +75,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10">
+      <section className="mx-auto max-w-6xl px-5 py-6">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Services</p>
@@ -139,7 +139,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10">
+      <section className="mx-auto max-w-6xl px-5 py-6">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Tools</p>
@@ -153,28 +153,28 @@ export default function Home() {
           <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">💻</span>
-              <h3 className="text-sm font-extrabold">코딩/IDE</h3>
+              <h3 className="text-lg font-extrabold">코딩/IDE</h3>
             </div>
-            <p className="mt-2 text-xs text-muted">Cursor, Claude Code, Codex 등</p>
+            <p className="mt-2 text-sm text-muted">Cursor, Claude Code, Codex 등</p>
           </div>
           <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">🤖</span>
-              <h3 className="text-sm font-extrabold">에이전트</h3>
+              <h3 className="text-lg font-extrabold">에이전트</h3>
             </div>
-            <p className="mt-2 text-xs text-muted">Hermes, MCP, 자동화 도구</p>
+            <p className="mt-2 text-sm text-muted">Hermes, MCP, 자동화 도구</p>
           </div>
           <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">🎨</span>
-              <h3 className="text-sm font-extrabold">디자인/이미지</h3>
+              <h3 className="text-lg font-extrabold">디자인/이미지</h3>
             </div>
-            <p className="mt-2 text-xs text-muted">Midjourney, DALL-E, ComfyUI</p>
+            <p className="mt-2 text-sm text-muted">Midjourney, DALL-E, ComfyUI</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10">
+      <section className="mx-auto max-w-6xl px-5 py-6">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
@@ -186,14 +186,14 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
-            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border border-line bg-white/70 p-4 transition hover:bg-white">
+            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border border-line bg-white/70 p-5 transition hover:bg-white">
               <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-muted">
                 <span>{p.tags.join(' · ')}</span>
                 <span>{p.date}</span>
               </div>
-              <h3 className="mt-1 font-extrabold">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted">{p.summary}</p>
-              <p className="mt-3 text-xs font-bold text-ink">읽기 →</p>
+              <h3 className="mt-2 text-lg font-extrabold">{p.title}</h3>
+              <p className="mt-2 text-sm text-muted">{p.summary}</p>
+              <p className="mt-4 text-xs font-bold text-ink">읽기 →</p>
             </Link>
           ))}
         </div>
