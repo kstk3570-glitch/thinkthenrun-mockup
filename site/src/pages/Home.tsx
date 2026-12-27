@@ -86,7 +86,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <Link to="/services" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-rose-100 hover:border-rose-500 hover:shadow-xl">
+          <Link to="/services" className="rounded-2xl border-2 border-rose-200 p-5 transition-all duration-300 hover:scale-105 hover:border-rose-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(255, 228, 230)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">서비스</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -101,7 +101,7 @@ export default function Home() {
               서비스 열기 <span aria-hidden>→</span>
             </span>
           </Link>
-          <Link to="/services/coin-trading" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-rose-100 hover:border-rose-500 hover:shadow-xl">
+          <Link to="/services/coin-trading" className="rounded-2xl border-2 border-rose-200 p-5 transition-all duration-300 hover:scale-105 hover:border-rose-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(255, 228, 230)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">실험실</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -116,7 +116,7 @@ export default function Home() {
               실험실 열기 <span aria-hidden>→</span>
             </span>
           </Link>
-          <a href="#main" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-rose-100 hover:border-rose-500 hover:shadow-xl">
+          <a href="#main" className="rounded-2xl border-2 border-rose-200 p-5 transition-all duration-300 hover:scale-105 hover:border-rose-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(255, 228, 230)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(255, 241, 242), rgb(252, 231, 243))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">데모</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -145,7 +145,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-sky-100 hover:border-sky-500 hover:shadow-xl">
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 p-5 transition-all duration-300 hover:scale-105 hover:border-sky-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(224, 242, 254)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -160,7 +160,7 @@ export default function Home() {
               도구 보기 <span aria-hidden>→</span>
             </span>
           </Link>
-          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-sky-100 hover:border-sky-500 hover:shadow-xl">
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 p-5 transition-all duration-300 hover:scale-105 hover:border-sky-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(224, 242, 254)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -175,7 +175,7 @@ export default function Home() {
               도구 보기 <span aria-hidden>→</span>
             </span>
           </Link>
-          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-sky-100 hover:border-sky-500 hover:shadow-xl">
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 p-5 transition-all duration-300 hover:scale-105 hover:border-sky-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(224, 242, 254)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(240, 249, 255), rgb(239, 246, 255))'}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -205,7 +205,7 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
-            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-yellow-50 p-5 transition-all duration-300 hover:scale-105 hover:bg-amber-100 hover:border-amber-500 hover:shadow-xl">
+            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border-2 border-amber-200 p-5 transition-all duration-300 hover:scale-105 hover:border-amber-500 hover:shadow-xl" style={{ background: 'linear-gradient(to bottom right, rgb(255, 251, 235), rgb(254, 252, 232))' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgb(254, 243, 199)'} onMouseLeave={(e) => e.currentTarget.style.background = 'linear-gradient(to bottom right, rgb(255, 251, 235), rgb(254, 252, 232))'}>
               <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-amber-700">
                 <span>{p.tags.join(' · ')}</span>
                 <span>{p.date}</span>
