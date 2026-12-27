@@ -36,7 +36,42 @@ jobs:
         run: node scripts/collect-github.mjs > ../artifacts/github.json
       - name: Collect ArXiv
         working-directory: site
-        run: node scripts/collect-arxiv.mjs > ../artifacts/arxiv.json
+        run: |
+          ARXIV_QUERY=all:LLM ARXIV_MAX=10 node scripts/collect-arxiv.mjs > ../artifacts/arxiv.json
+          ARXIV_QUERY=all:RAG ARXIV_MAX=10 node scripts/collect-arxiv.mjs > ../artifacts/arxiv2.json
+          ARXIV_QUERY=all:agent ARXIV_MAX=10 node scripts/collect-arxiv.mjs > ../artifacts/arxiv3.json
+      - name: Collect RSS (optional)
+        if: env.RSS_URL != ''
+        working-directory: site
+        env:
+          RSS_URL: ${{ secrets.RSS_URL }}
+        run: node scripts/collect-rss.mjs > ../artifacts/rss.json
+      - name: Combine sources
+        working-directory: site
+        run: |
+          python3 << 'PYEOF'
+          import json, os
+          sources = []
+          for f in ['github.json', 'arxiv.json', 'arxiv2.json', 'arxiv3.json', 'rss.json']:
+              path = f'../artifacts/{f}'
+              if os.path.exists(path):
+                  try:
+                      data = json.load(open(path))
+                      if isinstance(data, list):
+                          sources.extend(data)
+                  except Exception:
+                      pass
+          # Deduplicate by URL/title
+          seen = set()
+          unique = []
+          for item in sources:
+              key = item.get('url') or item.get('id') or item.get('title')
+              if key and key not in seen:
+                  seen.add(key)
+                  unique.append(item)
+          json.dump(unique[:20], open('../artifacts/summary_input.json', 'w'), ensure_ascii=False, indent=2)
+          print(f'Combined: {len(unique)} items')
+          PYEOF
       - name: Summarize (optional)
         if: env.AI_API_URL != ''
         working-directory: site
@@ -44,7 +79,7 @@ jobs:
           AI_API_URL: ${{ secrets.AI_API_URL }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
-        run: node scripts/ai-summarize.mjs ../artifacts/github.json ../artifacts/summary.json
+        run: node scripts/ai-summarize.mjs ../artifacts/summary_input.json ../artifacts/summary.json
       - name: Make draft (optional)
         if: ${{ hashFiles('artifacts/summary.json') != '' }}
         working-directory: site
