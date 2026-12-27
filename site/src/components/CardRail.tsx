@@ -53,9 +53,10 @@ type CardRailProps = {
   active: number
   onActive: (index: number) => void
   embedded?: boolean
+  vertical?: boolean
 }
 
-export default function CardRail({ active, onActive, embedded = false }: CardRailProps) {
+export default function CardRail({ active, onActive, embedded = false, vertical = false }: CardRailProps) {
   const railRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
 
@@ -79,8 +80,8 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
 
   if (embedded) {
     return (
-      <div className="mx-auto max-w-[900px] rounded-2xl border border-line bg-white/85 p-3 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
-        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overflow-y-hidden pb-2">
+      <div className={`mx-auto rounded-2xl border border-line bg-white/85 p-3 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur ${vertical ? 'max-w-[260px]' : 'max-w-[900px]'}`}>
+        <div ref={railRef} className={`flex snap-mandatory items-stretch gap-3 overflow-auto pb-2 ${vertical ? 'flex-col snap-y' : 'snap-x flex-row overflow-x-auto'}`}>
             {cards.map((card, i) => {
               const isActive = i === active
               return (
@@ -92,7 +93,9 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
                     navigate(card.to)
                   }}
                   aria-pressed={isActive}
-                  className={`snap-center w-[200px] shrink-0 rounded-2xl border-2 p-4 text-left transition-all duration-500 sm:w-[240px] ${
+                  className={`snap-center shrink-0 rounded-2xl border-2 p-4 text-left transition-all duration-500 ${
+                    vertical ? 'w-full h-[140px]' : 'w-[200px] sm:w-[240px]'
+                  } ${
                     isActive
                       ? `translate-y-4 scale-100 ${card.activeBg} ${card.borderColor} shadow-[0_18px_40px_rgba(15,23,42,0.22)]`
                       : `translate-y-1 scale-95 border-line bg-gradient-to-br ${card.color} opacity-75`
@@ -105,7 +108,7 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
               )
             })}
           </div>
-          <div className="mt-2 flex items-center justify-center gap-1">
+          <div className={`mt-2 flex items-center justify-center gap-1 ${vertical ? '' : ''}`}>
             {cards.map((c, i) => (
               <button
                 key={c.id}
@@ -119,7 +122,7 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
               >
                 <span
                   className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ${
-                    i === active ? 'w-6 bg-gradient-to-r from-rose to-sky' : 'w-1.5 bg-slate-300'
+                    i === active ? (vertical ? 'h-6 w-1.5' : 'w-6 bg-gradient-to-r from-rose to-sky') : 'w-1.5 bg-slate-300'
                   }`}
                 />
               </button>
