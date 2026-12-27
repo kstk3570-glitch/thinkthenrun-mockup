@@ -23,13 +23,6 @@ const services = [
     status: '개발 전'
   },
   {
-    title: 'AI 가이드',
-    desc: '별도 AI 가이드 페이지에서 분류체계 1(AI 도구/가이드)의 도구 비교·가이드·튜토리얼을 제공합니다.',
-    tag: '콘텐츠',
-    status: 'AI 가이드',
-    cta: { href: '/ai-guide', label: 'AI 가이드 보기' }
-  },
-  {
     title: '3D 인터랙션 웹',
     desc: 'Three.js 기반 3D 가이드와 인터랙션 웹 경험. 현재 3D 데모에서 검증하고 있습니다.',
     tag: '데모',
@@ -42,7 +35,7 @@ export default function Services() {
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
       <PageMeta
         title="서비스 | ThinkThenRun"
-        description="한 줄 입력으로 초대장을 만드는 한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비합니다."
+        description="한 줄 입력으로 초대장을 만드는 한줄모임초대, 코인 자동매매, 3D 인터랙션 웹을 소개하고 준비합니다."
         image="/og/services.png"
         imageAlt="ThinkThenRun 서비스"
         jsonLd={{
@@ -52,7 +45,7 @@ export default function Services() {
             webPage(
               '/services',
               '서비스 | ThinkThenRun',
-              '한줄모임초대, AI 도구 가이드, 3D 인터랙션 웹을 소개하고 준비하는 개인 홈페이지의 서비스 목록입니다.'
+              '한줄모임초대, 코인 자동매매, 3D 인터랙션 웹을 소개하고 준비하는 개인 홈페이지의 서비스 목록입니다.'
             ),
             organization,
             {
