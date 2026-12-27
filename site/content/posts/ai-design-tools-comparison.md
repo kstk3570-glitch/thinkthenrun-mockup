@@ -9,7 +9,7 @@ format: "comparison"
 ai: true
 tags: ["Figma", "Canva", "Gamma", "디자인"]
 summary: "AI 디자인/프레젠테이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/design.svg"
 ---
 
 ## 개요

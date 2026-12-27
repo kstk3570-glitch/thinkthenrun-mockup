@@ -9,7 +9,7 @@ format: "comparison"
 ai: true
 tags: ["ChatGPT", "Claude", "Gemini", "글쓰기"]
 summary: "AI 텍스트/글쓰기 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/writing.svg"
 ---
 
 ## 개요

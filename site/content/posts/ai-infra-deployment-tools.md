@@ -9,7 +9,7 @@ format: "guide"
 ai: true
 tags: ["Hugging Face", "Vercel", "Fly.io", "AI 인프라"]
 summary: "AI 인프라/배포 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/infra.svg"
 ---
 
 ## 개요

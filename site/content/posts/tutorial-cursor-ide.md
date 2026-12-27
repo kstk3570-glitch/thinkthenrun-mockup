@@ -9,7 +9,7 @@ format: "tutorial"
 ai: true
 tags: ["Cursor", "IDE", "AI", "튜토리얼"]
 summary: "Cursor IDE의 설치/설정/기본 사용법/고급 팁/주의사항을 완전 가이드 형식으로 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/coding.svg"
 ---
 
 ## 🎯 이 글에서 다루는 것

@@ -9,7 +9,7 @@ format: "guide"
 ai: true
 tags: ["특화 도구", "트레이딩", "3D", "AI"]
 summary: "트레이딩, 3D 등 특화 AI 도구 가이드를 정리하고, 용도별 추천과 사용 팁을 제공합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/specialized.svg"
 ---
 
 ## 개요

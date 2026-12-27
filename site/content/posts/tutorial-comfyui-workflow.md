@@ -9,7 +9,7 @@ format: "tutorial"
 ai: true
 tags: ["ComfyUI", "워크플로우", "이미지", "튜토리얼"]
 summary: "ComfyUI 워크플로우를 구성/사용/확장하는 가이드를 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/workflow.svg"
 ---
 
 ## 🎯 이 글에서 다루는 것

@@ -9,7 +9,7 @@ format: "tutorial"
 ai: true
 tags: ["Midjourney", "프롬프트", "이미지", "튜토리얼"]
 summary: "Midjourney 프롬프트를 설계/개선하는 엔지니어링을 다룹니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/workflow.svg"
 ---
 
 ## 🎯 이 글에서 다루는 것

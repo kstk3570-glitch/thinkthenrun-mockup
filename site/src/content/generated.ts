@@ -35,7 +35,7 @@ export const posts: Post[] = [
       "에이전트"
     ],
     "summary": "AI 에이전트 오케스트레이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -287,7 +287,7 @@ export const posts: Post[] = [
       "디자인"
     ],
     "summary": "AI 디자인/프레젠테이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/design.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -335,7 +335,7 @@ export const posts: Post[] = [
       "3D"
     ],
     "summary": "AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 'AI 그래픽 & 3D'에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/graphics-3d.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -551,7 +551,7 @@ export const posts: Post[] = [
       "AI 인프라"
     ],
     "summary": "AI 인프라/배포 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/infra.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -929,7 +929,7 @@ export const posts: Post[] = [
       "자동화"
     ],
     "summary": "AI 생산성/자동화 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/productivity.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -977,7 +977,7 @@ export const posts: Post[] = [
       "AI"
     ],
     "summary": "트레이딩, 3D 등 특화 AI 도구 가이드를 정리하고, 용도별 추천과 사용 팁을 제공합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/specialized.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1020,7 +1020,7 @@ export const posts: Post[] = [
       "글쓰기"
     ],
     "summary": "AI 텍스트/글쓰기 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/writing.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1068,7 +1068,7 @@ export const posts: Post[] = [
       "AI 비디오"
     ],
     "summary": "AI 비디오 생성 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/video.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1584,7 +1584,7 @@ export const posts: Post[] = [
       "코드 에디터"
     ],
     "summary": "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리.",
-    "thumbnail": "/og/claude-code-guide.png",
+    "thumbnail": "/og/tools/coding.svg",
     "readingTime": 2,
     "toc": [
       {
@@ -2274,7 +2274,7 @@ export const posts: Post[] = [
       "튜토리얼"
     ],
     "summary": "ComfyUI 워크플로우를 구성/사용/확장하는 가이드를 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/workflow.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2322,7 +2322,7 @@ export const posts: Post[] = [
       "튜토리얼"
     ],
     "summary": "Cursor IDE의 설치/설정/기본 사용법/고급 팁/주의사항을 완전 가이드 형식으로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/coding.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2370,7 +2370,7 @@ export const posts: Post[] = [
       "튜토리얼"
     ],
     "summary": "Hermes Agent에서 스킬을 작성/등록/테스트하는 튜토리얼을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2418,7 +2418,7 @@ export const posts: Post[] = [
       "튜토리얼"
     ],
     "summary": "Midjourney 프롬프트를 설계/개선하는 엔지니어링을 다룹니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/workflow.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2466,7 +2466,7 @@ export const posts: Post[] = [
       "튜토리얼"
     ],
     "summary": "Ollama로 로컬 LLM을 실행하는 가이드를 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/llm.svg",
     "readingTime": 1,
     "toc": [
       {

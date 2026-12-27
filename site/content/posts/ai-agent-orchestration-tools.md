@@ -9,7 +9,7 @@ format: "comparison"
 ai: true
 tags: ["LangChain", "CrewAI", "AutoGen", "에이전트"]
 summary: "AI 에이전트 오케스트레이션 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/agent.svg"
 ---
 
 ## 개요

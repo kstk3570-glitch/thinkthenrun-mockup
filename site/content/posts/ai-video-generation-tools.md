@@ -9,7 +9,7 @@ format: "comparison"
 ai: true
 tags: ["Sora", "Runway", "Pika", "AI 비디오"]
 summary: "AI 비디오 생성 도구를 비교하고, 용도별 추천과 가격/성능을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/video.svg"
 ---
 
 ## 개요
