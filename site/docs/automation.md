@@ -30,8 +30,10 @@ GitHub/ArXiv 수집, RSS/AI 요약은 시크릿이 있을 때만 실행, 결과/
 
 ## 시크릿
 
-- `RSS_URL`: RSS 피드 URL
-- `AI_API_URL`, `AI_API_KEY`, `AI_MODEL`: OpenAI 호환 API
+- `RSS_URL`: RSS 피드 URL (예: `https://hnrss.org/frontpage`)
+- `AI_API_URL`: OpenRouter `https://openrouter.ai/api/v1` (또는 다른 OpenAI 호환 엔드포인트)
+- `AI_API_KEY`: OpenRouter API 키
+- `AI_MODEL`: 무료 모델 `meta-llama/llama-3.2-3b-instruct:free` 또는 다른 `:free` 모델
 - `GITHUB_TOKEN`: 선택(레이트리밋/사설 저장소)
 
 키는 저장소/로그에 쓰지 말고 GitHub Secrets/시크릿 매니저에 넣습니다.
