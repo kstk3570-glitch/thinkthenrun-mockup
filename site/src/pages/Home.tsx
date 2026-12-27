@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import MannequinErrorBoundary from '../components/MannequinErrorBoundary'
 const Mannequin = lazy(() => import('../components/Mannequin'))
-import ContactForm from '../components/ContactForm'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
 import { organization, webPage, website } from '../lib/structured-data'
@@ -98,17 +97,6 @@ export default function Home() {
               <p className="mt-3 text-xs font-bold text-ink">읽기 →</p>
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section id="contact" className="mx-auto max-w-6xl px-5 py-10">
-        <div className="rounded-3xl bg-ink px-6 py-8 text-white sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-300">Contact</p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">함께 만들어가요</h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
-            프로젝트 제안, 협업, 한줄모임 서비스 관련 질문까지 언제든 환영합니다.
-          </p>
-          <ContactForm />
         </div>
       </section>
     </main>
