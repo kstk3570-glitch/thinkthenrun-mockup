@@ -1884,16 +1884,38 @@ export const posts: Post[] = [
     "ai": true,
     "taxonomy": "2",
     "tags": [
-      "고객 서비스",
-      "RAG QA",
-      "리테일",
-      "컨택센터"
+      "고객센터 RAG",
+      "소매업",
+      "응답 제안",
+      "업무 효율화"
     ],
-    "summary": "리테일 컨택센터 고객 문의에 대응하는 RAG 기반 질문 답변 시스템을 구축합니다. 관련 지식 문서와 채팅 기록을 활용해 상담사 응답을 제안하며, 자동 및 인간 평가에서 기존 BERT 기반 알고리즘보다 정확성과 관련성이 우수했습니다.",
+    "summary": "대형 소매 기업 컨택센터 상담사를 위한 RAG 기반 질문 답변 시스템입니다. 고객 질의와 채팅 기록을 활용해 응답 제안을 생성하며, 기존 BERT 기반 알고리즘보다 정확성과 관련성에서 우수함을 보였습니다.",
     "thumbnail": "",
     "readingTime": 1,
     "toc": [],
-    "content": "<p>리테일 컨택센터 고객 문의에 대응하는 RAG 기반 질문 답변 시스템을 구축합니다. 관련 지식 문서와 채팅 기록을 활용해 상담사 응답을 제안하며, 자동 및 인간 평가에서 기존 BERT 기반 알고리즘보다 정확성과 관련성이 우수했습니다.</p>\n"
+    "content": "<p>대형 소매 기업 컨택센터 상담사를 위한 RAG 기반 질문 답변 시스템입니다. 고객 질의와 채팅 기록을 활용해 응답 제안을 생성하며, 기존 BERT 기반 알고리즘보다 정확성과 관련성에서 우수함을 보였습니다.</p>\n"
+  },
+  {
+    "slug": "rag-system-for-supporting-japanese-litigation-procedures-faithful-response-gener",
+    "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "비즈니스/활용",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "법률 RAG",
+      "소송 지원",
+      "일본",
+      "법적 준수"
+    ],
+    "summary": "일본 의료 소송 지원용 RAG 시스템 설계 요구사항을 논의합니다. 사적 지식 사용 금지 원칙 준수, RAG 컨텍스트 충실성, 타임스탬프 기반 외부 지식 참조 등 법적 규범 준수를 위한 3가지 조건을 제시합니다.",
+    "thumbnail": "",
+    "readingTime": 1,
+    "toc": [],
+    "content": "<p>일본 의료 소송 지원용 RAG 시스템 설계 요구사항을 논의합니다. 사적 지식 사용 금지 원칙 준수, RAG 컨텍스트 충실성, 타임스탬프 기반 외부 지식 참조 등 법적 규범 준수를 위한 3가지 조건을 제시합니다.</p>\n"
   },
   {
     "slug": "retrieval-augmented-generation-rag-for-fintech-agentic-design-and-evaluation",
@@ -1906,16 +1928,16 @@ export const posts: Post[] = [
     "ai": true,
     "taxonomy": "2",
     "tags": [
-      "핀테크",
+      "핀테크 RAG",
       "에이전틱 RAG",
-      "도메인 특화",
-      "기업 지식 베이스"
+      "금융 도메인",
+      "엔터프라이즈"
     ],
-    "summary": "핀테크 도메인 특화 용어와 약어 문제를 해결하는 에이전틱 RAG 아키텍처를 제안합니다. 쿼리 재작성, 하위 쿼리 분해, 약어 해결, 컨텍스트 재순위 매김 에이전트로 구성되며 기업 지식 베이스 평가에서 기준선보다 검색 정밀도가 향상되었습니다.",
+    "summary": "핀테크 도메인 특화 에이전틱 RAG 아키텍처를 소개합니다. 질문 재작성, 하위 질문 분해, 약어 해결, 컨텍스트 재순위화 등 모듈형 에이전트 파이프라인으로 기업 금융 지식베이스 검색 성능을 향상시켰습니다.",
     "thumbnail": "",
     "readingTime": 1,
     "toc": [],
-    "content": "<p>핀테크 도메인 특화 용어와 약어 문제를 해결하는 에이전틱 RAG 아키텍처를 제안합니다. 쿼리 재작성, 하위 쿼리 분해, 약어 해결, 컨텍스트 재순위 매김 에이전트로 구성되며 기업 지식 베이스 평가에서 기준선보다 검색 정밀도가 향상되었습니다.</p>\n"
+    "content": "<p>핀테크 도메인 특화 에이전틱 RAG 아키텍처를 소개합니다. 질문 재작성, 하위 질문 분해, 약어 해결, 컨텍스트 재순위화 등 모듈형 에이전트 파이프라인으로 기업 금융 지식베이스 검색 성능을 향상시켰습니다.</p>\n"
   },
   {
     "slug": "t-rag-lessons-from-the-llm-trenches",
@@ -1929,15 +1951,37 @@ export const posts: Post[] = [
     "taxonomy": "2",
     "tags": [
       "엔터프라이즈 RAG",
-      "비공개 문서",
       "온프레미스",
-      "실무 사례"
+      "개인 문서",
+      "운영 사례"
     ],
-    "summary": "사적 조직 문서에 대한 질문 답변을 위한 엔터프라이즈 RAG 구축 및 배포 사례를 공유합니다. 트리 구조 기반 엔티티 계층 표현과 미세 조정된 오픈소스 LLM을 결합해 단순 RAG나 파인튜닝보다 성능이 향상되었으며, 실제 운영 교훈을 제시합니다.",
+    "summary": "사설 조직 문서 기반 질문 답변 애플리케이션 구축 및 배포 경험을 공유합니다. 온프레미스 환경에서 RAG와 미세 조정된 오픈소스 LLM을 결합하고 트리 구조로 엔티티 계층을 표현해 성능을 개선했습니다.",
     "thumbnail": "",
     "readingTime": 1,
     "toc": [],
-    "content": "<p>사적 조직 문서에 대한 질문 답변을 위한 엔터프라이즈 RAG 구축 및 배포 사례를 공유합니다. 트리 구조 기반 엔티티 계층 표현과 미세 조정된 오픈소스 LLM을 결합해 단순 RAG나 파인튜닝보다 성능이 향상되었으며, 실제 운영 교훈을 제시합니다.</p>\n"
+    "content": "<p>사설 조직 문서 기반 질문 답변 애플리케이션 구축 및 배포 경험을 공유합니다. 온프레미스 환경에서 RAG와 미세 조정된 오픈소스 LLM을 결합하고 트리 구조로 엔티티 계층을 표현해 성능을 개선했습니다.</p>\n"
+  },
+  {
+    "slug": "telco-rag-navigating-the-challenges-of-retrieval-augmented-language-models-for-t",
+    "title": "Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "비즈니스/활용",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "통신 RAG",
+      "3GPP",
+      "통신 표준",
+      "도메인 적용"
+    ],
+    "summary": "통신 표준 문서(3GPP) 처리에 특화된 오픈소스 RAG 프레임워크입니다. 고도로 기술적인 콘텐츠를 다루는 통신 도메인의 RAG 구현 과제와 가이드라인을 제시하며 다른 기술 분야 적용 가능성도 탐색합니다.",
+    "thumbnail": "",
+    "readingTime": 1,
+    "toc": [],
+    "content": "<p>통신 표준 문서(3GPP) 처리에 특화된 오픈소스 RAG 프레임워크입니다. 고도로 기술적인 콘텐츠를 다루는 통신 도메인의 RAG 구현 과제와 가이드라인을 제시하며 다른 기술 분야 적용 가능성도 탐색합니다.</p>\n"
   },
   {
     "slug": "trend-3d-web-renaissance",
