@@ -8,6 +8,9 @@ type Card = {
   desc: string
   cta: string
   to: string
+  color: string
+  borderColor: string
+  activeBg: string
 }
 
 const cards: Card[] = [
@@ -17,7 +20,10 @@ const cards: Card[] = [
     title: '서비스',
     desc: '한줄모임초대, AI 도구 리뷰, 3D 웹.',
     cta: '서비스 보기',
-    to: '/services'
+    to: '/services',
+    color: 'from-rose-50 to-pink-50',
+    borderColor: 'border-rose-200',
+    activeBg: 'bg-gradient-to-br from-rose-50 to-pink-100'
   },
   {
     id: 'tools',
@@ -25,7 +31,10 @@ const cards: Card[] = [
     title: 'Tools',
     desc: 'AI 도구 가이드와 비교 분석.',
     cta: 'Tools 보기',
-    to: '/ai-guide'
+    to: '/ai-guide',
+    color: 'from-sky-50 to-blue-50',
+    borderColor: 'border-sky-200',
+    activeBg: 'bg-gradient-to-br from-sky-50 to-blue-100'
   },
   {
     id: 'insights',
@@ -33,7 +42,10 @@ const cards: Card[] = [
     title: '인사이트',
     desc: 'AI 트렌드, 개발 경험, 도구 리뷰와 실전 사례.',
     cta: '인사이트 보기',
-    to: '/insights'
+    to: '/insights',
+    color: 'from-amber-50 to-yellow-50',
+    borderColor: 'border-amber-200',
+    activeBg: 'bg-gradient-to-br from-amber-50 to-yellow-100'
   }
 ]
 
@@ -67,8 +79,8 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
 
   if (embedded) {
     return (
-      <div className="mx-auto max-w-[900px] rounded-2xl border border-line bg-white/85 p-2 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
-        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto overflow-y-hidden pb-1">
+      <div className="mx-auto max-w-[900px] rounded-2xl border border-line bg-white/85 p-3 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
+        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overflow-y-hidden pb-2">
             {cards.map((card, i) => {
               const isActive = i === active
               return (
@@ -80,20 +92,20 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
                     navigate(card.to)
                   }}
                   aria-pressed={isActive}
-                  className={`snap-center w-[190px] shrink-0 rounded-2xl border p-3 text-left transition-all duration-500 sm:w-[230px] ${
+                  className={`snap-center w-[200px] shrink-0 rounded-2xl border-2 p-4 text-left transition-all duration-500 sm:w-[240px] ${
                     isActive
-                      ? 'translate-y-4 scale-100 border-ink bg-white shadow-[0_18px_40px_rgba(15,23,42,0.22)]'
-                      : 'translate-y-1 scale-95 border-line bg-white opacity-75'
+                      ? `translate-y-4 scale-100 ${card.activeBg} ${card.borderColor} shadow-[0_18px_40px_rgba(15,23,42,0.22)]`
+                      : `translate-y-1 scale-95 border-line bg-gradient-to-br ${card.color} opacity-75`
                   }`}
                 >
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-rose-700">{card.step}</p>
-                  <h3 className="mt-1 text-sm font-extrabold tracking-tight">{card.title}</h3>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">{card.desc}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-700">{card.step}</p>
+                  <h3 className="mt-1 text-base font-extrabold tracking-tight">{card.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{card.desc}</p>
                 </button>
               )
             })}
           </div>
-          <div className="mt-1 flex items-center justify-center gap-1">
+          <div className="mt-2 flex items-center justify-center gap-1">
             {cards.map((c, i) => (
               <button
                 key={c.id}
