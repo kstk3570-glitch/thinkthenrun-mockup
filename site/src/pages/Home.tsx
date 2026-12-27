@@ -86,7 +86,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
+          <Link to="/services" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition hover:from-rose-100 hover:to-pink-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">서비스</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -97,16 +97,11 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               한 줄만 적으면 AI가 초대장을 완성하는 모임/초대 서비스.
             </p>
-            <a
-              href="https://thinkthenrun.com"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-white"
-            >
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-rose-700">
               서비스 열기 <span aria-hidden>→</span>
-            </a>
-          </div>
-          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
+            </span>
+          </Link>
+          <Link to="/services/coin-trading" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition hover:from-rose-100 hover:to-pink-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">실험실</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -117,14 +112,11 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Binance 현물 시세로 이동평균 전략을 검증하는 모의매매 실험실.
             </p>
-            <Link
-              to="/services/coin-trading"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-white"
-            >
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-rose-700">
               실험실 열기 <span aria-hidden>→</span>
-            </Link>
-          </div>
-          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
+            </span>
+          </Link>
+          <a href="#main" className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5 transition hover:from-rose-100 hover:to-pink-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">데모</span>
               <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -135,7 +127,10 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Three.js 기반 3D 가이드와 인터랙션 웹 경험.
             </p>
-          </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-rose-700">
+              3D 보기 <span aria-hidden>→</span>
+            </span>
+          </a>
         </div>
       </section>
 
@@ -150,7 +145,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition hover:from-sky-100 hover:to-blue-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -161,14 +156,11 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Cursor, Claude Code, Codex 등 AI 코딩 도구 비교 및 가이드.
             </p>
-            <Link
-              to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
-            >
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-700">
               도구 보기 <span aria-hidden>→</span>
-            </Link>
-          </div>
-          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
+            </span>
+          </Link>
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition hover:from-sky-100 hover:to-blue-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -179,14 +171,11 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Hermes, MCP, 자동화 도구 등 AI 에이전트 활용 가이드.
             </p>
-            <Link
-              to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
-            >
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-700">
               도구 보기 <span aria-hidden>→</span>
-            </Link>
-          </div>
-          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
+            </span>
+          </Link>
+          <Link to="/ai-guide" className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5 transition hover:from-sky-100 hover:to-blue-100">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-sky-700">도구</span>
               <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
@@ -197,13 +186,10 @@ export default function Home() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Midjourney, DALL-E, ComfyUI 등 AI 이미지 생성 도구 비교.
             </p>
-            <Link
-              to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
-            >
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-700">
               도구 보기 <span aria-hidden>→</span>
-            </Link>
-          </div>
+            </span>
+          </Link>
         </div>
       </section>
 
