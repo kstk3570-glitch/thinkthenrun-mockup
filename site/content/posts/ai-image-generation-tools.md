@@ -8,7 +8,7 @@ subcategory: "image"
 format: "comparison"
 ai: true
 tags: [Midjourney, DALL-E, Stable Diffusion, AI 이미지]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/image.svg"
 toc:
   - id: intro
     text: "서론: AI 이미지 생성의 현재"

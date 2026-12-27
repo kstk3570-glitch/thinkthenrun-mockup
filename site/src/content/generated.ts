@@ -383,7 +383,7 @@ export const posts: Post[] = [
       "AI 이미지"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/image.svg",
     "readingTime": 9,
     "toc": [
       {
