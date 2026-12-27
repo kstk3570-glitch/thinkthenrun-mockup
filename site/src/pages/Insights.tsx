@@ -61,38 +61,42 @@ export default function Insights() {
 
   const clearQuery = () => setSearchParams(new URLSearchParams(), { replace: true })
 
-  const renderPostCard = (post: typeof posts[number]) => (
-    <Link
-      key={post.slug}
-      to={`/insights/${post.slug}`}
-      className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
-    >
-      <img
-        src={post.thumbnail || '/og-default.png'}
-        alt=""
-        width={1200}
-        height={630}
-        loading="lazy"
-        decoding="async"
-        className="mb-3 h-32 w-full rounded-xl object-cover"
-      />
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
-        <span className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">
-          {post.category}
+  const renderPostCard = (post: typeof posts[number]) => {
+    const domainId = domainFor(post)
+    const domain = DOMAINS.find((d) => d.id === domainId)
+    return (
+      <Link
+        key={post.slug}
+        to={`/insights/${post.slug}`}
+        className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
+      >
+        <img
+          src={post.thumbnail || '/og-default.png'}
+          alt=""
+          width={1200}
+          height={630}
+          loading="lazy"
+          decoding="async"
+          className="mb-3 h-32 w-full rounded-xl object-cover"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
+          <span className="flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">
+            <span aria-hidden>{domain?.icon}</span>
+            {domain?.title}
+          </span>
+          <span>{post.date}</span>
+        </div>
+        <h4 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h4>
+        <p className="mt-1 text-sm text-muted">{post.summary}</p>
+        <p className="mt-2 text-[11px] font-semibold text-muted">
+          {post.readingTime}분 읽기 · 수정 {post.updated}
+        </p>
+        <span className="mt-2 inline-block text-sm font-bold text-ink group-hover:underline">
+          읽기 →
         </span>
-        <span>{post.tags.join(' · ')}</span>
-        <span>{post.date}</span>
-      </div>
-      <h4 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h4>
-      <p className="mt-1 text-sm text-muted">{post.summary}</p>
-      <p className="mt-2 text-[11px] font-semibold text-muted">
-        {post.readingTime}분 읽기 · 수정 {post.updated}
-      </p>
-      <span className="mt-2 inline-block text-sm font-bold text-ink group-hover:underline">
-        읽기 →
-      </span>
-    </Link>
-  )
+      </Link>
+    )
+  }
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
@@ -249,7 +253,7 @@ export default function Insights() {
                       </h3>
                       <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{domain.desc}</p>
 
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {domain.posts.map(renderPostCard)}
                       </div>
                     </div>
@@ -270,7 +274,7 @@ export default function Insights() {
             선택한 도메인의 카드만 표시됩니다.
           </p>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {filtered.map(renderPostCard)}
           </div>
         </div>
