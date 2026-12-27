@@ -149,29 +149,29 @@ export default function Home() {
             모두 보기 →
           </Link>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-line bg-white/70 p-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">💻</span>
               <h3 className="text-sm font-extrabold">코딩/IDE</h3>
             </div>
             <p className="mt-2 text-xs text-muted">Cursor, Claude Code, Codex 등</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-4">
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">🤖</span>
               <h3 className="text-sm font-extrabold">에이전트</h3>
             </div>
             <p className="mt-2 text-xs text-muted">Hermes, MCP, 자동화 도구</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-4">
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">🎨</span>
               <h3 className="text-sm font-extrabold">디자인/이미지</h3>
             </div>
             <p className="mt-2 text-xs text-muted">Midjourney, DALL-E, ComfyUI</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-4">
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="text-lg">📝</span>
               <h3 className="text-sm font-extrabold">글쓰기</h3>
