@@ -24,7 +24,9 @@ class OfflineCoordinator:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT data FROM runs WHERE id=?", (run_id,)).fetchone()
             if row:
-                if json.loads(row[0])["config"] != self.config:
+                stored = json.loads(row[0])["config"]
+                stored["settings"] = asdict(Settings(**stored["settings"]))
+                if stored != self.config:
                     raise ValueError("Run configuration cannot change")
             else:
                 state = {"config": self.config, "cash": settings.initial, "quantity": 0.0,

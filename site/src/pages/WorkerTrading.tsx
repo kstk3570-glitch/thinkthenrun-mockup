@@ -5,12 +5,15 @@ import TradingDemo from '../components/TradingDemo'
 import WorkerMonitor from '../components/WorkerMonitor'
 import CoordinatorSession from '../components/CoordinatorSession'
 import WorkerBacktest from '../components/WorkerBacktest'
+import StrategySelector from '../components/StrategySelector'
+import TriCoreChart from '../components/TriCoreChart'
 import type { Symbol } from '../trading/market'
 import type { Settings } from '../trading/engine'
 import SettingsReview, { validConfiguration, type PaperConfiguration } from '../components/SettingsReview'
 import { downloadPaperFills, type PaperFill } from '../trading/paperCsv'
 
 type WorkerState = {
+  strategy_api_version?: number
   symbol: string
   settings: Settings
   running: boolean
@@ -66,6 +69,7 @@ export default function WorkerTrading() {
     <Link to="/services" className="text-sm font-bold text-rose-700">← 서비스 목록</Link>
     <h1 className="text-3xl font-extrabold">코인 자동매매 · 로컬 작업 프로세스</h1>
     <p className="text-sm text-muted">서버에서 모의매매를 수행하고 SQLite에 상태를 저장합니다. 실제 주문은 지원하지 않습니다.</p>
+    <TriCoreChart symbol={state?.symbol === 'ETHUSDT' ? 'ETHUSDT' : 'BTCUSDT'} />
     <WorkerMonitor />
     {state && <CoordinatorSession legacyRunning={state.running} symbol={state.symbol} onChange={() => void load()} />}
     <TradingDemo worker />
@@ -105,11 +109,14 @@ export default function WorkerTrading() {
             <input type="number" min="0.01" max="100" step="0.01" className="block w-full rounded border p-2" disabled={state.running || !!state.coordinator_session?.running || !!review}
               value={Number.isNaN(riskLimit) ? '' : riskLimit} onChange={e => setRiskLimit(e.target.valueAsNumber)} />
           </label>
-          {([['initial', '초기 자금'], ['allocation', '매수 비중 (%)'], ['fast', '단기 기간'], ['slow', '장기 기간']] as const).map(([key, label]) =>
+          {([['initial', '초기 자금'], ['allocation', '매수 비중 (%)']] as const).map(([key, label]) =>
             <label key={key}>{label}<input type="number" className="block w-full rounded border p-2" disabled={state.running || !!state.coordinator_session?.running || !!review}
               value={Number.isNaN(draft[key]) ? '' : draft[key]} onChange={e => setDraft({ ...draft, [key]: e.target.valueAsNumber })} /></label>)}
         </div>
-        <button className={btn + ' mt-3'} disabled={busy || !!review || state.running || !!state.coordinator_session?.running || !validConfiguration({ ...draft, symbol, risk_limit: riskLimit })}
+        <StrategySelector settings={draft} disabled={!!review}
+          onChange={setDraft} />
+        {!state.strategy_api_version && <p role="status" className="text-sm text-amber-700">현재 작업 서버는 이전 버전입니다. 실행 중인 세션 종료 후 서버를 재시작하면 새 전략을 적용할 수 있습니다.</p>}
+        <button className={btn + ' mt-3'} disabled={busy || !!review || state.running || !!state.coordinator_session?.running || (!state.strategy_api_version && (draft.strategy ?? 'sma') !== 'sma') || !validConfiguration({ ...draft, symbol, risk_limit: riskLimit })}
           onClick={() => setReview({ ...draft, symbol, risk_limit: riskLimit })}>적용 내용 검토</button>
         {!validConfiguration({ ...draft, symbol, risk_limit: riskLimit }) && <p className="mt-2 text-sm text-rose-700">자금과 비중, 손실 한도 및 이동평균 기간을 확인하세요. 기간은 2 ≤ 단기 &lt; 장기 ≤ 100이어야 합니다.</p>}
         {review && <SettingsReview current={{ ...state.settings, symbol: state.symbol, risk_limit: state.risk_limit }}

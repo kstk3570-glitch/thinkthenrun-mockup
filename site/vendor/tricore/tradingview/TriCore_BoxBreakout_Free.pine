@@ -1,0 +1,73 @@
+//@version=6
+// artgourmet · TriCore 무료 박스 돌파 표시기
+indicator("트리코어 무료 · 박스 돌파 표시기", "TriCore BOX", overlay = true)
+
+boxInput = input.int(0, "박스 봉 수 (0 = 자동)", minval = 0, maxval = 1000, tooltip = "자동은 비트코인 50봉, 그 외 40봉입니다. 무료 MT5 표시기처럼 현재 차트 주기를 사용합니다. 기준 차트는 15분입니다.")
+sellBars = input.int(15, "매도 손절 참고선 봉 수", minval = 1, maxval = 1000)
+buyBars = input.int(10, "매수 손절 참고선 봉 수", minval = 1, maxval = 1000)
+rInput = input.float(0, "1R ATR 배수 (0 = 자동)", minval = 0, step = 0.1)
+showBox = input.bool(true, "금색 박스 경계 표시")
+showTrail = input.bool(true, "손절 참고선 표시")
+showPanel = input.bool(true, "ADX · 박스 · 1R 안내판")
+showTemplate = input.bool(false, "무료 차트 템플릿의 볼린저 밴드 · 이동평균선")
+
+symbol = str.upper(syminfo.ticker)
+isBtc = syminfo.basecurrency == "BTC" or str.contains(symbol, "BTC")
+isNas = str.contains(symbol, "NAS") or str.contains(symbol, "US100") or str.contains(symbol, "USTEC") or symbol == "NDX" or syminfo.root == "NQ" or syminfo.root == "MNQ"
+boxBars = boxInput > 0 ? boxInput : isBtc ? 50 : 40
+rMult = rInput > 0 ? rInput : isNas ? 4.5 : 3.5
+
+// Each level is fixed at the opening of the bar. Test the wick, including gaps.
+top = ta.highest(high[1], boxBars)
+bottom = ta.lowest(low[1], boxBars)
+sellTrail = ta.highest(high[1], sellBars)
+buyTrail = ta.lowest(low[1], buyBars)
+ready = bar_index >= math.max(boxBars, math.max(sellBars, buyBars)) + 1
+above = ready and high > top
+below = ready and low < bottom
+firstUp = above and not above[1]
+firstDown = below and not below[1]
+
+gold = #E4AD2A
+plot(showBox and ready ? top : na, "박스 상단", gold, 2)
+plot(showBox and ready ? bottom : na, "박스 하단", gold, 2)
+plot(showTrail and ready ? sellTrail : na, "매도 손절 참고선", #EA6E54, linestyle = plot.linestyle_dotted)
+plot(showTrail and ready ? buyTrail : na, "매수 손절 참고선", #30A878, linestyle = plot.linestyle_dotted)
+plotshape(firstUp, "상단 첫 돌파", shape.arrowup, location.belowbar, #00AFFF, size = size.small)
+plotshape(firstDown, "하단 첫 돌파", shape.arrowdown, location.abovebar, #F69325, size = size.small)
+alertcondition(firstUp, "박스 상단 첫 돌파", "{{ticker}} · {{interval}} · 트리코어 무료 박스 상단 돌파")
+alertcondition(firstDown, "박스 하단 첫 돌파", "{{ticker}} · {{interval}} · 트리코어 무료 박스 하단 돌파")
+
+// Standard MT5 iADX and iATR readouts, both taken from the last closed chart bar.
+upMove = ta.change(high)
+downMove = -ta.change(low)
+tr = ta.tr(true)
+plus = ta.ema(upMove > downMove and upMove > 0 and tr > 0 ? 100 * upMove / tr : 0, 14)
+minus = ta.ema(downMove > upMove and downMove > 0 and tr > 0 ? 100 * downMove / tr : 0, 14)
+adx = ta.ema(plus + minus > 0 ? 100 * math.abs(plus - minus) / (plus + minus) : 0, 14)
+rDistance = ta.sma(ta.tr(false), 20)[1] * rMult
+[ma20, bbTop, bbBottom] = ta.bb(close, 20, 2)
+[openMid, openTop, openBottom] = ta.bb(open, 4, 4)
+ma4 = ta.sma(close, 4)
+ma60 = ta.sma(close, 60)
+ma120 = ta.sma(close, 120)
+plot(showTemplate ? bbTop : na, "볼린저 20 상단", color.gray)
+plot(showTemplate ? bbBottom : na, "볼린저 20 하단", color.gray)
+plot(showTemplate ? openTop : na, "시가 볼린저 4 상단", color.new(color.red, 45))
+plot(showTemplate ? openBottom : na, "시가 볼린저 4 하단", color.new(color.red, 45))
+plot(showTemplate ? ma4 : na, "4봉 이동평균", color.aqua)
+plot(showTemplate ? ma20 : na, "20봉 이동평균", color.orange)
+plot(showTemplate ? ma60 : na, "60봉 이동평균", color.green)
+plot(showTemplate ? ma120 : na, "120봉 이동평균", color.purple)
+
+var table panel = table.new(position.bottom_right, 1, 5, bgcolor = #191C22, frame_color = gold, frame_width = 1)
+if barstate.islast and showPanel
+    bounds = ready ? str.tostring(top, format.mintick) + " / " + str.tostring(bottom, format.mintick) : "봉 누적 중"
+    metrics = na(rDistance) ? "봉 누적 중" : "ADX(14)  " + str.tostring(adx[1], "#.0") + "     1R  " + str.tostring(rDistance, format.mintick)
+    secondsLeft = math.max(0, int((time_close - timenow) / 1000))
+    timer = barstate.isrealtime and not na(time_close) ? "봉 마감까지  " + str.tostring(int(secondsLeft / 60)) + ":" + str.tostring(secondsLeft % 60, "00") : "마지막 확정 봉"
+    table.cell(panel, 0, 0, "TriCore  ·  박스 돌파", text_color = gold)
+    table.cell(panel, 0, 1, str.tostring(boxBars) + "봉 상단 / 하단   " + bounds, text_color = color.white)
+    table.cell(panel, 0, 2, metrics, text_color = color.white)
+    table.cell(panel, 0, 3, timer, text_color = color.silver)
+    table.cell(panel, 0, 4, "화살표는 박스 돌파를 표시합니다", text_color = color.silver, text_size = size.small)

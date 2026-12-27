@@ -1,8 +1,9 @@
 export type Candle = { time: number; open: number; close: number }
 export type Fill = { time: number; side: 'buy' | 'sell'; price: number; quantity: number; fee: number; realized: number }
 export type Portfolio = { cash: number; quantity: number; cost: number; lastTime: number; fills: Fill[] }
-export type Settings = { initial: number; allocation: number; fast: number; slow: number }
-export const defaults: Settings = { initial: 1000, allocation: 25, fast: 7, slow: 25 }
+export type Strategy = 'sma' | 'ema' | 'rsi' | 'channel' | 'momentum'
+export type Settings = { initial: number; allocation: number; fast: number; slow: number; strategy?: Strategy }
+export const defaults: Settings = { initial: 1000, allocation: 25, fast: 7, slow: 25, strategy: 'sma' }
 export const feeRate = 0.001
 export const slippage = 0.0005
 
@@ -12,6 +13,34 @@ export function createPortfolio(initial: number): Portfolio {
 
 export function signal(candles: Candle[], index: number, settings: Settings): 'buy' | 'sell' | null {
   if (index < settings.slow) return null
+  const closes = candles.slice(Math.max(0, index-settings.slow*3), index+1).map(c => c.close)
+  const last = closes[closes.length-1]
+  if (settings.strategy === 'rsi') {
+    let gain = 0, loss = 0
+    for (let i = closes.length-settings.fast; i < closes.length; i++) {
+      const d = closes[i]-closes[i-1]; gain += Math.max(0,d); loss += Math.max(0,-d)
+    }
+    const rsi = gain === 0 && loss === 0 ? 50 : 100*gain/(gain+loss)
+    return rsi <= settings.slow ? 'buy' : rsi >= 100-settings.slow ? 'sell' : null
+  }
+  if (settings.strategy === 'channel') {
+    const prior = closes.slice(0,-1)
+    return last > Math.max(...prior.slice(-settings.slow)) ? 'buy' : last < Math.min(...prior.slice(-settings.fast)) ? 'sell' : null
+  }
+  if (settings.strategy === 'momentum') {
+    const trend = closes.slice(-settings.slow).reduce((a,b) => a+b,0)/settings.slow
+    const change = last-closes[closes.length-1-settings.fast]
+    return change > 0 && last > trend ? 'buy' : change < 0 && last < trend ? 'sell' : null
+  }
+  if (settings.strategy === 'ema') {
+    const ema = (period: number) => {
+      let value = closes[0]; const alpha = 2/(period+1)
+      for (const c of closes.slice(1,-1)) value += alpha*(c-value)
+      return [value, value+alpha*(last-value)]
+    }
+    const a = ema(settings.fast), b = ema(settings.slow)
+    return a[0] <= b[0] && a[1] > b[1] ? 'buy' : a[0] >= b[0] && a[1] < b[1] ? 'sell' : null
+  }
   const average = (end: number, period: number) => {
     let total = 0
     for (let i = end - period + 1; i <= end; i++) total += candles[i].close

@@ -15,7 +15,7 @@ MAX_DAYS = 90
 def validate_range(start, end, now, warmup=0):
     if type(start) is not int or type(end) is not int or start < 0 or start % INTERVAL or end % INTERVAL:
         raise ValueError("Time range must align to 15-minute UTC candles")
-    if type(warmup) is not int or not 0 <= warmup <= 101:
+    if type(warmup) is not int or not 0 <= warmup <= 301:
         raise ValueError("Invalid warmup")
     if end <= start or end - start > MAX_DAYS * DAY + warmup * INTERVAL or end > now // INTERVAL * INTERVAL:
         raise ValueError("Range must be within the last closed candles and at most 90 days")

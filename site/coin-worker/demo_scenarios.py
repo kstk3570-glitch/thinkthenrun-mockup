@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 from coordinator import OfflineCoordinator
-from engine import Settings
+from engine import Settings, signal
 from order_journal import OrderJournal
 from replay import SimulatedExchange
 
@@ -35,6 +35,13 @@ def run_scenario(scenario):
     candles = [dict(time=(i+1)*900000, open=c, close=c)
                for i, c in enumerate([5, 4, 3, 2, 4, 7, 8, 4, 2, 1])]
     steps = []
+    def add_step(phase, state, index):
+        active = state.get("active")
+        steps.append({"index": len(steps)+1, "candle": index+1, "price": candles[index]["open"],
+                      "signal": signal(candles, index-1, Settings(1000, 25, 2, 3)) if index else None,
+                      "phase": phase, "cash": state["cash"], "quantity": state["quantity"],
+                      "active": {"id": active["id"], "side": active["side"], "amount": active["amount"]} if active else None,
+                      "events": [dict(e) for e in state["events"]]})
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "demo.sqlite3"
         exchange = ScenarioExchange(scenario)
@@ -45,15 +52,13 @@ def run_scenario(scenario):
             active = state["active"]
             if active:
                 record, progress = journal.snapshot(active["id"])
-                steps.append({"index": index + 1, "phase": progress["phase"] if progress else (record or {}).get("status", "pending"),
-                              "cash": state["cash"], "quantity": state["quantity"]})
+                add_step(progress["phase"] if progress else (record or {}).get("status", "pending"), state, index)
                 if scenario == "partial":
                     journal.reconcile(active["id"])
                     state = run.apply_confirmed()
                 elif scenario == "canceled":
                     state = run.settle_terminal(active["id"])
-            steps.append({"index": index + 1, "phase": "blocked" if state["active"] else "settled",
-                          "cash": state["cash"], "quantity": state["quantity"]})
+            add_step("blocked" if state["active"] else "settled", state, index)
         state = run.state()
         return {"scenario": scenario, "cash": state["cash"], "quantity": state["quantity"],
                 "realized": state["realized"], "blocked": bool(state["active"]),

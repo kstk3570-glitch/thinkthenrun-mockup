@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { strategyName } from './StrategySelector'
+import type { Strategy } from '../trading/engine'
 
 type Session = {
   id: string
@@ -11,7 +13,7 @@ type Session = {
     events: { id: string; side: string; filled: number; price: number; fee: number }[] }
 }
 type Run = {
-  id: string; config: { symbol: string; settings: { initial: number; allocation: number; fast: number; slow: number }; daily_limit: number }; cash: number; quantity: number; realized: number
+  id: string; config: { symbol: string; settings: { initial: number; allocation: number; fast: number; slow: number; strategy?: Strategy }; daily_limit: number }; cash: number; quantity: number; realized: number
   equity: number | null; return_pct: number | null; max_drawdown_pct: number | null
   as_of: number | null; complete: boolean; trade_count: number
 }
@@ -86,7 +88,7 @@ export default function CoordinatorSession({ legacyRunning, symbol, onChange }: 
           <thead><tr><th>종목·시각</th><th>전략 설정</th><th>평가자산</th><th>수익률</th><th>최대 낙폭</th><th>체결</th><th>보고서</th></tr></thead>
           <tbody>{runs.map(r => <tr key={r.id}>
             <td className="py-2">{r.config.symbol}<br /><span className="text-xs text-muted">{r.as_of ? new Date(r.as_of).toLocaleString('ko-KR') : '평가 시각 없음'}</span></td>
-            <td>{r.config.settings.fast}/{r.config.settings.slow}봉<br /><span className="text-xs text-muted">초기 {r.config.settings.initial} · 비중 {r.config.settings.allocation}% · 한도 {r.config.daily_limit}%</span></td>
+            <td>{strategyName(r.config.settings.strategy)} · {r.config.settings.fast}/{r.config.settings.slow}<br /><span className="text-xs text-muted">초기 {r.config.settings.initial} · 비중 {r.config.settings.allocation}% · 한도 {r.config.daily_limit}%</span></td>
             <td>{amount(r.equity)}</td>
             <td>{percent(r.return_pct)}</td><td>{percent(r.max_drawdown_pct)}{!r.complete && ' *'}</td>
             <td>{r.trade_count}</td><td><button className={button} onClick={() => void openReport(r.id)}>보기</button></td>
@@ -97,7 +99,7 @@ export default function CoordinatorSession({ legacyRunning, symbol, onChange }: 
     </details>}
     {report && <section className="mt-4 space-y-2 text-sm">
       <h3 className="font-bold">세션 보고서 · {report.config.symbol}</h3>
-      <p>이동평균 {report.config.settings.fast}/{report.config.settings.slow}봉 · 초기 {report.config.settings.initial} USDT · 비중 {report.config.settings.allocation}% · 손실 한도 {report.config.daily_limit}%</p>
+      <p>{strategyName(report.config.settings.strategy)} · 매개변수 {report.config.settings.fast}/{report.config.settings.slow} · 초기 {report.config.settings.initial} USDT · 비중 {report.config.settings.allocation}% · 손실 한도 {report.config.daily_limit}%</p>
       <p>평가자산 {amount(report.equity)} · 수익률 {percent(report.return_pct)} · 최대 낙폭 {percent(report.max_drawdown_pct)}</p>
       <p>실현손익 {amount(report.realized)} · {report.as_of ? new Date(report.as_of).toLocaleString('ko-KR') : '평가 시각 없음'}</p>
       {!report.complete && <p className="text-rose-700">과거 낙폭 추적 자료가 불완전합니다.</p>}

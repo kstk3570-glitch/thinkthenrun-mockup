@@ -7,7 +7,7 @@ def candidates(base):
     fasts = sorted({max(2, min(99, int(base.fast * factor + .5))) for factor in (.8, 1, 1.2)})
     slows = sorted({max(3, min(100, int(base.slow * factor + .5))) for factor in (.8, 1, 1.2)})
     return [Settings(base.initial, base.allocation, fast, slow)
-            for fast in fasts for slow in slows if fast < slow]
+            for fast in fasts for slow in slows if fast < slow and (base.strategy != "rsi" or slow <= 49)]
 
 def walk_forward(candles, base, start):
     grid = candidates(base)

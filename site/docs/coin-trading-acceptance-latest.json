@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-27T11:31:21.254520+00:00",
+  "scope": "synthetic_local_http",
+  "browser_visual_e2e": "verified_separately",
+  "checks": [
+    {
+      "name": "paper_preflight",
+      "status": "passed"
+    },
+    {
+      "name": "paper_start_stop_report",
+      "status": "passed"
+    },
+    {
+      "name": "backtest_save_repeat_json",
+      "status": "passed"
+    },
+    {
+      "name": "restart_stops_session",
+      "status": "passed"
+    },
+    {
+      "name": "missing_and_duplicate_candles",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

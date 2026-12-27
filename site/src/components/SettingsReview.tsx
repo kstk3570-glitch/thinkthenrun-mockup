@@ -1,14 +1,17 @@
 import type { Settings } from '../trading/engine'
+import { strategyName } from './StrategySelector'
 
 export type PaperConfiguration = Settings & { symbol: string; risk_limit: number }
 
 export function validConfiguration(config: PaperConfiguration): boolean {
   return ['BTCUSDT', 'ETHUSDT'].includes(config.symbol)
+    && ['sma','ema','rsi','channel','momentum'].includes(config.strategy ?? 'sma')
     && [config.initial, config.allocation, config.risk_limit].every(Number.isFinite)
     && config.initial > 0 && config.allocation > 0 && config.allocation <= 100
     && config.risk_limit > 0 && config.risk_limit <= 100
     && Number.isInteger(config.fast) && Number.isInteger(config.slow)
     && 2 <= config.fast && config.fast < config.slow && config.slow <= 100
+    && (config.strategy !== 'rsi' || config.slow <= 49)
 }
 
 export default function SettingsReview({ current, proposed, fills, disabled, onCancel, onConfirm, onExport }: {
@@ -24,7 +27,8 @@ export default function SettingsReview({ current, proposed, fills, disabled, onC
     <p className="mt-1 text-sm">적용하면 현재 모의 자산과 체결 {fills}건이 초기화됩니다. 필요한 보고서를 먼저 보관하세요.</p>
     <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm">
       <thead><tr><th>항목</th><th>현재</th><th>적용 예정</th></tr></thead>
-      <tbody>{fields.map(([key, label]) => <tr key={key} className={current[key] !== proposed[key] ? 'font-bold' : ''}>
+      <tbody><tr><td>매매전략</td><td>{strategyName(current.strategy)}</td><td>{strategyName(proposed.strategy)}</td></tr>
+      {fields.map(([key, label]) => <tr key={key} className={current[key] !== proposed[key] ? 'font-bold' : ''}>
         <td className="py-1">{label}</td><td>{current[key]}</td><td>{proposed[key]}</td>
       </tr>)}</tbody>
     </table></div>

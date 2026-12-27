@@ -48,7 +48,7 @@ export default function WorkerBacktest({ symbol, settings, onSelect, selectionDi
   }
   return <section className="rounded-2xl border border-line bg-white/75 p-5">
     <h2 className="text-xl font-bold">기간별 백테스트 비교</h2>
-    <p className="mt-1 text-sm text-muted">저장된 {symbol} 설정으로 최대 90일의 15분봉을 평가합니다. 이동평균 {settings.fast}/{settings.slow}봉 · 날짜는 UTC 기준입니다.</p>
+    <p className="mt-1 text-sm text-muted">저장된 {symbol} 설정으로 최대 90일의 15분봉을 평가합니다. {strategyName(settings.strategy)} · 매개변수 {settings.fast}/{settings.slow} · 날짜는 UTC 기준입니다.</p>
     <div className="mt-3 flex flex-wrap gap-3 text-sm">
       <label>시작일 (포함)<input type="date" value={start} disabled={busy}
         onChange={e => { setStart(e.target.value); setResult(null); setWalk(null) }} className="block rounded border border-line p-2" /></label>
@@ -85,3 +85,4 @@ export default function WorkerBacktest({ symbol, settings, onSelect, selectionDi
     <BacktestArchive revision={revision} />
   </section>
 }
+import { strategyName } from './StrategySelector'

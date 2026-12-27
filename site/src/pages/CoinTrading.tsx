@@ -4,6 +4,8 @@ import PageMeta from '../components/PageMeta'
 import TradingDemo from '../components/TradingDemo'
 import EvaluationResults from '../components/EvaluationResults'
 import WorkerTrading from './WorkerTrading'
+import StrategySelector from '../components/StrategySelector'
+import TriCoreChart from '../components/TriCoreChart'
 import { evaluate, createPortfolio, defaults, feeRate, slippage, step } from '../trading/engine'
 import type { Candle, Portfolio, Settings } from '../trading/engine'
 import { getCandles } from '../trading/market'
@@ -83,7 +85,8 @@ function BrowserTrading() {
   const apply = () => {
     if (!Number.isFinite(draft.initial) || draft.initial <= 0 || !Number.isFinite(draft.allocation)
       || draft.allocation <= 0 || draft.allocation > 100 || !Number.isInteger(draft.fast)
-      || !Number.isInteger(draft.slow) || draft.fast < 2 || draft.slow <= draft.fast || draft.slow > 100) {
+      || !Number.isInteger(draft.slow) || draft.fast < 2 || draft.slow <= draft.fast || draft.slow > 100
+      || (draft.strategy === 'rsi' && draft.slow > 49)) {
       setMessage('초기 자금은 양수, 비중은 0~100%, 이동평균은 2 ≤ 단기 < 장기 ≤ 100이어야 합니다.')
       return
     }
@@ -122,12 +125,13 @@ function BrowserTrading() {
         <p className="text-xs text-muted">최근 마감 15분봉 {latest && `· ${new Date(latest.time + 900000).toLocaleString('ko-KR')}`}</p>
         {points.length > 1 && <svg role="img" aria-label="최근 종가 추이" viewBox="0 0 600 120" className="mt-4 h-32 w-full" preserveAspectRatio="none"><polyline points={line} fill="none" stroke="#be123c" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>}
       </section>
+      <TriCoreChart symbol={symbol} />
       <div className="grid gap-5 md:grid-cols-2">
         <section className={panel}>
           <h2 className="text-xl font-extrabold">전략 설정</h2>
           <p className="mt-1 text-sm text-muted">이동평균 상향 교차 시 매수, 하향 교차 시 전량 매도합니다.</p>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            {([['initial', '초기 자금 (USDT)'], ['allocation', '매수 비중 (%)'], ['fast', '단기 기간'], ['slow', '장기 기간']] as const).map(([key, label]) =>
+            {([['initial', '초기 자금 (USDT)'], ['allocation', '매수 비중 (%)']] as const).map(([key, label]) =>
               <label key={key} className="text-sm font-semibold">{label}
                 <input type="number" value={Number.isNaN(draft[key]) ? '' : draft[key]} disabled={running}
                   onChange={e => setDraft({ ...draft, [key]: e.target.valueAsNumber })}
@@ -135,6 +139,7 @@ function BrowserTrading() {
               </label>
             )}
           </div>
+          <StrategySelector settings={draft} disabled={running} onChange={setDraft} />
           <button type="button" disabled={running} onClick={apply} className={`${button} mt-4`}>설정 적용 및 초기화</button>
           <p className="mt-3 text-xs text-muted">가정 수수료 {feeRate * 100}% · 슬리피지 {slippage * 100}%</p>
         </section>

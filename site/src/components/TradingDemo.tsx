@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
 type Scenario = 'normal' | 'partial' | 'canceled' | 'timeout'
-type Step = { index: number; phase: string; cash: number; quantity: number }
+type DemoEvent = { id: string; side: string; filled: number; price: number; fee: number; outcome: string }
+type Step = { index: number; candle: number; price: number; signal: string | null; phase: string; cash: number; quantity: number
+  active: { id: string; side: string; amount: number } | null; events: DemoEvent[] }
 type Demo = {
   scenario: Scenario
   cash: number
@@ -9,7 +11,7 @@ type Demo = {
   realized: number
   blocked: boolean
   steps: Step[]
-  events: { id: string; side: string; filled: number; price: number; fee: number; outcome: string }[]
+  events: DemoEvent[]
 }
 const names: Record<Scenario, string> = {
   normal: '정상 체결', partial: '부분 체결 후 완료', canceled: '부분 체결 후 취소', timeout: '응답 지연'
@@ -20,6 +22,17 @@ const phases: Record<string, string> = {
   filled: '전량 체결', open: '주문 접수', review: '검토 필요'
 }
 const btn = 'rounded-full border border-line px-4 py-2 text-sm font-bold hover:bg-rose-50 disabled:opacity-50'
+const explanations: Record<string, string> = {
+  settled: '확인된 체결을 반영하고 다음 봉을 평가합니다. 신호가 없으면 자산은 유지됩니다.',
+  partial: '일부 수량만 체결되어 주문 상태를 재확인합니다.',
+  canceled: '취소된 주문의 확인된 체결 수량만 정산합니다.',
+  unknown: '응답을 확인할 수 없어 주문 상태를 보류합니다.',
+  pending: '주문 응답을 기다립니다.',
+  blocked: '미확인 주문이 남아 후속 주문 처리를 차단합니다.',
+  filled: '전량 체결 상태를 확인합니다.',
+  open: '주문이 접수되어 체결을 기다립니다.',
+  review: '주문 상태에 추가 확인이 필요합니다.'
+}
 
 export default function TradingDemo({ worker = false }: { worker?: boolean }) {
   const [scenario, setScenario] = useState<Scenario>('normal')
@@ -48,6 +61,12 @@ export default function TradingDemo({ worker = false }: { worker?: boolean }) {
         })
         if (!response.ok) throw new Error()
         data = await response.json()
+        if (data?.steps?.length && data.steps[0].candle == null) {
+          const fallback = await fetch(import.meta.env.BASE_URL + 'trading-demo.json')
+          if (!fallback.ok) throw new Error()
+          const samples: Record<Scenario, Demo> = await fallback.json()
+          data = samples[scenario]
+        }
       } else {
         const response = await fetch(import.meta.env.BASE_URL + 'trading-demo.json')
         if (!response.ok) throw new Error()
@@ -81,6 +100,34 @@ export default function TradingDemo({ worker = false }: { worker?: boolean }) {
       <p className="font-bold">{names[report.scenario]} · 단계 {index + 1} / {report.steps.length}</p>
       <progress aria-label="시나리오 재생 진행률" className="w-full" value={index + 1} max={report.steps.length} />
       <p>{phases[current.phase] ?? current.phase} · 현금 {current.cash.toFixed(2)} USDT · 보유 {current.quantity.toFixed(8)}</p>
+      <section className="rounded-xl border border-line bg-white p-4" aria-label="시나리오 단계 상세">
+        <h3 className="font-bold">단계 상세 · {current.candle ?? '—'}번 합성 봉</h3>
+        <p className="mt-1">{explanations[current.phase] ?? '주문 상태를 확인합니다.'}</p>
+        <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div><dt className="text-muted">합성 시가</dt><dd>{current.price?.toFixed(3) ?? '—'}</dd></div>
+          <div><dt className="text-muted">이전 봉 신호</dt><dd>{current.signal === 'buy' ? '매수' : current.signal === 'sell' ? '매도' : '없음'}</dd></div>
+          <div><dt className="text-muted">주문 상태</dt><dd>{phases[current.phase] ?? current.phase}</dd></div>
+          <div><dt className="text-muted">미확인 주문</dt><dd>{current.active ? `${current.active.side === 'buy' ? '매수' : '매도'} · ${current.active.amount.toFixed(8)}` : '없음'}</dd></div>
+        </dl>
+        {current.active && <p className="mt-2 break-all text-xs text-muted">주문 ID · {current.active.id}</p>}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className={btn} disabled={index === 0} onClick={() => { setPlaying(false); setIndex(i => Math.max(0,i-1)) }}>이전 단계</button>
+          <button className={btn} disabled={index === report.steps.length-1} onClick={() => { setPlaying(false); setIndex(i => Math.min(report.steps.length-1,i+1)) }}>다음 단계</button>
+        </div>
+        <label className="mt-3 block">단계 이동
+          <input className="block w-full" type="range" min={0} max={report.steps.length-1} value={index}
+            onChange={e => { setPlaying(false); setIndex(Number(e.target.value)) }} />
+        </label>
+        <h4 className="mt-3 font-bold">이 단계까지 확인된 체결</h4>
+        {!current.events?.length ? <p className="text-muted">확인된 체결이 없습니다.</p> :
+          <ul>{current.events.map(e => <li key={e.id}>{e.side === 'buy' ? '매수' : '매도'} · {e.filled.toFixed(8)} · {e.price.toFixed(3)} · 수수료 {e.fee.toFixed(4)}</li>)}</ul>}
+      </section>
+      <details><summary className="cursor-pointer font-bold">전체 단계 목록</summary>
+        <ol className="mt-2 space-y-1">{report.steps.map((s,i) => <li key={i}>
+          <button className={btn} aria-current={index === i ? 'step' : undefined}
+            onClick={() => { setPlaying(false); setIndex(i) }}>{i+1} · {phases[s.phase] ?? s.phase}</button>
+        </li>)}</ol>
+      </details>
       {index === report.steps.length - 1 && <>
         <p className="font-bold">최종 상태 · {report.blocked ? '미확인 주문으로 차단' : '처리 종료'} · 실현손익 {report.realized.toFixed(2)} USDT</p>
         <ul className="space-y-1">{report.events.map(e => <li key={e.id}>

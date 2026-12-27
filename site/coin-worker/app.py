@@ -153,16 +153,17 @@ class Configuration(BaseModel):
     allocation: float = 25
     fast: int = 7
     slow: int = 25
+    strategy: str = "sma"
     risk_limit: float = 5.0
 
 @app.get("/state")
 async def get_state():
     async with lock:
-        return state.copy()
+        return {**state, "strategy_api_version": 1}
 
 @app.post("/configure")
 async def configure(config: Configuration):
-    settings = Settings(config.initial, config.allocation, config.fast, config.slow)
+    settings = Settings(config.initial, config.allocation, config.fast, config.slow, config.strategy)
     try:
         settings.validate()
     except ValueError as exc:
@@ -309,7 +310,7 @@ async def backtest_history(request: HistoryRequest):
         history.validate_range(request.start, request.end, now)
         if request.end - request.start <= (settings.slow + 1) * INTERVAL:
             raise ValueError("Evaluation range is too short")
-        warmup = settings.slow + 1
+        warmup = settings.slow * (3 if settings.strategy == "ema" else 1) + 1
         start = request.start - warmup * INTERVAL
         history.validate_range(start, request.end, now, warmup)
         async with history_lock:
@@ -330,7 +331,7 @@ async def backtest_walk_forward(request: HistoryRequest):
         settings = Settings(**state["settings"])
     try:
         history.validate_range(request.start, request.end, now)
-        warmup = max(p.slow for p in candidates(settings)) + 1
+        warmup = max(p.slow for p in candidates(settings)) * (3 if settings.strategy == "ema" else 1) + 1
         start = request.start - warmup * INTERVAL
         history.validate_range(start, request.end, now, warmup)
         async with history_lock:
