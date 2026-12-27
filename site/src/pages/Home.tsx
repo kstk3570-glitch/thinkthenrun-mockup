@@ -31,20 +31,6 @@ export default function Home() {
         }}
       />
       <section className="mx-auto max-w-6xl px-5 pb-4">
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide</p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">얼굴·목·팔·손이 연결된 3D 가이드</h2>
-          </div>
-          <a
-            href={`${import.meta.env.BASE_URL}mannequin.html`}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden shrink-0 items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-ink hover:text-white sm:inline-flex"
-          >
-            새 창에서 열기 <span aria-hidden>→</span>
-          </a>
-        </div>
         <div className="relative">
           <Suspense
             fallback={
