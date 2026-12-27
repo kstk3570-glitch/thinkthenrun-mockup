@@ -10,7 +10,7 @@ export default function Home() {
   const [stepIndex, setStepIndex] = useState(0)
 
   return (
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} className="bg-gradient-to-br from-slate-50 via-white to-slate-50">
       <PageMeta
         title="ThinkThenRun | AI로 만들고 운영하는 개발자"
         description="AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록합니다."
