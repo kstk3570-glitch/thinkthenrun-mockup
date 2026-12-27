@@ -14,14 +14,14 @@ type Controls = {
   setSpeed: (speed: number) => void
 }
 
-// 6.1 뷰포트별 분기: 데스크톱(1024+) 풀 3D, 태블릿(768~1023) 경량 셰이더, 모바일(~767) 2D/정적 폴백
-function getViewportMode(): ViewportMode {
-  if (typeof window === 'undefined') return 'desktop'
-  const w = window.innerWidth
-  if (w < 768) return 'mobile'
-  if (w < 1024) return 'tablet'
-  return 'desktop'
-}
+  // 6.1 뷰포트별 분기: 데스크톱(1024+) 풀 3D, 태블릿(768~1023) 경량 셰이더, 모바일(~767) 3D (성능 최적화 적용)
+  function getViewportMode(): ViewportMode {
+    if (typeof window === 'undefined') return 'desktop'
+    const w = window.innerWidth
+    if (w < 768) return 'mobile'
+    if (w < 1024) return 'tablet'
+    return 'desktop'
+  }
 
 const THEME_META: Record<ThemeKey, { primary: string; secondary: string; label: string }> = {
   peach: { primary: '#f472b6', secondary: '#38bdf8', label: '로즈 & 스카이' },
@@ -1262,41 +1262,110 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
     )
   }
 
-  // 6.1 모바일(~767px): 2D/정적 폴백 — 3D 캔버스 대신 정적/2D 가이드 표시
+  // 6.1 모바일(~767px): 3D 렌더링 (성능 최적화 적용)
   if (viewportMode === 'mobile') {
     return (
       <div
-        className="relative w-full overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-rose-50 via-white to-sky-50 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
+        className="relative w-full overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-rose-50 via-white to-sky-50 shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
         style={{ height: 'clamp(420px, 72vh, 680px)' }}
       >
-        <div className="grid h-full place-items-center">
-          <div className="w-full max-w-md text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">3D Guide · Mobile</p>
-            <div className="mt-4 rounded-2xl border border-line bg-white/80 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)]">
-              <p className="text-lg font-extrabold leading-snug text-ink">정적 가이드 (모바일 2D 폴백)</p>
-              <ol className="mt-3 space-y-2 text-sm text-muted">
-                {STEP_LABELS.map((label, i) => (
-                  <li key={label} className="flex items-start gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[11px] font-bold text-rose-700">
-                      {i + 1}
-                    </span>
-                    <span>{label}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-xs leading-relaxed text-muted">
-                모바일에서는 성능을 위해 3D 대신 정적 가이드를 표시합니다. 데스크톱/태블릿에서 3D를 체험할 수 있습니다.
-              </p>
-            </div>
-            <a
-              href={`${import.meta.env.BASE_URL}mannequin.html`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-ink"
-            >
-              3D 가이드 열기
-            </a>
+        <div ref={mountRef} className="absolute inset-0" role="img" aria-label="3D 여자 얼굴과 손 가이드 모션 그래픽 캔버스" />
+
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100vw-32px)] items-center gap-2 rounded-2xl border border-line bg-white/85 px-3 py-2 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:left-4 sm:top-4">
+          <span
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{
+              background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
+              boxShadow: '0 0 0 4px rgba(244, 114, 182, 0.22)'
+            }}
+          />
+          <div className="min-w-0">
+            <p className="truncate text-lg font-extrabold leading-tight text-ink">Think. Create.</p>
           </div>
+        </div>
+
+        <div className="absolute right-3 top-3 z-10 rounded-full border border-line bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-muted shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur sm:right-4 sm:top-4">
+          단계: <span className="ml-1 font-bold text-ink">{stepLabel}</span>
+        </div>
+
+        {/* Bottom controls */}
+        <div className="absolute bottom-2 left-1/2 z-20 w-[calc(100%-16px)] max-w-[900px] -translate-x-1/2 sm:bottom-3">
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line bg-white/85 px-2 py-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:gap-2 sm:px-3 sm:py-2">
+            <button
+              type="button"
+              onClick={() => controlsRef.current?.setPlaying(!playing)}
+              className="rounded-xl px-3 py-1.5 text-[11px] font-bold text-white transition hover:brightness-105 sm:px-3.5 sm:text-xs"
+              style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
+            >
+              {playing ? '일시정지' : '재생'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => controlsRef.current?.setAutoSeq(!autoSeq)}
+              className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition sm:px-2.5 sm:text-xs ${
+                autoSeq ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
+              }`}
+            >
+              자동 순환
+            </button>
+
+            <div className="hidden h-5 w-px bg-line sm:block" />
+
+            <div className="flex items-center gap-1 rounded-xl bg-slate-500/10 p-1">
+              {CAMERAS.map((cam) => (
+                <button
+                  key={cam.key}
+                  type="button"
+                  onClick={() => controlsRef.current?.applyCameraPreset(cam.key)}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition sm:px-2.5 sm:text-xs ${
+                    cam.key === camPreset ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {cam.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden h-5 w-px bg-line sm:block" />
+
+            <div className="flex items-center gap-2 px-1">
+              <label htmlFor="mannequin-speed" className="text-[11px] font-semibold text-muted">
+                속도
+              </label>
+              <input
+                id="mannequin-speed"
+                type="range"
+                min={0.25}
+                max={2}
+                step={0.05}
+                value={speed}
+                onChange={(e) => controlsRef.current?.setSpeed(parseFloat(e.target.value))}
+                className="h-1.5 w-20 accent-rose-500"
+              />
+              <span className="w-9 text-[11px] font-semibold text-muted">{speed.toFixed(1)}x</span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              {(Object.keys(THEME_META) as ThemeKey[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-label={THEME_META[key].label}
+                  title={THEME_META[key].label}
+                  onClick={() => controlsRef.current?.applyTheme(key)}
+                  className={`h-5 w-5 rounded-full border-2 p-0 transition ${
+                    key === themeKey ? 'scale-110 border-ink' : 'border-transparent opacity-80 hover:opacity-100'
+                  }`}
+                  style={{ background: `linear-gradient(135deg, ${THEME_META[key].primary}, ${THEME_META[key].secondary})` }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-1 hidden text-center text-[11px] text-muted sm:block">
+            드래그하여 회전 · 스크롤/핀치하여 확대/축소
+          </p>
         </div>
       </div>
     )
