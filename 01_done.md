@@ -205,3 +205,10 @@ gh run watch <run-id> --exit-status
 - 자동화 실행으로 20개 요약 → 비즈니스/활용 3개 초안 생성
 - content/posts/로 복사, npm run content(51개), 커밋 94a084c, 배포 52108200781
 - 프로덕션 검증: /insights?category=비즈니스/활용에서 3개 초안 링크 확인
+
+## 13. 2026-12-27 22:56 KST — 자동화.yml 다중 소스 업데이트 + 추가 발행
+
+- automation.yml도 content-publish.yml과 동일하게 다중 소스(GitHub/ArXiv x3/RSS) + 소스 결합 업데이트 (커밋 78dfc99)
+- 자동화 실행 52119085475: 20개 요약 (개발/도구 2, AI/인프라 5, AI/논문 7, AI/보안 1, 비즈니스/활용 5)
+- 추가 비즈니스/활용 초안 2개 발행 (RAG 일본 소송, Telco-RAG) → 커밋 a5f8285, 배포 52119598621
+- 프로덕션 검증: /insights 53개, 비즈니스/활용 5개 확인
