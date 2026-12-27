@@ -103,14 +103,25 @@ export default function AiGuide() {
                     <li key={post.slug}>
                       <Link
                         to={`/insights/${post.slug}`}
-                        className="block rounded-xl border border-transparent p-2 transition hover:border-line hover:bg-white"
+                        className="flex items-center gap-2 rounded-xl border border-transparent p-1.5 transition hover:border-line hover:bg-white"
                       >
-                        <span className="block text-xs font-semibold leading-relaxed text-ink">
-                          {post.title}
-                        </span>
-                        <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-muted">
-                          {formatBadge((post as Post & { format?: string }).format ?? 'guide')}
-                        </span>
+                        <img
+                          src={post.thumbnail || '/og-default.png'}
+                          alt={post.title}
+                          width={64}
+                          height={64}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-12 w-12 shrink-0 rounded-lg object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <span className="block text-xs font-semibold leading-relaxed text-ink">
+                            {post.title}
+                          </span>
+                          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-muted">
+                            {formatBadge((post as Post & { format?: string }).format ?? 'guide')}
+                          </span>
+                        </div>
                       </Link>
                     </li>
                   ))}
