@@ -30,46 +30,6 @@ export default function Home() {
           ]
         }}
       />
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-20">
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-6xl">
-            Think. Create.{' '}
-            <span className="bg-gradient-to-r from-rose via-fuchsia-500 to-sky bg-clip-text text-transparent">
-              Run.
-            </span>
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            AI 기술로 실용적인 서비스를 만들고, 3D 인터랙션과 자동화로 직접 운영합니다.
-            한줄모임초대부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white shadow-lg shadow-ink/10 transition hover:bg-ink/85"
-            >
-              서비스 보기 <span aria-hidden>→</span>
-            </Link>
-            <a
-              href="https://thinkthenrun.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
-            >
-              한줄모임 서비스 열기 <span aria-hidden>→</span>
-            </a>
-            <a
-              href={`${import.meta.env.BASE_URL}mannequin.html`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
-            >
-              3D 가이드 체험
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-6xl px-5 pb-4">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
@@ -128,6 +88,46 @@ export default function Home() {
           인사 → 안내 → 설명 → 강조 단계를 안내합니다. 카드 선택 시 3D 하단 카드 레일도 함께 전환되며,
           드래그/휠/핀치로 카메라를 조작할 수 있습니다.
         </p>
+      </section>
+
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-20">
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-6xl">
+            Think. Create.{' '}
+            <span className="bg-gradient-to-r from-rose via-fuchsia-500 to-sky bg-clip-text text-transparent">
+              Run.
+            </span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            AI 기술로 실용적인 서비스를 만들고, 3D 인터랙션과 자동화로 직접 운영합니다.
+            한줄모임초대부터 AI 도구 리뷰까지, 만들면서 배운 것을 기록합니다.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white shadow-lg shadow-ink/10 transition hover:bg-ink/85"
+            >
+              서비스 보기 <span aria-hidden>→</span>
+            </Link>
+            <a
+              href="https://thinkthenrun.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              한줄모임 서비스 열기 <span aria-hidden>→</span>
+            </a>
+            <a
+              href={`${import.meta.env.BASE_URL}mannequin.html`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
+            >
+              3D 가이드 체험
+            </a>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-10">
