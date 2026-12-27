@@ -1319,8 +1319,7 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
           }}
         />
         <div className="min-w-0">
-          <p className="truncate text-xs font-bold leading-tight text-ink">3D 여자 얼굴 & 손 가이드</p>
-          <p className="mt-0.5 truncate text-[11px] text-muted">자연스럽게 연결된 얼굴·목·팔·손으로 안내하는 모션</p>
+          <p className="truncate text-lg font-extrabold leading-tight text-ink">Think. Create.</p>
         </div>
       </div>
 
