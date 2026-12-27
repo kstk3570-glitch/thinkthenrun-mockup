@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import type * as THREE_TYPE from 'three'
-import CardRail from './CardRail'
 
 type ThemeKey = 'peach' | 'lavender' | 'mint'
 type CamPreset = 'front' | 'face' | 'angle' | 'orbit'
@@ -1327,11 +1326,6 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
         단계: <span className="ml-1 font-bold text-ink">{stepLabel}</span>
       </div>
 
-      {/* Left side card rail */}
-      <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 sm:left-4">
-        <CardRail active={stepIndex} onActive={(i) => controlsRef.current?.setStep(i)} embedded vertical />
-      </div>
-
       {/* Bottom controls */}
       <div className="absolute bottom-2 left-1/2 z-20 w-[calc(100%-16px)] max-w-[900px] -translate-x-1/2 sm:bottom-3">
         <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line bg-white/85 px-2 py-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur sm:gap-2 sm:px-3 sm:py-2">
@@ -1407,9 +1401,6 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
           </div>
         </div>
 
-        <div className="mt-2 rounded-2xl border border-line bg-white/70 px-2 py-1 text-center text-[10px] font-semibold text-muted backdrop-blur sm:text-[11px]">
-          카드 선택 → 손 동작 · 3D 좌측에서 카드를 고르면 해당 단계로 이동합니다
-        </div>
         <p className="mt-1 hidden text-center text-[11px] text-muted sm:block">
           드래그하여 회전 · 스크롤/핀치하여 확대/축소
         </p>
