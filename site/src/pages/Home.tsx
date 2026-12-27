@@ -134,29 +134,6 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-4">
-        <div className="grid gap-4 rounded-3xl border border-line bg-white/70 p-6 sm:grid-cols-[auto,1fr] sm:p-8">
-          <div className="grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-rose via-fuchsia-500 to-sky text-xl font-black text-white">
-            TR
-          </div>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">About</p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI로 만들고 직접 운영하는 개발자</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-              AI 도구를 실제 서비스/자동화까지 연결해 보고, 그 과정을 기록합니다.
-              한줄모임초대, 3D 인터랙션 웹, AI 도구 가이드를 만들며 배운 것을 공유합니다.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {['Python', 'FastAPI', 'CCXT', 'Three.js', 'React', 'TypeScript', 'AI 에이전트'].map((skill) => (
-                <span key={skill} className="rounded-full border border-line bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-muted">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-6xl px-5 py-10">
         <div className="flex items-end justify-between">
           <div>
