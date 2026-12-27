@@ -128,7 +128,19 @@ gh run watch <run-id> --exit-status
 - 사이트 다운으로 단정하지 말고 DNS 캐시/리졸버 확인.
 
 ## 4. 현재 미커밋/주의
+
 - 추적 파일 기준 작업 트리 clean(`git status --short` 기준 미추적 5개만 남음). `site/public/sitemap.xml`/`rss.xml`은 빌드 시 재생성되는 생성물이므로 빌드가 변경을 만들면 커밋 여부만 결정.
 - 미추적: `.wrangler/`, `mannequin_3d_motion.html`, `mockups/*`, `motion.zip` — 앱 소스/배포와 무관한 작업 파일일 수 있음. 실수로 커밋하지 말 것.
 - Cloudflare 토큰/계정은 GitHub Secrets에만 있고 저장소/이 파일에 기록하지 말 것. 계정 ID `1885a69e1fdf25ef9c6ff5af2f713bbc`, 프로젝트 `thinkthenrun`.
 - WSL 경로: `/mnt/e/10001_Homepage`; Windows: `E:\10001_Homepage`.
+
+## 5. 2026-12-27 08:45 KST — AI 가이드 별도 페이지 / 인사이트 도메인 분류
+
+- `/ai-guide` 별도 페이지: 분류체계 1의 도구/가이드 16개, 13개 하위 카테고리. 필터/선택기 없음. `site/src/pages/AiGuide.tsx`.
+- `/insights`는 48개 전체를 5개 도메인 그룹으로 표시: 콘텐츠/크리에이티브 13, 개발/엔지니어링 10, 에이전트/자동화 10, 데이터/연구 10, 비즈니스/활용 5. 카테고리/태그 선택기와 페이지네이션 제거, 검색(`q`)만 유지.
+- 도메인 매핑: `site/src/lib/domains.ts` (48개 글 전부 명시 매핑). `Insights.tsx`는 도메인 그룹/검색 결과 그룹 렌더링.
+- 내비게이션: 소개 / 서비스 / AI 가이드 / 인사이트. `/insights/tools`는 `/ai-guide`로 리디렉트. `site/scripts/build-content.mjs` sitemap에 `/ai-guide` 추가.
+- 게시글 메타데이터의 카테고리 링크: `tools` → `/ai-guide`, 그 외 → `/insights`. 태그는 `/insights?q=<tag>` 검색 링크.
+- 커밋 `76c66ca`(페이지/라우팅/사이트맵/도메인 매핑), `1b6f0fa`(게시글 링크 갱신). 배포 워크플로 `52025091998`, `52027278463` 성공.
+- 프로덕션 검증: `/insights` h1/48개 링크/5개 도메인(13·10·10·10·5)/`selects=0`; `/ai-guide` 16개/`selects=0`; `/insights/tools` → `/ai-guide`; 게시글 페이지 category/tag 링크 갱신. 빌드 성공.
+- 문서: `01_done.md`/02_next_steps.md, vault `200_PROJECT/Homepage/insights-taxonomy.md`/`current-status.md` 갱신.
