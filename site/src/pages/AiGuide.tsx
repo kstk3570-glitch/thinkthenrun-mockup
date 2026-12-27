@@ -75,7 +75,7 @@ export default function AiGuide() {
         </div>
       )}
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {TOOL_CATEGORIES.filter((c) => c.ai).map((cat) => {
           const list = toolPosts.filter(
             (p) => (p as Post & { subcategory?: string }).subcategory === cat.id
