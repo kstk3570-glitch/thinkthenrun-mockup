@@ -83,15 +83,19 @@ export default function AiGuide() {
           return (
             <article key={cat.id} className="rounded-2xl border border-line bg-white/70 p-5">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-sm font-extrabold">
-                  <span aria-hidden className="mr-1">{cat.icon}</span>
-                  {cat.title}
-                </h2>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    <span aria-hidden className="text-lg">{cat.icon}</span>
+                    <h2 className="text-sm font-extrabold">{cat.title}</h2>
+                  </div>
+                  <span className="mt-1 inline-block rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                    {cat.group}
+                  </span>
+                </div>
                 <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
                   {list.length}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-muted">{cat.desc}</p>
 
               {list.length > 0 ? (
                 <ul className="mt-3 space-y-2">
