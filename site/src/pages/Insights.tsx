@@ -86,7 +86,9 @@ export default function Insights() {
           </span>
           <span>{post.date}</span>
         </div>
-        <h4 className="mt-2 font-extrabold group-hover:text-rose-700">{post.title}</h4>
+        <h4 className="mt-2 text-lg font-extrabold leading-snug tracking-tight group-hover:text-rose-700 line-clamp-2">
+          {post.title}
+        </h4>
         <p className="mt-1 text-sm text-muted">{post.summary}</p>
         <p className="mt-2 text-[11px] font-semibold text-muted">
           {post.readingTime}분 읽기 · 수정 {post.updated}
