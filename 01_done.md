@@ -177,3 +177,31 @@ gh run watch <run-id> --exit-status
 - 검색(`q`)과 도메인 필터 조합 가능.
 - 커밋 `24f1209`, 배포 워크플로 `52035914786` 성공.
 - 프로덕션 검증: 전체 links 48, 개발/엔지니어링 선택 links 10/h2 "개발/엔지니어링".
+
+## 10. 2026-12-27 19:10 KST — "AI도구" 명칭 변경 및 PWA/테스트넷 검증
+
+- 소개화면 "AI 도구/가이드" → "AI도구" 변경 (커밋 11b639a, 배포 52091761919)
+- PWA 설정: manifest.json, sw.js, index.html 메타태그, main.tsx 서비스 워커 등록 (커밋 76cf528, 배포 52092282633)
+  - 프로덕션 검증: manifest 로드, 서비스 워커 active, apple-touch-icon 존재
+- 코인 자동매매 Binance Testnet 연결 검증 (testnet.py + test_testnet.py)
+  - 시장 2,187개 로드, BTC/USDT 사용 가능, 잔고 조회(BTC 1.0, USDT 10000.0)
+  - 커밋 f9d0c21/1d5f6d6/c4a058a, 배포 52093125109
+- 코인 자동매매 페이지 프로덕션 검증: h1 "코인 자동매매", h2 6개(백테스트/모의매매 포함)
+
+## 11. 2026-12-27 19:40 KST — 자동화 AI 요약 동작 확인
+
+- OpenRouter API 키 설정: `gh secret set AI_API_KEY`
+- `AI_API_URL` = `https://openrouter.ai/api/v1/chat/completions` (chat completions 엔드포인트)
+- `AI_MODEL` = `nvidia/nemotron-3.5-super-vl:free` (Google Gemma 2 9B free는 단종, Nemotron free로 교체)
+- 워크플로 52095900355: GitHub/ArXiv/RSS 수집 + AI 요약 + 초안 생성 모두 성공
+- 초안 예시: `site/content/_drafts/draft-1798367821737.md` (한국어 요약/태그/카테고리 생성)
+- 429 rate limit 발생 시 모델 교체로 해결 (Google AI Studio shared pool rate-limited)
+
+## 12. 2026-12-27 20:15 KST — 비즈니스/활용 초안 발행
+
+- content-publish.yml에 RSS 수집/다중 ArXiv 쿼리/소스 결합 추가
+- make-draft.mjs를 다중 초안 생성(MAX_DRAFTS)으로 업데이트
+- ai-summarize.mjs 프롬프트에 "비즈니스/활용" 카테고리 옵션 추가
+- 자동화 실행으로 20개 요약 → 비즈니스/활용 3개 초안 생성
+- content/posts/로 복사, npm run content(51개), 커밋 94a084c, 배포 52108200781
+- 프로덕션 검증: /insights?category=비즈니스/활용에서 3개 초안 링크 확인
