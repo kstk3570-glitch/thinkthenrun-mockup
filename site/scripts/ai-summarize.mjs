@@ -37,7 +37,13 @@ if (!apiUrl || !apiKey) {
   process.exit(1)
 }
 
-const prompt = `Summarize each item into a Korean insight draft. Return a JSON array with objects: title, summary, tags (array), category. Keep summaries under 220 Korean characters.\n\n${JSON.stringify(items, null, 2)}`
+const prompt = `Summarize each item into a Korean insight draft. Return a JSON array with objects: title, summary, tags (array), category. Keep summaries under 220 Korean characters.
+
+Use one of these categories: 개발/도구, AI/논문, AI/보안, AI/응용, AI/인프라, 비즈니스/활용, 트렌드, 업데이트
+
+Choose 비즈니스/활용 when the content relates to business applications, use cases, industry trends, product/service adoption, or practical business implications.
+
+${JSON.stringify(items, null, 2)}`
 
 const res = await fetch(apiUrl, {
   method: 'POST',
