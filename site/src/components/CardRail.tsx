@@ -68,7 +68,7 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
   if (embedded) {
     return (
       <div className="mx-auto max-w-[900px] rounded-2xl border border-line bg-white/85 p-2 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
-        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto pb-1">
+        <div ref={railRef} className="flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto overflow-y-hidden pb-1">
             {cards.map((card, i) => {
               const isActive = i === active
               return (
