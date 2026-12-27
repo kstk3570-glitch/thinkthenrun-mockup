@@ -86,10 +86,10 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">서비스</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                 운영 중
               </span>
             </div>
@@ -101,15 +101,15 @@ export default function Home() {
               href="https://thinkthenrun.com"
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-white"
             >
               서비스 열기 <span aria-hidden>→</span>
             </a>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">실험실</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                 모의매매
               </span>
             </div>
@@ -119,15 +119,15 @@ export default function Home() {
             </p>
             <Link
               to="/services/coin-trading"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-white"
             >
               실험실 열기 <span aria-hidden>→</span>
             </Link>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-pink-50 p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-rose-700">데모</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="rounded-full border border-rose-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                 데모 운영
               </span>
             </div>
@@ -150,10 +150,10 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-rose-700">도구</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="text-[11px] font-bold text-sky-700">도구</span>
+              <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
                 💻
               </span>
             </div>
@@ -163,15 +163,15 @@ export default function Home() {
             </p>
             <Link
               to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
             >
               도구 보기 <span aria-hidden>→</span>
             </Link>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-rose-700">도구</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="text-[11px] font-bold text-sky-700">도구</span>
+              <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
                 🤖
               </span>
             </div>
@@ -181,15 +181,15 @@ export default function Home() {
             </p>
             <Link
               to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
             >
               도구 보기 <span aria-hidden>→</span>
             </Link>
           </div>
-          <div className="rounded-2xl border border-line bg-white/70 p-5">
+          <div className="rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-blue-50 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-rose-700">도구</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span className="text-[11px] font-bold text-sky-700">도구</span>
+              <span className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
                 🎨
               </span>
             </div>
@@ -199,7 +199,7 @@ export default function Home() {
             </p>
             <Link
               to="/ai-guide"
-              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-sky-300 bg-white/80 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-white"
             >
               도구 보기 <span aria-hidden>→</span>
             </Link>
@@ -219,14 +219,14 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
-            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border border-line bg-white/70 p-5 transition hover:bg-white">
-              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-muted">
+            <Link key={p.slug} to={`/insights/${p.slug}`} className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-yellow-50 p-5 transition hover:from-amber-100 hover:to-yellow-100">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-amber-700">
                 <span>{p.tags.join(' · ')}</span>
                 <span>{p.date}</span>
               </div>
               <h3 className="mt-2 text-lg font-extrabold">{p.title}</h3>
               <p className="mt-2 text-sm text-muted">{p.summary}</p>
-              <p className="mt-4 text-xs font-bold text-ink">읽기 →</p>
+              <p className="mt-4 text-xs font-bold text-amber-700">읽기 →</p>
             </Link>
           ))}
         </div>
