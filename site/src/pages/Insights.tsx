@@ -4,7 +4,6 @@ import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
 import { collectionPage, organization, website } from '../lib/structured-data'
 import { DOMAINS, domainFor, type DomainId } from '../lib/domains'
-import { TAXONOMIES } from '../lib/toolsTaxonomy'
 
 type DomainFilter = 'all' | DomainId
 
@@ -44,20 +43,17 @@ export default function Insights() {
     return counts
   }, [orderedPosts])
 
-  const taxonomyGroups = useMemo(() => {
-    return TAXONOMIES.map((taxonomy) => {
-      const taxonomyPosts = filtered.filter((post) => post.taxonomy === taxonomy.id)
-      const domainGroups = DOMAINS.map((domain) => ({
-        ...domain,
-        posts: taxonomyPosts.filter((post) => domainFor(post) === domain.id),
-      })).filter((group) => group.posts.length > 0)
-      return {
-        ...taxonomy,
-        posts: taxonomyPosts,
-        domainGroups,
-      }
-    }).filter((group) => group.posts.length > 0)
-  }, [filtered])
+  const taxonomyLabel = (id: string) => {
+    if (id === '1') return '도구/가이드'
+    if (id === '2') return '인사이트'
+    return id
+  }
+
+  const taxonomyIcon = (id: string) => {
+    if (id === '1') return '🧰'
+    if (id === '2') return '💡'
+    return ''
+  }
 
   const clearQuery = () => setSearchParams(new URLSearchParams(), { replace: true })
 
@@ -84,7 +80,10 @@ export default function Insights() {
             <span aria-hidden>{domain?.icon}</span>
             {domain?.title}
           </span>
-          <span>{post.date}</span>
+          <span className="flex items-center gap-1">
+            <span aria-hidden>{taxonomyIcon(post.taxonomy)}</span>
+            {taxonomyLabel(post.taxonomy)}
+          </span>
         </div>
         <h4 className="mt-2 text-lg font-extrabold leading-snug tracking-tight group-hover:text-rose-700 line-clamp-2">
           {post.title}
@@ -230,42 +229,29 @@ export default function Insights() {
         </div>
       ) : selectedDomain === 'all' ? (
         <div className="mt-6 space-y-12">
-          {taxonomyGroups.map((taxonomy) => (
-            <section key={taxonomy.id} aria-labelledby={`taxonomy-${taxonomy.id}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2
-                  id={`taxonomy-${taxonomy.id}`}
-                  className="flex items-center gap-2 text-2xl font-extrabold"
-                >
-                  <span aria-hidden>{taxonomy.icon}</span>
-                  {taxonomy.title}
-                  <span className="text-base font-semibold text-muted">({taxonomy.posts.length})</span>
-                </h2>
-              </div>
-              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{taxonomy.desc}</p>
-
-              {taxonomy.domainGroups.length > 0 ? (
-                <div className="mt-6 space-y-8">
-                  {taxonomy.domainGroups.map((domain) => (
-                    <div key={domain.id}>
-                      <h3 className="flex items-center gap-2 text-lg font-extrabold">
-                        <span aria-hidden>{domain.icon}</span>
-                        {domain.title}
-                        <span className="text-sm font-semibold text-muted">({domain.posts.length})</span>
-                      </h3>
-                      <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{domain.desc}</p>
-
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {domain.posts.map(renderPostCard)}
-                      </div>
-                    </div>
-                  ))}
+          {DOMAINS.map((domain) => {
+            const domainPosts = filtered.filter((post) => domainFor(post) === domain.id)
+            if (domainPosts.length === 0) return null
+            return (
+              <section key={domain.id} aria-labelledby={`domain-${domain.id}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2
+                    id={`domain-${domain.id}`}
+                    className="flex items-center gap-2 text-2xl font-extrabold"
+                  >
+                    <span aria-hidden>{domain.icon}</span>
+                    {domain.title}
+                    <span className="text-base font-semibold text-muted">({domainPosts.length})</span>
+                  </h2>
                 </div>
-              ) : (
-                <p className="mt-4 text-sm text-muted">이 분류체계에 글이 없습니다.</p>
-              )}
-            </section>
-          ))}
+                <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{domain.desc}</p>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {domainPosts.map(renderPostCard)}
+                </div>
+              </section>
+            )
+          })}
         </div>
       ) : (
         <div className="mt-6">

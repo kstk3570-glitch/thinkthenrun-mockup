@@ -6,7 +6,7 @@ category: dev
 taxonomy: "2"
 tags: ["Obsidian", "지식 관리", "AI", "개발기"]
 summary: "Obsidian + AI 지식 관리 시스템 구축 개발기를 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-dev.svg"
 ---
 
 ## 🎯 프로젝트 개요

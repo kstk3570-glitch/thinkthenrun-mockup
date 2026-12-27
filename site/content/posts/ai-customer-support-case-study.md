@@ -5,7 +5,7 @@ updated: 2026-12-27
 category: use-cases
 taxonomy: "2"
 tags: [AI 에이전트, 고객 지원, 자동화]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/generic-agent.svg"
 toc:
   - id: intro
     text: "서론: 왜 고객 지원 자동화인가?"

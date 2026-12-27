@@ -5,7 +5,7 @@ updated: 2026-12-27
 category: trends
 taxonomy: "2"
 tags: [ChatGPT, Claude, Gemini, AI 모델]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/generic-data.svg"
 toc:
   - id: intro
     text: "서론: 어떤 AI 모델을 선택해야 할까?"

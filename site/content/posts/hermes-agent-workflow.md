@@ -5,7 +5,7 @@ updated: 2026-12-26
 category: dev
 taxonomy: "2"
 tags: [AI 에이전트, Hermes, 자동화]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/generic-agent.svg"
 toc:
   - id: intro
     text: "서론: 개발자의 반복 작업"

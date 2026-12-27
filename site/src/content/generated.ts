@@ -129,7 +129,7 @@ export const posts: Post[] = [
       "자동화"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 9,
     "toc": [
       {
@@ -599,7 +599,7 @@ export const posts: Post[] = [
       "AI 모델"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 13,
     "toc": [
       {
@@ -766,7 +766,7 @@ export const posts: Post[] = [
       "자동화"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 17,
     "toc": [
       {
@@ -1249,7 +1249,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매일 갱신되는 AI 뉴스 다이제스트 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1297,7 +1297,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매주 GitHub AI 프로젝트 트렌딩을 수집/소개하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1345,7 +1345,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "AI 모델 업데이트를 실시간으로 추적/알림하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1393,7 +1393,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매주 AI 논문을 요약/정리하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1441,7 +1441,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매일 AI 도구 가격을 추적/비교하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1489,7 +1489,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매주 AI 트렌드를 집계/시각화하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1537,7 +1537,7 @@ export const posts: Post[] = [
       "업데이트"
     ],
     "summary": "매주 새로운 AI 도구를 소개/비교하는 자동화 콘텐츠를 구현합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1642,7 +1642,7 @@ export const posts: Post[] = [
       "개발기"
     ],
     "summary": "FastAPI/PostgreSQL 기반 AI 서비스 백엔드 구축 개발기를 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1690,7 +1690,7 @@ export const posts: Post[] = [
       "개발기"
     ],
     "summary": "Obsidian + AI 지식 관리 시스템 구축 개발기를 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1737,7 +1737,7 @@ export const posts: Post[] = [
       "자동화"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 7,
     "toc": [
       {
@@ -1890,7 +1890,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "3D 웹의 부상과 AI+Three.js에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-content.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1938,7 +1938,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "AI 에이전트 오케스트레이션의 미래에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -1986,7 +1986,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "개인 개발자가 AI로 스타트업을 만드는 과정과 인사이트에 대한 분석 글",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-business.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2034,7 +2034,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "코인 트레이딩에 AI를 적용하는 분석과 인사이트를 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-business.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2082,7 +2082,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "개발자가 알아야 할 AI 기술 10가지에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2130,7 +2130,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "MCP(Model Context Protocol)의 개념과 영향에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2178,7 +2178,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "오픈소스 LLM의 부상과 민주화에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2226,7 +2226,7 @@ export const posts: Post[] = [
       "트렌드"
     ],
     "summary": "바이브코딩의 개념과 미래에 대한 분석 글을 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2514,7 +2514,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "3D 인터랙티브 홈페이지를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-content.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2557,7 +2557,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "AI로 블로그 글을 1시간 만에 작성하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-content.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2600,7 +2600,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "코드 리뷰를 자동화하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2643,7 +2643,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "코인 자동매매 봇을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-business.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2686,7 +2686,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "AI로 로고/그래픽을 빠르게 제작하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-content.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2729,7 +2729,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "마케팅 카피를 대량 생성하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-content.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2772,7 +2772,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "Obsidian과 AI로 지식 관리 시스템을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-dev.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2815,7 +2815,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "논문/문서를 빠르게 읽고 요약하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-data.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2858,7 +2858,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "개인 AI 비서를 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-agent.svg",
     "readingTime": 1,
     "toc": [
       {
@@ -2901,7 +2901,7 @@ export const posts: Post[] = [
       "사례"
     ],
     "summary": "사이드 프로젝트 MVP를 AI 도구로 빠르게 만드는 실전 사례를 상황/도구/결과 구조로 정리합니다.",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/generic-business.svg",
     "readingTime": 1,
     "toc": [
       {

@@ -6,7 +6,7 @@ category: updates
 taxonomy: "2"
 tags: ["모델 업데이트", "실시간", "추적", "업데이트"]
 summary: "AI 모델 업데이트를 실시간으로 추적/알림하는 자동화 콘텐츠를 구현합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-data.svg"
 ---
 
 ## 개요

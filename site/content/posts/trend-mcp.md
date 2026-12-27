@@ -6,7 +6,7 @@ category: trends
 taxonomy: "2"
 tags: ["MCP", "에이전트", "표준", "트렌드"]
 summary: "MCP(Model Context Protocol)의 개념과 영향에 대한 분석 글을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-agent.svg"
 ---
 
 ## 🔍 핵심 요약

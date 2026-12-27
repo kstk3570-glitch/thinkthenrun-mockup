@@ -6,7 +6,7 @@ category: updates
 taxonomy: "2"
 tags: ["논문 요약", "자동화", "학술", "업데이트"]
 summary: "매주 AI 논문을 요약/정리하는 자동화 콘텐츠를 구현합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-data.svg"
 ---
 
 ## 개요

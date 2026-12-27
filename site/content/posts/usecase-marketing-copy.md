@@ -6,7 +6,7 @@ category: use-cases
 taxonomy: "2"
 tags: ["마케팅", "카피", "AI", "사례"]
 summary: "마케팅 카피를 대량 생성하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-content.svg"
 ---
 
 ## 상황

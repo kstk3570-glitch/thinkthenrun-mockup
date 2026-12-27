@@ -5,7 +5,7 @@ updated: 2026-12-27
 category: updates
 taxonomy: "2"
 tags: [GitHub Actions, RSS, 자동화]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/generic-dev.svg"
 toc:
   - id: intro
     text: "서론: 왜 자동 업데이트 시스템인가?"

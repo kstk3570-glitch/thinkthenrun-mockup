@@ -6,7 +6,7 @@ category: use-cases
 taxonomy: "2"
 tags: ["Obsidian", "지식 관리", "AI", "사례"]
 summary: "Obsidian과 AI로 지식 관리 시스템을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-dev.svg"
 ---
 
 ## 상황

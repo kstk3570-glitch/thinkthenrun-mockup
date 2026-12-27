@@ -6,7 +6,7 @@ category: use-cases
 taxonomy: "2"
 tags: ["코인", "자동매매", "Binance", "사례"]
 summary: "코인 자동매매 봇을 구축하는 실전 사례를 상황/도구/결과 구조로 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-business.svg"
 ---
 
 ## 상황

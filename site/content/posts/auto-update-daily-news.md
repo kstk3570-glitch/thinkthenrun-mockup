@@ -6,7 +6,7 @@ category: updates
 taxonomy: "2"
 tags: ["AI 뉴스", "자동화", "데일리", "업데이트"]
 summary: "매일 갱신되는 AI 뉴스 다이제스트 자동화 콘텐츠를 구현합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-data.svg"
 ---
 
 ## 개요

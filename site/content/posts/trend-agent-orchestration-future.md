@@ -6,7 +6,7 @@ category: trends
 taxonomy: "2"
 tags: ["에이전트", "오케스트레이션", "미래", "트렌드"]
 summary: "AI 에이전트 오케스트레이션의 미래에 대한 분석 글을 정리합니다."
-thumbnail: "/og-default.png"
+thumbnail: "/og/tools/generic-agent.svg"
 ---
 
 ## 🔍 핵심 요약
