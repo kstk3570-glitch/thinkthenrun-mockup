@@ -78,6 +78,112 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 py-10">
         <div className="flex items-end justify-between">
           <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Services</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">서비스</h2>
+          </div>
+          <Link to="/services" className="inline-flex min-h-6 items-center text-sm font-bold text-ink hover:underline">
+            모두 보기 →
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">서비스</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                운영 중
+              </span>
+            </div>
+            <h3 className="mt-2 text-lg font-extrabold">한줄모임초대</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              한 줄만 적으면 AI가 초대장을 완성하는 모임/초대 서비스.
+            </p>
+            <a
+              href="https://thinkthenrun.com"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              서비스 열기 <span aria-hidden>→</span>
+            </a>
+          </div>
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">실험실</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                모의매매
+              </span>
+            </div>
+            <h3 className="mt-2 text-lg font-extrabold">코인 자동매매</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Binance 현물 시세로 이동평균 전략을 검증하는 모의매매 실험실.
+            </p>
+            <Link
+              to="/services/coin-trading"
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white/80 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              실험실 열기 <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <div className="rounded-2xl border border-line bg-white/70 p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-rose-700">데모</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
+                데모 운영
+              </span>
+            </div>
+            <h3 className="mt-2 text-lg font-extrabold">3D 인터랙션 웹</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Three.js 기반 3D 가이드와 인터랙션 웹 경험.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Tools</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI 도구/가이드</h2>
+          </div>
+          <Link to="/ai-guide" className="inline-flex min-h-6 items-center text-sm font-bold text-ink hover:underline">
+            모두 보기 →
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-line bg-white/70 p-4">
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="text-lg">💻</span>
+              <h3 className="text-sm font-extrabold">코딩/IDE</h3>
+            </div>
+            <p className="mt-2 text-xs text-muted">Cursor, Claude Code, Codex 등</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-white/70 p-4">
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="text-lg">🤖</span>
+              <h3 className="text-sm font-extrabold">에이전트</h3>
+            </div>
+            <p className="mt-2 text-xs text-muted">Hermes, MCP, 자동화 도구</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-white/70 p-4">
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="text-lg">🎨</span>
+              <h3 className="text-sm font-extrabold">디자인/이미지</h3>
+            </div>
+            <p className="mt-2 text-xs text-muted">Midjourney, DALL-E, ComfyUI</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-white/70 p-4">
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="text-lg">📝</span>
+              <h3 className="text-sm font-extrabold">글쓰기</h3>
+            </div>
+            <p className="mt-2 text-xs text-muted">AI 텍스트 생성 도구</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <div className="flex items-end justify-between">
+          <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">최근 기록</h2>
           </div>
