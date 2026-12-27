@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 type Card = {
   id: string
@@ -6,36 +7,33 @@ type Card = {
   title: string
   desc: string
   cta: string
+  to: string
 }
 
 const cards: Card[] = [
   {
-    id: 'about',
-    step: 'STEP 01 · WELCOME',
-    title: 'AI 개발자',
-    desc: '실용적인 AI 서비스와 3D 인터랙션 웹 경험을 만듭니다.',
-    cta: '서비스 보기'
-  },
-  {
     id: 'services',
-    step: 'STEP 02 · GUIDE',
+    step: 'STEP 01 · SERVICES',
     title: '서비스',
     desc: '한줄모임초대, AI 도구 리뷰, 3D 웹.',
-    cta: '인사이트 보기'
+    cta: '서비스 보기',
+    to: '/services'
+  },
+  {
+    id: 'tools',
+    step: 'STEP 02 · TOOLS',
+    title: 'Tools',
+    desc: 'AI 도구 가이드와 비교 분석.',
+    cta: 'Tools 보기',
+    to: '/ai-guide'
   },
   {
     id: 'insights',
-    step: 'STEP 03 · EXPLAIN',
+    step: 'STEP 03 · INSIGHTS',
     title: '인사이트',
     desc: 'AI 트렌드, 개발 경험, 도구 리뷰와 실전 사례.',
-    cta: '함께 만들기'
-  },
-  {
-    id: 'contact',
-    step: 'STEP 04 · COMPLETE',
-    title: '함께 만들어가요',
-    desc: '프로젝트 제안이나 협업 문의는 언제든 환영합니다.',
-    cta: 'hello@thinkthenrun.com'
+    cta: '인사이트 보기',
+    to: '/insights'
   }
 ]
 
@@ -47,6 +45,7 @@ type CardRailProps = {
 
 export default function CardRail({ active, onActive, embedded = false }: CardRailProps) {
   const railRef = useRef<HTMLDivElement>(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -76,7 +75,10 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
                 <button
                   key={card.id}
                   type="button"
-                  onClick={() => onActive(i)}
+                  onClick={() => {
+                    onActive(i)
+                    navigate(card.to)
+                  }}
                   aria-pressed={isActive}
                   className={`snap-center w-[190px] shrink-0 rounded-2xl border p-3 text-left transition-all duration-500 sm:w-[230px] ${
                     isActive
@@ -97,7 +99,10 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
                 key={c.id}
                 type="button"
                 aria-label={`${i + 1}번 카드`}
-                onClick={() => onActive(i)}
+                onClick={() => {
+                  onActive(i)
+                  navigate(c.to)
+                }}
                 className="relative h-7 w-7 transition-transform duration-300"
               >
                 <span
@@ -146,7 +151,10 @@ export default function CardRail({ active, onActive, embedded = false }: CardRai
             <button
               key={card.id}
               type="button"
-              onClick={() => onActive(i)}
+              onClick={() => {
+                onActive(i)
+                navigate(card.to)
+              }}
               className={`snap-center w-[82vw] shrink-0 rounded-3xl border p-5 text-left transition-all duration-500 sm:w-[240px] ${
                 isActive
                   ? 'z-10 scale-105 -translate-y-1 border-ink bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]'
