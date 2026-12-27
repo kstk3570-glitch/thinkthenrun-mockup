@@ -138,7 +138,7 @@ export default function Home() {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Tools</p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI 도구/가이드</h2>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">AI도구</h2>
           </div>
           <Link to="/ai-guide" className="inline-flex min-h-6 items-center text-sm font-bold text-ink hover:underline">
             모두 보기 →
