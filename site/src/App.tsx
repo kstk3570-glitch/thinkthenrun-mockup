@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Services from './pages/Services'
+import CoinTrading from './pages/CoinTrading'
 import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
 import PostPage from './pages/PostPage'
@@ -15,6 +16,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/coin-trading" element={<CoinTrading />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/ai-guide" element={<AiGuide />} />
           <Route path="/insights/tools" element={<Navigate to="/ai-guide" replace />} />

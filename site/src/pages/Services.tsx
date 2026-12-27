@@ -18,9 +18,10 @@ const services = [
   },
   {
     title: '코인 자동매매',
-    desc: 'Binance 기반 자동매매 시스템을 준비하고 있습니다. 아직 개발 전입니다.',
-    tag: '개발 예정',
-    status: '개발 전'
+    desc: 'Binance 현물 시세로 이동평균 전략을 검증하는 모의매매 실험실입니다.',
+    tag: '실험실',
+    status: '모의매매',
+    cta: { href: '/services/coin-trading', label: '자동매매 실험실 열기' }
   },
   {
     title: '3D 인터랙션 웹',
