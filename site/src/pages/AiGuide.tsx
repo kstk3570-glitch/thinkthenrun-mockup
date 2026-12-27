@@ -33,18 +33,18 @@ export default function AiGuide() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
       <PageMeta
-        title="AI 가이드 | ThinkThenRun"
-        description="AI 도구/가이드 16개를 카테고리별로 정리한 가이드 페이지입니다. 비교, 가이드, 튜토리얼 형식으로 도구별 용도와 특징을 확인할 수 있습니다."
+        title="Tools | ThinkThenRun"
+        description="AI 도구/가이드 16개를 카테고리별로 정리한 Tools 페이지입니다. 비교, 가이드, 튜토리얼 형식으로 도구별 용도와 특징을 확인할 수 있습니다."
         image="/og/tools.png"
-        imageAlt="AI 가이드"
+        imageAlt="Tools"
         jsonLd={{
           '@context': 'https://schema.org',
           '@graph': [
             website,
             collectionPage(
               '/ai-guide',
-              'AI 가이드 | ThinkThenRun',
-              'AI 도구/가이드 16개를 카테고리별로 정리한 가이드 페이지입니다.',
+              'Tools | ThinkThenRun',
+              'AI 도구/가이드 16개를 카테고리별로 정리한 Tools 페이지입니다.',
               toolPosts.map(({ slug, title }) => ({ slug, title }))
             ),
             organization,
@@ -52,8 +52,8 @@ export default function AiGuide() {
         }}
       />
 
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">AI Guide</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">AI 가이드</h1>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Tools</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Tools</h1>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
         AI 도구/가이드 {toolPosts.length}개를 카테고리별로 정리했습니다. 비교, 가이드, 튜토리얼 형식으로
         도구별 용도와 특징을 확인하고, 실제 글은 각 링크를 열면 됩니다.

@@ -75,7 +75,7 @@ export default function Insights() {
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         <Link to="/ai-guide" className="font-semibold text-rose-700 underline underline-offset-2">
-          AI 가이드 보기
+          Tools 보기
         </Link>
         <span className="text-muted">·</span>
         <a
