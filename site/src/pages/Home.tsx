@@ -33,10 +33,6 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-rose/30 to-sky/25 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-20">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-semibold text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-rose to-sky" />
-            AI로 만들고 운영하는 개발자
-          </p>
           <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-6xl">
             Think. Create.{' '}
             <span className="bg-gradient-to-r from-rose via-fuchsia-500 to-sky bg-clip-text text-transparent">
