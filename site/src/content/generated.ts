@@ -1116,7 +1116,7 @@ export const posts: Post[] = [
       "AI 음성"
     ],
     "summary": "",
-    "thumbnail": "/og-default.png",
+    "thumbnail": "/og/tools/voice.svg",
     "readingTime": 5,
     "toc": [
       {

@@ -8,7 +8,7 @@ subcategory: "voice"
 format: "comparison"
 ai: true
 tags: [ElevenLabs, Play.ht, Murf.ai, AI 음성]
-thumbnail: /og-default.png
+thumbnail: "/og/tools/voice.svg"
 toc:
   - id: intro
     text: "서론: AI 음성 합성의 발전"
