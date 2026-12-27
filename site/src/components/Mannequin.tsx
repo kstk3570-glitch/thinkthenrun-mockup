@@ -1280,7 +1280,7 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
             }}
           />
           <div className="min-w-0">
-            <p className="truncate text-lg font-extrabold leading-tight text-ink">Think. Create.</p>
+            <p className="truncate text-lg font-extrabold leading-tight text-ink">3D 인터랙션 웹</p>
           </div>
         </div>
 
@@ -1387,7 +1387,7 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
           }}
         />
         <div className="min-w-0">
-          <p className="truncate text-lg font-extrabold leading-tight text-ink">Think. Create.</p>
+          <p className="truncate text-lg font-extrabold leading-tight text-ink">3D 인터랙션 웹</p>
         </div>
       </div>
 
