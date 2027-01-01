@@ -5,6 +5,3 @@
 /sitemap.xml  /sitemap.xml  200
 /og-default.svg  /og-default.svg  200
 /og/tools/*  /og/tools/:splat  200
-
-# SPA fallback - explicit rewrite to index.html for client routes
-/*  /index.html  200
