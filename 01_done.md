@@ -1,5 +1,6 @@
 # 1. 지금까지 한 것 (Handoff: Done)
 
+- 2027-01-01: 서비스·Tools·인사이트 페이지를 3D 모션 중심으로 교체. 기존 글 67개는 `site/content/insights.json` 목록에서 제외(파일과 주소는 유지), RSS/사이트맵도 같은 목록 사용.
 - 마지막 갱신: 2026-12-27 08:15 KST
 - 프로젝트: ThinkThenRun 개인 홈페이지 + 한줄모임초대 서비스(운영) / 코인 자동매매 개발 예정
 - 저장소: `/mnt/e/10001_Homepage` (Windows: `E:\10001_Homepage`), branch `master`

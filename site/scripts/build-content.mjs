@@ -79,6 +79,13 @@ for (const file of files) {
   })
 }
 
+// 인사이트 목록에 건 글만 RSS와 사이트맵에 넣습니다. 나머지 글은 주소로만 열립니다.
+const listed = JSON.parse(fs.readFileSync(path.resolve('content/insights.json'), 'utf8')).map(({ slug }) => {
+  const post = posts.find((item) => item.slug === slug)
+  if (!post) throw new Error(`content/insights.json: no post named ${slug}`)
+  return post
+})
+
 const publicDir = path.resolve('public')
 fs.mkdirSync(publicDir, { recursive: true })
 const BASE_URL = 'https://www.thinkthenrun.com'
@@ -89,7 +96,7 @@ const entries = [
   { path: '/ai-guide', lastmod: today },
   { path: '/insights', lastmod: today },
   { path: '/mannequin.html', lastmod: today },
-  ...posts.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
+  ...listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 ]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -110,7 +117,7 @@ const xmlEscape = (value) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
 
-const rssPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+const rssPosts = [...listed].sort((a, b) => b.date.localeCompare(a.date))
 const rssItems = rssPosts
   .map(
     (post) => `  <item>
@@ -129,7 +136,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>ThinkThenRun 인사이트</title>
     <link>${BASE_URL}/insights</link>
-    <description>AI 도구 가이드, 개발 경험, 리뷰, 트렌드, 실전 사례</description>
+    <description>3D 모션과 모의매매를 만든 기록, AI 도구 이야기</description>
     <image><url>${BASE_URL}/logo.png</url><title>ThinkThenRun</title><link>${BASE_URL}/insights</link></image>
     <language>ko</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

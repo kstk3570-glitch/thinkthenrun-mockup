@@ -1,3 +1,4 @@
+import picks from '../../content/insights.json'
 import { posts, type Post } from '../content/generated'
 
 export type ReliefShape = 'bars' | 'phone' | 'candles' | 'cross' | 'prompt' | 'nodes'
@@ -5,15 +6,8 @@ export type Topic = '만든 기록' | '도구' | '생각'
 
 type Pick = { slug: string; topic: Topic; shape: ReliefShape; fresh?: boolean }
 
-/** 인사이트에 거는 글. 앞에 있는 글이 먼저 보입니다. 여기에 없는 글은 주소로만 열립니다. */
-const PICKS: Pick[] = [
-  { slug: 'making-think-run', topic: '만든 기록', shape: 'bars', fresh: true },
-  { slug: 'paper-trading-rules', topic: '만든 기록', shape: 'candles', fresh: true },
-  { slug: 'ai-tools-that-closed', topic: '도구', shape: 'cross', fresh: true },
-  { slug: 'light-3d-on-phones', topic: '만든 기록', shape: 'phone', fresh: true },
-  { slug: 'claude-code-guide', topic: '도구', shape: 'prompt' },
-  { slug: 'ai-agent-trends', topic: '생각', shape: 'nodes' }
-]
+/** 인사이트에 거는 글 목록. RSS와 사이트맵도 같은 파일을 씁니다. 여기에 없는 글은 주소로만 열립니다. */
+const PICKS = picks as Pick[]
 
 export const TOPICS: Topic[] = ['만든 기록', '도구', '생각']
 
