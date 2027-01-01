@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "pattern": "/assets/**",
+      "origin": "static"
+    },
+    {
+      "pattern": "/*",
+      "origin": "spa"
+    }
+  ]
+}
