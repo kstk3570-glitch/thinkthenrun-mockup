@@ -1,7 +1,7 @@
 import picks from '../../content/insights.json'
 import { posts, type Post } from '../content/generated'
 
-export type ReliefShape = 'bars' | 'phone' | 'candles' | 'cross' | 'prompt' | 'nodes' | 'arrow' | 'label' | 'pages'
+export type ReliefShape = 'bars' | 'phone' | 'candles' | 'cross' | 'prompt' | 'nodes' | 'arrow' | 'label' | 'pages' | 'talk' | 'cup' | 'letter' | 'switch' | 'snow'
 export type Topic = '만든 기록' | '도구' | '생각'
 
 type Pick = { slug: string; topic: Topic; shape: ReliefShape; fresh?: boolean }

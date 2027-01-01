@@ -6,7 +6,236 @@
     <description>3D 모션과 모의매매를 만든 기록, AI 도구 이야기</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:47:04 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:55:13 GMT</lastBuildDate>
+  <item>
+    <title>이달의 모션, 1월: 눈밭을 구르는 구슬</title>
+    <link>https://www.thinkthenrun.com/insights/motion-2027-01</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/motion-2027-01</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>누르고 끌면 구슬이 따라오며 눈길을 냅니다. 지나간 자리에는 눈이 다시 쌓입니다. 매달 하나씩 만드는 3D 모션의 첫 편입니다.</description>
+    <content:encoded>&lt;p&gt;눈밭 아무 곳이나 누르고 끌어 보세요. 구슬이 손을 따라오며 길을 냅니다. 가만히 두면 혼자 굴러다닙니다.&lt;/p&gt;
+&lt;div data-motion=&quot;snow&quot;&gt;&lt;/div&gt;&lt;p&gt;매달 3D 모션을 하나 만들어 올립니다. 보기만 하지 않고 만질 수 있어야 한다는 것이 유일한 규칙입니다. 첫 달은 눈입니다.&lt;/p&gt;
+&lt;h2 id=&quot;눈은-막대-2800개&quot;&gt;눈은 막대 2,800개&lt;/h2&gt;
+&lt;p&gt;눈밭은 컴퓨터에서 가로 70개, 세로 40개의 막대입니다. 막대마다 눈이 얼마나 쌓였는지를 0에서 1 사이의 숫자 하나로 기억합니다. 1이면 눈이 가득하고, 0이면 바닥까지 눌린 자리입니다.&lt;/p&gt;
+&lt;p&gt;구슬이 지나가면 가까운 막대의 숫자를 낮춥니다. 한가운데는 0까지, 가장자리는 조금만 낮춥니다. 그래서 길이 도랑처럼 둥글게 파입니다.&lt;/p&gt;
+&lt;h2 id=&quot;눈이-다시-쌓이는-법&quot;&gt;눈이 다시 쌓이는 법&lt;/h2&gt;
+&lt;p&gt;모든 막대는 매 순간 조금씩 1로 돌아갑니다. 다 덮이는 데 14초가 걸립니다. 눈이 내리는 장면은 그리지 않았지만, 길이 천천히 사라지는 것만으로 눈이 쌓이는 것처럼 보입니다.&lt;/p&gt;
+&lt;p&gt;높이는 막대마다 조금씩 다르게 두었습니다. 모두 똑같으면 눈이 아니라 타일처럼 보입니다.&lt;/p&gt;
+&lt;h2 id=&quot;구르는-것처럼-보이려면&quot;&gt;구르는 것처럼 보이려면&lt;/h2&gt;
+&lt;p&gt;구슬은 미끄러지지 않고 굴러야 합니다. 그래서 움직인 거리만큼 정확히 돌립니다. 빠르게 끌면 구슬이 한 번에 멀리 뛰는데, 그때는 지나온 길을 잘게 나누어 모두 누릅니다. 그러지 않으면 길이 점선처럼 끊깁니다.&lt;/p&gt;
+&lt;h2 id=&quot;바꿔-보고-싶다면&quot;&gt;바꿔 보고 싶다면&lt;/h2&gt;
+&lt;p&gt;AI에게 부탁해 비슷한 것을 만들 때 쓸 수 있는 문장입니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Three.js로 막대를 촘촘히 세운 눈밭을 만들어 줘. 구슬이 마우스를 따라 구르고, 지나간 자리의 막대는 내려갔다가 14초에 걸쳐 천천히 올라와. 구슬은 움직인 거리만큼만 돌아야 해.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;‘14초’를 3초로 바꾸면 물 위를 지나는 것 같고, 1분으로 바꾸면 모래밭 같습니다.&lt;/p&gt;
+&lt;p&gt;다음 달에는 다른 재료로 만듭니다.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>이렇게 말했더니 3D가 이렇게 바뀌었다</title>
+    <link>https://www.thinkthenrun.com/insights/words-that-changed-3d</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/words-that-changed-3d</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>이 사이트의 첫 화면은 50분 만에 바뀌었습니다. 그동안 AI에게 한 말과 바뀐 화면을 나란히 놓았습니다. 잘 안 통한 말도 있습니다.</description>
+    <content:encoded>&lt;p&gt;이 사이트의 첫 화면은 AI에게 말로 부탁해 바꿨습니다. 첫마디부터 공개까지 50분이 걸렸고, 그사이 열두 번 답했습니다. 그때 한 말을 그대로 옮깁니다.&lt;/p&gt;
+&lt;h2 id=&quot;지금-홈페이지가-너무-마음에-안들어&quot;&gt;“지금 홈페이지가 너무 마음에 안들어.”&lt;/h2&gt;
+&lt;p&gt;첫마디에는 무엇이 싫은지도, 무엇을 원하는지도 없었습니다. AI는 바로 고치지 않고 되물었습니다. 디자인인지, 움직임인지, 내용인지를 물었고, 지금 사이트의 주소도 달라고 했습니다.&lt;/p&gt;
+&lt;p&gt;막연한 말로 시작해도 괜찮았습니다. 다만 대화가 몇 번 더 필요했습니다.&lt;/p&gt;
+&lt;h2 id=&quot;주소-하나가-부른-오해&quot;&gt;주소 하나가 부른 오해&lt;/h2&gt;
+&lt;p&gt;닮고 싶은 사이트의 주소를 설명 없이 보냈습니다. AI는 그 사이트를 고칠 사이트로 알아듣고, 엉뚱한 홈페이지의 초안을 만들어 왔습니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;www.thinkthenrun이 내 홈페이지이고 (…)는 참조하는 홈페이지야.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;이렇게 적고 나서야 바로잡혔습니다. 가장 안 통한 말은 어려운 말이 아니라 &lt;strong&gt;설명 없이 보낸 주소&lt;/strong&gt;였습니다. “이 주소는 참고용”이라는 한마디면 됐습니다.&lt;/p&gt;
+&lt;h2 id=&quot;3d-모션-그래픽도-넣고-싶어-니가-제안해-줘&quot;&gt;“3D 모션 그래픽도 넣고 싶어.” “니가 제안해 줘.”&lt;/h2&gt;
+&lt;p&gt;어떤 3D인지는 말하지 않았습니다. 무엇을 보여 줄지도 AI에게 맡겼습니다. AI는 사이트 이름을 그대로 움직임으로 옮겼습니다. 생각하다(THINK)가 달리다(RUN)로 바뀌는 막대 수천 개입니다.&lt;/p&gt;
+&lt;div class=&quot;compare&quot;&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/first-before.jpg&quot; alt=&quot;바꾸기 전 첫 화면. 연분홍 바탕에 손을 흔드는 3D 안내 캐릭터가 있다.&quot; width=&quot;1280&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;바꾸기 전&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/first-after.jpg&quot; alt=&quot;바꾼 뒤 첫 화면. 어두운 바탕에 막대로 솟은 THINK 글자가 있다.&quot; width=&quot;1280&quot; height=&quot;822&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;바꾼 뒤&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;&lt;p&gt;맡길 때 잘된 까닭은 재료가 있었기 때문입니다. 이름의 뜻, 혼자 운영한다는 사실, 모션을 보여 주고 싶다는 바람이 앞선 대화에 들어 있었습니다. 이 막대가 움직이는 방법은 &lt;a href=&quot;/insights/making-think-run&quot;&gt;따로 적었습니다&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;삭제&quot;&gt;“삭제”&lt;/h2&gt;
+&lt;p&gt;가장 짧은 부탁입니다. 완성된 화면 그림에서 빼고 싶은 곳을 콕 찍고 두 글자만 적었습니다.&lt;/p&gt;
+&lt;div class=&quot;compare&quot;&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/guide-before.jpg&quot; alt=&quot;모션 소개 아래에 3D 안내 캐릭터 소개가 있는 화면&quot; width=&quot;1280&quot; height=&quot;915&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;찍은 곳: 아래쪽의 안내 캐릭터&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/guide-after.jpg&quot; alt=&quot;안내 캐릭터 소개가 빠지고 바로 서비스가 이어지는 화면&quot; width=&quot;1280&quot; height=&quot;915&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;1분 뒤&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;&lt;p&gt;말로 했다면 “모션 세 번째에 있는, 그림이 오른쪽에 있는 그 소개”처럼 길어졌을 것입니다. 화면을 고칠 때는 &lt;strong&gt;설명하는 것보다 가리키는 것&lt;/strong&gt;이 빠릅니다.&lt;/p&gt;
+&lt;h2 id=&quot;교체해-줘에서-빼-줘로&quot;&gt;“교체해 줘”에서 “빼 줘”로&lt;/h2&gt;
+&lt;p&gt;첫 화면의 소개 문구에는 ‘개발자’라는 말이 있었습니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;“AI로 만들고 운영하는 개발자” 문구에서 개발자라는 용어를 교체해 줘.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;AI는 어울리는 다른 말을 찾기 시작했습니다. 그런데 30초쯤 뒤에 생각이 바뀌었습니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;개발자를 빼 줘.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/words-before.jpg&quot; alt=&quot;AI로 만들고 운영하는 개발자&quot; width=&quot;1280&quot; height=&quot;228&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/words-after.jpg&quot; alt=&quot;AI로 만들고 운영합니다&quot; width=&quot;1280&quot; height=&quot;228&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;&lt;p&gt;‘교체’와 ‘빼기’는 비슷해 보이지만 전혀 다른 일입니다. 교체는 새 말을 고르는 일이고, 빼기는 남은 문장을 다듬는 일입니다. 마음이 바뀌면 앞의 말을 고쳐 설명하기보다 새로 한 줄을 적는 편이 나았습니다.&lt;/p&gt;
+&lt;h2 id=&quot;다음에도-쓸-네-가지&quot;&gt;다음에도 쓸 네 가지&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;주소나 파일을 보낼 때는 무엇에 쓸지 한마디를 붙입니다.&lt;/li&gt;
+&lt;li&gt;무엇을 만들지 모르겠으면 제안을 시킵니다. 대신 이름의 뜻이나 바라는 느낌 같은 재료를 먼저 줍니다.&lt;/li&gt;
+&lt;li&gt;화면을 고칠 때는 그 자리를 가리킵니다.&lt;/li&gt;
+&lt;li&gt;바꾸기, 빼기, 옮기기 가운데 어느 것인지 분명히 말합니다.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;이 글의 초안은 그때의 대화 기록을 바탕으로 AI가 썼습니다.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>사진 한 장을 웹에서 도는 3D로 만들기</title>
+    <link>https://www.thinkthenrun.com/insights/photo-to-3d</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/photo-to-3d</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>커피잔 사진 한 장을 AI에게 보여 주고 입체로 세웠습니다. 계정도 비용도 들지 않았습니다. 많이 돌리면 이 방법의 한계도 보입니다.</description>
+    <content:encoded>&lt;p&gt;아래는 영상이 아니라 사진 한 장입니다. 잡고 옆으로 끌어 보세요.&lt;/p&gt;
+&lt;div data-motion=&quot;coffee&quot;&gt;&lt;/div&gt;&lt;p&gt;조금만 돌리면 잔 안쪽이 움푹하고 손잡이가 앞으로 나와 있습니다. 끝까지 돌리면 잔 옆면이 엿가락처럼 늘어납니다. 둘 다 이 방법의 특징입니다.&lt;/p&gt;
+&lt;h2 id=&quot;만든-순서&quot;&gt;만든 순서&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 사진을 고릅니다.&lt;/strong&gt; 누구나 써도 되는 커피잔 사진을 골랐습니다. 물체 하나가 또렷하고, 앞뒤 거리 차이가 보이는 사진이 좋습니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. AI가 거리를 짐작합니다.&lt;/strong&gt; MiDaS라는 공개 AI 모델에 사진을 넣으면 점마다 얼마나 가까운지를 밝기로 그려 줍니다. 밝을수록 가까운 곳입니다. 그래픽 카드가 없는 컴퓨터에서 1초가 걸리지 않았습니다.&lt;/p&gt;
+&lt;div class=&quot;compare&quot;&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/coffee.jpg&quot; alt=&quot;나무 탁자 위의 빨간 커피잔과 숟가락&quot; width=&quot;564&quot; height=&quot;376&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;넣은 사진. Rachel Michetti, CC0&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;/insights-media/coffee-depth.png&quot; alt=&quot;같은 장면을 밝기로 나타낸 거리 그림. 잔의 테두리는 밝고 안쪽은 어둡다.&quot; width=&quot;564&quot; height=&quot;376&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;AI가 짐작한 거리&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;3. 밝은 곳을 앞으로 당깁니다.&lt;/strong&gt; 촘촘한 그물 위에 사진을 입히고, 밝은 점은 앞으로, 어두운 점은 뒤로 보냅니다. 여기부터는 AI가 아니라 단순한 계산입니다. 웹에서는 Three.js로 그립니다.&lt;/p&gt;
+&lt;p&gt;사진과 거리 그림을 합쳐 약 90KB입니다. 사진 한 장을 보여 주는 것과 큰 차이가 없습니다.&lt;/p&gt;
+&lt;h2 id=&quot;잘되는-것과-안되는-것&quot;&gt;잘되는 것과 안되는 것&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;잘됩니다:&lt;/strong&gt; 살짝 흔들리는 느낌, 풍경의 깊이, 상품 사진에 생기를 더하는 일.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;안됩니다:&lt;/strong&gt; 한 바퀴 돌리기. 사진에 없는 뒷면은 비어 있고, 가려졌던 곳은 늘어난 색으로 채워집니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;조심할 것:&lt;/strong&gt; 거리는 잰 것이 아니라 짐작한 것입니다. 치수가 필요한 일에는 쓸 수 없습니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;뒷면까지-필요하다면&quot;&gt;뒷면까지 필요하다면&lt;/h2&gt;
+&lt;p&gt;사진을 보고 안 보이는 뒷면까지 지어내는 AI는 따로 있습니다. Meshy, Tripo, Hunyuan3D가 그렇습니다. 게임 소품이나 3D 인쇄처럼 온전한 모형이 필요하면 이쪽입니다. 대신 계정과 사용량이 필요하고, 웹에 올리기 전에 모형을 가볍게 다듬는 일이 남습니다.&lt;/p&gt;
+&lt;p&gt;이번에는 직접 써 보지 않았으므로 어느 것이 나은지는 적지 않습니다.&lt;/p&gt;
+&lt;h2 id=&quot;고르는-기준&quot;&gt;고르는 기준&lt;/h2&gt;
+&lt;p&gt;사진이 &lt;strong&gt;살아 있는 듯 움직이기만&lt;/strong&gt; 하면 되는지, &lt;strong&gt;어느 쪽에서 봐도 온전한 물건&lt;/strong&gt;이어야 하는지를 먼저 정하세요. 앞의 것이라면 이 글의 방법으로 충분합니다.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/isl-org/MiDaS&quot;&gt;MiDaS 공식 저장소&lt;/a&gt;&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>한 줄이 초대장이 되기까지</title>
+    <link>https://www.thinkthenrun.com/insights/one-line-to-invite</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/one-line-to-invite</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>“금욜 8시 강남역”을 사람은 바로 알아듣습니다. 규칙으로 짠 프로그램은 절반을 놓칩니다. 초대장 서비스에 AI가 필요한 까닭입니다.</description>
+    <content:encoded>&lt;p&gt;&lt;a href=&quot;https://thinkthenrun.com&quot;&gt;한줄모임초대&lt;/a&gt;는 한 줄을 적으면 AI가 초대장을 완성하는 서비스입니다. 그런데 한 줄에서 때와 곳을 뽑아내는 일이라면 굳이 AI가 필요할까요? 규칙만으로 어디까지 되는지 시험했습니다.&lt;/p&gt;
+&lt;h2 id=&quot;규칙으로-만든-쪽&quot;&gt;규칙으로 만든 쪽&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;/services&quot;&gt;서비스 페이지&lt;/a&gt;의 입체 초대장은 소개용 모션입니다. AI를 쓰지 않고 규칙으로 한 줄을 읽습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;‘생일’, ‘캠핑’, ‘회식’ 같은 낱말로 모임 종류를 고릅니다.&lt;/li&gt;
+&lt;li&gt;‘토요일’, ‘저녁’, ‘7시’처럼 정해 둔 모양을 때로 봅니다.&lt;/li&gt;
+&lt;li&gt;‘에서’ 앞에 붙은 낱말을 곳으로 봅니다.&lt;/li&gt;
+&lt;li&gt;‘6명’처럼 숫자와 ‘명’이 붙으면 사람으로 봅니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;다섯-줄을-넣어-보니&quot;&gt;다섯 줄을 넣어 보니&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;적은 한 줄&lt;/th&gt;
+&lt;th&gt;읽은 것&lt;/th&gt;
+&lt;th&gt;놓친 것&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;다음 주 토요일 저녁 7시 성수동에서 친구 6명 생일 파티&lt;/td&gt;
+&lt;td&gt;생일 파티, 다음 주 토요일 저녁 7시, 성수동, 친구 6명&lt;/td&gt;
+&lt;td&gt;없음&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;토요일 7시 성수동 지민이 생일&lt;/td&gt;
+&lt;td&gt;생일 파티, 토요일 7시&lt;/td&gt;
+&lt;td&gt;성수동, 지민이&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;내일 저녁 밥 먹자&lt;/td&gt;
+&lt;td&gt;식사 모임, 내일 저녁&lt;/td&gt;
+&lt;td&gt;없음&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;이번엔 삼겹살 말고 회! 금욜 8시 강남역&lt;/td&gt;
+&lt;td&gt;8시&lt;/td&gt;
+&lt;td&gt;회 먹는 모임, 금요일, 강남역&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;엄마 환갑, 가족끼리 일산 그 한정식집&lt;/td&gt;
+&lt;td&gt;없음&lt;/td&gt;
+&lt;td&gt;환갑, 가족, 일산 한정식집&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;‘놓친 것’은 글에 있는데 못 읽은 것입니다. 처음부터 적지 않은 것은 세지 않았습니다.&lt;/p&gt;
+&lt;p&gt;첫 줄처럼 또박또박 적으면 완벽합니다. 하지만 사람들은 그렇게 적지 않습니다. ‘에서’를 빼고, 금요일을 ‘금욜’이라 쓰고, 환갑이라고만 적습니다. 규칙에 ‘금욜’과 ‘환갑’을 더하면 그 줄은 해결되지만, 다음 사람은 또 다르게 적습니다.&lt;/p&gt;
+&lt;h2 id=&quot;ai가-맡는-일&quot;&gt;AI가 맡는 일&lt;/h2&gt;
+&lt;p&gt;AI는 정해진 모양이 아니라 뜻을 읽습니다. 그래서 한줄모임초대에서는 이런 일을 AI가 맡습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;한줄초대, 한줄카드:&lt;/strong&gt; 한 줄을 읽고 초대장이나 인사 카드의 글을 완성합니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;감성초대:&lt;/strong&gt; 모임에 어울리는 그림을 그립니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;배경음악:&lt;/strong&gt; 분위기에 맞는 음악을 추천합니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;내 사진으로 직접 꾸미고 싶은 사람에게는 정성초대가 있습니다. 모든 것을 AI가 정하지는 않습니다.&lt;/p&gt;
+&lt;h2 id=&quot;그래도-규칙이-나은-곳&quot;&gt;그래도 규칙이 나은 곳&lt;/h2&gt;
+&lt;p&gt;소개용 모션에 규칙을 쓴 데에는 까닭이 있습니다. 글자를 칠 때마다 바로 반응하고, 적은 글이 밖으로 나가지 않고, 쓸 때마다 드는 비용도 없습니다. 틀려도 맛보기일 뿐입니다.&lt;/p&gt;
+&lt;p&gt;기준은 간단합니다. &lt;strong&gt;사람이 마음대로 적는 곳에는 AI를, 모양이 정해진 곳에는 규칙을&lt;/strong&gt; 씁니다. AI가 읽은 때와 곳은 틀릴 수 있으니, 보내기 전에 한 번 확인하는 것은 여전히 사람의 일입니다.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
+    <title>혼자 운영하며 AI에게 맡기는 일, 맡기지 않는 일</title>
+    <link>https://www.thinkthenrun.com/insights/what-i-hand-to-ai</link>
+    <guid isPermaLink="true">https://www.thinkthenrun.com/insights/what-i-hand-to-ai</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>하루 동안 사이트를 네 번 고쳐 공개했습니다. 그날의 기록을 펼쳐 AI가 한 일과 사람이 정한 일을 나눠 봤습니다.</description>
+    <content:encoded>&lt;p&gt;2027년 1월 1일 하루에 이 사이트를 네 번 고쳐 공개했습니다. 첫 화면, 나머지 세 페이지, 작은 이음선 하나, 새 글 세 편입니다. 만드는 일은 대부분 AI가 했습니다. 그날의 기록을 보고 누가 무엇을 했는지 나눴습니다.&lt;/p&gt;
+&lt;h2 id=&quot;나눠-보니&quot;&gt;나눠 보니&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;AI가 한 일&lt;/th&gt;
+&lt;th&gt;사람이 정한 일&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;지금 사이트를 살펴보고 문제 찾기&lt;/td&gt;
+&lt;td&gt;무엇이 마음에 안 드는지&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3D 모션과 페이지의 코드 쓰기&lt;/td&gt;
+&lt;td&gt;그 방향이 마음에 드는지&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;글의 초안 쓰기와 사실 확인&lt;/td&gt;
+&lt;td&gt;그 이야기를 공개해도 되는지&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;휴대폰과 컴퓨터 크기에서 화면 확인&lt;/td&gt;
+&lt;td&gt;나를 어떤 말로 소개할지&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;뺄 글을 골라 까닭과 함께 제안&lt;/td&gt;
+&lt;td&gt;글 67개를 목록에서 뺄지&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;공개한 뒤 실제 사이트 확인&lt;/td&gt;
+&lt;td&gt;공개하는 순간&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;왼쪽은 일이 많고 오른쪽은 짧습니다. 오른쪽은 대부분 한 줄로 끝났습니다. “공개해 줘”, “삭제”, “개발자를 빼 줘” 같은 말입니다.&lt;/p&gt;
+&lt;h2 id=&quot;맡기지-않는-것에는-공통점이-있다&quot;&gt;맡기지 않는 것에는 공통점이 있다&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;되돌리기 어렵습니다.&lt;/strong&gt; 공개는 누가 이미 봤을 수 있습니다. 그래서 AI는 늘 미리보기까지만 만들고 기다립니다. 글 67개도 지우지 않고 목록에서만 뺐습니다. 마음이 바뀌면 되돌릴 수 있게 하려는 것입니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;나에 대한 말입니다.&lt;/strong&gt; AI는 이 사이트의 주인을 ‘개발자’라고 소개했습니다. 틀린 말이라고 하기는 어렵지만 원하는 말은 아니었습니다. 이런 것은 검색해도 나오지 않습니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;권한을 넓히는 일입니다.&lt;/strong&gt; AI가 저장소에 글을 쓰거나 새 사이트에 접속하려면 그때마다 허락을 받게 했습니다. 이름과 까닭이 보이는 작은 허락이 한 번에 다 열어 주는 것보다 낫습니다.&lt;/p&gt;
+&lt;h2 id=&quot;맡겼다가-배운-것&quot;&gt;맡겼다가 배운 것&lt;/h2&gt;
+&lt;p&gt;맡긴 일이 늘 맞지는 않았습니다. AI는 참고용으로 보낸 주소를 고칠 사이트로 &lt;a href=&quot;/insights/words-that-changed-3d&quot;&gt;잘못 알아들었습니다&lt;/a&gt;. 예전에 자동으로 쌓은 글은 &lt;a href=&quot;/insights/why-67-posts-left&quot;&gt;67개를 내려야 했습니다&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;둘의 차이는 중간에 사람이 봤는지입니다. 앞의 실수는 초안에서 걸러졌고, 뒤의 글은 공개된 뒤에야 걸러졌습니다.&lt;/p&gt;
+&lt;h2 id=&quot;그래서-정한-순서&quot;&gt;그래서 정한 순서&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;AI가 초안을 만듭니다. 묻지 않고 시작해도 됩니다.&lt;/li&gt;
+&lt;li&gt;미리보기로 봅니다. 공개된 사이트는 그대로 둡니다.&lt;/li&gt;
+&lt;li&gt;고칠 곳을 짧게 말합니다.&lt;/li&gt;
+&lt;li&gt;공개는 사람이 말할 때만 합니다.&lt;/li&gt;
+&lt;li&gt;공개한 뒤에는 AI가 실제 사이트를 열어 확인합니다.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;혼자 일할 때 모자란 것은 손이지 판단이 아닙니다. 손은 빌리고 판단은 남겨 둡니다. 맡길 범위를 정하는 일반적인 방법은 &lt;a href=&quot;/insights/ai-agent-trends&quot;&gt;AI 에이전트에게 어디까지 맡길까&lt;/a&gt;에 있습니다.&lt;/p&gt;
+&lt;p&gt;이 글의 초안도 AI가 썼습니다. 공개할지는 사람이 정했습니다.&lt;/p&gt;
+</content:encoded>
+  </item>
   <item>
     <title>같은 5초 모션, 코드로 만들기와 영상 AI로 만들기</title>
     <link>https://www.thinkthenrun.com/insights/code-vs-ai-motion</link>

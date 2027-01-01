@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { posts } from '../content/generated'
 import PageMeta from '../components/PageMeta'
+import PostMotion from '../components/PostMotion'
 import { pageMain, textLink, wrap } from '../components/ui'
 import { insightPosts } from '../lib/insights'
 import {
@@ -213,7 +214,8 @@ export default function PostPage() {
           </nav>
         )}
         <div className="min-w-0 max-w-[720px]">
-          <div ref={contentRef} className="post-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div key={post.slug} ref={contentRef} className="post-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <PostMotion key={post.slug} root={contentRef} slug={post.slug} />
           <button
             type="button"
             onClick={sharePost}

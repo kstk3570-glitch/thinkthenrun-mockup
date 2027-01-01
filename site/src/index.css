@@ -100,6 +100,23 @@ body {
   }
 }
 
+.post-content [data-motion] {
+  margin: 1.4rem 0;
+}
+
+.post-content figure {
+  margin: 1.4rem 0;
+}
+
+.post-content .compare figure {
+  margin: 0;
+}
+
+.post-content figure img {
+  width: 100%;
+  border: 1px solid #a9aebc;
+}
+
 .post-content video {
   display: block;
   width: 100%;
