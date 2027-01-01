@@ -2,12 +2,15 @@
   "version": 1,
   "include": [
     "/",
-    "/insights*",
-    "/services*",
-    "/ai-guide*",
-    "/tools*"
+    "/insights",
+    "/insights/*",
+    "/services",
+    "/services/*",
+    "/ai-guide",
+    "/tools"
   ],
   "exclude": [
+    "/assets/images/*",
     "/assets/*"
   ]
 }
