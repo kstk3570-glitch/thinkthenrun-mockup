@@ -5,9 +5,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 # Static assets - serve directly with long-term caching
-/og/tools/*
+/assets/images/*
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: image/svg+xml
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /og/*.svg
   Cache-Control: public, max-age=31536000, immutable
@@ -36,6 +39,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Prevent SPA fallback for static assets
+/assets/images/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
 /og/*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

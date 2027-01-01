@@ -6,28 +6,31 @@
 /og-default.svg  /og-default.svg  200
 
 # Static SVG thumbnails - serve directly, not through SPA fallback
-/og/tools/midjourney.svg  /og/tools/midjourney.svg  200
-/og/tools/dalle3.svg  /og/tools/dalle3.svg  200
-/og/tools/comfyui.svg  /og/tools/comfyui.svg  200
-/og/tools/agent.svg  /og/tools/agent.svg  200
-/og/tools/coding.svg  /og/tools/coding.svg  200
-/og/tools/design.svg  /og/tools/design.svg  200
-/og/tools/graphics-3d.svg  /og/tools/graphics-3d.svg  200
-/og/tools/image.svg  /og/tools/image.svg  200
-/og/tools/infra.svg  /og/tools/infra.svg  200
-/og/tools/llm.svg  /og/tools/llm.svg  200
-/og/tools/productivity.svg  /og/tools/productivity.svg  200
-/og/tools/specialized.svg  /og/tools/specialized.svg  200
-/og/tools/video.svg  /og/tools/video.svg  200
-/og/tools/voice.svg  /og/tools/voice.svg  200
-/og/tools/workflow.svg  /og/tools/workflow.svg  200
-/og/tools/writing.svg  /og/tools/writing.svg  200
-/og/tools/generic-agent.svg  /og/tools/generic-agent.svg  200
-/og/tools/generic-business.svg  /og/tools/generic-business.svg  200
-/og/tools/generic-content.svg  /og/tools/generic-content.svg  200
-/og/tools/generic-data.svg  /og/tools/generic-data.svg  200
-/og/tools/generic-dev.svg  /og/tools/generic-dev.svg  200
-/og/tools/ai-graphics-3d-comparison.svg  /og/tools/ai-graphics-3d-comparison.svg  200
+/assets/images/midjourney.svg  /assets/images/midjourney.svg  200
+/assets/images/dalle3.svg  /assets/images/dalle3.svg  200
+/assets/images/comfyui.svg  /assets/images/comfyui.svg  200
+/assets/images/agent.svg  /assets/images/agent.svg  200
+/assets/images/coding.svg  /assets/images/coding.svg  200
+/assets/images/design.svg  /assets/images/design.svg  200
+/assets/images/graphics-3d.svg  /assets/images/graphics-3d.svg  200
+/assets/images/image.svg  /assets/images/image.svg  200
+/assets/images/infra.svg  /assets/images/infra.svg  200
+/assets/images/llm.svg  /assets/images/llm.svg  200
+/assets/images/productivity.svg  /assets/images/productivity.svg  200
+/assets/images/specialized.svg  /assets/images/specialized.svg  200
+/assets/images/video.svg  /assets/images/video.svg  200
+/assets/images/voice.svg  /assets/images/voice.svg  200
+/assets/images/workflow.svg  /assets/images/workflow.svg  200
+/assets/images/writing.svg  /assets/images/writing.svg  200
+/assets/images/generic-agent.svg  /assets/images/generic-agent.svg  200
+/assets/images/generic-business.svg  /assets/images/generic-business.svg  200
+/assets/images/generic-content.svg  /assets/images/generic-content.svg  200
+/assets/images/generic-data.svg  /assets/images/generic-data.svg  200
+/assets/images/generic-dev.svg  /assets/images/generic-dev.svg  200
+/assets/images/ai-graphics-3d-comparison.svg  /assets/images/ai-graphics-3d-comparison.svg  200
+/assets/images/midjourney.svg  /assets/images/midjourney.svg  200
+/assets/images/dalle3.svg  /assets/images/dalle3.svg  200
+/assets/images/comfyui.svg  /assets/images/comfyui.svg  200
 
-# Generic catch-all for any other SVG in og/tools
-/og/tools/*.svg  /og/tools/:splat  200
+# Generic catch-all for any other SVG in assets/images
+/assets/images/*.svg  /assets/images/:splat  200
