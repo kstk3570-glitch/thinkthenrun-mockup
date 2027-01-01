@@ -37,7 +37,7 @@ function InviteBand() {
   }
 
   return (
-    <section aria-labelledby="invite-title" className="bg-[#FFC21A]">
+    <section aria-labelledby="invite-title" className="-mt-px bg-[#FFC21A]">
       <div className={`${wrap} grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 pt-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
         <div className="flex flex-col items-start gap-5">
           <h2 id="invite-title" className={bandTitle}>
