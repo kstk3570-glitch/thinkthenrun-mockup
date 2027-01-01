@@ -1,11 +1,2 @@
-# Cloudflare Pages - explicit static asset rules before SPA fallback
-/assets/images/*  /assets/images/:splat  200
-/assets/*  /assets/:splat  200
-/robots.txt  /robots.txt  200
-/sitemap.xml  /sitemap.xml  200
-/mannequin.html  /mannequin.html  200
-/og-default.svg  /og-default.svg  200
-/og/tools/*  /og/tools/:splat  200
-
-# SPA fallback - only for routes that don't match static assets
-/*  /index.html  200
+# Cloudflare Pages - no SPA fallback, static files only
+# Client-side routing handled by React Router in browser
