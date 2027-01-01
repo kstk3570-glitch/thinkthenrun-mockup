@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_paper",
+  "timestamp": "2026-12-31T13:58:09.588973+00:00",
+  "symbol": "BTC/USDT",
+  "side": "buy",
+  "quote": 50954.97,
+  "initial_usdt": 1000.0,
+  "order_budget_usdt": 100.0,
+  "fill": {
+    "id": "paper-5d174f08ee5d41e8a6de60f8d015f719",
+    "status": "closed",
+    "average": 50980.447485,
+    "filled": 0.0019595767559610687,
+    "fee": 0.09990009990009992
+  },
+  "spent_usdt": 100.00000000000001,
+  "remaining_usdt": 900.0,
+  "btc_balance": 0.0019595767559610687,
+  "fee_rate": 0.001,
+  "slippage": 0.0005
+}

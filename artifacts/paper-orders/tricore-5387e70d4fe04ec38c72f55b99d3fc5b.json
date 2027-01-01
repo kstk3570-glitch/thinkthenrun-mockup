@@ -1,0 +1,153 @@
+{
+  "id": "tricore-5387e70d4fe04ec38c72f55b99d3fc5b",
+  "mode": "isolated_historical_paper_replay",
+  "timestamp": "2026-12-31T14:29:12.075947+00:00",
+  "symbol": "BTC/USDT",
+  "interval": "15m",
+  "settings": {
+    "initial": 1000,
+    "allocation": 25,
+    "fast": 10,
+    "slow": 50,
+    "strategy": "tricore"
+  },
+  "closed_candles": 499,
+  "first_candle": 1798277400000,
+  "last_closed_candle": 1798725600000,
+  "latest_signal": null,
+  "next_open_available": true,
+  "orders": [
+    {
+      "time": 1798357500000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798357500000-buy",
+      "status": "closed",
+      "average": 49662.93906,
+      "filled": 0.005028905950340866,
+      "fee": 0.2497502497502498
+    },
+    {
+      "time": 1798379100000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798379100000-sell",
+      "status": "closed",
+      "average": 49426.384445,
+      "filled": 0.005028905950340866,
+      "fee": 0.24856063883929574
+    },
+    {
+      "time": 1798394400000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798394400000-buy",
+      "status": "closed",
+      "average": 50203.018964999996,
+      "filled": 0.0049748053981448406,
+      "fee": 0.2497502497502498
+    },
+    {
+      "time": 1798404300000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798404300000-sell",
+      "status": "closed",
+      "average": 49946.77412,
+      "filled": 0.0049748053981448406,
+      "fee": 0.24847548151209703
+    },
+    {
+      "time": 1798472700000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798472700000-buy",
+      "status": "closed",
+      "average": 48656.586135,
+      "filled": 0.005132917649777276,
+      "fee": 0.2497502497502498
+    },
+    {
+      "time": 1798475400000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798475400000-sell",
+      "status": "closed",
+      "average": 48275.430210000006,
+      "filled": 0.005132917649777276,
+      "fee": 0.24779380777550014
+    },
+    {
+      "time": 1798501500000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798501500000-buy",
+      "status": "closed",
+      "average": 49079.157315,
+      "filled": 0.005088723266931865,
+      "fee": 0.24975024975024973
+    },
+    {
+      "time": 1798510500000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798510500000-sell",
+      "status": "closed",
+      "average": 48716.159735,
+      "filled": 0.005088723266931865,
+      "fee": 0.2479030555190638
+    },
+    {
+      "time": 1798518600000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798518600000-buy",
+      "status": "closed",
+      "average": 49240.968179999996,
+      "filled": 0.00507200120105863,
+      "fee": 0.24975024975024976
+    },
+    {
+      "time": 1798525800000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798525800000-sell",
+      "status": "closed",
+      "average": 48958.738385000004,
+      "filled": 0.00507200120105863,
+      "fee": 0.2483187798910353
+    },
+    {
+      "time": 1798608600000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798608600000-buy",
+      "status": "closed",
+      "average": 48737.466555,
+      "filled": 0.005124399510352221,
+      "fee": 0.24975024975024976
+    },
+    {
+      "time": 1798652700000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798652700000-sell",
+      "status": "closed",
+      "average": 48540.007855,
+      "filled": 0.005124399510352221,
+      "fee": 0.248738392484655
+    },
+    {
+      "time": 1798668900000,
+      "side": "buy",
+      "id": "replay-BTCUSDT-1798668900000-buy",
+      "status": "closed",
+      "average": 49780.878,
+      "filled": 0.005016991659935161,
+      "fee": 0.24975024975024973
+    },
+    {
+      "time": 1798700400000,
+      "side": "sell",
+      "id": "replay-BTCUSDT-1798700400000-sell",
+      "status": "closed",
+      "average": 50960.676915000004,
+      "filled": 0.005016991659935161,
+      "fee": 0.2556692910672053
+    }
+  ],
+  "cash": 993.7139876417633,
+  "quantity": 0,
+  "mark_price": 51023.31,
+  "equity": 993.7139876417633,
+  "fee_rate": 0.001,
+  "slippage": 0.0005
+}
