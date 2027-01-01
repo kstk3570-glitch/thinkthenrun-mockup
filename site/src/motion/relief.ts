@@ -74,6 +74,49 @@ const DRAW: Record<ReliefShape, (g: Pen) => void> = {
       g.lineWidth = 2
       g.strokeRect(x + 1, 7, 10, 24)
     })
+  },
+  talk: (g) => {
+    g.fillRect(9, 5, 42, 22)
+    g.beginPath()
+    ;[[17, 26], [29, 26], [17, 35]].forEach(([x, y]) => g.lineTo(x, y))
+    g.fill()
+    g.clearRect(15, 11, 30, 3)
+    g.clearRect(15, 18, 18, 3)
+  },
+  cup: (g) => {
+    g.beginPath()
+    ;[[13, 9], [41, 9], [37, 28], [17, 28]].forEach(([x, y]) => g.lineTo(x, y))
+    g.fill()
+    g.lineWidth = 3.5
+    g.beginPath()
+    g.arc(41, 17, 5.5, -1.6, 1.7)
+    g.stroke()
+    g.fillRect(9, 31, 36, 3)
+  },
+  letter: (g) => {
+    g.fillRect(9, 6, 42, 26)
+    g.globalCompositeOperation = 'destination-out'
+    line(g, 2.6, 9, 7, 30, 22, 51, 7)
+    g.globalCompositeOperation = 'source-over'
+  },
+  switch: (g) => {
+    g.lineCap = 'round'
+    line(g, 18, 20, 19, 40, 19)
+    g.lineCap = 'butt'
+    g.globalCompositeOperation = 'destination-out'
+    dot(g, 40, 19, 6)
+    g.globalCompositeOperation = 'source-over'
+  },
+  snow: (g) => {
+    for (let i = 0; i < 3; i++) {
+      const a = (i * Math.PI) / 3 + Math.PI / 2
+      const x = Math.cos(a)
+      const y = Math.sin(a)
+      line(g, 3, 30 - x * 16, 19 - y * 16, 30 + x * 16, 19 + y * 16)
+      for (const s of [-1, 1])
+        for (const b of [-0.7, 0.7])
+          line(g, 2.2, 30 + s * x * 9, 19 + s * y * 9, 30 + s * (x * 9 + Math.cos(a + b) * 6), 19 + s * (y * 9 + Math.sin(a + b) * 6))
+    }
   }
 }
 
