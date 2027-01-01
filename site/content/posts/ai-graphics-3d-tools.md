@@ -9,7 +9,7 @@ format: "comparison"
 ai: true
 tags: [Midjourney, DALL-E, ComfyUI, 3D]
 summary: "AI 그래픽/3D 도구 비교 가이드입니다. 분류체계 1의 'AI 그래픽 & 3D'에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다."
-thumbnail: "/og/tools/ai-graphics-3d-comparison.svg"
+thumbnail: "/og/tools/ai-graphics-3d-comparison-v2.svg"
 ---
 
 ## 개요
