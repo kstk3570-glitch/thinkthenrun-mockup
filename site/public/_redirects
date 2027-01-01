@@ -5,32 +5,5 @@
 /mannequin.html  /mannequin.html  200
 /og-default.svg  /og-default.svg  200
 
-# Static SVG thumbnails - serve directly, not through SPA fallback
-/assets/images/midjourney.svg  /assets/images/midjourney.svg  200
-/assets/images/dalle3.svg  /assets/images/dalle3.svg  200
-/assets/images/comfyui.svg  /assets/images/comfyui.svg  200
-/assets/images/agent.svg  /assets/images/agent.svg  200
-/assets/images/coding.svg  /assets/images/coding.svg  200
-/assets/images/design.svg  /assets/images/design.svg  200
-/assets/images/graphics-3d.svg  /assets/images/graphics-3d.svg  200
-/assets/images/image.svg  /assets/images/image.svg  200
-/assets/images/infra.svg  /assets/images/infra.svg  200
-/assets/images/llm.svg  /assets/images/llm.svg  200
-/assets/images/productivity.svg  /assets/images/productivity.svg  200
-/assets/images/specialized.svg  /assets/images/specialized.svg  200
-/assets/images/video.svg  /assets/images/video.svg  200
-/assets/images/voice.svg  /assets/images/voice.svg  200
-/assets/images/workflow.svg  /assets/images/workflow.svg  200
-/assets/images/writing.svg  /assets/images/writing.svg  200
-/assets/images/generic-agent.svg  /assets/images/generic-agent.svg  200
-/assets/images/generic-business.svg  /assets/images/generic-business.svg  200
-/assets/images/generic-content.svg  /assets/images/generic-content.svg  200
-/assets/images/generic-data.svg  /assets/images/generic-data.svg  200
-/assets/images/generic-dev.svg  /assets/images/generic-dev.svg  200
-/assets/images/ai-graphics-3d-comparison.svg  /assets/images/ai-graphics-3d-comparison.svg  200
-/assets/images/midjourney.svg  /assets/images/midjourney.svg  200
-/assets/images/dalle3.svg  /assets/images/dalle3.svg  200
-/assets/images/comfyui.svg  /assets/images/comfyui.svg  200
-
-# Generic catch-all for any other SVG in assets/images
-/assets/images/*.svg  /assets/images/:splat  200
+# OG tools images - served via Pages Function at functions/og/tools/[[path]].js
+/og/tools/*  /og/tools/:splat  200
