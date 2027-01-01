@@ -19,7 +19,6 @@ npm run preview   # 빌드 결과 미리보기
 - `src/pages/AiGuide.tsx`: 하려는 일별 도구 추천(`src/lib/tools.ts`)
 - `src/pages/Insights.tsx`: `content/insights.json`에 적은 글만 표시
 - `src/pages/PostPage.tsx`: 목차/본문/이전·다음/관련 글/코드 복사
-- `src/components/Mannequin.tsx`: 3D 가이드
 - `src/components/PageMeta.tsx`: 라우트별 제목/OG/JSON-LD/캐노니컬
 - `src/content/generated.ts`: 빌드 생성물 (직접 수정 금지)
 - `content/posts/*.md`: 콘텐츠 소스

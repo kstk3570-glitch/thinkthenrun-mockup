@@ -95,7 +95,6 @@ const entries = [
   { path: '/services', lastmod: today },
   { path: '/ai-guide', lastmod: today },
   { path: '/insights', lastmod: today },
-  { path: '/mannequin.html', lastmod: today },
   ...listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 ]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
