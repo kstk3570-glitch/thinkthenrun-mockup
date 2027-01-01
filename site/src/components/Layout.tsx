@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { loadDisplayFont } from '../motion/font'
 
 const nav = [
   { label: '소개', to: '/' },
   { label: '서비스', to: '/services' },
   { label: 'Tools', to: '/ai-guide' },
   { label: '인사이트', to: '/insights' },
+  { label: '문의', to: '#contact' },
 ]
 
-// 첫 페이지에서는 "소개"가 자기 자신이므로 모션 구역으로, 문의는 페이지 끝으로 보냅니다.
-const homeNav = [{ label: '모션', to: '#work' }, ...nav.slice(1), { label: '문의', to: '#contact' }]
+// 첫 페이지에서는 "소개"가 자기 자신이므로 모션 구역으로 보냅니다.
+const homeNav = [{ label: '모션', to: '#work' }, ...nav.slice(1)]
 
 type NavLinkProps = { to: string; className: string; current: boolean; onClick?: () => void; children: ReactNode }
 
@@ -28,9 +30,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const home = pathname === '/'
   const items = home ? homeNav : nav
-  const navTone = home
-    ? 'text-white hover:bg-white/15'
-    : 'text-muted hover:bg-white hover:text-ink'
+  const navTone = 'text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8'
 
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/'
@@ -44,6 +44,10 @@ export default function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (navigationType !== 'POP') window.scrollTo(0, 0)
   }, [pathname, navigationType])
+
+  useEffect(() => {
+    void loadDisplayFont()
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -65,16 +69,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         본문으로 건너뛰기
       </a>
-      <header
-        className={`sticky top-0 z-40 ${
-          home ? 'bg-night text-white' : 'border-b border-line bg-white/75 backdrop-blur-xl'
-        }`}
-      >
-        <div
-          className={`mx-auto flex items-center justify-between gap-4 py-3 ${
-            home ? 'max-w-[1360px] px-[clamp(20px,4vw,56px)]' : 'max-w-6xl px-5'
-          }`}
-        >
+      <header className="sticky top-0 z-40 bg-night font-display text-white">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-[clamp(20px,4vw,56px)] py-3">
           <Link to="/" className="flex items-center gap-2 text-base font-extrabold tracking-tight">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-br from-rose to-sky" />
             ThinkThenRun
@@ -100,9 +96,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
-              className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition md:hidden ${navTone} ${
-                home ? 'border-white/50' : 'border-line'
-              }`}
+              className={`rounded-full border border-white/50 px-3 py-1.5 text-sm font-semibold transition md:hidden ${navTone}`}
             >
               {open ? '닫기' : '메뉴'}
             </button>
@@ -113,7 +107,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <nav
             aria-label="모바일 메뉴"
             id="mobile-nav"
-            className={`border-t px-5 py-2 md:hidden ${home ? 'border-white/20 bg-night' : 'border-line bg-white/95'}`}
+            className="border-t border-white/20 bg-night px-5 py-2 md:hidden"
           >
             {items.map((item) => (
               <NavLink
@@ -121,9 +115,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 to={item.to}
                 onClick={() => setOpen(false)}
                 current={isActive(item.to)}
-                className={`block rounded-lg px-3 py-2 text-sm font-semibold transition ${
-                  home ? 'text-white hover:bg-white/15' : 'text-muted hover:bg-rose-50 hover:text-ink'
-                }`}
+                className="block rounded-lg px-3 py-3 text-base font-semibold text-white transition hover:bg-white/15"
               >
                 {item.label}
               </NavLink>
@@ -134,42 +126,30 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {children}
 
-      {home ? (
-        <footer id="contact" className="scroll-mt-14 bg-night font-display text-white">
-          <div className="mx-auto flex max-w-[1360px] flex-col gap-[clamp(36px,4vw,56px)] px-[clamp(20px,4vw,56px)] py-[clamp(64px,8vw,120px)]">
-            <h2 className="break-keep text-[clamp(34px,5vw,68px)] font-extrabold leading-[1.15] tracking-[-0.03em]">
-              같이 만들 것이 있다면
-            </h2>
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a
-                href="mailto:hello@thinkthenrun.com"
-                className="inline-flex min-h-[52px] items-center bg-white px-[26px] text-[17px] font-bold text-night hover:text-magenta-deep"
-              >
-                hello@thinkthenrun.com
-              </a>
-              <a
-                href="https://github.com/kstk3570-glitch"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4 hover:text-[#FF8CC0]"
-              >
-                GitHub
-              </a>
-            </div>
-            <p className="text-sm text-[#D5D8E2]">© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
+      <footer id="contact" className="scroll-mt-14 bg-night font-display text-white">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-[clamp(36px,4vw,56px)] px-[clamp(20px,4vw,56px)] py-[clamp(64px,8vw,120px)]">
+          <h2 className="break-keep text-[clamp(34px,5vw,68px)] font-extrabold leading-[1.15] tracking-[-0.03em]">
+            같이 만들 것이 있다면
+          </h2>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a
+              href="mailto:hello@thinkthenrun.com"
+              className="inline-flex min-h-[52px] items-center bg-white px-[26px] text-[17px] font-bold text-night hover:text-magenta-deep"
+            >
+              hello@thinkthenrun.com
+            </a>
+            <a
+              href="https://github.com/kstk3570-glitch"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4 hover:text-[#FF8CC0]"
+            >
+              GitHub
+            </a>
           </div>
-        </footer>
-      ) : (
-        <footer className="mt-16 border-t border-line bg-white/60">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
-            <div className="flex gap-4">
-              <a className="inline-flex min-h-6 items-center hover:text-ink" href="mailto:hello@thinkthenrun.com">Email</a>
-              <a className="inline-flex min-h-6 items-center hover:text-ink" href="https://github.com/kstk3570-glitch" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </div>
-        </footer>
-      )}
+          <p className="text-sm text-[#D5D8E2]">© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
+        </div>
+      </footer>
     </div>
   )
 }

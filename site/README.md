@@ -15,8 +15,9 @@ npm run preview   # 빌드 결과 미리보기
 ## 구조
 
 - `src/pages/Home.tsx`: 히어로/카드 레일/3D 매니퀸/About/Insights 미리보기/연락처 폼
-- `src/pages/Services.tsx`: 서비스 목록
-- `src/pages/Insights.tsx`: 검색/카테고리/태그/페이지네이션
+- `src/pages/Services.tsx`: 한줄모임초대 3D 초대장, 코인 실험실 3D 차트
+- `src/pages/AiGuide.tsx`: 하려는 일별 도구 추천(`src/lib/tools.ts`)
+- `src/pages/Insights.tsx`: `content/insights.json`에 적은 글만 표시
 - `src/pages/PostPage.tsx`: 목차/본문/이전·다음/관련 글/코드 복사
 - `src/components/Mannequin.tsx`: 3D 가이드
 - `src/components/PageMeta.tsx`: 라우트별 제목/OG/JSON-LD/캐노니컬
@@ -32,6 +33,7 @@ npm run preview   # 빌드 결과 미리보기
 - `content/posts/*.md`에 글을 추가합니다. 프런트매터: `title`, `date`, `updated`, `category`, `tags`, `summary`, `thumbnail`.
 - `npm run content` → `src/content/generated.ts` 생성
 - `npm run dev` / `npm run build` 시 자동 실행
+- 목록/RSS/사이트맵에 보이려면 `content/insights.json`에도 추가합니다. 없으면 주소로만 열립니다.
 - `/insights` 목록, `/insights/:slug` 상세 페이지
 - `##`/`###` 제목은 목차/앵커로 자동 생성
 

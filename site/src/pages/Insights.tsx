@@ -1,272 +1,118 @@
-import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { posts } from '../content/generated'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import { itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
+import { TOPICS, insights, type ReliefShape, type Topic } from '../lib/insights'
 import { collectionPage, organization, website } from '../lib/structured-data'
-import { DOMAINS, domainFor, type DomainId } from '../lib/domains'
+import Scene from '../motion/Scene'
 
-type DomainFilter = 'all' | DomainId
+const TITLE = '인사이트 | ThinkThenRun'
+const DESCRIPTION = '만들면서 알게 된 것을 적습니다. 3D 모션과 모의매매를 만든 기록, AI 도구 이야기를 모았습니다.'
+
+const loadRelief = (input: { current: ReliefShape }) => () =>
+  import('../motion/relief').then((m) => ({ default: m.createRelief(input) }))
+
+const day = (date: string) => date.split('-').join('.')
 
 export default function Insights() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [selectedDomain, setSelectedDomain] = useState<DomainFilter>('all')
-
-  const orderedPosts = useMemo(
-    () => [...posts].sort((a, b) => b.date.localeCompare(a.date)),
-    []
-  )
-
-  const query = searchParams.get('q') ?? ''
-
-  const filtered = useMemo(() => {
-    let result = orderedPosts
-    const q = query.trim().toLowerCase()
-    if (q) {
-      result = result.filter(
-        (post) =>
-          post.title.toLowerCase().includes(q) ||
-          post.summary.toLowerCase().includes(q) ||
-          post.tags.some((item) => item.toLowerCase().includes(q))
-      )
-    }
-    if (selectedDomain !== 'all') {
-      result = result.filter((post) => domainFor(post) === selectedDomain)
-    }
-    return result
-  }, [query, orderedPosts, selectedDomain])
-
-  const domainCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: orderedPosts.length }
-    DOMAINS.forEach((domain) => {
-      counts[domain.id] = orderedPosts.filter((post) => domainFor(post) === domain.id).length
-    })
-    return counts
-  }, [orderedPosts])
-
-  const taxonomyLabel = (id: string) => {
-    if (id === '1') return '도구/가이드'
-    if (id === '2') return '인사이트'
-    return id
-  }
-
-  const taxonomyIcon = (id: string) => {
-    if (id === '1') return '🧰'
-    if (id === '2') return '💡'
-    return ''
-  }
-
-  const clearQuery = () => setSearchParams(new URLSearchParams(), { replace: true })
-
-  const renderPostCard = (post: typeof posts[number]) => {
-    const domainId = domainFor(post)
-    const domain = DOMAINS.find((d) => d.id === domainId)
-    return (
-      <Link
-        key={post.slug}
-        to={`/insights/${post.slug}`}
-        className="group rounded-2xl border border-line bg-white/70 p-4 transition hover:border-ink/20 hover:bg-white"
-      >
-        <img
-          src={post.thumbnail || '/og-default.png'}
-          alt=""
-          width={1200}
-          height={630}
-          loading="lazy"
-          decoding="async"
-          className="mb-3 h-32 w-full rounded-xl object-cover"
-        />
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
-          <span className="flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-700">
-            <span aria-hidden>{domain?.icon}</span>
-            {domain?.title}
-          </span>
-          <span className="flex items-center gap-1">
-            <span aria-hidden>{taxonomyIcon(post.taxonomy)}</span>
-            {taxonomyLabel(post.taxonomy)}
-          </span>
-        </div>
-        <h4 className="mt-2 text-lg font-extrabold leading-snug tracking-tight group-hover:text-rose-700 line-clamp-2">
-          {post.title}
-        </h4>
-        <p className="mt-1 text-sm text-muted">{post.summary}</p>
-        <p className="mt-2 text-[11px] font-semibold text-muted">
-          {post.readingTime}분 읽기 · 수정 {post.updated}
-        </p>
-        <span className="mt-2 inline-block text-sm font-bold text-ink group-hover:underline">
-          읽기 →
-        </span>
-      </Link>
-    )
-  }
+  const [topic, setTopic] = useState<Topic | null>(null)
+  const [active, setActive] = useState(insights[0])
+  const list = topic ? insights.filter((item) => item.topic === topic) : insights
+  const input = useRef(active.shape)
+  input.current = active.shape
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
+    <main id="main" tabIndex={-1} className={pageMain}>
       <PageMeta
-        title="인사이트 | ThinkThenRun"
-        description="AI 도구 가이드, 개발 경험, 트렌드, 자동 업데이트, 활용 사례를 분류체계와 도메인별로 정리합니다."
+        title={TITLE}
+        description={DESCRIPTION}
         image="/og/insights.png"
         imageAlt="ThinkThenRun 인사이트"
         jsonLd={{
           '@context': 'https://schema.org',
           '@graph': [
             website,
-            collectionPage(
-              '/insights',
-              '인사이트 | ThinkThenRun',
-              'AI 도구 가이드, 개발 경험, 트렌드, 자동 업데이트, 활용 사례를 분류체계와 도메인별로 정리합니다.',
-              orderedPosts.map(({ slug, title }) => ({ slug, title }))
-            ),
-            organization,
-          ],
+            collectionPage('/insights', TITLE, DESCRIPTION, insights.map(({ post }) => ({ slug: post.slug, title: post.title }))),
+            organization
+          ]
         }}
       />
 
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Insights</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">인사이트</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-        AI 도구 가이드부터 개발 경험, 트렌드, 자동 업데이트, 활용 사례까지 {posts.length}개를
-        분류체계와 도메인별로 정리했습니다. 목록을 클릭하면 해당 분류의 카드만 표시됩니다.
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-        <Link to="/ai-guide" className="font-semibold text-rose-700 underline underline-offset-2">
-          Tools 보기
-        </Link>
-        <span className="text-muted">·</span>
-        <a
-          href="/rss.xml"
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold text-rose-700 underline underline-offset-2"
-        >
-          RSS 피드
-        </a>
-        <span className="text-muted">새 탭에서 열립니다.</span>
+      <div className="bg-fog">
+        <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pb-8 pt-[clamp(40px,5vw,72px)]`}>
+          <h1 className={pageTitle}>인사이트</h1>
+          <p className="max-w-[24em] pb-2 text-[clamp(18px,1.5vw,21px)] leading-[1.6]">만들면서 알게 된 것을 적습니다.</p>
+        </div>
+        <div className="lg:grid lg:grid-cols-[7fr_5fr]">
+          <Scene
+            load={loadRelief(input)}
+            watch={active}
+            label={`막대가 솟아 그림을 만드는 3D 모션, 지금은 ${active.post.title}`}
+            className="h-[clamp(280px,44vw,620px)]"
+          />
+          <Link
+            to={`/insights/${active.post.slug}`}
+            className="flex flex-col justify-end gap-4 bg-magenta-deep p-[clamp(24px,4vw,56px)] text-white"
+          >
+            <span className="text-[17px] font-bold">
+              {active.topic}, {active.post.readingTime}분
+            </span>
+            <span className="text-balance text-[clamp(28px,3.2vw,44px)] font-extrabold leading-[1.25] tracking-[-0.03em]">
+              {active.post.title}
+            </span>
+            <span className="text-[17px] leading-[1.65]">{active.post.summary}</span>
+            <span className="text-[17px] font-bold underline underline-offset-4">읽기</span>
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-line bg-white/70 p-4">
-        <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => {
-              const next = new URLSearchParams(searchParams)
-              if (event.target.value) next.set('q', event.target.value)
-              else next.delete('q')
-              setSearchParams(next, { replace: true })
-            }}
-            placeholder="제목/요약/태그 검색"
-            aria-label="인사이트 검색"
-            className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose-400 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
-          />
-          {query && (
+      <div className={`${wrap} flex flex-col gap-8 py-[clamp(48px,6vw,88px)]`}>
+        <div role="group" aria-label="글 종류" className="flex flex-wrap gap-2">
+          {[null, ...TOPICS].map((item) => (
             <button
+              key={item ?? 'all'}
               type="button"
-              onClick={clearQuery}
-              className="rounded-xl border border-line px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink"
-            >
-              검색 지우기
-            </button>
-          )}
-        </div>
-
-        <div className="mt-4">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="인사이트 도메인 필터">
-            <button
-              type="button"
-              onClick={() => setSelectedDomain('all')}
-              aria-pressed={selectedDomain === 'all'}
-              className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
-                selectedDomain === 'all'
-                  ? 'border-rose-400 bg-rose-50 text-rose-700'
-                  : 'border-line bg-white/80 text-muted hover:bg-white hover:text-ink'
+              aria-pressed={topic === item}
+              onClick={() => {
+                setTopic(item)
+                setActive(insights.find((entry) => !item || entry.topic === item) ?? insights[0])
+              }}
+              className={`min-h-11 border-2 border-night px-5 text-[17px] font-bold ${
+                topic === item ? 'bg-night text-white' : 'hover:bg-fog'
               }`}
             >
-              전체 ({domainCounts.all})
+              {item ?? '전체'}
             </button>
-            {DOMAINS.map((domain) => (
-              <button
-                key={domain.id}
-                type="button"
-                onClick={() => setSelectedDomain(domain.id)}
-                aria-pressed={selectedDomain === domain.id}
-                className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
-                  selectedDomain === domain.id
-                    ? 'border-rose-400 bg-rose-50 text-rose-700'
-                    : 'border-line bg-white/80 text-muted hover:bg-white hover:text-ink'
-                }`}
+          ))}
+        </div>
+        <ul onMouseLeave={() => setActive(list[0])}>
+          {list.map((item) => (
+            <li key={item.slug}>
+              <Link
+                to={`/insights/${item.post.slug}`}
+                onMouseEnter={() => setActive(item)}
+                onFocus={() => setActive(item)}
+                className="grid gap-x-10 gap-y-1.5 border-t-2 border-night py-7 hover:text-magenta-deep md:grid-cols-[160px_1fr_auto]"
               >
-                {domain.title} ({domainCounts[domain.id]})
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span>
-            {filtered.length}개 글
-            {selectedDomain !== 'all' && (
-              <span> · {DOMAINS.find((d) => d.id === selectedDomain)?.title}</span>
-            )}
-          </span>
-          {query && <span className="font-semibold text-ink">검색 결과</span>}
-        </div>
+                <span className="text-[17px] leading-[1.9] text-[#565B69]">
+                  {item.topic}
+                  {item.fresh && import.meta.env.VITE_PROPOSAL && <strong className="ml-2 text-magenta-deep">새 글 초안</strong>}
+                </span>
+                <span>
+                  <span className={`block ${itemTitle}`}>{item.post.title}</span>
+                  <span className="mt-1.5 block max-w-[44em] text-[17px] leading-[1.65] text-[#444855]">{item.post.summary}</span>
+                </span>
+                <time dateTime={item.post.date} className="leading-[1.9] text-[#565B69]">
+                  {day(item.post.date)}
+                </time>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <a href="/rss.xml" className={`${textLink} self-start`}>
+          RSS로 새 글 받기
+        </a>
       </div>
-
-      {filtered.length === 0 ? (
-        <div
-          role="status"
-          className="mt-6 rounded-2xl border border-line bg-white/70 p-4 text-sm text-muted"
-        >
-          <p>검색 결과가 없습니다. 다른 검색어를 입력하거나 검색을 지워 보세요.</p>
-          <button
-            type="button"
-            onClick={clearQuery}
-            className="mt-2 rounded-lg border border-line px-2 py-1 font-semibold text-ink hover:bg-white"
-          >
-            검색 지우기
-          </button>
-        </div>
-      ) : selectedDomain === 'all' ? (
-        <div className="mt-6 space-y-12">
-          {DOMAINS.map((domain) => {
-            const domainPosts = filtered.filter((post) => domainFor(post) === domain.id)
-            if (domainPosts.length === 0) return null
-            return (
-              <section key={domain.id} aria-labelledby={`domain-${domain.id}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2
-                    id={`domain-${domain.id}`}
-                    className="flex items-center gap-2 text-2xl font-extrabold"
-                  >
-                    <span aria-hidden>{domain.icon}</span>
-                    {domain.title}
-                    <span className="text-base font-semibold text-muted">({domainPosts.length})</span>
-                  </h2>
-                </div>
-                <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">{domain.desc}</p>
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {domainPosts.map(renderPostCard)}
-                </div>
-              </section>
-            )
-          })}
-        </div>
-      ) : (
-        <div className="mt-6">
-          <h2 className="text-2xl font-extrabold">
-            {DOMAINS.find((d) => d.id === selectedDomain)?.title}
-          </h2>
-          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted">
-            선택한 도메인의 카드만 표시됩니다.
-          </p>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {filtered.map(renderPostCard)}
-          </div>
-        </div>
-      )}
     </main>
   )
 }

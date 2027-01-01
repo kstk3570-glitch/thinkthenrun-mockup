@@ -1,11 +1,11 @@
 ---
-title: "AI 에이전트 트렌드 — 도구에서 업무로"
+title: "AI 에이전트에게 어디까지 맡길까"
 date: 2026-12-25
 updated: 2026-12-25
 category: trends
 taxonomy: "2"
 tags: [AI, 트렌드, 에이전트]
-summary: "AI 에이전트를 도구 호출/워크플로/평가/관측 관점에서 정리하고 실무 적용 팁을 다룹니다."
+summary: "AI가 답을 내놓은 것과 일을 끝낸 것은 다릅니다. 맡길 범위와 확인하는 방법을 정리했습니다."
 thumbnail: "/og/ai-agent-trends.png"
 ---
 

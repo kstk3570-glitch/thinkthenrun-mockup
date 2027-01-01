@@ -1,5 +1,6 @@
 # 2. 앞으로 할 것 (Handoff: Next Steps)
 
+- 2027-01-01: 새 글은 `site/content/posts/`에 추가한 뒤 `site/content/insights.json`에도 적어야 목록에 보임.
 - 마지막 갱신: 2026-12-27 08:45 KST
 - SNS 공유 버튼 및 콘텐츠 추가 workflow 최종 검증 완료.
 - 현재 기준: 홈페이지 `www.thinkthenrun.com` = Cloudflare Pages, 한줄모임초대 서비스 `thinkthenrun.com` (apex) = Vercel. 코인 자동매매는 개발 전/향후 계획.
