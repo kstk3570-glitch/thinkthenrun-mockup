@@ -1,2 +1,0 @@
-# Cloudflare Pages - no SPA fallback, static files only
-# Client-side routing handled by React Router in browser
