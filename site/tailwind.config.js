@@ -9,10 +9,14 @@ export default {
         line: 'rgba(15, 23, 42, 0.1)',
         rose: '#f472b6',
         sky: '#38bdf8',
-        cream: '#fcf2f6'
+        cream: '#fcf2f6',
+        night: '#15161c',
+        fog: '#e8eaef',
+        magenta: { DEFAULT: '#f2308b', deep: '#b3125f' }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['"Gothic A1"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif']
       }
     }
   },

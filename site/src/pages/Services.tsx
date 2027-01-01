@@ -27,7 +27,8 @@ const services = [
     title: '3D 인터랙션 웹',
     desc: 'Three.js 기반 3D 가이드와 인터랙션 웹 경험. 현재 3D 데모에서 검증하고 있습니다.',
     tag: '데모',
-    status: '데모 운영'
+    status: '데모 운영',
+    cta: { href: '/services/3d-guide', label: '3D 데모 열기' }
   }
 ]
 
