@@ -2,7 +2,6 @@ import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import { posts } from '../content/generated'
-import guidePoster from '../assets/3d-guide.webp'
 import { organization, webPage, website } from '../lib/structured-data'
 import { loadDisplayFont } from '../motion/font'
 import HeroMotion from '../motion/HeroMotion'
@@ -135,24 +134,6 @@ export default function Home() {
               {orbitPlaying ? '멈춤' : '재생'}
             </button>
           </div>
-        </div>
-
-        <div className="grid items-end gap-x-[clamp(20px,2.4vw,32px)] gap-y-5 md:grid-cols-[5fr_7fr]">
-          <div className="flex flex-col items-start gap-3">
-            <h3 className={itemTitle}>3D 인터랙션 웹</h3>
-            <p className={body}>Three.js로 만든 3D 안내 캐릭터입니다. 인사, 안내, 설명, 강조 순서로 움직입니다.</p>
-            <Link to="/services/3d-guide" className={textLink}>
-              3D 데모 열기
-            </Link>
-          </div>
-          <img
-            src={guidePoster}
-            alt="3D 안내 캐릭터가 손을 들어 안내하는 장면"
-            width={1110}
-            height={624}
-            loading="lazy"
-            className="order-first aspect-video w-full bg-[#FBEFF4] object-cover md:order-none"
-          />
         </div>
       </Section>
 
