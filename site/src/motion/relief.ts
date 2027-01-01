@@ -50,6 +50,30 @@ const DRAW: Record<ReliefShape, (g: Pen) => void> = {
     dot(g, 47, 19, 5)
     dot(g, 31, 7.5, 5)
     dot(g, 31, 30.5, 5)
+  },
+  arrow: (g) => {
+    g.fillRect(12, 14, 21, 10)
+    g.beginPath()
+    g.moveTo(32, 5)
+    g.lineTo(49, 19)
+    g.lineTo(32, 33)
+    g.fill()
+  },
+  label: (g) => {
+    g.beginPath()
+    ;[[22, 7], [50, 7], [50, 31], [22, 31], [10, 19]].forEach(([x, y]) => g.lineTo(x, y))
+    g.fill()
+    g.clearRect(20, 17, 4, 4)
+    g.clearRect(29, 14, 15, 3)
+    g.clearRect(29, 21, 15, 3)
+  },
+  pages: (g) => {
+    g.fillRect(8, 6, 12, 26)
+    g.lineJoin = 'miter'
+    ;[24, 40].forEach((x) => {
+      g.lineWidth = 2
+      g.strokeRect(x + 1, 7, 10, 24)
+    })
   }
 }
 

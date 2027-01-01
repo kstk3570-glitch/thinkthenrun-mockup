@@ -1,8 +1,11 @@
 [
-  { "slug": "making-think-run", "topic": "만든 기록", "shape": "bars", "fresh": true },
-  { "slug": "paper-trading-rules", "topic": "만든 기록", "shape": "candles", "fresh": true },
-  { "slug": "ai-tools-that-closed", "topic": "도구", "shape": "cross", "fresh": true },
-  { "slug": "light-3d-on-phones", "topic": "만든 기록", "shape": "phone", "fresh": true },
+  { "slug": "code-vs-ai-motion", "topic": "도구", "shape": "arrow", "fresh": true },
+  { "slug": "ai-content-label-2027", "topic": "생각", "shape": "label", "fresh": true },
+  { "slug": "why-67-posts-left", "topic": "생각", "shape": "pages", "fresh": true },
+  { "slug": "making-think-run", "topic": "만든 기록", "shape": "bars" },
+  { "slug": "paper-trading-rules", "topic": "만든 기록", "shape": "candles" },
+  { "slug": "ai-tools-that-closed", "topic": "도구", "shape": "cross" },
+  { "slug": "light-3d-on-phones", "topic": "만든 기록", "shape": "phone" },
   { "slug": "claude-code-guide", "topic": "도구", "shape": "prompt" },
   { "slug": "ai-agent-trends", "topic": "생각", "shape": "nodes" }
 ]
