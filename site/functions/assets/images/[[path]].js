@@ -9,8 +9,8 @@ export async function onRequest(context) {
   // Only serve SVG files
   if (filename && filename.endsWith('.svg')) {
     try {
-      // Fetch from the static assets
-      const asset = await env.ASSETS.fetch(new Request(`https://dummy/assets/images/${filename}`));
+      // Fetch from the static assets using the correct path
+      const asset = await env.ASSETS.fetch(new Request(`https://dummy${request.url.split('/assets/images')[0]}/assets/images/${filename}`));
       if (asset.ok) {
         const content = await asset.arrayBuffer();
         return new Response(content, {
