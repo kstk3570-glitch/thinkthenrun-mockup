@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type * as THREE_TYPE from 'three'
+import type * as THREE_TYPE from 'three-r128'
 
 type ThemeKey = 'peach' | 'lavender' | 'mint'
 type CamPreset = 'front' | 'face' | 'angle' | 'orbit'
@@ -103,7 +103,7 @@ export default function Mannequin({ stepIndex: controlledStep, onStepChange }: M
     let THREE: typeof THREE_TYPE;
     let cleanupFn: (() => void) | undefined;
     
-    import('three').then((module) => {
+    import('three-r128').then((module) => {
       THREE = module;
       const cleanup = (function () {
 

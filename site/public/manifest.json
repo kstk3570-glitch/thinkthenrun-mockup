@@ -1,7 +1,7 @@
 {
   "name": "ThinkThenRun",
   "short_name": "ThinkThenRun",
-  "description": "AI로 만들고 운영하는 개발자 ThinkThenRun의 홈페이지",
+  "description": "AI로 만들고 운영하는 ThinkThenRun의 홈페이지",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fcf2f6",
