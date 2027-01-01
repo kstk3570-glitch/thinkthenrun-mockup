@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
-import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
+import { Facts, bandTitle, body, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { readInvite } from '../lib/invite'
 import { trySample } from '../lib/sampleMarket'
 import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../lib/structured-data'
@@ -122,7 +122,7 @@ function CoinBand() {
   const buys = run.fills.filter((fill) => fill.side === 'buy').length
 
   return (
-    <section aria-labelledby="coin-title" className="bg-night text-white">
+    <section aria-labelledby="coin-title" className="border-b border-white/25 bg-night text-white">
       <div className={`${wrap} flex flex-col gap-5 pt-[clamp(56px,7vw,104px)]`}>
         <h2 id="coin-title" className={bandTitle}>
           돈을 걸기 전에 규칙부터 시험합니다
@@ -241,17 +241,6 @@ export default function Services() {
       </div>
       <InviteBand />
       <CoinBand />
-      <section className="bg-fog">
-        <div className={`${wrap} flex flex-wrap items-baseline justify-between gap-x-12 gap-y-3 py-[clamp(48px,6vw,80px)]`}>
-          <div className="flex flex-col gap-2">
-            <h2 className={itemTitle}>실험: 3D 안내 캐릭터</h2>
-            <p className={`${body} text-[#444855]`}>인사하고 안내하는 입체 캐릭터입니다. 끌어서 돌려 볼 수 있습니다.</p>
-          </div>
-          <Link to="/services/3d-guide" className={textLink}>
-            캐릭터 보기
-          </Link>
-        </div>
-      </section>
     </main>
   )
 }
