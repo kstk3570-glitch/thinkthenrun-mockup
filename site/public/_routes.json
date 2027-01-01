@@ -1,13 +1,10 @@
 {
   "version": 1,
-  "rules": [
-    {
-      "pattern": "/assets/**",
-      "origin": "static"
-    },
-    {
-      "pattern": "/*",
-      "origin": "spa"
-    }
+  "include": [
+    "/",
+    "/insights*",
+    "/services*",
+    "/ai-guide*",
+    "/tools*"
   ]
 }
