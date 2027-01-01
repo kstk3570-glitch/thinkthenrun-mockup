@@ -6,5 +6,8 @@
     "/services*",
     "/ai-guide*",
     "/tools*"
+  ],
+  "exclude": [
+    "/assets/**"
   ]
 }
