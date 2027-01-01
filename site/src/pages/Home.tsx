@@ -9,7 +9,7 @@ import OrbitMotion from '../motion/OrbitMotion'
 import WordMotion from '../motion/WordMotion'
 import { usePlaying } from '../motion/usePlaying'
 
-const TITLE = 'ThinkThenRun | AI로 만들고 운영하는 개발자'
+const TITLE = 'ThinkThenRun | AI로 만들고 운영합니다'
 
 const services = [
   {
@@ -63,7 +63,7 @@ export default function Home() {
       <PageMeta
         title={TITLE}
         description="3D 모션과 AI 서비스를 만들고 운영하며, AI를 쓰면서 배운 것을 기록합니다."
-        image="/og/home.png"
+        image="/og/home-v2.png"
         imageAlt="ThinkThenRun 홈페이지"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -82,7 +82,7 @@ export default function Home() {
         >
           <div className="flex flex-[1_1_520px] flex-col gap-4">
             <h1 className="text-balance text-[clamp(32px,4.4vw,60px)] font-extrabold leading-[1.2] tracking-[-0.03em]">
-              AI로 만들고 운영하는 개발자
+              AI로 만들고 운영합니다
             </h1>
             <p className="max-w-[34em] text-[clamp(18px,1.5vw,21px)] leading-[1.65] text-[#D5D8E2]">
               3D 모션을 만들고, 서비스를 직접 운영하며, AI를 쓰면서 배운 것을 적습니다.
