@@ -1,5 +1,5 @@
 ---
-title: "Claude Code 완전 가이드 — 설치부터 워크플로까지"
+title: "Claude Code에 일을 맡기는 법"
 date: 2026-12-22
 updated: 2026-12-22
 category: tools
@@ -8,7 +8,7 @@ subcategory: "coding"
 format: "tutorial"
 ai: true
 tags: [Claude, AI, 코드 에디터]
-summary: "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리."
+summary: "어디까지 허락할지 정하고, 일을 작게 나누고, 결과를 확인하는 순서를 정리했습니다."
 thumbnail: "/og/tools/coding.svg"
 ---
 

@@ -68,7 +68,7 @@ export const posts: Post[] = [
   },
   {
     "slug": "ai-agent-trends",
-    "title": "AI 에이전트 트렌드 — 도구에서 업무로",
+    "title": "AI 에이전트에게 어디까지 맡길까",
     "date": "2026-12-25",
     "updated": "2026-12-25",
     "category": "trends",
@@ -81,7 +81,7 @@ export const posts: Post[] = [
       "트렌드",
       "에이전트"
     ],
-    "summary": "AI 에이전트를 도구 호출/워크플로/평가/관측 관점에서 정리하고 실무 적용 팁을 다룹니다.",
+    "summary": "AI가 답을 내놓은 것과 일을 끝낸 것은 다릅니다. 맡길 범위와 확인하는 방법을 정리했습니다.",
     "thumbnail": "/og/ai-agent-trends.png",
     "readingTime": 2,
     "toc": [
@@ -1141,6 +1141,53 @@ export const posts: Post[] = [
     "content": "<h2 id=\"개요\">개요</h2>\n<p>AI 텍스트/글쓰기 도구 비교 가이드입니다. 분류체계 1의 &#39;텍스트/글쓰기 도구&#39;에 해당하며, 콘텐츠 형식(비교표/가격/추천도)을 따릅니다.</p>\n<h2 id=\"주요-도구-비교\">주요 도구 비교</h2>\n<table>\n<thead>\n<tr>\n<th>도구</th>\n<th>강점</th>\n<th>약점</th>\n<th>가격(시작)</th>\n<th>추천도</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ChatGPT</td>\n<td>범용성, 생태계</td>\n<td>한국어 뉘앙스</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Claude</td>\n<td>긴 문서, 한국어</td>\n<td>기능 제한</td>\n<td>무료/유료</td>\n<td>★★★★☆</td>\n</tr>\n<tr>\n<td>Gemini</td>\n<td>Google 연동</td>\n<td>워크플로우 복잡</td>\n<td>무료/유료</td>\n<td>★★★☆☆</td>\n</tr>\n</tbody></table>\n<h2 id=\"용도별-추천\">용도별 추천</h2>\n<ul>\n<li><strong>블로그/마케팅</strong>: ChatGPT (빠른 초안), Claude (톤 조정)</li>\n<li><strong>논문/장문</strong>: Claude (긴 컨텍스트)</li>\n<li><strong>번역/요약</strong>: Gemini (Google 생태계 연동)</li>\n</ul>\n<h2 id=\"주의사항\">주의사항</h2>\n<ul>\n<li>가격/기능은 빠르게 변경됩니다</li>\n<li>데이터 프라이버시 정책을 확인하세요</li>\n<li>한국어 품질은 사용 시점마다 다를 수 있습니다</li>\n</ul>\n<h2 id=\"결론\">결론</h2>\n<p>용도와 예산에 맞는 도구를 선택하세요. 대부분의 경우 무료 티어로 시작하고, 필요한 기능만 유료로 전환하는 것이 좋습니다.</p>\n"
   },
   {
+    "slug": "ai-tools-that-closed",
+    "title": "문을 닫은 AI 도구 세 가지, 멈춘 도구 한 가지",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "category": "도구",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "AI 도구",
+      "Sora",
+      "DALL-E"
+    ],
+    "summary": "Sora, DALL·E 3, Play.ht는 문을 닫았고 AutoGen은 멈췄습니다. 언제 닫혔는지, 무엇으로 옮기면 되는지 정리했습니다.",
+    "thumbnail": "/og-default.png",
+    "readingTime": 2,
+    "toc": [
+      {
+        "level": 2,
+        "text": "Sora",
+        "id": "sora"
+      },
+      {
+        "level": 2,
+        "text": "DALL·E 3",
+        "id": "dalle-3"
+      },
+      {
+        "level": 2,
+        "text": "Play.ht",
+        "id": "playht"
+      },
+      {
+        "level": 2,
+        "text": "AutoGen",
+        "id": "autogen"
+      },
+      {
+        "level": 2,
+        "text": "도구를 고르기 전에 볼 것",
+        "id": "도구를-고르기-전에-볼-것"
+      }
+    ],
+    "content": "<p>AI 도구 추천 글은 금방 낡습니다. 이 사이트에 있던 비교 글도 그랬습니다. 지금도 추천 목록에 자주 보이지만 더는 쓸 수 없거나 멈춘 도구를 2027년 1월 1일 기준으로 정리했습니다.</p>\n<h2 id=\"sora\">Sora</h2>\n<p>OpenAI의 영상 도구입니다. 개발자용 연결이 2026년 9월 24일에 끝났습니다. OpenAI는 똑같이 바꿔 쓸 모델이 없다고 안내합니다. 소리까지 있는 영상이 필요하면 Veo나 Kling을, 직접 편집하려면 Runway를 먼저 보세요.</p>\n<p><a href=\"https://developers.openai.com/api/docs/deprecations\">OpenAI 종료 안내</a></p>\n<h2 id=\"dalle-3\">DALL·E 3</h2>\n<p>개발자용 연결이 2026년 5월 12일에 끝났습니다. 같은 회사의 새 이미지 모델이 그 자리를 잇습니다. ChatGPT에서 이미지를 만들 때 쓰는 것도 새 모델입니다.</p>\n<p><a href=\"https://developers.openai.com/api/docs/deprecations\">OpenAI 종료 안내</a></p>\n<h2 id=\"playht\">Play.ht</h2>\n<p>글을 목소리로 바꿔 주던 서비스입니다. 회사가 Meta에 인수된 뒤 2025년 12월 31일에 문을 닫은 것으로 알려져 있습니다. 한국어 목소리가 필요하면 ElevenLabs부터 들어 보세요.</p>\n<p><a href=\"https://anyspeech.io/playht-alternatives\">종료 경과를 정리한 글</a></p>\n<h2 id=\"autogen\">AutoGen</h2>\n<p>여러 AI가 함께 일하게 하는 Microsoft의 도구입니다. 사라지지는 않았지만 새 기능을 더 만들지 않습니다. 공식 저장소는 새로 시작하는 사람에게 Microsoft Agent Framework를 쓰라고 안내합니다.</p>\n<p><a href=\"https://github.com/microsoft/autogen\">AutoGen 공식 저장소</a></p>\n<h2 id=\"도구를-고르기-전에-볼-것\">도구를 고르기 전에 볼 것</h2>\n<ul>\n<li>마지막 소식이 언제인지 봅니다. 몇 달째 조용하면 한 번 더 찾아봅니다.</li>\n<li>만든 결과물을 내려받을 수 있는지 봅니다. 문을 닫으면 함께 사라질 수 있습니다.</li>\n<li>한 도구에서만 되는 방식에 너무 기대지 않습니다.</li>\n</ul>\n<p>지금 쓸 만한 도구는 <a href=\"/ai-guide\">Tools</a>에 하려는 일별로 적어 두었습니다.</p>\n"
+  },
+  {
     "slug": "ai-video-generation-tools",
     "title": "AI 비디오 생성 도구 비교: Sora vs Runway vs Pika",
     "date": "2026-12-27",
@@ -1659,7 +1706,7 @@ export const posts: Post[] = [
   },
   {
     "slug": "claude-code-guide",
-    "title": "Claude Code 완전 가이드 — 설치부터 워크플로까지",
+    "title": "Claude Code에 일을 맡기는 법",
     "date": "2026-12-22",
     "updated": "2026-12-22",
     "category": "tools",
@@ -1672,7 +1719,7 @@ export const posts: Post[] = [
       "AI",
       "코드 에디터"
     ],
-    "summary": "터미널 기반 AI 코딩 도구를 프로젝트에 맞게 쓰는 설치/권한/워크플로/문제 해결 정리.",
+    "summary": "어디까지 허락할지 정하고, 일을 작게 나누고, 결과를 확인하는 순서를 정리했습니다.",
     "thumbnail": "/og/tools/coding.svg",
     "readingTime": 2,
     "toc": [
@@ -2655,6 +2702,142 @@ export const posts: Post[] = [
       }
     ],
     "content": "<p>AI 에이전트가 코드를 작성하는 시대가 왔습니다. 하지만 진짜 가치는 코드 생성이 아니라 <strong>워크플로우 자동화</strong>에 있습니다. 이번 글에서는 Hermes Agent를 활용해 개발 워크플로우를 어떻게 자동화했는지, 그리고 어떤 변화를 경험했는지 공유합니다.</p>\n<h2 id=\"서론-개발자의-반복-작업-intro\">서론: 개발자의 반복 작업 {#intro}</h2>\n<p>개발자는 코딩 외에도 많은 반복 작업을 합니다:</p>\n<ul>\n<li>코드 리뷰 및 머지</li>\n<li>배포 및 환경 설정</li>\n<li>문서 작성 및 업데이트</li>\n<li>버그 리포트 작성</li>\n<li>테스트 케이스 작성</li>\n<li>의존성 업데이트</li>\n</ul>\n<p>이런 작업들은 개발자의 집중력을 끊고, 실제 가치 있는 작업(설계, 아키텍처, 핵심 로직)에 투자할 시간을 줄입니다.</p>\n<p><strong>질문</strong>: 이런 반복 작업을 AI 에이전트에게 맡길 수 있을까요?</p>\n<h2 id=\"hermes-agent란-what-is-hermes\">Hermes Agent란? {#what-is-hermes}</h2>\n<p>Hermes Agent는 로컬 환경에서 실행되는 AI 에이전트 프레임워크입니다. 주요 특징:</p>\n<h3 id=\"1-로컬-first-아키텍처\">1. <strong>로컬-first 아키텍처</strong></h3>\n<ul>\n<li>코드와 데이터가 로컬에 머무름</li>\n<li>외부 API 호출 최소화</li>\n<li>프라이버시와 보안 보장</li>\n</ul>\n<h3 id=\"2-도구-사용-능력\">2. <strong>도구 사용 능력</strong></h3>\n<ul>\n<li>터미널 명령 실행</li>\n<li>파일 읽기/쓰기</li>\n<li>Git 작업</li>\n<li>브라우저 자동화</li>\n<li>API 호출</li>\n</ul>\n<h3 id=\"3-맥락-유지\">3. <strong>맥락 유지</strong></h3>\n<ul>\n<li>긴 대화 맥락 기억</li>\n<li>프로젝트 구조 이해</li>\n<li>이전 작업 이력 참조</li>\n</ul>\n<h3 id=\"4-멀티-에이전트-협업\">4. <strong>멀티 에이전트 협업</strong></h3>\n<ul>\n<li>여러 에이전트가 역할 분담</li>\n<li>병렬 작업 처리</li>\n<li>결과 통합</li>\n</ul>\n<h2 id=\"실제-활용-사례-use-cases\">실제 활용 사례 {#use-cases}</h2>\n<h3 id=\"사례-1-코드-리뷰-자동화\">사례 1: 코드 리뷰 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. PR 생성\n2. 리뷰어 지정\n3. 리뷰 대기 (수 시간~수 일)\n4. 피드백 반영\n5. 재리뷰\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. PR 생성\n2. Hermes Agent가 자동 리뷰\n3. 즉시 피드백 (수 분 내)\n4. 피드백 반영\n5. 머지\n</code></pre>\n<p><strong>효과</strong>: 리뷰 시간 90% 단축, 개발자 집중력 유지</p>\n<h3 id=\"사례-2-문서-자동-생성\">사례 2: 문서 자동 생성</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 코드 작성\n2. README 수동 작성\n3. API 문서 수동 작성\n4. 변경 사항 업데이트\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. 코드 작성\n2. Hermes Agent가 자동 문서 생성\n3. 코드 변경 시 자동 업데이트\n</code></pre>\n<p><strong>효과</strong>: 문서 작성 시간 80% 단축, 일관성 유지</p>\n<h3 id=\"사례-3-배포-자동화\">사례 3: 배포 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 빌드\n2. 테스트\n3. 환경 설정\n4. 배포\n5. 모니터링 설정\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 전체 파이프라인 실행\n2. 빌드 → 테스트 → 배포 → 모니터링 자동화\n3. 실패 시 자동 롤백\n</code></pre>\n<p><strong>효과</strong>: 배포 시간 70% 단축, 휴먼 에러 제거</p>\n<h3 id=\"사례-4-버그-리포트-자동화\">사례 4: 버그 리포트 자동화</h3>\n<p><strong>Before</strong>:</p>\n<pre><code>1. 버그 재현\n2. 로그 분석\n3. 환경 정보 수집\n4. 리포트 작성\n</code></pre>\n<p><strong>After</strong>:</p>\n<pre><code>1. Hermes Agent가 자동 버그 리포트 생성\n2. 로그, 환경 정보, 재현 단계 자동 수집\n3. GitHub Issue 자동 생성\n</code></pre>\n<p><strong>효과</strong>: 버그 리포트 작성 시간 85% 단축</p>\n<h2 id=\"설정-및-도입-방법-setup\">설정 및 도입 방법 {#setup}</h2>\n<h3 id=\"1-설치\">1. 설치</h3>\n<pre><code class=\"language-bash\"># Hermes Agent 설치\nnpm install -g hermes-agent\n\n# 프로젝트에 설정\ncd your-project\nhermes init\n</code></pre>\n<h3 id=\"2-기본-설정\">2. 기본 설정</h3>\n<p><code>.hermes/config.yaml</code>:</p>\n<pre><code class=\"language-yaml\">agent:\n  model: gpt-4\n  temperature: 0.3\n  \ntools:\n  - terminal\n  - file_operations\n  - git\n  - browser\n  \ncontext:\n  max_tokens: 128000\n  memory: persistent\n</code></pre>\n<h3 id=\"3-워크플로우-정의\">3. 워크플로우 정의</h3>\n<p><code>.hermes/workflows/code-review.yaml</code>:</p>\n<pre><code class=\"language-yaml\">name: code-review\ntrigger: pull_request\n\nsteps:\n  - name: analyze\n    action: code_analysis\n    tools: [terminal, file_operations]\n    \n  - name: review\n    action: generate_review\n    prompt: |\n      코드를 리뷰하고 다음 사항을 확인하세요:\n      - 버그 및 보안 취약점\n      - 성능 이슈\n      - 코드 스타일 일관성\n      - 테스트 커버리지\n      \n  - name: comment\n    action: github_comment\n    target: pull_request\n</code></pre>\n<h3 id=\"4-실행\">4. 실행</h3>\n<pre><code class=\"language-bash\"># 단일 작업 실행\nhermes run code-review\n\n# 워크플로우 실행\nhermes workflow deploy\n\n# 모니터링\nhermes status\n</code></pre>\n<h2 id=\"효과적인-활용-팁-tips\">효과적인 활용 팁 {#tips}</h2>\n<h3 id=\"1-점진적-도입\">1. <strong>점진적 도입</strong></h3>\n<p>한 번에 모든 작업을 자동화하지 마세요. 가장 반복적인 작업부터 시작하세요:</p>\n<pre><code>1단계: 문서 생성 자동화\n2단계: 코드 리뷰 자동화\n3단계: 배포 자동화\n4단계: 전체 워크플로우 통합\n</code></pre>\n<h3 id=\"2-명확한-프롬프트-작성\">2. <strong>명확한 프롬프트 작성</strong></h3>\n<p>AI 에이전트는 명확한 지시가 필요합니다:</p>\n<pre><code class=\"language-yaml\"># 나쁜 예\nprompt: &quot;코드를 리뷰해줘&quot;\n\n# 좋은 예\nprompt: |\n  이 PR을 리뷰하고 다음 사항을 확인하세요:\n  1. 보안 취약점 (SQL injection, XSS 등)\n  2. 성능 이슈 (N+1 쿼리, 메모리 누수 등)\n  3. 코드 스타일 (ESLint 규칙 준수)\n  4. 테스트 커버리지 (80% 이상)\n  \n  각 이슈에 대해:\n  - 문제 설명\n  - 심각도 (높음/중간/낮음)\n  - 수정 제안\n  형식으로 리포트 작성\n</code></pre>\n<h3 id=\"3-검증-단계-추가\">3. <strong>검증 단계 추가</strong></h3>\n<p>AI의 결과를盲信하지 마세요. 항상 검증 단계를 추가하세요:</p>\n<pre><code class=\"language-yaml\">steps:\n  - name: generate\n    action: code_generation\n    \n  - name: validate\n    action: run_tests\n    on_failure: rollback\n    \n  - name: review\n    action: human_review\n    required: true\n</code></pre>\n<h3 id=\"4-맥락-제공\">4. <strong>맥락 제공</strong></h3>\n<p>프로젝트의 맥락을 AI에게 알려주세요:</p>\n<pre><code class=\"language-yaml\">context:\n  - file: README.md\n  - file: ARCHITECTURE.md\n  - file: .eslintrc.js\n  \nprompt: |\n  이 프로젝트는 React + TypeScript로 작성된 웹 애플리케이션입니다.\n  아키텍처는 ARCHITECTURE.md를 참고하세요.\n  코드 스타일은 .eslintrc.js 규칙을 따릅니다.\n</code></pre>\n<h3 id=\"5-피드백-루프\">5. <strong>피드백 루프</strong></h3>\n<p>AI의 결과를 지속적으로 개선하세요:</p>\n<pre><code class=\"language-yaml\">feedback:\n  - type: correction\n    action: update_prompt\n    \n  - type: success\n    action: reinforce_pattern\n    \n  - type: failure\n    action: add_guardrail\n</code></pre>\n<h2 id=\"결론-개발자의-역할-변화-conclusion\">결론: 개발자의 역할 변화 {#conclusion}</h2>\n<p>AI 에이전트의 도입은 개발자의 역할을 변화시킵니다:</p>\n<h3 id=\"before-코드-작성자\">Before: 코드 작성자</h3>\n<ul>\n<li>코드 작성에 70% 시간 투자</li>\n<li>반복 작업에 30% 시간 투자</li>\n</ul>\n<h3 id=\"after-아키텍트-오케스트레이터\">After: 아키텍트 &amp; 오케스트레이터</h3>\n<ul>\n<li>설계 및 아키텍처에 50% 시간 투자</li>\n<li>AI 에이전트 관리 및 검증에 30% 시간 투자</li>\n<li>핵심 로직 구현에 20% 시간 투자</li>\n</ul>\n<p><strong>핵심 인사이트</strong>: AI 에이전트는 개발자를 대체하지 않습니다. 대신 개발자가 더 가치 있는 작업에 집중할 수 있도록 도와줍니다.</p>\n<h3 id=\"시작하기\">시작하기</h3>\n<p>오늘 바로 시작할 수 있는 작업:</p>\n<ol>\n<li><strong>작은 자동화부터</strong>: 문서 생성이나 코드 포맷팅부터 시작</li>\n<li><strong>프롬프트 라이브러리 구축</strong>: 재사용 가능한 프롬프트 템플릿 작성</li>\n<li><strong>점진적 확장</strong>: 성공적인 자동화를 다른 영역으로 확장</li>\n<li><strong>지속적 개선</strong>: 피드백을 통한 프롬프트 및 워크플로우 개선</li>\n</ol>\n<p>AI 에이전트 시대의 개발자는 코드를 더 적게 작성하지만, 더 큰 가치를 창출합니다. Hermes Agent와 함께 그 여정을 시작해보세요.</p>\n<hr>\n<p><strong>관련 글</strong>:</p>\n<ul>\n<li><a href=\"/insights/ai-agent-trends\">AI 에이전트 트렌드 2026</a></li>\n<li><a href=\"/insights/claude-code-guide\">Claude Code로 코드 리뷰 자동화</a></li>\n<li><a href=\"/insights/binance-bot-devlog\">코인 자동매매 개발 일지</a></li>\n</ul>\n"
+  },
+  {
+    "slug": "light-3d-on-phones",
+    "title": "휴대폰에서도 3D가 버티게 하는 다섯 가지 규칙",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "category": "만든 기록",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "3D",
+      "Three.js",
+      "성능"
+    ],
+    "summary": "3D는 보기 좋지만 무겁습니다. 이 사이트의 모든 3D 모션이 지키는 규칙을 적었습니다.",
+    "thumbnail": "/og/home-v2.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "1. 보일 때만 그리기",
+        "id": "1-보일-때만-그리기"
+      },
+      {
+        "level": 2,
+        "text": "2. 너무 선명하게 그리지 않기",
+        "id": "2-너무-선명하게-그리지-않기"
+      },
+      {
+        "level": 2,
+        "text": "3. 느리면 스스로 낮추기",
+        "id": "3-느리면-스스로-낮추기"
+      },
+      {
+        "level": 2,
+        "text": "4. 끊기면 다시 만들기",
+        "id": "4-끊기면-다시-만들기"
+      },
+      {
+        "level": 2,
+        "text": "5. 움직임을 줄여 달라면 멈추기",
+        "id": "5-움직임을-줄여-달라면-멈추기"
+      }
+    ],
+    "content": "<p>이 사이트에는 3D 모션이 여러 개 있습니다. 모두 영상이 아니라 그 자리에서 계산해 그립니다. 그래서 만지면 반응하지만, 그만큼 휴대폰에는 부담입니다. 모든 모션이 아래 규칙을 지킵니다.</p>\n<h2 id=\"1-보일-때만-그리기\">1. 보일 때만 그리기</h2>\n<p>모션이 화면 가까이 오기 전에는 불러오지도 않습니다. 화면을 벗어나면 그리기를 멈춥니다. 보이지 않는 그림에 배터리를 쓰지 않습니다.</p>\n<h2 id=\"2-너무-선명하게-그리지-않기\">2. 너무 선명하게 그리지 않기</h2>\n<p>요즘 휴대폰은 점이 아주 촘촘합니다. 그 점을 전부 채우면 그릴 양이 몇 배로 늘어납니다. 휴대폰에서는 선명함을 1.5배까지만 올립니다. 움직이는 그림에서는 차이가 잘 보이지 않습니다.</p>\n<h2 id=\"3-느리면-스스로-낮추기\">3. 느리면 스스로 낮추기</h2>\n<p>처음 45장을 그리는 동안 시간을 잽니다. 1초에 28장보다 느리면 선명함을 한 단계 낮춥니다. 좋은 기기와 오래된 기기를 미리 나누지 않고, 실제로 느린지를 보고 정합니다.</p>\n<h2 id=\"4-끊기면-다시-만들기\">4. 끊기면 다시 만들기</h2>\n<p>휴대폰은 메모리가 모자라면 3D 화면을 갑자기 거둬 갑니다. 그럴 때 한 번은 새로 만들어 이어 갑니다. 그래도 안 되면 3D를 빼고 글만 남깁니다. 모션이 없어도 읽는 데는 문제가 없어야 합니다.</p>\n<h2 id=\"5-움직임을-줄여-달라면-멈추기\">5. 움직임을 줄여 달라면 멈추기</h2>\n<p>움직이는 화면을 보면 어지러운 사람이 있습니다. 기기에서 ‘움직임 줄이기’를 켜 둔 사람에게는 멈춘 모습으로 시작합니다. 누구나 멈춤 단추로 언제든 세울 수 있습니다.</p>\n"
+  },
+  {
+    "slug": "making-think-run",
+    "title": "막대 4,968개로 THINK를 RUN으로 바꾸기",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "category": "만든 기록",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "3D",
+      "Three.js",
+      "모션"
+    ],
+    "summary": "첫 화면의 글자는 그림도 영상도 아닙니다. 높이만 바뀌는 막대 수천 개입니다. 어떻게 움직이는지 순서대로 적었습니다.",
+    "thumbnail": "/og/home-v2.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "글자를 높이로 바꾸기",
+        "id": "글자를-높이로-바꾸기"
+      },
+      {
+        "level": 2,
+        "text": "한꺼번에 바꾸지 않기",
+        "id": "한꺼번에-바꾸지-않기"
+      },
+      {
+        "level": 2,
+        "text": "색도 같이 움직이기",
+        "id": "색도-같이-움직이기"
+      },
+      {
+        "level": 2,
+        "text": "휴대폰에서는 절반 아래로",
+        "id": "휴대폰에서는-절반-아래로"
+      }
+    ],
+    "content": "<p>이 사이트에 들어오면 막대가 솟아 THINK가 되고, 몇 초 뒤 RUN으로 바뀝니다. 가로 92개, 세로 54개, 모두 4,968개의 막대가 서 있습니다. 막대는 자리를 옮기지 않습니다. 높이와 색만 바뀝니다.</p>\n<h2 id=\"글자를-높이로-바꾸기\">글자를 높이로 바꾸기</h2>\n<p>먼저 보이지 않는 종이에 THINK를 아주 굵게 씁니다. 그 종이를 막대 수만큼 칸으로 나누고, 칸마다 글자가 얼마나 덮였는지 셉니다. 많이 덮인 칸의 막대는 높이 솟고, 빈 칸의 막대는 바닥에 남습니다.</p>\n<p>글자 가장자리는 반쯤만 덮입니다. 그래서 막대도 반쯤만 올라옵니다. 이 중간 높이 덕분에 글자의 비스듬한 획이 계단처럼 보이지 않습니다.</p>\n<p>RUN도 같은 방법으로 미리 세어 둡니다. 글자가 바뀌는 것은 두 높이 사이를 오가는 일입니다.</p>\n<h2 id=\"한꺼번에-바꾸지-않기\">한꺼번에 바꾸지 않기</h2>\n<p>모든 막대가 동시에 바뀌면 글자가 깜빡이는 것처럼 보입니다. 그래서 왼쪽 막대가 먼저 움직이고, 오른쪽으로 갈수록 늦게 출발하게 했습니다. 가장 늦은 막대는 1.5초쯤 뒤에 움직입니다. 물결이 왼쪽에서 오른쪽으로 지나가면서 글자를 바꿉니다.</p>\n<p>바뀌는 도중에는 막대가 원래보다 조금 더 높이 솟았다가 내려앉습니다. 이 짧은 넘침이 있어야 힘을 받아 움직이는 느낌이 납니다.</p>\n<h2 id=\"색도-같이-움직이기\">색도 같이 움직이기</h2>\n<p>THINK는 하늘색이고 RUN은 분홍색입니다. 색은 높이를 따라갑니다. 막대가 높을수록 글자 색에 가깝고, 낮을수록 바닥 색에 가깝습니다. 그래서 색을 따로 칠할 필요가 없습니다.</p>\n<h2 id=\"휴대폰에서는-절반-아래로\">휴대폰에서는 절반 아래로</h2>\n<p>휴대폰에서는 막대 간격을 1.5배로 넓혀 2,196개만 세웁니다. 글자는 그대로 읽히고, 그릴 양은 절반 아래로 줄어듭니다. 휴대폰을 위한 나머지 규칙은 <a href=\"/insights/light-3d-on-phones\">휴대폰에서도 3D가 버티게 하는 다섯 가지 규칙</a>에 따로 적었습니다.</p>\n"
+  },
+  {
+    "slug": "paper-trading-rules",
+    "title": "돈을 걸기 전에 매매 규칙을 시험하는 법",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "category": "만든 기록",
+    "subcategory": "",
+    "format": "guide",
+    "ai": true,
+    "taxonomy": "2",
+    "tags": [
+      "모의매매",
+      "백테스트",
+      "코인"
+    ],
+    "summary": "좋아 보이는 매매 규칙은 대부분 계산이 너그러운 덕분입니다. 모의매매 실험실을 만들며 정한 네 가지 원칙입니다.",
+    "thumbnail": "/og/services.png",
+    "readingTime": 1,
+    "toc": [
+      {
+        "level": 2,
+        "text": "신호를 본 순간의 가격으로 사지 않기",
+        "id": "신호를-본-순간의-가격으로-사지-않기"
+      },
+      {
+        "level": 2,
+        "text": "비용을 먼저 빼기",
+        "id": "비용을-먼저-빼기"
+      },
+      {
+        "level": 2,
+        "text": "그냥 들고 있는 것과 비교하기",
+        "id": "그냥-들고-있는-것과-비교하기"
+      },
+      {
+        "level": 2,
+        "text": "시세가 비면 멈추기",
+        "id": "시세가-비면-멈추기"
+      },
+      {
+        "level": 2,
+        "text": "아직 하지 않은 것",
+        "id": "아직-하지-않은-것"
+      }
+    ],
+    "content": "<p><a href=\"/services/coin-trading\">코인 자동매매 실험실</a>은 실제 시세로 매매 규칙을 돌려 보는 모의매매입니다. 실제 주문은 넣지 않습니다. 만들면서 가장 신경 쓴 것은 결과를 좋게 보이게 하는 실수를 막는 일이었습니다.</p>\n<h2 id=\"신호를-본-순간의-가격으로-사지-않기\">신호를 본 순간의 가격으로 사지 않기</h2>\n<p>규칙은 15분봉이 마감된 뒤에야 신호를 냅니다. 그런데 계산할 때 바로 그 마감 가격으로 샀다고 치면, 실제로는 할 수 없는 거래를 한 셈입니다. 실험실에서는 신호가 나온 다음 봉의 시작 가격으로 삽니다.</p>\n<h2 id=\"비용을-먼저-빼기\">비용을 먼저 빼기</h2>\n<p>사고팔 때마다 수수료 0.1%와 체결 오차 0.05%를 뺍니다. 한 번은 작아 보여도 자주 사고파는 규칙에서는 금방 쌓입니다. 비용을 빼기 전에만 이기는 규칙이라면 쓸 수 없는 규칙입니다.</p>\n<h2 id=\"그냥-들고-있는-것과-비교하기\">그냥 들고 있는 것과 비교하기</h2>\n<p>시장이 오르면 어떤 규칙이든 돈을 번 것처럼 보입니다. 그래서 처음에 사서 가만히 들고 있었을 때의 결과를 늘 옆에 둡니다. 규칙이 그보다 못하다면, 그 기간에는 아무것도 하지 않는 편이 나았다는 뜻입니다.</p>\n<h2 id=\"시세가-비면-멈추기\">시세가 비면 멈추기</h2>\n<p>시세를 받다 보면 중간이 빌 때가 있습니다. 빈 곳을 짐작해서 채우면 계산은 이어지지만 결과는 믿을 수 없게 됩니다. 실험실은 빠진 봉을 발견하면 모의매매를 멈추고 알려 줍니다. 30일 치 가상 시세로 시험할 때도 빠진 봉에서 멈추는지 확인했습니다.</p>\n<h2 id=\"아직-하지-않은-것\">아직 하지 않은 것</h2>\n<p>실제 돈으로 주문하는 기능은 만들지 않았습니다. 지난 시세에서 잘 맞은 규칙이 앞으로도 맞는다는 보장은 없습니다. 이 글은 계산 방법을 적은 기록이며 투자 권유가 아닙니다.</p>\n"
   },
   {
     "slug": "rag-based-question-answering-for-contextual-response-prediction-system",

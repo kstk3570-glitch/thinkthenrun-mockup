@@ -1,9 +1,8 @@
-import { useEffect, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
-import { posts } from '../content/generated'
+import { insightPosts } from '../lib/insights'
 import { organization, webPage, website } from '../lib/structured-data'
-import { loadDisplayFont } from '../motion/font'
 import HeroMotion from '../motion/HeroMotion'
 import OrbitMotion from '../motion/OrbitMotion'
 import WordMotion from '../motion/WordMotion'
@@ -53,10 +52,6 @@ function Section({ id, title, className = '', children }: { id: string; title: s
 export default function Home() {
   const [heroPlaying, setHeroPlaying] = usePlaying()
   const [orbitPlaying, setOrbitPlaying] = usePlaying()
-
-  useEffect(() => {
-    void loadDisplayFont()
-  }, [])
 
   return (
     <main id="main" tabIndex={-1} className="break-keep bg-white font-display text-night [overflow-wrap:anywhere]">
@@ -158,7 +153,7 @@ export default function Home() {
 
       <Section id="insight" title="AI 인사이트">
         <div>
-          {posts.slice(0, 3).map((post) => (
+          {insightPosts.slice(0, 3).map((post) => (
             <Link
               key={post.slug}
               to={`/insights/${post.slug}`}

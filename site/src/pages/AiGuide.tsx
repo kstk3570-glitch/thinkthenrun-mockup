@@ -1,147 +1,142 @@
-import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { posts } from '../content/generated'
+import { useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
-import { collectionPage, organization, website } from '../lib/structured-data'
-import { TOOL_CATEGORIES, type ToolFormat } from '../lib/toolsTaxonomy'
-import type { Post } from '../content/generated'
+import { bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
+import { organization, webPage, website } from '../lib/structured-data'
+import { BUILT_WITH, CHECKED, GONE, JOBS, OLD_CATEGORY, type JobId } from '../lib/tools'
+import Scene from '../motion/Scene'
+import type { ToolsInput } from '../motion/tools'
 
-const FORMAT_LABEL: Record<ToolFormat, string> = {
-  comparison: '비교',
-  guide: '가이드',
-  tutorial: '튜토리얼',
-}
+const TITLE = 'Tools | ThinkThenRun'
+const DESCRIPTION = '하려는 일을 고르면 쓸 만한 AI 도구를 골라 알려 드립니다. 이 사이트를 만든 도구와 문을 닫은 도구도 정리했습니다.'
+const ids = JOBS.map((job) => job.id)
 
-function formatBadge(format: string) {
-  const key = (Object.keys(FORMAT_LABEL) as ToolFormat[]).includes(format as ToolFormat)
-    ? (format as ToolFormat)
-    : 'guide'
-  return FORMAT_LABEL[key]
-}
+const loadTools = (input: { current: ToolsInput }) => () =>
+  import('../motion/tools').then((m) => ({ default: m.createTools(input) }))
 
 export default function AiGuide() {
-  const toolPosts = useMemo(
-    () => posts.filter((p) => p.category === 'tools' && p.ai !== false),
-    []
-  )
-
-  const covered = new Set(TOOL_CATEGORIES.map((c) => c.id))
-  const unclassified = toolPosts.filter(
-    (p) => !covered.has((p as Post & { subcategory?: string }).subcategory ?? '')
-  )
+  const [params] = useSearchParams()
+  const [index, setIndex] = useState(() => Math.max(0, ids.indexOf(OLD_CATEGORY[params.get('category') ?? ''] ?? 'image')))
+  const input = useRef<ToolsInput>({ index, ids, pick: setIndex })
+  input.current.index = index
+  const job = JOBS[index]
+  const topRef = useRef<HTMLDivElement>(null)
+  const goTo = (id: JobId) => {
+    setIndex(ids.indexOf(id))
+    topRef.current?.scrollIntoView({ block: 'start' })
+  }
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-12">
+    <main id="main" tabIndex={-1} className={pageMain}>
       <PageMeta
-        title="Tools | ThinkThenRun"
-        description="AI 도구/가이드 16개를 카테고리별로 정리한 Tools 페이지입니다. 비교, 가이드, 튜토리얼 형식으로 도구별 용도와 특징을 확인할 수 있습니다."
-        image="/og/tools.png"
-        imageAlt="Tools"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@graph': [
-            website,
-            collectionPage(
-              '/ai-guide',
-              'Tools | ThinkThenRun',
-              'AI 도구/가이드 16개를 카테고리별로 정리한 Tools 페이지입니다.',
-              toolPosts.map(({ slug, title }) => ({ slug, title }))
-            ),
-            organization,
-          ],
-        }}
+        title={TITLE}
+        description={DESCRIPTION}
+        imageAlt="ThinkThenRun Tools"
+        jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/ai-guide', TITLE, DESCRIPTION), organization] }}
       />
 
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-700">Tools</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Tools</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-        AI 도구/가이드 {toolPosts.length}개를 카테고리별로 정리했습니다. 비교, 가이드, 튜토리얼 형식으로
-        도구별 용도와 특징을 확인하고, 실제 글은 각 링크를 열면 됩니다.
-      </p>
-
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-        <Link to="/insights" className="font-semibold text-rose-700 underline underline-offset-2">
-          인사이트 전체로
-        </Link>
-        <span className="text-muted">·</span>
-        <span className="text-muted">도구/가이드 {toolPosts.length}개</span>
-        <span className="text-muted">·</span>
-        <span className="text-muted">분류체계 1</span>
+      <div ref={topRef} className="scroll-mt-14 bg-[#4CC3F5]">
+        <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pt-[clamp(40px,5vw,72px)]`}>
+          <h1 className={pageTitle}>Tools</h1>
+          <p className="max-w-[24em] pb-2 text-[clamp(18px,1.5vw,21px)] leading-[1.6]">
+            무엇을 만들고 싶으세요? 고르면 쓸 만한 도구만 알려 드립니다.
+          </p>
+        </div>
+        <Scene
+          load={loadTools(input)}
+          watch={index}
+          label={`도구 모형이 도는 3D 모션, 지금은 ${job.label}`}
+          className="h-[clamp(260px,34vw,500px)]"
+        />
+        <div className={`${wrap} pb-8 pt-4`}>
+          <div role="group" aria-label="하려는 일" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+            {JOBS.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+                className={`min-h-[52px] border-2 border-night px-2 text-[17px] font-bold ${
+                  i === index ? 'bg-night text-white' : 'hover:bg-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {unclassified.length > 0 && (
-        <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-          카테고리에 배정되지 않은 도구 가이드: {unclassified.map((p) => p.slug).join(', ')}
-        </div>
-      )}
-
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {TOOL_CATEGORIES.filter((c) => c.ai).map((cat) => {
-          const list = toolPosts.filter(
-            (p) => (p as Post & { subcategory?: string }).subcategory === cat.id
-          )
-          return (
-            <article key={cat.id} className="rounded-2xl border border-line bg-white/70 p-5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <span aria-hidden className="text-lg">{cat.icon}</span>
-                    <h2 className="text-sm font-extrabold">{cat.title}</h2>
-                  </div>
-                  <span className="mt-1 inline-block rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
-                    {cat.group}
-                  </span>
+      <section aria-live="polite" aria-labelledby="job-answer">
+        <div className={`${wrap} flex flex-col gap-9 pb-[clamp(56px,7vw,104px)] pt-[clamp(40px,5vw,72px)]`}>
+          <h2 id="job-answer" className={`${bandTitle} max-w-[22em]`}>
+            {job.answer}
+          </h2>
+          <ul>
+            {job.tools.map((tool) => (
+              <li
+                key={tool.name}
+                className="grid gap-x-10 gap-y-2 border-t-2 border-night py-7 md:grid-cols-[4fr_5fr_5fr_100px] md:items-baseline"
+              >
+                <div>
+                  <h3 className={itemTitle}>{tool.name}</h3>
+                  {tool.used && <p className="font-bold text-magenta-deep">이 사이트에 쓴 도구</p>}
                 </div>
-                <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">
-                  {list.length}
-                </span>
-              </div>
-
-              {list.length > 0 ? (
-                <ul className="mt-3 space-y-2">
-                  {list.map((post) => (
-                    <li key={post.slug}>
-                      <Link
-                        to={`/insights/${post.slug}`}
-                        className="flex items-center gap-2 rounded-xl border border-transparent p-1.5 transition hover:border-line hover:bg-white"
-                      >
-                        <img
-                          src={post.thumbnail || '/og-default.png'}
-                          alt={post.title}
-                          width={64}
-                          height={64}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-12 w-12 shrink-0 rounded-lg object-cover"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <span className="block text-xs font-semibold leading-relaxed text-ink">
-                            {post.title}
-                          </span>
-                          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-muted">
-                            {formatBadge((post as Post & { format?: string }).format ?? 'guide')}
-                          </span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-[11px] text-muted">준비 중</p>
-              )}
-            </article>
-          )
-        })}
+                <p className="text-[19px] font-bold leading-[1.5]">{tool.when}</p>
+                <p className={`${body} text-[#444855]`}>{tool.note}</p>
+                <a href={tool.url} target="_blank" rel="noreferrer" aria-label={`${tool.name} 공식 사이트 열기`} className={textLink}>
+                  공식 사이트
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[15px] leading-[1.6] text-[#565B69]">
+            {CHECKED}에 확인한 내용입니다. 요금은 자주 바뀌어 적지 않았습니다. 공식 사이트에서 확인하세요.
+          </p>
+        </div>
       </section>
 
-      <section className="mt-10 rounded-2xl border border-line bg-white/70 p-5">
-        <h2 className="text-sm font-extrabold">가이드 기준</h2>
-        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
-          <li>· 분류체계 1: AI 도구/가이드 — 도구 비교·가이드·튜토리얼.</li>
-          <li>· 하나의 도구는 하나의 하위 카테고리에 배정합니다.</li>
-          <li>· 가격/추천은 시점·플랜에 따라 달라질 수 있어 각 글의 최신 정보를 확인하세요.</li>
-          <li>· AI 활용/인사이트 콘텐츠는 인사이트에서 도메인별로 볼 수 있습니다.</li>
-        </ul>
+      <section className="bg-night text-white">
+        <div className={`${wrap} flex flex-col gap-10 py-[clamp(64px,8vw,120px)]`}>
+          <h2 className={bandTitle}>이 사이트는 이렇게 만들었습니다</h2>
+          <dl className="grid gap-x-14 md:grid-cols-2">
+            {BUILT_WITH.map((item) => (
+              <div key={item.part} className="grid grid-cols-[104px_1fr] gap-x-5 border-t border-white/40 py-6">
+                <dt className="leading-[1.8] text-[#D5D8E2]">{item.part}</dt>
+                <dd>
+                  <p className="text-[21px] font-extrabold leading-[1.4]">{item.tool}</p>
+                  <p className="mt-1 text-[17px] leading-[1.65] text-[#D5D8E2]">{item.how}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="bg-fog">
+        <div className={`${wrap} flex flex-col gap-9 py-[clamp(64px,8vw,120px)]`}>
+          <div className="flex flex-col gap-3">
+            <h2 className={bandTitle}>문을 닫았거나 멈춘 도구</h2>
+            <p className={`${body} text-[#444855]`}>추천 글에는 아직 나오지만 새로 시작하지 않는 편이 좋습니다.</p>
+          </div>
+          <ul>
+            {GONE.map((item) => (
+              <li key={item.name} className="grid gap-x-10 gap-y-1 border-t-2 border-night py-6 md:grid-cols-[3fr_3fr_5fr_160px] md:items-baseline">
+                <h3 className={itemTitle}>
+                  <s className="decoration-magenta decoration-[3px]">{item.name}</s>
+                </h3>
+                <p className="text-[17px] font-bold">{item.when}</p>
+                <p className={`${body} text-[#444855]`}>{item.what}</p>
+                <button type="button" onClick={() => goTo(item.to)} className={`${textLink} justify-self-start`}>
+                  {item.next}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <Link to="/insights/ai-tools-that-closed" className={`${textLink} self-start`}>
+            언제 닫혔고 어디로 옮길지 읽기
+          </Link>
+        </div>
       </section>
     </main>
   )
