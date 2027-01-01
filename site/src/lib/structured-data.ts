@@ -16,7 +16,7 @@ export const website = {
   '@id': WEBSITE_ID,
   name: 'ThinkThenRun',
   url: SITE_URL,
-  description: 'AI 도구, 한줄모임초대, 3D 인터랙션 웹을 만들고 기록하는 개인 홈페이지입니다.',
+  description: 'AI로 서비스를 만들고 운영하며, AI를 쓰면서 배운 것을 기록하는 개인 홈페이지입니다.',
   inLanguage: 'ko',
   publisher: { '@id': ORGANIZATION_ID },
 }
