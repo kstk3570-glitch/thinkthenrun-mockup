@@ -39,7 +39,7 @@ export async function onRequest(context) {
   if (filename && allowedFiles[filename]) {
     try {
       // Serve the static file from the assets/images directory
-      const asset = await env.ASSETS.fetch(new Request(`https://${request.headers.get('host')}/assets/images/${filename}`));
+      const asset = await env.ASSETS.fetch(new Request(`https://dummy/assets/images/${filename}`));
       if (asset.ok) {
         const content = await asset.arrayBuffer();
         return new Response(content, {
