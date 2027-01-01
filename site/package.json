@@ -10,7 +10,7 @@
     "publish:drafts:dry": "node scripts/publish-drafts.mjs --dry-run",
     "predev": "npm run content",
     "prebuild": "npm run content",
-    "build": "tsc --noEmit && vite build && node scripts/spa-fallback.mjs",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -2,7 +2,7 @@
   "version": 1,
   "include": ["/*"],
   "exclude": [
-    "/assets/*",
+    "/assets/**",
     "/robots.txt",
     "/sitemap.xml",
     "/mannequin.html",
