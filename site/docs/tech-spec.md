@@ -29,9 +29,9 @@
 | `/career/type` | `pages/CareerType.tsx` | 16유형을 고르고 질문 다섯 개에 답하면 직업 추천. 유형을 모르면 문장 열두 쌍. 후보 직업 점수표 |
 | `/career/future` | `pages/CareerFuture.tsx` | 2035년 전망으로 고른 직업과 줄어드는 일 |
 | `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
-| `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
-| `/insights/tools` | | `/ai-guide`로 이동 |
-| 그 밖 | `pages/NotFound.tsx` | 안내 화면 |
+| `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열리지만 검색에는 나오지 않게 한다(`noindex`) |
+| `/insights/tools` | | `/ai-guide`로 이동 (`public/_redirects`) |
+| 그 밖 | `pages/NotFound.tsx` | 안내 화면. 응답 코드도 404다 |
 
 문의는 모든 화면 아래의 이메일 링크(hello@thinkthenrun.com)로 받는다. 문의 폼은 없다.
 
@@ -71,6 +71,16 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 3. `npm run content`가 `src/content/generated.ts`, `public/rss.xml`, `public/sitemap.xml`, `public/robots.txt`를 만든다. 직접 고치지 않는다.
 
 2027-01-02 기준 글 파일은 81개이고 목록에는 14개를 건다. 나머지 67개는 지우지 않고 주소를 열어 둔다.
+
+### 검색에 보이는 HTML
+
+- `npm run build`의 마지막 단계인 `scripts/prerender.mjs`가 모든 화면의 본문, 제목, 설명, 대표 주소, 구조화 데이터를 `dist`의 HTML 파일에 미리 담는다. 자바스크립트를 실행하지 않는 검색 로봇과 링크 미리보기도 내용을 읽는다.
+- 화면을 더하면 `App.tsx`, `src/entry-server.tsx`의 `paths`, `scripts/build-content.mjs`의 사이트맵에 함께 적는다. 사이트맵과 검색에 열어 둔 화면이 다르면 빌드가 멈춘다. 새 글은 `content/insights.json`에 적으면 저절로 들어간다.
+- 제목과 설명은 화면마다 `PageMeta`에 적고, 태그 목록은 `src/lib/head.ts` 한 곳에 있다.
+- 브라우저는 담긴 화면을 그대로 이어받는다(`src/main.tsx`의 `hydrateRoot`). 주소에 `?`가 붙으면 새로 그린다. 그래서 화면을 처음 그릴 때 `window`를 읽지 않는다. 화면 조건은 `src/lib/useMediaQuery.ts`로 확인한다.
+- 주소로 고르는 내용(`/career?major=` 등)은 처음 화면만 담긴다.
+- `404.html`이 있어 없는 주소는 404로 답한다. 이 파일이 없으면 Cloudflare Pages가 모든 주소에 첫 페이지를 보낸다.
+- 사이트맵의 `lastmod`는 글에만 적는다.
 
 ### Tools와 Skill
 
@@ -154,7 +164,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 | 워크플로 | 실행 시점 | 하는 일 |
 | --- | --- | --- |
-| `deploy-cloudflare` | master 푸시, 수동 | 빌드해서 www.thinkthenrun.com에 배포 |
+| `deploy-cloudflare` | master 푸시, 수동 | 빌드하고 본문을 미리 담아 www.thinkthenrun.com에 배포 |
 | `deploy-pages` | master 푸시, 수동 | GitHub Pages에 복사본 배포 |
 | `lighthouse-ci` | PR, 매주 화 05:00 KST | 공개 중인 사이트의 성능 측정. 기준 미달은 경고만 |
 

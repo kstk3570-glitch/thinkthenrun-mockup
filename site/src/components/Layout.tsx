@@ -149,7 +149,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               GitHub
             </a>
           </div>
-          <p className="text-sm text-[#D5D8E2]">© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
+          <p suppressHydrationWarning className="text-sm text-[#D5D8E2]">© {new Date().getFullYear()} ThinkThenRun. Think. Create. Run.</p>
         </div>
       </footer>
     </div>

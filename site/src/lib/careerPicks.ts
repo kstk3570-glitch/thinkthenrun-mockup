@@ -25,4 +25,4 @@ const subscribe = (listener: () => void) => {
   listeners.add(listener)
   return () => listeners.delete(listener)
 }
-export const usePicks = () => useSyncExternalStore(subscribe, () => state)
+export const usePicks = () => useSyncExternalStore(subscribe, () => state, () => state)
