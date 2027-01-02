@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
 | `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 보라매 하원길 소개, 코인 실험실 3D 차트 |
-| `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길 |
+| `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길. 들를 곳 17곳을 골라 아파트 1층에서 나갔다 돌아온다 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 10개(`lib/skills.ts`)와 플러그인, MCP 서버, 앱 등 18개(`lib/skill-extras.ts`). 처음 쓸 세 개만 펼치고 나머지는 접어 둠 |
@@ -90,11 +90,30 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 ## 7. 보라매 하원길 (데모게임)
 
-- 모델은 `site/blender/`의 Python 코드로 Blender에서 만들어 `public/boramae/*.glb`에 담는다. 다시 만들 때는 `sh blender/build.sh`를 실행하고 `src/game/assets.ts`의 `VERSION`을 올린다.
-- 지도는 Overture Maps 2026-12-16 자료(OpenStreetMap 포함, ODbL)에서 만든다. `ground.png`는 길, 광장, 물의 위치, `map.json`은 막힌 곳과 산책로, `blender/park-map.json`은 건물 윤곽이다. 페이지의 출처 표시를 지우지 않는다.
-- 돌봄교실은 공원 관리사무소 자리에 지어낸 건물이다. 나무, 가로등, 자료가 없는 건물 높이는 짐작이다.
-- `src/game/`: `GameScreen.tsx` 화면과 조작, `game.ts` 진행과 사격, `enemies.ts` 로봇, `world.ts` 공원과 충돌, `shading.ts` 눈과 열화상, `effects.ts` 입자, `audio.ts` 효과음(파일 없음).
-- 게임 파일 약 5MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
+보라매 현대아파트 1층 집 문 앞에서 출발해 고른 곳에 들렀다가 같은 문 앞으로 돌아온다. 들를 곳은 17곳이고 한 번에 1~4곳을 고른다. 하루는 마지막 곳에서 기다리며, 만난 뒤에는 로봇과 장애물, 고장 난 차가 없다.
+
+### 진행
+
+- 고른 차례가 정해지면 `game.ts`의 `plan()`이 길을 찾아 약 90m 구간으로 나누고 로봇을 놓는다. 로봇은 한 판에 40대 아래로 하고, 들를 곳 20m와 집 앞 34m 안에는 두지 않는다.
+- 길이 배전함 62m 안을 지나면 정전 구간이, 잔디광장 125m 안을 지나면 제설차 구간이 한 번씩 끼어든다.
+- **장애물:** `hazards.ts`의 `HAZARDS`에 적은 9가지(눈사람, 눈 벽, 얼음덩이, 교통 고깔, 공사 가림막, 쓰러진 나무, 택배 더미, 분리수거통, 킥보드)를 `plan()`이 걷는 길 40~52m마다 가로로 한 줄 놓는다. 길가에 세워 둔 차도 부서진다. 맞으면 내구력이 줄고 다 닳으면 조각으로 흩어지며 충돌 판정도 사라진다.
+- **무인차:** `traffic.ts`가 너비 9m가 넘는 차도의 오른쪽 차로로 PC 9대, 휴대폰 5대를 달리게 한다. 차 안에는 사람이 없다. 행인과 앞차, 장애물 앞에서 멈춘다. 셋 가운데 하나는 고장 난 차로, 행인 앞에서만 멈추고 플레이어와 장애물은 들이받는다.
+- **행인:** `crowd.ts`가 인도와 공원 길에 PC 13명, 휴대폰 6명을 걷게 한다. 걸음, 뛰기, 웅크리기는 애니메이션 파일 없이 관절 각도표로 계산한다. 행인은 다치지 않는다. 겨냥한 곳에 사람이 있으면 총이 나가지 않고, 총소리와 폭발에는 웅크렸다가 달아난다. 이 규칙은 바꾸지 않는다.
+- 들를 곳을 더하거나 고칠 때는 `stops.ts`의 `STOPS`를 고친다. 건물 입구는 `blender/map.py`의 `GATES`에 적으면 가장 가까운 벽에 붙고 `map.json`의 `stops`로 나간다.
+
+### 지도와 모델
+
+- 모델은 `site/blender/`의 Python 코드로 Blender에서 만들어 `public/boramae/*.glb`에 담는다. `park.py`는 공원과 둘레 건물, `town.py`는 아파트 1층, 건물 입구, 자동차와 가로등, 동네 사람, `actors.py`는 로봇과 아이들, `hazards.py`는 장애물과 무인차 센서, `walkers.py`는 행인 8명이다. 다시 만들 때는 `sh blender/build.sh`를 실행하고 `src/game/assets.ts`의 `VERSION`을 올린다.
+- 행인은 MakeHuman의 CC0 자료(npm 꾸러미 `ara3d-data` 1.4.0의 `assets`)로 만든 가상의 인물이다. 자료는 저장소에 넣지 않았고, `walkers.glb`를 다시 만들 때만 `build.sh`의 두 번째 인자로 폴더를 준다.
+- 지도는 공원을 둘러싼 가로세로 1,040m다. Overture Maps 2026-12-16 자료(OpenStreetMap 포함, ODbL)로 길과 건물 950채를, Meta·World Resources Institute의 1m 나무 높이 자료(CC BY 4.0)로 나무를 놓는다. 페이지의 출처 표시를 지우지 않는다.
+- `ground.png`는 길, 광장, 물, `road.png`는 차도, `map.json`은 막힌 곳, 길, 나무, 간판 자리, `blender/park-map.json`은 건물 윤곽과 높이다. 땅의 높낮이는 넣지 않았다.
+- S-Map(smap.seoul.go.kr)은 권리 보유 표시가 있어 모델을 가져오지 않는다.
+- 지어낸 것: 아파트 1층 안쪽과 "하루네" 집, 건물 입구와 겉모습, 가게 간판, 돌봄교실. 학교는 이름을 적지 않는다.
+
+### 코드와 기기
+
+- `src/game/`: `GameScreen.tsx` 화면, 조작, 들를 곳 고르기, `game.ts` 진행과 사격, `stops.ts` 들를 곳, `route.ts` 길 찾기(A*), `enemies.ts` 로봇, `hazards.ts` 장애물과 조각, `traffic.ts` 무인차, `crowd.ts` 행인, `world.ts` 동네와 충돌, `shading.ts` 눈과 열화상, `effects.ts` 입자, `audio.ts` 효과음(파일 없음).
+- 게임 파일 약 17MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
 ## 8. 진로

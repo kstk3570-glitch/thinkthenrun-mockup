@@ -115,18 +115,18 @@ function GameBand() {
     <section aria-labelledby="game-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
       <img
         src={`${import.meta.env.BASE_URL}boramae/poster.jpg`}
-        alt="게임 화면. 눈 내린 저녁의 보라매공원에서 고장 난 제설 로봇이 길을 막고 있다."
+        alt="게임 화면. 눈 내린 저녁, 보라매 현대아파트 둘레 길을 눈사람과 장애물, 무인차가 막고 있다."
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-transparent" />
       <div className={`${wrap} relative flex w-full flex-col items-start gap-5 pb-[clamp(40px,5vw,72px)] pt-40`}>
         <h2 id="game-title" className={bandTitle}>
-          눈 덮인 보라매공원을 건너 아이를 데리러 갑니다
+          눈 덮인 보라매를 걸어 아이를 데려옵니다
         </h2>
         <p className={`${body} max-w-[40em]`}>
-          <strong>보라매 하원길</strong>은 실제 공원 지도 위에서 하는 3D 데모게임입니다. 고장 난 제설 로봇을 멈추고 돌봄교실까지 가세요. 설치 없이
-          브라우저에서 바로 합니다.
+          <strong>보라매 하원길</strong>은 보라매공원과 둘레 동네의 실제 지도 위에서 하는 3D 데모게임입니다. 아파트 문 앞에서 출발해 학교, 병원, 지하철역 등
+          17곳 가운데 고른 곳에 들르고 집으로 돌아오세요. 설치 없이 브라우저에서 바로 합니다.
         </p>
         <Link to="/services/boramae" className="inline-flex min-h-[52px] items-center bg-[#FFC21A] px-[26px] text-[17px] font-extrabold text-night hover:bg-white">
           게임 하러 가기
