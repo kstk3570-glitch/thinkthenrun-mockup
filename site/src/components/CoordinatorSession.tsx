@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { strategyName } from './StrategySelector'
+import { strategyName } from '../trading/strategies'
 import type { Strategy } from '../trading/engine'
 
 type Session = {

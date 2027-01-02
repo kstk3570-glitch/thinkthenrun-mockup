@@ -85,4 +85,4 @@ export default function WorkerBacktest({ symbol, settings, onSelect, selectionDi
     <BacktestArchive revision={revision} />
   </section>
 }
-import { strategyName } from './StrategySelector'
+import { strategyName } from '../trading/strategies'

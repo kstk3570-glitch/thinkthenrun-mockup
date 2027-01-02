@@ -8,16 +8,19 @@ import {
   TubeGeometry,
   Vector3
 } from 'three'
-import { average, barIndex, sampleCandles, type SampleRun } from '../lib/sampleMarket'
+import type { Candle, Fill } from '../trading/engine'
 import { BLUE, PINK, WHITE, YELLOW, createKit, ease, pop } from './parts'
 import { createStage, type BuildMotion } from './stage'
 
 const STEP = 0.62
-const SCALE = 1.05
+const HEIGHT = 16.9
 
-/** 입체 봉차트 위로 이동평균선 두 개와 사고판 자리가 움직이는 모션 */
+/** 선은 봉과 길이가 같고, 쓰지 않는 선은 null입니다. 봉은 처음 받은 값으로 고정됩니다. */
+export type CandleRun = { candles: Candle[]; lines: (number[] | null)[]; fills: Fill[] }
+
+/** 입체 봉차트 위로 기준선 두 개와 사고판 자리가 움직이는 모션 */
 export const createCandles =
-  (input: { current: SampleRun }): BuildMotion =>
+  (input: { current: CandleRun }): BuildMotion =>
   (canvas, { lite }) => {
     const stage = createStage(canvas, {
       lite,
@@ -34,13 +37,16 @@ export const createCandles =
 
     const kit = createKit()
     const chart = kit.group(scene)
-    const n = sampleCandles.length
-    const values = sampleCandles.flatMap((c) => [c.open, c.close])
+    const { candles } = input.current
+    const n = candles.length
+    const values = candles.flatMap((c) => [c.open, c.close])
     const middle = (Math.max(...values) + Math.min(...values)) / 2
+    const SCALE = HEIGHT / Math.max(1e-6, Math.max(...values) - Math.min(...values))
+    const indexOf = new Map(candles.map((c, i) => [c.time, i]))
     const X = (i: number) => (i - (n - 1) / 2) * STEP
     const Y = (v: number) => (v - middle) * SCALE
 
-    const bodies = sampleCandles.map((c, i) => {
+    const bodies = candles.map((c, i) => {
       const height = Math.max(0.3, Math.abs(c.close - c.open) * SCALE)
       return kit.add(chart, kit.box(0.5, height, 2, 0.08), c.close >= c.open ? PINK : BLUE, [X(i), Y((c.open + c.close) / 2), 0])
     })
@@ -52,12 +58,14 @@ export const createCandles =
       chart.add(mesh)
       return mesh
     })
-    // 이동평균선은 기간이 바뀔 때마다 같은 점 개수로 다시 만듭니다.
+    // 기준선은 설정이 바뀔 때마다 같은 점 개수로 다시 만듭니다.
     const levels = [new Float32Array(n), new Float32Array(n)]
     const goals = [new Float32Array(n), new Float32Array(n)]
-    const aim = (run: SampleRun) =>
-      [run.fast, run.slow].forEach((period, k) => {
-        for (let i = 0; i < n; i++) goals[k][i] = Y(average(i, Math.min(period, i + 1)))
+    const aim = (run: CandleRun) =>
+      lines.forEach((mesh, k) => {
+        const line = run.lines[k]
+        mesh.visible = Boolean(line)
+        if (line) for (let i = 0; i < n; i++) goals[k][i] = Y(line[i])
       })
     const rebuild = () =>
       lines.forEach((mesh, k) => {
@@ -76,7 +84,7 @@ export const createCandles =
     kit.own(wall.geometry)
     kit.own(wall.material)
 
-    let shown: SampleRun | null = null
+    let shown: CandleRun | null = null
     let changedAt = 0
     let settled = false
     let before = 0
@@ -96,9 +104,9 @@ export const createCandles =
             const fill = shown!.fills[i]
             marker.visible = Boolean(fill)
             if (!fill) return
-            const at = barIndex(fill.time)
+            const at = indexOf.get(fill.time) ?? 0
             const buy = fill.side === 'buy'
-            marker.userData.y = Y(sampleCandles[at].open) + (buy ? -3.4 : 3.4)
+            marker.userData.y = Y(candles[at].open) + (buy ? -3.4 : 3.4)
             marker.position.x = X(at)
             marker.rotation.z = buy ? 0 : Math.PI
             marker.material = kit.paint(buy ? WHITE : YELLOW)

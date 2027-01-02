@@ -1,5 +1,5 @@
 import type { Settings } from '../trading/engine'
-import { strategyName } from './StrategySelector'
+import { strategyName } from '../trading/strategies'
 
 export type PaperConfiguration = Settings & { symbol: string; risk_limit: number }
 

@@ -1,4 +1,3 @@
-import type { Candle } from './engine'
 import type { ChartCandle } from './tricore'
 
 export type Symbol = 'BTCUSDT' | 'ETHUSDT'
@@ -15,11 +14,17 @@ export async function getChartCandles(symbol: Symbol, signal: AbortSignal): Prom
       high >= Math.max(open,close) && low <= Math.min(open,close) && end < Date.now()
       ? [{ time, open, high, low, close }] : []
   }).sort((a, b) => a.time - b.time)
-  if (!candles.length || Date.now() - candles[candles.length - 1].time > 1800000 ||
+  // 봉이 바뀌는 순간의 응답 지연과 컴퓨터 시계 오차를 2분까지 봐줍니다.
+  if (!candles.length || Date.now() - candles[candles.length - 1].time > 1920000 ||
     candles.some((c,i) => i > 0 && c.time-candles[i-1].time !== 900000)) throw new Error('오래되었거나 누락된 시세')
   return candles
 }
 
-export async function getCandles(symbol: Symbol, signal: AbortSignal): Promise<Candle[]> {
-  return (await getChartCandles(symbol, signal)).map(({time,open,close}) => ({time,open,close}))
+/** 지금 거래되는 가격. 손익 표시에만 쓰고 매매 판단에는 쓰지 않습니다. */
+export async function getPrice(symbol: Symbol, signal: AbortSignal): Promise<number> {
+  const response = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`, { signal })
+  if (!response.ok) throw new Error(`Binance 시세 응답 오류 (${response.status})`)
+  const price = Number(((await response.json()) as { price?: unknown }).price)
+  if (!(price > 0)) throw new Error('시세 형식 오류')
+  return price
 }

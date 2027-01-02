@@ -1,7 +1,8 @@
-export type Candle = { time: number; open: number; close: number }
+/** high·low는 TriCore처럼 고가와 저가로 판단하는 전략에만 필요합니다. */
+export type Candle = { time: number; open: number; close: number; high?: number; low?: number }
 export type Fill = { time: number; side: 'buy' | 'sell'; price: number; quantity: number; fee: number; realized: number }
 export type Portfolio = { cash: number; quantity: number; cost: number; lastTime: number; fills: Fill[] }
-export type Strategy = 'sma' | 'ema' | 'rsi' | 'channel' | 'momentum'
+export type Strategy = 'sma' | 'ema' | 'rsi' | 'channel' | 'momentum' | 'tricore' | 'bollinger' | 'supertrend' | 'tricoreAdx'
 export type Settings = { initial: number; allocation: number; fast: number; slow: number; strategy?: Strategy }
 export const defaults: Settings = { initial: 1000, allocation: 25, fast: 7, slow: 25, strategy: 'sma' }
 export const feeRate = 0.001
@@ -11,10 +12,86 @@ export function createPortfolio(initial: number): Portfolio {
   return { cash: initial, quantity: 0, cost: 0, lastTime: 0, fills: [] }
 }
 
+/** TriCore 표시기와 같은 계산: 직전 slow봉 박스 위로 처음 나가면 매수, 직전 fast봉 저가 아래로 내려가면 매도 */
+function triCoreSignal(candles: Candle[], index: number, { fast, slow }: Settings): 'buy' | 'sell' | null {
+  if (index < slow + 1) return null
+  const high = (i: number) => candles[i].high ?? NaN
+  const low = (i: number) => candles[i].low ?? NaN
+  const above = (i: number) => {
+    let top = -Infinity
+    for (let j = i - slow; j < i; j++) top = Math.max(top, high(j))
+    return high(i) > top
+  }
+  let floor = Infinity
+  for (let j = index - fast; j < index; j++) floor = Math.min(floor, low(j))
+  // 한 봉이 양쪽을 모두 건드리면 손절선을 먼저 따릅니다.
+  if (low(index) < floor) return 'sell'
+  return above(index) && !(index > slow + 1 && above(index - 1)) ? 'buy' : null
+}
+
+const trueRange = (candles: Candle[], i: number) => {
+  const high = candles[i].high ?? NaN, low = candles[i].low ?? NaN, close = candles[i - 1].close
+  return Math.max(high - low, Math.abs(high - close), Math.abs(low - close))
+}
+
+/** TriCore 표시기에 나오는 ADX(14)와 같은 계산 */
+export const adxLimit = 25
+export function adx14(candles: Candle[], index: number): number {
+  const alpha = 2 / 15
+  let plus = 0, minus = 0, adx = 0
+  for (let i = 1; i <= index; i++) {
+    const range = trueRange(candles, i)
+    const rise = (candles[i].high ?? NaN) - (candles[i - 1].high ?? NaN), fall = (candles[i - 1].low ?? NaN) - (candles[i].low ?? NaN)
+    plus += alpha * ((rise > fall && rise > 0 && range > 0 ? 100 * rise / range : 0) - plus)
+    minus += alpha * ((fall > rise && fall > 0 && range > 0 ? 100 * fall / range : 0) - minus)
+    adx += alpha * ((plus + minus > 0 ? 100 * Math.abs(plus - minus) / (plus + minus) : 0) - adx)
+  }
+  return adx
+}
+
+/** 슈퍼트렌드: slow봉 ATR의 fast배만큼 떨어져 따라오는 손절선. 선을 종가가 넘으면 방향이 바뀝니다. */
+export function superTrend(candles: Candle[], index: number, { fast, slow }: Settings): { line: number; up: boolean }[] {
+  const out: { line: number; up: boolean }[] = []
+  let atr = 0, upper = Infinity, lower = -Infinity, up = false
+  for (let i = 1; i <= index; i++) {
+    const range = trueRange(candles, i)
+    atr = i <= slow ? atr + range / slow : atr + (range - atr) / slow
+    if (i < slow) continue
+    const middle = ((candles[i].high ?? NaN) + (candles[i].low ?? NaN)) / 2, before = candles[i - 1].close
+    const nextUpper = middle + fast * atr, nextLower = middle - fast * atr
+    // 선은 가격을 따라 좁혀지기만 하고, 직전 종가가 선을 넘었을 때만 새로 잡습니다.
+    upper = nextUpper < upper || before > upper ? nextUpper : upper
+    lower = nextLower > lower || before < lower ? nextLower : lower
+    if (i > slow) up = up ? candles[i].close >= lower : candles[i].close > upper
+    out[i] = { line: up ? lower : upper, up }
+  }
+  return out
+}
+
+const needsRange = (settings: Settings) => ['tricore', 'tricoreAdx', 'supertrend'].includes(settings.strategy ?? 'sma')
+/** 첫 신호가 나온 뒤 체결까지 더 필요한 봉 수 */
+const lead = (settings: Settings) => (needsRange(settings) ? 2 : 1)
+
 export function signal(candles: Candle[], index: number, settings: Settings): 'buy' | 'sell' | null {
   if (index < settings.slow) return null
+  if (settings.strategy === 'tricore') return triCoreSignal(candles, index, settings)
+  if (settings.strategy === 'tricoreAdx') {
+    const side = triCoreSignal(candles, index, settings)
+    return side === 'buy' && adx14(candles, index) < adxLimit ? null : side
+  }
+  if (settings.strategy === 'supertrend') {
+    if (index < settings.slow + 1) return null
+    const trend = superTrend(candles, index, settings)
+    return trend[index].up === trend[index - 1].up ? null : trend[index].up ? 'buy' : 'sell'
+  }
   const closes = candles.slice(Math.max(0, index-settings.slow*3), index+1).map(c => c.close)
   const last = closes[closes.length-1]
+  if (settings.strategy === 'bollinger') {
+    const band = closes.slice(-settings.slow)
+    const mean = band.reduce((a, b) => a + b, 0) / band.length
+    const deviation = Math.sqrt(band.reduce((a, b) => a + (b - mean) ** 2, 0) / band.length)
+    return last < mean - settings.fast * deviation ? 'buy' : last > mean ? 'sell' : null
+  }
   if (settings.strategy === 'rsi') {
     let gain = 0, loss = 0
     for (let i = closes.length-settings.fast; i < closes.length; i++) {
@@ -110,9 +187,13 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
     settings.fast < 2 || settings.slow <= settings.fast || settings.slow > 100) {
     throw new Error('Invalid evaluation settings')
   }
-  const warmup = Math.max(0, start - settings.slow - 1)
+  const warmup = settings.strategy === 'supertrend' || settings.strategy === 'tricoreAdx' ? 0 : Math.max(0, start - settings.slow - lead(settings))
   for (let i = warmup; i < end; i++) {
     const candle = candles[i]
+    if (needsRange(settings) && !(Number(candle.low) > 0 && Number(candle.high) >= Math.max(candle.open, candle.close) &&
+      Number(candle.low) <= Math.min(candle.open, candle.close))) {
+      throw new Error('High and low prices required')
+    }
     if (![candle.time, candle.open, candle.close].every(Number.isFinite) || candle.open <= 0 || candle.close <= 0 ||
       (i > warmup && candle.time - candles[i - 1].time !== 900000)) {
       throw new Error('Invalid or missing 15-minute candle')
@@ -125,7 +206,7 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
   let holdDrawdown = 0
   let holdCash = settings.initial
   let holdQuantity = 0
-  const firstTradable = Math.max(start, settings.slow + 1)
+  const firstTradable = Math.max(start, settings.slow + lead(settings))
   for (let i = start; i < end; i++) {
     portfolio = step(portfolio, candles, i, settings)
     if (i === firstTradable) {
@@ -154,7 +235,7 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
 export function evaluate(candles: Candle[], settings: Settings) {
   if (candles.length <= settings.slow + 1) throw new Error('Insufficient candles')
   const overall = evaluateWindow(candles, settings, 0, candles.length)
-  const minimum = settings.slow + 2
+  const minimum = settings.slow + lead(settings) + 1
   if (candles.length < minimum * 2) return { overall, training: null, validation: null }
   const split = Math.min(candles.length - minimum, Math.max(minimum, Math.floor(candles.length * 0.7)))
   return {

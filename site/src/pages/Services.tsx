@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import FlatCandles from '../components/FlatCandles'
 import { Facts, bandTitle, body, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { readInvite } from '../lib/invite'
 import { trySample } from '../lib/sampleMarket'
@@ -136,6 +137,7 @@ function CoinBand() {
         load={loadCandles(input)}
         watch={run}
         tone="light"
+        fallback={<FlatCandles run={run} />}
         label="입체 봉차트 위에서 이동평균선과 사고판 자리가 바뀌는 모션"
         className="mt-4 h-[clamp(300px,38vw,560px)]"
       />
@@ -143,7 +145,7 @@ function CoinBand() {
         <div className="grid gap-x-14 gap-y-8 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
             <p className="text-[17px] leading-[1.65] text-[#D5D8E2]">
-              막대를 움직이면 사고파는 자리가 바뀝니다. 흰 뿔은 산 자리, 노란 뿔은 판 자리입니다.
+              막대를 움직이면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.
             </p>
             {(
               [
@@ -191,7 +193,7 @@ function CoinBand() {
           line="border-white"
           items={[
             ['실제 시세', 'Binance 공개 시세로 비트코인과 이더리움의 15분봉을 봅니다.'],
-            ['규칙 다섯 가지', '이동평균 두 가지, RSI, 채널 돌파, 모멘텀을 고를 수 있습니다.'],
+            ['규칙 아홉 가지', '이동평균, RSI, 볼린저 밴드, 슈퍼트렌드, TriCore 등을 고를 수 있습니다.'],
             ['비용까지 계산', '수수료 0.1%와 체결 오차 0.05%를 빼고 봅니다.'],
             ['빠진 시세는 멈춤', '시세가 중간에 비면 모의매매를 멈추고 알려 줍니다.']
           ]}

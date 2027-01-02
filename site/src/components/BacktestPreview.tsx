@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { strategyName } from './StrategySelector'
+import { strategyName } from '../trading/strategies'
 import { parseBacktestReport, maxReportBytes, sameReportConditions, type ImportedReport } from '../trading/backtestImport'
 import { metricDifferences, resultMetrics } from '../trading/backtestComparison'
 
