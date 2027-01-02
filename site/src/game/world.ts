@@ -423,7 +423,8 @@ export class World {
           normal = normalize((viewMatrix * vec4(normalize(bump), 0.0)).xyz);
         }`
     })
-    const floor = new Mesh(new PlaneGeometry(2400, 2400), material)
+    // 한 장으로 두면 화면 크기에 따라 깊이 계산이 어긋나 실내 바닥 위로 눈 덮인 땅이 비친다. 50m씩 나눈다.
+    const floor = new Mesh(new PlaneGeometry(2400, 2400, 48, 48), material)
     floor.rotation.x = -Math.PI / 2
     floor.receiveShadow = true
     this.scene.add(floor)

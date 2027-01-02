@@ -173,6 +173,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - **휴대폰용 모델:** 같은 스크립트가 면을 줄인 것을 `public/<게임>/lite/`에 만든다. 줄이는 비율은 `pack.mjs`의 `LITE`에 있고, 보라매 하원길은 `src/game/assets.ts`의 `LITE` 목록도 같이 고친다. `.glb` 없이 `node blender/pack/pack.mjs <게임>`만 실행하면 `lite/`만 다시 만든다. 그 뒤에는 게임마다 `VERSION`을 올린다.
 - **자동 조절:** `src/lib/tuner.ts`가 노는 동안의 속도를 재어 42fps보다 느리면 한 단계, 21fps보다 느리면 두 단계 낮춘다. 단계별 해상도, 그림자, 보이는 거리는 게임마다 `game.ts`의 `LOOKS`에 있다. 휴대폰은 54fps 이상이 12초 이어지면 한 단계 되돌려 보고, 또 느려지면 그 판에서는 다시 올리지 않는다. 휴대폰이 찾은 단계는 `localStorage`의 `pace-boramae`, `pace-seoul`, `pace-race`에 적어 다음에 그 단계에서 시작한다.
 - **120Hz 휴대폰:** 한 번 걸러 그려 초당 60장으로 맞춘다. 열과 배터리를 아끼기 위해서다.
+- **넓은 바닥:** 보라매의 땅(2.4km)과 너울의 바다(14km)는 한 장이 아니라 잘게 나눈 면으로 만든다. 한 장이면 화면 크기에 따라 깊이 계산이 어긋나 가까운 바닥 위로 비친다. 자동 조절로 화면 배율이 바뀔 때 드러난다.
 - `.bin`은 `DecompressionStream`으로 풀므로 세 게임 모두 Chrome 80, Safari 16.4, Firefox 113 이상이 필요하다.
 - 잰 값(갤럭시 크기 화면, 한 장면에 그리는 삼각형 수): 보라매 집 앞 복도 35만에서 14만, 서울 도심 74만에서 36만, 너울 경주 출발선 96만에서 47만. 실제 휴대폰의 초당 화면 수는 아직 재지 못했다.
 
