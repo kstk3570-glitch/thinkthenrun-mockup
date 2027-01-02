@@ -7,6 +7,7 @@ const nav = [
   { label: '소개', to: '/' },
   { label: '서비스', to: '/services' },
   { label: 'Tools', to: '/ai-guide' },
+  { label: '진로', to: '/career' },
   { label: '인사이트', to: '/insights' },
   { label: '문의', to: '#contact' },
 ]
@@ -36,6 +37,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     if (to === '/') return pathname === '/'
     if (to === '/services') return pathname === '/services'
     if (to === '/ai-guide') return pathname.startsWith('/ai-guide') || pathname === '/tools'
+    if (to === '/career') return pathname.startsWith('/career')
     if (to === '/insights') return pathname.startsWith('/insights')
     return false
   }

@@ -122,6 +122,12 @@ export class Sound {
   }
   horn = () => [185, 233].forEach((f) => this.tone(0.9, 0.3, f, f * 0.98, 'sawtooth'))
   step = (path: boolean) => this.hiss(path ? 0.06 : 0.13, path ? 0.07 : 0.12, path ? 900 : 2600, path ? 300 : 900, path ? 'lowpass' : 'bandpass')
+  smash(near: number, soft: boolean) {
+    this.hiss(soft ? 0.5 : 0.4, 0.6 * near, soft ? 2200 : 4200, soft ? 260 : 700)
+    this.tone(0.16, 0.4 * near, soft ? 130 : 220, 50, soft ? 'sine' : 'square')
+  }
+  honk = (near: number) => [392, 494].forEach((f) => this.tone(0.34, 0.16 * near, f, f, 'square'))
+  deny = () => this.tone(0.12, 0.14, 330, 220, 'triangle')
   pickup = () => [660, 880].forEach((f, i) => this.tone(0.14, 0.16, f, f, 'triangle', i * 0.08))
   thermal = (on: boolean) => this.tone(0.2, 0.12, on ? 300 : 1100, on ? 1300 : 260)
   power() {

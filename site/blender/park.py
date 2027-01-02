@@ -290,38 +290,58 @@ def school():
 
 
 def city():
-    """OpenStreetMap과 Overture Maps의 건물 윤곽을 높이만큼 세운다."""
+    """OpenStreetMap과 Overture Maps의 건물 윤곽을 높이만큼 세운다. 이름 끝의 _s는 1층이 가게인 벽."""
     data = json.load(open(f'{HERE}/park-map.json'))
-    wall = {k: mat(k, c, 0.9) for k, c in (('apt', (0.42, 0.38, 0.34)), ('apt2', (0.36, 0.2, 0.14)), ('block', (0.3, 0.3, 0.31)), ('public', (0.36, 0.27, 0.2)))}
-    roof = mat('roof', (0.2, 0.2, 0.21), 0.95)
+    tint = {'apt': (0.46, 0.42, 0.37), 'apt2': (0.38, 0.23, 0.17), 'block': (0.3, 0.3, 0.31), 'public': (0.36, 0.27, 0.2), 'villa': (0.33, 0.17, 0.11), 'tower': (0.36, 0.31, 0.27), 'glass': (0.13, 0.17, 0.21)}
+    roof, green, tank = mat('roof', (0.2, 0.2, 0.21), 0.95), mat('roofgreen', (0.05, 0.17, 0.1), 0.9), mat('rooftank', (0.5, 0.42, 0.14), 0.7)
     out = {}
-    for b in data['buildings']:
-        ring = [Vector((x, y, 0)) for x, y in b['ring']]
-        area = sum(p.x * q.y - q.x * p.y for p, q in zip(ring, ring[1:] + ring[:1]))
-        if area < 0:
-            ring.reverse()
+    rnd = random.Random(5)
+
+    def prism(ring, z0, z1, wall, top, seed, inset=0.0):
+        c = sum(ring, Vector()) / len(ring)
+        if inset:
+            ring = [p + (c - p).normalized() * inset for p in ring]
         bm = bmesh.new()
         uv = bm.loops.layers.uv.new('UVMap')
-        low = [bm.verts.new(p) for p in ring]
-        high = [bm.verts.new(p + Vector((0, 0, b['h']))) for p in ring]
-        run = 0
-        n = len(ring)
+        low, high = [bm.verts.new((p.x, p.y, z0)) for p in ring], [bm.verts.new((p.x, p.y, z1)) for p in ring]
+        run, n = 0, len(ring)
         for i in range(n):
             j = (i + 1) % n
             f = bm.faces.new((low[i], low[j], high[j], high[i]))
             L = (ring[j] - ring[i]).length
-            for loop, (u, v) in zip(f.loops, ((run, 0), (run + L, 0), (run + L, b['h']), (run, b['h']))):
-                loop[uv].uv = (u + b['seed'], v)
+            for loop, (u, v) in zip(f.loops, ((run, z0), (run + L, z0), (run + L, z1), (run, z1))):
+                loop[uv].uv = (u + seed, v)
             run += math.ceil(L / 3.2) * 3.2
         f = bm.faces.new(high)
         f.material_index = 1
         bmesh.ops.triangulate(bm, faces=[f])
-        o = obj(bm, wall[b['kind']])
-        o.data.materials.append(roof)
-        if b['h'] > 30:
-            c = sum(ring, Vector()) / n
-            o = join([o, place(obj(bmesh_box(4, 4, 3.5), roof), (c.x, c.y, b['h'] + 1.7))], 'b')
-        out.setdefault((round(b['ring'][0][0] / 220), round(b['ring'][0][1] / 220)), []).append(o)
+        o = obj(bm, wall)
+        o.data.materials.append(top)
+        return o
+
+    for b in data['buildings'] + [dict(ring=data['home'], h=101, kind='tower', shop=0, seed=0, home=True)]:
+        ring = [Vector((x, y, 0)) for x, y in b['ring']]
+        if sum(p.x * q.y - q.x * p.y for p, q in zip(ring, ring[1:] + ring[:1])) < 0:
+            ring.reverse()
+        c = sum(ring, Vector()) / len(ring)
+        kind, h = b['kind'], b['h']
+        wall = mat(kind + ('_s' if b['shop'] else ''), tint[kind], 0.9)
+        R = min((p - c).length for p in ring)
+        parts = []
+        if kind in ('tower', 'glass'):
+            # 아래 세 층은 넓고 그 위는 조금 들어간 주상복합
+            plain = mat(kind, tint[kind], 0.9)
+            z = 4.6 if b.get('home') else 0
+            parts += [prism(ring, z, 13.4, wall, roof, b['seed']), prism(ring, 13.4, h - 5, plain, roof, b['seed'] + 6.4, min(7, R * 0.22)), prism(ring, h - 5, h, plain, roof, b['seed'] + 12.8, R * 0.42)]
+        else:
+            parts.append(prism(ring, 0, h, wall, green if kind in ('villa', 'block') and rnd.random() < 0.6 else roof, b['seed']))
+            if kind == 'villa' and R > 4:
+                parts.append(place(obj(bmesh_box(2.6, 3.2, 2.4), roof), (c.x, c.y, h + 1.2)))
+                if rnd.random() < 0.6:
+                    parts.append(place(obj(bmesh_box(1.3, 1.3, 1.2), tank), (c.x + 0.2, c.y + 0.3, h + 3)))
+            elif h > 30:
+                parts.append(place(obj(bmesh_box(4, 4, 3.5), roof), (c.x, c.y, h + 1.7)))
+        out.setdefault((round(c.x / 150), round(c.y / 150)), []).extend(parts)
     return [join(v, f'city_{i}', smooth=10) for i, v in enumerate(out.values())], None
 
 

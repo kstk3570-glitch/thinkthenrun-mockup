@@ -27,6 +27,13 @@ const services = [
     cta: '여행 떠나기'
   },
   {
+    title: '보라매 하원길',
+    status: '데모게임',
+    desc: '보라매 현대아파트를 나서 학교, 병원, 지하철역 가운데 고른 곳에 들러 아이를 데려오는 3D 게임입니다. 브라우저에서 바로 합니다.',
+    to: '/services/boramae',
+    cta: '게임 하기'
+  },
+  {
     title: '코인 자동매매 실험실',
     status: '모의매매',
     desc: 'Binance 현물 시세로 이동평균 전략을 검증합니다. 실제 돈은 쓰지 않는 모의매매입니다.',
@@ -187,7 +194,7 @@ export default function Home() {
             ))}
           </ul>
           <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
-            Three.js와 Blender에 쓰는 Skill 보기
+            3D, 디자인, 영상에 쓰는 Skill과 플러그인 보기
           </Link>
         </div>
       </Section>

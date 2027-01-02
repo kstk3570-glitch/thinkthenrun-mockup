@@ -8,6 +8,10 @@ import Seoul from './pages/Seoul'
 import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
 import Skills from './pages/Skills'
+import Career from './pages/Career'
+import CareerJobs from './pages/CareerJobs'
+import CareerType from './pages/CareerType'
+import CareerFuture from './pages/CareerFuture'
 import PostPage from './pages/PostPage'
 import NotFound from './pages/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -25,6 +29,10 @@ export default function App() {
           <Route path="/insights" element={<Insights />} />
           <Route path="/ai-guide" element={<AiGuide />} />
           <Route path="/ai-guide/skills" element={<Skills />} />
+          <Route path="/career" element={<Career />} />
+          <Route path="/career/jobs" element={<CareerJobs />} />
+          <Route path="/career/type" element={<CareerType />} />
+          <Route path="/career/future" element={<CareerFuture />} />
           <Route path="/insights/tools" element={<Navigate to="/ai-guide" replace />} />
           <Route path="/insights/:slug" element={<PostPage />} />
           <Route path="*" element={<NotFound />} />

@@ -97,6 +97,7 @@ const entries = [
   { path: '/services/seoul', lastmod: today },
   { path: '/ai-guide', lastmod: today },
   { path: '/ai-guide/skills', lastmod: today },
+  ...['', '/jobs', '/type', '/future'].map((page) => ({ path: `/career${page}`, lastmod: today })),
   { path: '/insights', lastmod: today },
   ...listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 ]
