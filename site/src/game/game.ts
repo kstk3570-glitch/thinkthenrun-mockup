@@ -26,7 +26,7 @@ export type Hud = {
   say: (who: string, line: string) => void
   toast: (line: string) => void
   bar: (key: 'heat' | 'boss' | 'hold', ratio: number) => void
-  flag: (key: 'thermal' | 'aim' | 'armed' | 'boss' | 'prompt' | 'place' | 'hurt', on: boolean) => void
+  flag: (key: 'thermal' | 'aim' | 'armed' | 'boss' | 'prompt' | 'place' | 'hurt' | 'brisk' | 'dash', on: boolean) => void
   hit: (critical: boolean, kill: boolean) => void
   hurtFrom: (angle: number) => void
   marker: (x: number, y: number, visible: boolean) => void
@@ -65,10 +65,16 @@ const damp = (from: number, to: number, rate: number, dt: number) => from + (to 
 type Pickup = { kind: 'ammo' | 'heal' | 'gift'; object: Object3D; p: Vector3; name?: string; wait: number }
 type Drum = { object: Object3D; p: Vector3; hp: number; circle: ReturnType<World['ground']['addCircle']> }
 
+export type Pace = 'normal' | 'brisk' | 'dash'
+/** 1초에 가는 미터. 괄호 안 뒤쪽은 하루와 함께일 때 */
+const SPEED = { normal: [4.5, 3.8], brisk: [6, 5], run: [7, 6.6], dash: [9.5, 9] } as const
+
 export class Game {
   phase: Phase = 'ready'
   readonly sound = new Sound()
   readonly input = { x: 0, y: 0, sprint: false, fire: false, aim: false, use: false }
+  /** 켜 두는 걸음. 빠르게 걷기는 총을 쏘며 어느 쪽으로나, 빠르게 달리기는 앞으로만 */
+  pace: Pace = 'normal'
   readonly p = new Vector3()
   yaw = 0
   pitch = 0
@@ -102,6 +108,7 @@ export class Game {
   private aimed = 0
   private bob = 0
   private lastStep = 0
+  private rushing = false
   private sway = new Vector2()
   private thermal = false
   private thermalMix = 0
@@ -667,6 +674,13 @@ export class Game {
     this.setPhase('paused')
   }
 
+  /** 같은 걸음을 다시 고르면 보통 걸음으로 돌아갑니다. */
+  togglePace(pace: Pace) {
+    this.pace = this.pace === pace ? 'normal' : pace
+    this.hud.flag('brisk', this.pace === 'brisk')
+    this.hud.flag('dash', this.pace === 'dash')
+  }
+
   get active() {
     return this.phase === 'play' || this.phase === 'walk'
   }
@@ -983,8 +997,13 @@ export class Game {
     const { input } = this
     const length = Math.hypot(input.x, input.y)
     const k = length > 1 ? 1 / length : 1
-    const sprint = input.sprint && input.y > 0.4 && !input.fire && this.aimed < 0.3
-    const speed = this.companion ? (sprint ? 6.6 : 3.8) : sprint ? 7 : 4.5 - this.aimed * 1.9
+    const dash = this.pace === 'dash' && !input.aim
+    const sprint = (input.sprint || dash) && input.y > 0.4 && !input.fire && this.aimed < 0.3
+    this.rushing = sprint
+    const gait = sprint ? (dash ? 'dash' : 'run') : this.pace === 'brisk' ? 'brisk' : 'normal'
+    const full = SPEED[gait][this.companion ? 1 : 0]
+    // 조준하면 어느 걸음이든 같은 속도로 느려집니다.
+    const speed = sprint || this.companion ? full : full + (2.6 - full) * this.aimed
     const s = Math.sin(this.yaw)
     const c = Math.cos(this.yaw)
     const wx = (input.x * c - input.y * s) * k * speed
@@ -1016,7 +1035,7 @@ export class Game {
     this.p.set(feet.x, y, feet.z)
     const gone = Math.hypot(this.p.x - before.x, this.p.z - before.z)
     if (y === EYE) this.bob += gone
-    if (this.bob - this.lastStep > (sprint ? 2.3 : 1.55)) {
+    if (this.bob - this.lastStep > (gait === 'dash' ? 2.9 : sprint ? 2.3 : gait === 'brisk' ? 1.75 : 1.55)) {
       this.lastStep = this.bob
       this.sound.step(this.world.onPath(this.p.x, this.p.z))
     }
@@ -1169,7 +1188,7 @@ export class Game {
     if (goal && gap > 1.9) {
       const dir = new Vector3(goal.x - kid.position.x, 0, goal.z - kid.position.z)
       const d = dir.length()
-      pace = Math.min(7, 1.5 + (gap - 1.9) * 2.4)
+      pace = Math.min(10, 1.5 + (gap - 1.9) * 2.4)
       if (d > 0.05) {
         kid.position.addScaledVector(dir.divideScalar(d), Math.min(d, pace * dt))
         kid.rotation.y = Math.atan2(-dir.x, -dir.z)
@@ -1235,7 +1254,7 @@ export class Game {
     const a = this.aimed
     const walk = (this.bob * Math.PI) / 1.55
     const r = this.reloading > 0 ? Math.sin(clamp(1 - this.reloading / 1.5, 0, 1) * Math.PI) : 0
-    const run = this.input.sprint && moving > 1 && this.phase === 'play' && a < 0.3 ? 1 : 0
+    const run = this.rushing && moving > 1 && this.phase === 'play' && a < 0.3 ? 1 : 0
     this.magazine.x = damp(this.magazine.x, run, 9, dt)
     const q = this.magazine.x
     const low = this.lowered

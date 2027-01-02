@@ -177,6 +177,17 @@ function TouchPad({ game, rootRef }: { game: Game; rootRef: React.RefObject<HTML
           끄기
         </span>
       </button>
+      {/* 누를 때마다 켜지고 꺼집니다. 가로 화면에서는 손잡이 오른쪽에 둡니다. */}
+      <button type="button" {...tap(() => game.togglePace('brisk'))} className={`${round} touch-none bottom-[160px] left-4 h-14 w-14 text-[14px] leading-tight landscape:bottom-[92px] landscape:left-[162px] group-data-[brisk=true]/game:border-[#FFC21A] group-data-[brisk=true]/game:bg-[#FFC21A] group-data-[brisk=true]/game:text-night`}>
+        빠르게
+        <br />
+        걷기
+      </button>
+      <button type="button" {...tap(() => game.togglePace('dash'))} className={`${round} touch-none bottom-[160px] left-20 h-14 w-14 text-[14px] leading-tight landscape:bottom-[28px] landscape:left-[162px] group-data-[dash=true]/game:border-[#FFC21A] group-data-[dash=true]/game:bg-[#FFC21A] group-data-[dash=true]/game:text-night`}>
+        빠르게
+        <br />
+        달리기
+      </button>
       <button
         type="button"
         className="pointer-events-auto absolute left-1/2 top-[56%] hidden min-h-[52px] -translate-x-1/2 touch-none bg-[#FFC21A] px-6 text-[17px] font-extrabold text-night group-data-[prompt=true]/game:block"
@@ -234,7 +245,7 @@ function Planner({ game, touch, route, setRoute, children }: { game: Game; touch
             })}
           </ul>
           <p className="max-w-[44em] text-[15px] leading-[1.65] text-white/85">
-            {touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다. 왼쪽을 끝까지 밀면 달립니다.' : 'WASD로 걷고 마우스로 둘러봅니다. 왼쪽 단추로 쏘고 오른쪽 단추로 조준합니다. Shift 달리기, R 장전, V 열화상, E 작동, Esc 멈춤.'}
+            {touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다. 왼쪽을 끝까지 밀면 달립니다. 더 빨리 가려면 빠르게 걷기나 빠르게 달리기 단추를 켜세요.' : 'WASD로 걷고 마우스로 둘러봅니다. 왼쪽 단추로 쏘고 오른쪽 단추로 조준합니다. Shift 달리기, Q 빠르게 걷기, F 빠르게 달리기, R 장전, V 열화상, E 작동, Esc 멈춤.'}
           </p>
           <div className="sticky -bottom-[clamp(16px,3vw,40px)] -mx-3 flex flex-wrap gap-3 bg-night px-3 py-3">
             <p role="status" className="basis-full text-[16px] leading-[1.6]">
@@ -309,7 +320,7 @@ export default function GameScreen() {
     }
     const key = (event: KeyboardEvent) => {
       if (!liveRef.current || !game.current) return
-      if (KEYS[event.code] || ['Space', 'KeyE', 'KeyR', 'KeyV', 'ShiftLeft', 'ShiftRight'].includes(event.code)) event.preventDefault()
+      if (KEYS[event.code] || ['Space', 'KeyE', 'KeyR', 'KeyV', 'KeyQ', 'KeyF', 'ShiftLeft', 'ShiftRight'].includes(event.code)) event.preventDefault()
       if (event.type === 'keyup') held.delete(event.code)
       else {
         held.add(event.code)
@@ -317,6 +328,8 @@ export default function GameScreen() {
           if (event.code === 'Space') game.current.jump()
           if (event.code === 'KeyR') game.current.reload()
           if (event.code === 'KeyV') game.current.toggleThermal()
+          if (event.code === 'KeyQ') game.current.togglePace('brisk')
+          if (event.code === 'KeyF') game.current.togglePace('dash')
           if (event.code === 'Escape' || event.code === 'KeyP') {
             document.exitPointerLock?.()
             game.current.pause()
@@ -465,6 +478,12 @@ export default function GameScreen() {
             <p data-text="placeNote" className="hidden font-normal text-white/85 sm:block" />
           </div>
           <p className="mt-2 hidden w-fit bg-[#FFC21A] px-2 py-0.5 text-night group-data-[thermal=true]/game:block">열화상 안경</p>
+          {!touch && (
+            <>
+              <p className="mt-2 hidden w-fit bg-white px-2 py-0.5 text-night [text-shadow:none] group-data-[brisk=true]/game:block">빠르게 걷기 (Q로 끄기)</p>
+              <p className="mt-2 hidden w-fit bg-white px-2 py-0.5 text-night [text-shadow:none] group-data-[dash=true]/game:block">빠르게 달리기 (F로 끄기)</p>
+            </>
+          )}
         </div>
 
         <div className={`absolute right-[clamp(14px,2.4vw,32px)] top-[clamp(12px,2.4vw,28px)] flex items-start gap-4 ${shade}`}>
@@ -594,7 +613,7 @@ export default function GameScreen() {
         <Panel>
           <Title>{state === 'down' ? '몸이 얼어붙었습니다' : '잠시 멈춤'}</Title>
           <p className="max-w-[36em] text-[17px] leading-[1.65]">
-            {state === 'down' ? '눈덩이를 맞으면 체온이 내려갑니다. 고장 난 차에 부딪혀도 내려갑니다. 나무나 난간 뒤에 숨거나 화로 옆에서 몸을 녹이세요.' : touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다.' : 'WASD 걷기, 마우스 둘러보기, 왼쪽 단추 발사, 오른쪽 단추 조준, Shift 달리기, Space 뛰기, R 장전, V 열화상, E 작동'}
+            {state === 'down' ? '눈덩이를 맞으면 체온이 내려갑니다. 고장 난 차에 부딪혀도 내려갑니다. 나무나 난간 뒤에 숨거나 화로 옆에서 몸을 녹이세요.' : touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다.' : 'WASD 걷기, 마우스 둘러보기, 왼쪽 단추 발사, 오른쪽 단추 조준, Shift 달리기, Q 빠르게 걷기, F 빠르게 달리기, Space 뛰기, R 장전, V 열화상, E 작동'}
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => go('start')} className={solid}>
