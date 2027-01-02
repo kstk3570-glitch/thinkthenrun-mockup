@@ -1,6 +1,6 @@
 # ThinkThenRun 기술스펙
 
-최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 9절에 따로 둔다. 기능을 더하거나 바꾸면 같은 PR에서 이 문서도 고친다.
+최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 10절에 따로 둔다. 기능을 더하거나 바꾸면 같은 PR에서 이 문서도 고친다.
 
 ## 1. 구성
 
@@ -18,7 +18,8 @@
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
 | `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
-| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 코인 실험실 3D 차트 |
+| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 보라매 하원길 소개, 코인 실험실 3D 차트 |
+| `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 다섯 개씩. 처음 쓸 세 개는 펼치고 일곱 개는 접어 둠 (`lib/skills.ts`) |
@@ -37,7 +38,8 @@
 | 빌드 | Vite 5, npm, Node.js 20 (GitHub Actions 기준) |
 | 스타일 | Tailwind CSS 3, PostCSS, Autoprefixer |
 | 글꼴 | Gothic A1 (Google Fonts), 없으면 기기 기본 글꼴 |
-| 3D 모션 | three.js 0.188을 직접 사용 |
+| 3D 모션, 게임 | three.js 0.188을 직접 사용 |
+| 게임 모델 | Blender 5.3 (Python 모듈 `bpy`), glTF |
 | 콘텐츠 | Markdown, gray-matter, marked (빌드할 때 변환) |
 | 성능 지표 | web-vitals |
 | 코인 작업 프로세스 | Python 3.11 이상, FastAPI, Uvicorn, CCXT, SQLite |
@@ -81,7 +83,16 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 로컬 작업 프로세스는 `VITE_PAPER_WORKER=true`로 띄운 개발 서버에서만 연결된다. SQLite에 기록하고 처음 다섯 가지 전략만 계산한다.
 - 상세 규칙은 [설계](coin-trading-design.md), 검증 내역과 남은 결정은 [구현 현황](coin-trading-status.md), TriCore와 MT5는 [안내](tricore-mt5-guide.md)에 있다.
 
-## 7. 배포와 자동 실행
+## 7. 보라매 하원길 (데모게임)
+
+- 모델은 `site/blender/`의 Python 코드로 Blender에서 만들어 `public/boramae/*.glb`에 담는다. 다시 만들 때는 `sh blender/build.sh`를 실행하고 `src/game/assets.ts`의 `VERSION`을 올린다.
+- 지도는 Overture Maps 2026-12-16 자료(OpenStreetMap 포함, ODbL)에서 만든다. `ground.png`는 길, 광장, 물의 위치, `map.json`은 막힌 곳과 산책로, `blender/park-map.json`은 건물 윤곽이다. 페이지의 출처 표시를 지우지 않는다.
+- 돌봄교실은 공원 관리사무소 자리에 지어낸 건물이다. 나무, 가로등, 자료가 없는 건물 높이는 짐작이다.
+- `src/game/`: `GameScreen.tsx` 화면과 조작, `game.ts` 진행과 사격, `enemies.ts` 로봇, `world.ts` 공원과 충돌, `shading.ts` 눈과 열화상, `effects.ts` 입자, `audio.ts` 효과음(파일 없음).
+- 게임 파일 약 5MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
+- 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+
+## 8. 배포와 자동 실행
 
 | 워크플로 | 실행 시점 | 하는 일 |
 | --- | --- | --- |
@@ -94,7 +105,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 비밀값은 GitHub Secrets에만 둔다: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - 방문 분석(`VITE_GA_ID`)과 오류 추적(`VITE_SENTRY_DSN`)은 코드만 있다. 배포 워크플로가 값을 넘기지 않아 꺼져 있다.
 
-## 8. 검증
+## 9. 검증
 
 `site/`에서 실행한다.
 
@@ -107,7 +118,7 @@ python -m unittest discover -s coin-worker -p "test_*.py"
 
 ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
 
-## 9. 남은 일과 결정
+## 10. 남은 일과 결정
 
 - 실제 휴대폰에서 3D가 부드러운지 확인한다.
 - 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
