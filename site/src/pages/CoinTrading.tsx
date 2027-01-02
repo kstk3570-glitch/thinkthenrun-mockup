@@ -2,15 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import FlatCandles from '../components/FlatCandles'
+import PaperMonitor, { type EquityPoint, type LogEntry } from '../components/PaperMonitor'
 import TradingDemo from '../components/TradingDemo'
 import EvaluationResults from '../components/EvaluationResults'
 import WorkerTrading from './WorkerTrading'
 import StrategySelector from '../components/StrategySelector'
 import TriCoreChart from '../components/TriCoreChart'
 import { actionButton, bandTitle, body, field, labTitle, pageMain, pageTitle, plainButton, wrap } from '../components/ui'
-import { backtest, evaluate, createPortfolio, defaults, feeRate, slippage, step } from '../trading/engine'
+import { backtest, evaluate, createPortfolio, defaults, feeRate, signal, slippage, step } from '../trading/engine'
 import type { Candle, Portfolio, Settings } from '../trading/engine'
-import { getChartCandles } from '../trading/market'
+import { getChartCandles, getPrice } from '../trading/market'
 import type { Symbol } from '../trading/market'
 import { guideLines, isTriCore, strategyName, triCoreBox, validSettings } from '../trading/strategies'
 import type { CandleRun } from '../motion/candles'
@@ -35,17 +36,29 @@ function BrowserTrading() {
   const [lastRefresh, setLastRefresh] = useState<number | null>(null)
   const [latency, setLatency] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
+  const runningRef = useRef(false)
+  runningRef.current = running
   const [settings, setSettings] = useState<Settings>(defaults)
   const [draft, setDraft] = useState<Settings>(defaults)
   const [message, setMessage] = useState('')
   const [portfolio, setPortfolio] = useState<Portfolio>(() => createPortfolio(defaults.initial))
   const portfolioRef = useRef(portfolio)
   const [test, setTest] = useState<ReturnType<typeof evaluate> | null>(null)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [live, setLive] = useState<number | null>(null)
+  const [points, setPoints] = useState<EquityPoint[]>([])
+  const [log, setLog] = useState<LogEntry[]>([])
   const commit = (p: Portfolio) => { portfolioRef.current = p; setPortfolio(p) }
+  const note = (...entries: LogEntry[]) => {
+    const newest = [...entries].reverse()
+    setLog((old) => [...newest, ...old].slice(0, 200))
+  }
+  const resetPaper = (initial: number) => { commit(createPortfolio(initial)); setStartedAt(null); setPoints([]); setLog([]) }
 
   useEffect(() => {
     let active = true
     let pending = false
+    let failures = 0
     let controller: AbortController | null = null
     const refresh = async () => {
       if (pending) return
@@ -55,9 +68,15 @@ function BrowserTrading() {
       const started = performance.now()
       try {
         const data = await getChartCandles(symbol, controller.signal)
-        if (active) { setCandles(data); setError(''); setLastRefresh(Date.now()); setLatency(Math.round(performance.now() - started)) }
+        if (active) { failures = 0; setCandles(data); setError(''); setLastRefresh(Date.now()); setLatency(Math.round(performance.now() - started)) }
       } catch {
-        if (active) { setError('시세를 불러오지 못했습니다. 지역 제한이나 네트워크 상태를 확인해 주세요. 20초마다 다시 시도합니다.'); setRunning(false) }
+        if (!active) return
+        failures++
+        // 잠깐 끊긴 것이면 이어 갑니다. 놓친 봉은 다음 조회 때 차례로 처리됩니다.
+        if (runningRef.current && failures < 3) return
+        if (runningRef.current) note({ time: Date.now(), text: '시세를 세 번 연속 불러오지 못해 멈췄습니다.' })
+        setError('시세를 불러오지 못했습니다. 지역 제한이나 네트워크 상태를 확인해 주세요. 20초마다 다시 시도합니다.')
+        setRunning(false)
       } finally { pending = false; window.clearTimeout(timeout) }
     }
     void refresh()
@@ -71,19 +90,57 @@ function BrowserTrading() {
     const next = candles.filter(c => c.time > p.lastTime)
     if (next.length && p.lastTime && next[0].time - p.lastTime > 900000) {
       setRunning(false)
+      note({ time: Date.now(), text: '시세가 중간에 비어 멈췄습니다.' })
       setMessage('시세가 중간에 비어 모의매매를 멈췄습니다. 처음으로 되돌린 뒤 다시 시작하세요.')
       return
     }
+    const entries: LogEntry[] = []
     for (let i = 0; i < candles.length; i++) {
-      if (candles[i].time > p.lastTime) p = step(p, candles, i, settings)
+      if (candles[i].time <= p.lastTime) continue
+      const before = p.fills.length
+      p = step(p, candles, i, settings)
+      const fill = p.fills.length > before ? p.fills[0] : null
+      const found = signal(candles, i, settings)
+      const wanted = p.quantity > 0 ? found === 'sell' : found === 'buy'
+      if (fill) entries.push({ time: fill.time, text: fill.side === 'buy'
+        ? `${money(fill.price)} USDT에 샀습니다.`
+        : `${money(fill.price)} USDT에 팔았습니다. 손익 ${fill.realized < 0 ? '−' : '+'}${money(Math.abs(fill.realized))} USDT.` })
+      entries.push({ time: candles[i].time + 900000, text: `봉 마감 ${money(candles[i].close)} USDT, ${wanted ? (found === 'buy' ? '매수 신호가 나왔습니다.' : '매도 신호가 나왔습니다.') : p.quantity > 0 ? '신호가 없어 계속 보유합니다.' : '신호가 없어 기다립니다.'}` })
     }
-    if (p !== portfolioRef.current) { portfolioRef.current = p; setPortfolio(p) }
+    if (p !== portfolioRef.current) { commit(p); note(...entries) }
   }, [candles, running, settings])
 
+  // 지금 가격은 손익을 보여 줄 때만 씁니다. 매매 판단은 마감된 봉으로만 합니다.
+  const watching = running || portfolio.quantity > 0
+  useEffect(() => {
+    if (!watching) { setLive(null); return }
+    const controller = new AbortController()
+    let pending = false
+    const refresh = async () => {
+      if (pending) return
+      pending = true
+      try {
+        const price = await getPrice(symbol, controller.signal)
+        if (controller.signal.aborted) return
+        setLive(price)
+        const p = portfolioRef.current
+        // 오래 켜 두면 점을 하나 걸러 덜어 내 처음부터의 흐름을 남깁니다.
+        if (running) setPoints((old) => [...(old.length >= 600 ? old.filter((_, i) => i % 2 === 0) : old), { time: Date.now(), equity: p.cash + p.quantity * price }])
+      } catch { if (!controller.signal.aborted) setLive(null) }
+      finally { pending = false }
+    }
+    void refresh()
+    const timer = window.setInterval(() => void refresh(), 5000)
+    return () => { controller.abort(); window.clearInterval(timer) }
+  }, [watching, running, symbol])
+
+  const stop = () => { setRunning(false); note({ time: Date.now(), text: '모의매매를 멈췄습니다.' }); setMessage('모의매매를 멈췄습니다.') }
   const start = () => {
     const latest = candles[candles.length - 1]
     if (!latest || error || candles.length <= settings.slow + 1) return
     commit({ ...portfolioRef.current, lastTime: latest.time })
+    setStartedAt((old) => old ?? Date.now())
+    note({ time: Date.now(), text: `${strategyName(settings.strategy)} 전략으로 시작했습니다.` })
     setMessage('지금부터 마감되는 15분봉으로 모의매매를 합니다.')
     setRunning(true)
   }
@@ -93,19 +150,19 @@ function BrowserTrading() {
     const fit = (s: Settings) => isTriCore(s.strategy) && s.slow === triCoreBox(symbol) ? { ...s, slow: triCoreBox(value) } : s
     setDraft(fit); setSettings(fit)
     setSymbol(value); setCandles([]); setTest(null); setError(''); setMessage(''); setLastRefresh(null)
-    commit(createPortfolio(settings.initial))
+    resetPaper(settings.initial); setLive(null)
   }
   const apply = () => {
     if (!validSettings(draft)) {
       setMessage(`처음 자금은 0보다 크게, 매수 비중은 0 초과 100 이하로 넣어 주세요. 봉 수는 2 이상이고 둘째 값이 더 커야 하며 ${draft.strategy === 'rsi' ? 49 : 100}을 넘을 수 없습니다.`)
       return
     }
-    setSettings({ ...draft }); commit(createPortfolio(draft.initial)); setTest(null)
+    setSettings({ ...draft }); resetPaper(draft.initial); setTest(null)
     setMessage(`${strategyName(draft.strategy)} 전략을 적용하고 모의 자산을 처음으로 되돌렸습니다.`)
   }
 
   const latest = candles[candles.length - 1]
-  const equity = portfolio.cash + portfolio.quantity * (latest?.close ?? 0)
+  const price = live ?? latest?.close ?? null
   const ready = !error && candles.length > settings.slow + 1
   const dirty = (['initial', 'allocation', 'fast', 'slow', 'strategy'] as const).some((key) => draft[key] !== settings[key])
 
@@ -179,50 +236,33 @@ function BrowserTrading() {
         </div>
       </section>
 
-      <div className={`${wrap} grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-14 py-[clamp(56px,7vw,104px)] lg:grid-cols-2`}>
-        <section aria-labelledby="paper-title">
-          <h2 id="paper-title" className={labTitle}>모의매매</h2>
-          <p className={`${body} mt-3 text-[#444855]`}>
-            <strong className="text-night">{strategyName(settings.strategy)}</strong> 전략, {running ? '실행 중입니다.' : '멈춰 있습니다.'}
-            {dirty && ' 위에서 고른 설정은 아직 적용하지 않았습니다.'}
-          </p>
-          <dl className="mt-6 text-[17px]">
-            {[
-              ['평가 자산', `${money(equity)} USDT`],
-              ['수익률', `${((equity / settings.initial - 1) * 100).toFixed(2)}%`],
-              ['현금', `${money(portfolio.cash)} USDT`],
-              ['보유 수량', portfolio.quantity.toFixed(8)]
-            ].map(([name, value]) => (
-              <div key={name} className="flex justify-between gap-4 border-t border-[#A9AEBC] py-3">
-                <dt>{name}</dt><dd className="font-extrabold tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" disabled={running || !ready} onClick={start} className={actionButton}>시작</button>
-            <button type="button" disabled={!running} onClick={() => { setRunning(false); setMessage('모의매매를 멈췄습니다.') }} className={plainButton}>멈춤</button>
-            <button type="button" disabled={running} onClick={() => { commit(createPortfolio(settings.initial)); setMessage('모의 자산을 처음으로 되돌렸습니다.') }} className={plainButton}>처음으로</button>
+      <section aria-labelledby="paper-title" className={`${wrap} flex flex-col gap-8 py-[clamp(56px,7vw,104px)]`}>
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+          <div>
+            <h2 id="paper-title" className={bandTitle}>모의매매</h2>
+            <p className={`${body} mt-3 text-[#444855]`}>
+              <strong className="text-night">{strategyName(settings.strategy)}</strong> 전략, {running ? '실행 중입니다.' : '멈춰 있습니다.'}
+              {dirty && ' 위에서 고른 설정은 아직 적용하지 않았습니다.'}
+            </p>
           </div>
-        </section>
-        <section aria-labelledby="test-title">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={running || !ready} onClick={start} className={actionButton}>시작</button>
+            <button type="button" disabled={!running} onClick={stop} className={plainButton}>멈춤</button>
+            <button type="button" disabled={running} onClick={() => { resetPaper(settings.initial); setMessage('모의 자산을 처음으로 되돌렸습니다.') }} className={plainButton}>처음으로</button>
+          </div>
+        </div>
+        <PaperMonitor portfolio={portfolio} initial={settings.initial} price={price} live={live !== null} running={running} startedAt={startedAt}
+          points={points} log={log} next={latest ? signal(candles, candles.length - 1, settings) : null} lastBar={latest?.time ?? null} />
+      </section>
+
+      <div className="bg-fog">
+        <section aria-labelledby="test-title" className={`${wrap} py-[clamp(56px,7vw,104px)]`}>
           <h2 id="test-title" className={labTitle}>백테스트</h2>
-          <p className={`${body} mt-3 text-[#444855]`}>
+          <p className={`${body} mt-3 max-w-[40em] text-[#444855]`}>
             <strong className="text-night">{strategyName(settings.strategy)}</strong> 전략을 최근 약 5일치 시세에 돌려 봅니다. 신호가 난 다음 봉의 시가에 체결된 것으로 봅니다.
           </p>
           <button type="button" disabled={!ready} onClick={() => setTest(evaluate(candles, settings))} className={`${actionButton} mt-6`}>백테스트 실행</button>
           {test && <EvaluationResults result={test} />}
-        </section>
-        <section aria-labelledby="fills-title" className="lg:col-span-2">
-          <h2 id="fills-title" className={labTitle}>모의 체결 내역</h2>
-          {!portfolio.fills.length ? <p className={`${body} mt-3 text-[#444855]`}>아직 체결된 내역이 없습니다.</p> :
-            <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="모의 체결 내역 표">
-              <table className="w-full min-w-[620px] text-left text-[17px] tabular-nums">
-                <thead className="text-[15px] text-[#565B69]"><tr>{['시간', '구분', '가격', '수량', '수수료'].map(name => <th key={name} className="py-2 pr-4">{name}</th>)}</tr></thead>
-                <tbody>{portfolio.fills.map(f => <tr key={f.time} className="border-t border-[#A9AEBC]">
-                  <td className="py-3 pr-4">{new Date(f.time).toLocaleString('ko-KR')}</td><td className="font-bold">{f.side === 'buy' ? '매수' : '매도'}</td><td>{money(f.price)}</td><td>{f.quantity.toFixed(8)}</td><td>{money(f.fee)}</td>
-                </tr>)}</tbody>
-              </table>
-            </div>}
         </section>
       </div>
 
