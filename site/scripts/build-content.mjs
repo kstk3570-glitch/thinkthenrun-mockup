@@ -94,6 +94,7 @@ const entries = [
   { path: '/', lastmod: today },
   { path: '/services', lastmod: today },
   { path: '/ai-guide', lastmod: today },
+  { path: '/ai-guide/skills', lastmod: today },
   { path: '/insights', lastmod: today },
   ...listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 ]

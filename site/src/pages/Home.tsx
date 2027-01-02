@@ -2,6 +2,7 @@ import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import { insightPosts } from '../lib/insights'
+import { JOBS } from '../lib/tools'
 import { organization, webPage, website } from '../lib/structured-data'
 import HeroMotion from '../motion/HeroMotion'
 import OrbitMotion from '../motion/OrbitMotion'
@@ -25,12 +26,6 @@ const services = [
     to: '/services/coin-trading',
     cta: '실험실 열기'
   }
-]
-
-const tools = [
-  { label: '코딩 도구', to: '/ai-guide?category=coding' },
-  { label: '에이전트와 자동화', to: '/ai-guide?category=agent' },
-  { label: '디자인과 이미지, 3D', to: '/ai-guide?category=design' }
 ]
 
 const wrap = 'mx-auto max-w-[1360px] px-[clamp(20px,4vw,56px)]'
@@ -172,15 +167,21 @@ export default function Home() {
             인사이트 모두 보기
           </Link>
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-6">
           <h3 className={itemTitle}>AI 도구 비교</h3>
-          <div className="flex flex-wrap gap-x-8">
-            {tools.map((tool) => (
-              <Link key={tool.to} to={tool.to} className={textLink}>
-                {tool.label}
-              </Link>
+          <ul className="grid grid-cols-2 gap-x-[clamp(20px,3vw,48px)] gap-y-6 lg:grid-cols-4">
+            {JOBS.map((job) => (
+              <li key={job.id} className="border-t-2 border-night pt-2">
+                <Link to={`/ai-guide?category=${job.id}`} className={textLink}>
+                  {job.label}
+                </Link>
+                <p className="text-[16px] leading-[1.6] text-[#444855]">{job.tools.map((tool) => tool.name).join(', ')}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
+            Three.js와 Blender에 쓰는 Skill 보기
+          </Link>
         </div>
       </Section>
     </main>
