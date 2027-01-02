@@ -11,6 +11,7 @@ const base = import.meta.env.BASE_URL
 export const paths = [
   '/',
   '/services',
+  '/services/race',
   '/services/seoul',
   '/services/boramae',
   '/services/coin-trading',

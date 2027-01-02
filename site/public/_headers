@@ -40,6 +40,9 @@
 /seoul/*
   Cache-Control: public, max-age=31536000, immutable
 
+/race/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Prevent SPA fallback for static assets
 /og/*
   X-Frame-Options: DENY
