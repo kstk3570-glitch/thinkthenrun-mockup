@@ -1,30 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
-import FlatCandles from '../components/FlatCandles'
 import LiveChart from '../components/LiveChart'
 import PaperMonitor, { type EquityPoint, type LogEntry } from '../components/PaperMonitor'
 import TradingDemo from '../components/TradingDemo'
 import EvaluationResults from '../components/EvaluationResults'
 import WorkerTrading from './WorkerTrading'
 import StrategySelector from '../components/StrategySelector'
-import TriCoreChart from '../components/TriCoreChart'
+import TriCoreChart, { SHOWN, type StrategyRun } from '../components/TriCoreChart'
 import { actionButton, bandTitle, body, field, labTitle, pageMain, pageTitle, plainButton, wrap } from '../components/ui'
 import { backtest, evaluate, createPortfolio, defaults, feeRate, signal, slippage, step } from '../trading/engine'
-import type { Candle, Portfolio, Settings } from '../trading/engine'
+import type { Portfolio, Settings } from '../trading/engine'
 import { getChartCandles, getPrice } from '../trading/market'
 import type { Symbol } from '../trading/market'
 import { guideLines, isTriCore, strategyName, triCoreBox, validSettings } from '../trading/strategies'
-import type { CandleRun } from '../motion/candles'
-import Scene from '../motion/Scene'
+import type { ChartCandle } from '../trading/tricore'
 
 const money = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
 const SYMBOLS: [Symbol, string][] = [['BTCUSDT', '비트코인'], ['ETHUSDT', '이더리움']]
-/** 첫 화면 입체 차트에 세우는 봉 수, 24시간 */
-const SHOWN = 96
-
-const loadCandles = (input: { current: CandleRun }) => () =>
-  import('../motion/candles').then((m) => ({ default: m.createCandles(input) }))
 
 export default function CoinTrading() {
   return import.meta.env.VITE_PAPER_WORKER === "true" && import.meta.env.DEV ? <WorkerTrading /> : <BrowserTrading />
@@ -32,7 +25,7 @@ export default function CoinTrading() {
 
 function BrowserTrading() {
   const [symbol, setSymbol] = useState<Symbol>('BTCUSDT')
-  const [candles, setCandles] = useState<Candle[]>([])
+  const [candles, setCandles] = useState<ChartCandle[]>([])
   const [error, setError] = useState('')
   const [running, setRunning] = useState(false)
   const runningRef = useRef(false)
@@ -170,13 +163,12 @@ function BrowserTrading() {
   const ready = !error && candles.length > settings.slow + 1
   const dirty = (['initial', 'allocation', 'fast', 'slow', 'strategy'] as const).some((key) => draft[key] !== settings[key])
 
-  // 고르는 중인 전략을 바로 입체 차트에 보여 줍니다. 값이 잘못되면 마지막으로 적용한 설정을 씁니다.
+  // 고르는 중인 전략을 바로 차트에 보여 줍니다. 값이 잘못되면 마지막으로 적용한 설정을 씁니다.
   const preview = validSettings(draft) ? draft : settings
-  const run = useMemo<CandleRun | null>(() => {
-    if (!candles.length) return null
-    const shown = candles.slice(-SHOWN)
-    const fills = backtest(candles, preview).portfolio.fills.filter((fill) => fill.time >= shown[0].time)
-    return { candles: shown, lines: guideLines(candles, preview, SHOWN), fills: fills.slice(0, 40) }
+  const run = useMemo<StrategyRun>(() => {
+    const from = candles[Math.max(0, candles.length - SHOWN)]?.time ?? 0
+    const fills = candles.length ? backtest(candles, preview).portfolio.fills.filter((fill) => fill.time >= from) : []
+    return { name: strategyName(preview.strategy), candles, lines: guideLines(candles, preview, SHOWN), fills }
   }, [candles, preview.strategy, preview.fast, preview.slow, preview.initial, preview.allocation])
 
   return (
@@ -207,13 +199,7 @@ function BrowserTrading() {
           {error && <p role="alert" className="text-[17px] font-bold text-[#FF8CC0]">{error}</p>}
         </div>
         <div className={`${wrap} pt-10`}><LiveChart symbol={symbol} onPrice={onPrice} /></div>
-        <div className={`${wrap} pt-[clamp(48px,6vw,88px)]`}>
-          <h2 className={bandTitle}>전략이 사고판 자리</h2>
-          <p className="mt-3 max-w-[40em] text-[17px] leading-[1.65] text-[#D5D8E2]">최근 24시간의 Binance 시세에 전략을 돌린 결과입니다. 아래에서 전략을 바꾸면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.</p>
-        </div>
-        <div className="mt-4 h-[clamp(300px,38vw,560px)] pb-8">
-          {run && <LiveScene key={`${symbol}-${run.candles[0].time}`} run={run} label={`최근 24시간 시세의 입체 봉차트, ${strategyName(preview.strategy)} 전략이 사고판 자리 표시`} />}
-        </div>
+        <TriCoreChart symbol={symbol} run={run} rule={isTriCore(preview.strategy) ? { box: preview.slow, buy: preview.fast } : undefined} />
       </div>
 
       <section aria-labelledby="strategy-title" className="bg-[#FFC21A]">
@@ -268,8 +254,6 @@ function BrowserTrading() {
         </section>
       </div>
 
-      <TriCoreChart symbol={symbol} rule={isTriCore(draft.strategy) && validSettings(draft) ? { box: draft.slow, buy: draft.fast } : undefined} />
-
       <div className="bg-fog">
         <div className={`${wrap} flex flex-col gap-12 py-[clamp(56px,7vw,104px)]`}>
           <TradingDemo />
@@ -280,11 +264,4 @@ function BrowserTrading() {
       </div>
     </main>
   )
-}
-
-/** 봉이 바뀌면 key로 새로 만들고, 전략만 바뀌면 선과 뿔만 움직입니다. */
-function LiveScene({ run, label }: { run: CandleRun; label: string }) {
-  const input = useRef(run)
-  input.current = run
-  return <Scene load={loadCandles(input)} watch={run} tone="light" label={label} fallback={<FlatCandles run={run} />} className="h-full" />
 }

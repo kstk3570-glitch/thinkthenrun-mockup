@@ -9,7 +9,7 @@ export const strategies: Record<Strategy, Info> = {
   rsi: { name: 'RSI 되돌림', kind: '되돌림', description: 'RSI가 하한 아래로 내려가면 사고, 100에서 하한을 뺀 값 위로 올라가면 팝니다. 한 방향으로 강하게 움직일 때는 거꾸로 살 수 있습니다.', fast: 'RSI 계산 봉 수', slow: 'RSI 하한 (최대 49)', defaults: [14, 30] },
   channel: { name: '종가 채널 돌파', kind: '돌파', description: '종가가 이전 최고 종가를 넘으면 사고, 이전 최저 종가를 밑돌면 팝니다.', fast: '파는 채널 봉 수', slow: '사는 채널 봉 수', defaults: [10, 40] },
   momentum: { name: '모멘텀과 추세', kind: '추세', description: '가격이 오르는 중이고 긴 평균보다 높으면 사고, 둘 다 반대면 팝니다.', fast: '비교할 이전 봉 수', slow: '추세 평균 봉 수', defaults: [12, 48] },
-  tricore: { name: 'TriCore 박스 돌파', kind: '돌파', description: '고가가 직전 박스 상단을 처음 넘으면 사고, 저가가 손절선을 밑돌면 팝니다. 아래 TriCore 차트의 흰 화살표와 같은 자리에서 신호가 납니다.', fast: '손절선 봉 수', slow: '박스 봉 수', defaults: [10, 50] },
+  tricore: { name: 'TriCore 박스 돌파', kind: '돌파', description: '고가가 직전 박스 상단을 처음 넘으면 사고, 저가가 손절선을 밑돌면 팝니다. 위 차트의 노란 화살표(▲)와 같은 봉에서 사는 신호가 나고, 다음 봉에 삽니다.', fast: '손절선 봉 수', slow: '박스 봉 수', defaults: [10, 50] },
   tricoreAdx: { name: 'TriCore + ADX 필터', kind: '돌파', description: `추세의 세기를 재는 ADX(14)가 ${adxLimit} 이상일 때만 TriCore 돌파를 삽니다. 파는 규칙은 TriCore와 같습니다. 헛돌파를 거르는 대신 늦게 사거나 놓칠 수 있습니다.`, fast: '손절선 봉 수', slow: '박스 봉 수', defaults: [10, 50] },
   supertrend: { name: '슈퍼트렌드', kind: '추세', description: '최근 변동 폭만큼 떨어져 따라오는 손절선을 씁니다. 종가가 선 위로 올라서면 사고, 선 아래로 내려가면 팝니다. 가격이 옆으로만 움직일 때는 헛신호가 잦습니다.', fast: '변동 폭 배수', slow: '변동 폭 계산 봉 수', defaults: [3, 10] },
   bollinger: { name: '볼린저 밴드 되돌림', kind: '되돌림', description: '종가가 평소 범위의 아래쪽 밴드보다 더 내려가면 사고, 평균 위로 돌아오면 팝니다. 계속 내리는 장에서는 손실이 커질 수 있습니다.', fast: '밴드 폭 (표준편차 배수)', slow: '평균 봉 수', defaults: [2, 20] }
