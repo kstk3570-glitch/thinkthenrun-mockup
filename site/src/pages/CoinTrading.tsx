@@ -11,7 +11,7 @@ import { backtest, evaluate, createPortfolio, defaults, feeRate, slippage, step 
 import type { Candle, Portfolio, Settings } from '../trading/engine'
 import { getChartCandles } from '../trading/market'
 import type { Symbol } from '../trading/market'
-import { guideLines, strategyName, triCoreBox, validSettings } from '../trading/strategies'
+import { guideLines, isTriCore, strategyName, triCoreBox, validSettings } from '../trading/strategies'
 import type { CandleRun } from '../motion/candles'
 import Scene from '../motion/Scene'
 
@@ -89,7 +89,7 @@ function BrowserTrading() {
   const changeSymbol = (value: Symbol) => {
     if (value === symbol) return
     // TriCore 자동 박스 길이는 종목마다 달라, 직접 바꾸지 않았다면 새 종목에 맞춥니다.
-    const fit = (s: Settings) => s.strategy === 'tricore' && s.slow === triCoreBox(symbol) ? { ...s, slow: triCoreBox(value) } : s
+    const fit = (s: Settings) => isTriCore(s.strategy) && s.slow === triCoreBox(symbol) ? { ...s, slow: triCoreBox(value) } : s
     setDraft(fit); setSettings(fit)
     setSymbol(value); setCandles([]); setTest(null); setError(''); setMessage(''); setLastRefresh(null)
     commit(createPortfolio(settings.initial))
@@ -225,7 +225,7 @@ function BrowserTrading() {
         </section>
       </div>
 
-      <TriCoreChart symbol={symbol} rule={draft.strategy === 'tricore' && validSettings(draft) ? { box: draft.slow, buy: draft.fast } : undefined} />
+      <TriCoreChart symbol={symbol} rule={isTriCore(draft.strategy) && validSettings(draft) ? { box: draft.slow, buy: draft.fast } : undefined} />
 
       <div className="bg-fog">
         <div className={`${wrap} flex flex-col gap-12 py-[clamp(56px,7vw,104px)]`}>

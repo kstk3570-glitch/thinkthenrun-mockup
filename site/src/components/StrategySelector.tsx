@@ -2,14 +2,14 @@ import type { Settings } from '../trading/engine'
 import { strategies, strategyDefaults, strategyKeys } from '../trading/strategies'
 import { field } from './ui'
 
-export default function StrategySelector({ settings, disabled, onChange, symbol = 'BTCUSDT', triCore = true }: {
+export default function StrategySelector({ settings, disabled, onChange, symbol = 'BTCUSDT', worker = false }: {
   settings: Settings; disabled?: boolean; onChange: (settings: Settings) => void; symbol?: string
-  /** 로컬 작업 프로세스는 고가와 저가를 저장하지 않아 TriCore를 쓸 수 없습니다. */
-  triCore?: boolean
+  /** 로컬 작업 프로세스는 처음 다섯 가지 전략만 계산합니다. */
+  worker?: boolean
 }) {
   const selected = settings.strategy ?? 'sma'
   const info = strategies[selected] ?? strategies.sma
-  const keys = strategyKeys.filter((key) => triCore || key !== 'tricore')
+  const keys = worker ? strategyKeys.slice(0, 5) : strategyKeys
   return (
     <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-7">
       <legend className="sr-only">매매전략 선택</legend>
