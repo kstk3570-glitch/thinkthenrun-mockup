@@ -81,7 +81,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 주소로 고르는 내용(`/career?major=` 등)은 처음 화면만 담긴다.
 - `404.html`이 있어 없는 주소는 404로 답한다. 이 파일이 없으면 Cloudflare Pages가 모든 주소에 첫 페이지를 보낸다.
 - 사이트맵의 `lastmod`는 글에만 적는다.
-- 네이버 서치어드바이저 소유확인 태그는 `index.html`에 있다. 지우면 소유확인이 풀릴 수 있다.
+- 구글 서치 콘솔과 네이버 서치어드바이저의 소유확인 태그는 `index.html`에 있다. 지우면 소유확인이 풀릴 수 있다.
 
 ### Tools와 Skill
 
