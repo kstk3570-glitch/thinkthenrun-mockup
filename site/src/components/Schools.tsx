@@ -35,7 +35,6 @@ export default function Schools({ major }: { major: Major }) {
   useEffect(() => {
     if (!data) load()
     // 처음 한 번만 받습니다.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => setShown(PAGE), [major, region, kind, name])
 
