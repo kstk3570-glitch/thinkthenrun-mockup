@@ -199,7 +199,9 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 ### 방문자 통계
 
-- Cloudflare Web Analytics를 쓴다. Cloudflare 대시보드의 Workers & Pages > `thinkthenrun` > Metrics에서 켜면 다음 배포부터 Cloudflare가 측정 코드를 HTML에 넣는다. 저장소에는 측정 코드가 없고, 직접 넣으면 두 번 세므로 넣지 않는다.
+- Cloudflare Web Analytics를 쓴다. Cloudflare가 www 주소의 HTML을 보낼 때 측정 코드를 저절로 넣고 있다(2027-01-02 공개 화면에서 확인). 저장소에는 측정 코드가 없다. 직접 넣거나 Pages 프로젝트의 Metrics에서 또 켜면 겹칠 수 있으므로 하지 않는다.
+- 숫자는 Cloudflare 대시보드의 Web Analytics에서 사이트를 골라 본다. 켜고 끄기와 유럽 방문자 제외는 그 화면의 Manage site에서 바꾼다.
+- 브라우저가 아닌 요청에는 측정 코드가 붙지 않을 수 있다. `curl`로 확인할 때는 브라우저 User-Agent를 준다.
 - 페이지별 조회와 방문, 들어온 사이트, 나라, 기기와 브라우저, 화면 속도를 본다. 화면 안에서 메뉴로 옮겨 가는 것도 주소가 바뀌면 센다.
 - 쿠키와 브라우저 저장소를 쓰지 않고 IP 주소를 남기지 않는다. 그래서 같은 사람이 다시 왔는지는 알 수 없다.
 - 게임은 게임 페이지를 연 수까지만 센다. 시작 단추를 눌렀는지는 세지 않는다. 광고 차단기를 쓰는 방문자는 빠질 수 있다.
