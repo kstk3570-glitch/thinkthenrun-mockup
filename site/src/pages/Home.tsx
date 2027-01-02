@@ -187,7 +187,7 @@ export default function Home() {
             ))}
           </ul>
           <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
-            Three.js와 Blender에 쓰는 Skill 보기
+            3D, 디자인, 영상에 쓰는 Skill과 플러그인 보기
           </Link>
         </div>
       </Section>
