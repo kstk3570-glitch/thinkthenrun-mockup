@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import ToolsTabs from '../components/ToolsTabs'
 import { bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { organization, webPage, website } from '../lib/structured-data'
 import { BUILT_WITH, CHECKED, GONE, JOBS, OLD_CATEGORY, type JobId } from '../lib/tools'
@@ -36,11 +37,14 @@ export default function AiGuide() {
       />
 
       <div ref={topRef} className="scroll-mt-14 bg-[#4CC3F5]">
-        <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pt-[clamp(40px,5vw,72px)]`}>
-          <h1 className={pageTitle}>Tools</h1>
-          <p className="max-w-[24em] pb-2 text-[clamp(18px,1.5vw,21px)] leading-[1.6]">
-            무엇을 만들고 싶으세요? 고르면 쓸 만한 도구만 알려 드립니다.
-          </p>
+        <div className={`${wrap} flex flex-col gap-6 pt-[clamp(24px,3vw,40px)]`}>
+          <ToolsTabs />
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+            <h1 className={pageTitle}>Tools</h1>
+            <p className="max-w-[24em] pb-2 text-[clamp(18px,1.5vw,21px)] leading-[1.6]">
+              무엇을 만들고 싶으세요? 고르면 쓸 만한 도구만 알려 드립니다.
+            </p>
+          </div>
         </div>
         <Scene
           load={loadTools(input)}
@@ -90,6 +94,11 @@ export default function AiGuide() {
               </li>
             ))}
           </ul>
+          {job.id === 'web3d' && (
+            <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
+              Three.js와 Blender를 AI에게 잘 시키는 Skill 10개 보기
+            </Link>
+          )}
           <p className="text-[15px] leading-[1.6] text-[#565B69]">
             {CHECKED}에 확인한 내용입니다. 요금은 자주 바뀌어 적지 않았습니다. 공식 사이트에서 확인하세요.
           </p>
