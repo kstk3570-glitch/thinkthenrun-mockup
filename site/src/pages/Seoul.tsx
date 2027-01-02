@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, itemTitle, pageMain, textLink, wrap } from '../components/ui'
 import { organization, webPage, website } from '../lib/structured-data'
+import { LEVELS } from '../seoul/levels'
 import { COURSES, PLACES } from '../seoul/places'
 import SkyScreen from '../seoul/SkyScreen'
 
 const TITLE = '서울 하늘 여행 | ThinkThenRun'
-const DESCRIPTION = '거대한 날개 생물 나래를 타고 실제 지도로 만든 3D 서울을 내려다보며 여행하고, 하늘에 나타난 드론을 불로 떨어뜨리는 게임. 브라우저에서 바로 합니다.'
+const DESCRIPTION = '거대한 날개 생물 나래를 타고 실제 지도로 만든 3D 서울을 날며 드론을 피하고 불로 떨어뜨려 열 단계의 목적지에 닿는 게임. 브라우저에서 바로 합니다.'
 
 const link = 'font-bold underline underline-offset-4 hover:text-magenta-deep'
 const out = { target: '_blank', rel: 'noreferrer', className: link } as const
@@ -24,13 +25,34 @@ export default function Seoul() {
       />
       <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-3 py-[clamp(24px,3vw,44px)]`}>
         <h1 className={bandTitle}>서울 하늘 여행</h1>
-        <p className="max-w-[28em] pb-1 text-[17px] leading-[1.6]">건물 48만 채가 실제 자리에 선 서울을 거대한 날개 생물 나래를 타고 내려다봅니다. 하늘에 드론이 나타나면 불을 뿜어 떨어뜨립니다.</p>
+        <p className="max-w-[28em] pb-1 text-[17px] leading-[1.6]">건물 48만 채가 실제 자리에 선 서울을 거대한 날개 생물 나래를 타고 날아갑니다. 드론을 피하고 불로 떨어뜨리며 열 단계의 목적지를 차례로 찾아갑니다.</p>
       </div>
       <SkyScreen />
 
+      <section aria-labelledby="level-title" className={`${wrap} flex flex-col gap-9 pt-[clamp(56px,7vw,104px)]`}>
+        <h2 id="level-title" className={bandTitle}>
+          열 단계를 이어 나는 길
+        </h2>
+        <p className={`${body} max-w-[44em]`}>
+          경복궁 북쪽에서 떠나 목적지에 닿으면 멈추지 않고 다음 단계가 시작됩니다. 갈수록 드론이 많고 튼튼해지며 더 자주, 더 빠르게 덤빕니다. 드론이 들이받거나 체력이 다하면 나래가 떨어지고
+          단계가 끝납니다. 떨어진 단계부터 다시 도전하거나 1단계부터 새로 시작할 수 있습니다.
+        </p>
+        <ol className="grid gap-x-[clamp(28px,4vw,72px)] sm:grid-cols-2">
+          {LEVELS.map(({ n, place, note }) => (
+            <li key={n} className="flex gap-5 border-t-2 border-night py-4">
+              <span className="w-[4.2em] flex-none text-[20px] font-extrabold leading-[1.4]">{n}단계</span>
+              <span className="text-[17px] leading-[1.6]">
+                <strong className="block text-[20px] leading-[1.4]">{place.name}</strong>
+                {note}.
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="course-title" className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
         <h2 id="course-title" className={bandTitle}>
-          여행 코스 네 가지
+          느긋하게 도는 코스 네 가지
         </h2>
         <Facts line="border-night" items={COURSES.map((c) => [c.name, `${c.stops.map(nameOf).join(', ')}.`])} />
         <p className={`${body} max-w-[44em]`}>
@@ -45,16 +67,20 @@ export default function Seoul() {
         <Facts
           line="border-night"
           items={[
-            ['팽이', '떼를 지어 나사처럼 돌다가 하나씩 들이받으러 옵니다.'],
-            ['가오리', '날개를 물결치며 커다란 8자를 그리고 탄을 두 발씩 쏩니다.'],
-            ['해파리', '갓을 오므릴 때마다 떠오르며 느린 탄을 흩뿌립니다.'],
-            ['잠자리', '잠깐 멈췄다가 쏜살같이 자리를 옮겨 연달아 쏩니다.'],
-            ['마디벌레', '긴 몸이 머리를 따라 구불거립니다. 맞을수록 마디가 줄어듭니다.'],
-            ['대장', '도는 고리를 두른 요새입니다. 호위 넷을 먼저 떨어뜨려야 불이 통합니다.']
+            ['레이싱 드론', '탄소판 뼈대가 드러난 날렵한 기체입니다. 떼를 지어 맴돌다가 가장 자주 들이받으러 옵니다.'],
+            ['날개형 드론', '꼬리 없는 삼각 날개로 커다란 8자를 그리고 탄을 두 발씩 쏩니다.'],
+            ['방제 드론', '프로펠러 여섯 개로 물통을 나르며 느린 탄을 넓게 흩뿌립니다.'],
+            ['촬영 드론', '카메라를 겨누고 딱 멈췄다가 쏜살같이 자리를 옮겨 연달아 쏩니다.'],
+            ['기둥 드론', '위아래 날개가 거꾸로 돌며 나사처럼 솟았다 가라앉습니다.'],
+            ['헬기형 드론', '큰 날개를 기울여 앞을 가로지르며 다섯 발을 잇달아 쏩니다.'],
+            ['틸트로터 드론', '프로펠러를 세워 떠 있다가 앞으로 눕혀 반대쪽으로 내달립니다.'],
+            ['택배 드론', '프로펠러 여덟 개로 상자를 나릅니다. 느리지만 튼튼하고 큰 탄을 쏩니다.'],
+            ['행렬 드론', '앞장선 기체를 작은 기체 여덟 대가 줄지어 따릅니다. 맞을수록 줄이 짧아집니다.'],
+            ['모함 드론', '덕트 여섯 개로 뜨는 대장입니다. 호위 넷을 먼저 떨어뜨려야 불이 통합니다.']
           ]}
         />
         <p className={`${body} max-w-[44em]`}>
-          하늘 지키기에서는 다섯 무리와 대장이 차례로 나타납니다. 여행 중에도 가끔 드론이 나타나며, 조용히 둘러보고 싶으면 시작 화면에서 끌 수 있습니다.
+          단계에 도전할 때는 모함과 호위 말고는 누구나 들이받으러 올 수 있습니다. 드론 둘레에 빨간 원이 줄어들면 크게 돌거나 오르내려 비키세요. 느긋한 여행 중에도 가끔 드론이 나타나며, 조용히 둘러보고 싶으면 시작 화면에서 끌 수 있습니다.
         </p>
       </section>
 
