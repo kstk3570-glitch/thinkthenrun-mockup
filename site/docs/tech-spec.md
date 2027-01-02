@@ -1,6 +1,6 @@
 # ThinkThenRun 기술스펙
 
-최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 10절에 따로 둔다. 기능을 더하거나 바꾸면 같은 PR에서 이 문서도 고친다.
+최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 11절에 따로 둔다. 기능을 더하거나 바꾸면 같은 PR에서 이 문서도 고친다.
 
 ## 1. 구성
 
@@ -23,6 +23,10 @@
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 다섯 개씩. 처음 쓸 세 개는 펼치고 일곱 개는 접어 둠 (`lib/skills.ts`) |
+| `/career` | `pages/Career.tsx` | 메뉴 이름은 진로. 학과 묶음 53개의 소개와 그 학과가 있는 대학 목록 |
+| `/career/jobs` | `pages/CareerJobs.tsx` | 학과별 진로와 직업. 관심 직업을 세 개까지 담는다 |
+| `/career/type` | `pages/CareerType.tsx` | 흥미유형 문장 18개, 유형별 직업과 전략, 후보 직업 점수표 |
+| `/career/future` | `pages/CareerFuture.tsx` | 2035년 전망으로 고른 직업과 줄어드는 일 |
 | `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
 | `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
 | `/insights/tools` | | `/ai-guide`로 이동 |
@@ -92,7 +96,17 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 게임 파일 약 5MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
-## 8. 배포와 자동 실행
+## 8. 진로
+
+- 학과, 직업, 유형, 출처는 `src/lib/career.ts`에 적는다. 직업의 `majors`에 학과 id를 적으면 두 화면이 서로 이어진다. 내용을 고치면 `CHECKED`도 고친다.
+- 대학 목록은 `src/content/departments.json`이다. 공공데이터포털 표준데이터(한국대학교육협의회, 2026-03-18 기준 2025년 자료)에서 폐과가 아닌 학과를 이름으로 묶었고 대학 389곳이 들어 있다. `/career`에서만 따로 받는다.
+- 다시 만들 때는 두 자료를 JSON으로 받아 `scripts/build-departments.mjs`에 넣는다. 묶는 규칙도 그 파일에 있다. 내려받은 파일은 5만 건에서 잘리고 겹치는 줄이 많으므로 학교와 단과대학 이름으로 조회해 채운다. 의대 39곳, 약대 37곳, 수의대 10곳, 한의대 11곳이 나오는지로 확인한다.
+- 직업의 `outlook`과 `rate`는 한국고용정보원 전망을 전한 보도에서 확인한 값만 적는다. 확인하지 못하면 비워 두고 화면에도 그렇게 나온다. AI와 공학 직업의 `group`은 직업군 방향만 확인했다는 뜻이다.
+- 성격유형은 홀랜드의 여섯 흥미유형을 쓴다. 직업 점수는 미국 O*NET 30.3(CC BY 4.0)이고, 내 점수와의 상관계수로 순서를 정한다. 문장 18개는 직접 쓴 것이며 정식 검사가 아니다. 출처 표시를 지우지 않는다.
+- 답, 유형, 담은 직업은 `lib/careerPicks.ts`가 메모리에만 둔다. 저장하거나 보내지 않고 새로고침하면 사라진다.
+- 네 화면의 머리 모션은 `src/motion/career.ts`이고, 3D가 꺼진 곳에는 평면 그림이 나온다.
+
+## 9. 배포와 자동 실행
 
 | 워크플로 | 실행 시점 | 하는 일 |
 | --- | --- | --- |
@@ -105,7 +119,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 비밀값은 GitHub Secrets에만 둔다: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - 방문 분석(`VITE_GA_ID`)과 오류 추적(`VITE_SENTRY_DSN`)은 코드만 있다. 배포 워크플로가 값을 넘기지 않아 꺼져 있다.
 
-## 9. 검증
+## 10. 검증
 
 `site/`에서 실행한다.
 
@@ -118,10 +132,11 @@ python -m unittest discover -s coin-worker -p "test_*.py"
 
 ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
 
-## 10. 남은 일과 결정
+## 11. 남은 일과 결정
 
 - 실제 휴대폰에서 3D가 부드러운지 확인한다.
 - 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
 - 모의매매 기록을 새로고침 뒤에도 남길지 정한다.
+- 진로의 대학 목록과 직업 전망은 해마다 새 자료로 바꾼다.
 - 글감 자동 수집을 지금 글 구성에 맞춰 다시 설계한다.
 - 테스트넷 주문과 실거래는 승인 전까지 하지 않는다.
