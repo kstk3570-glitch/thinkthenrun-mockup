@@ -12,10 +12,10 @@ const TITLE = '유망 직업 | ThinkThenRun'
 const DESCRIPTION = '2035년까지 늘어날 것으로 본 직업을 한국고용정보원 전망으로 추천하고, 줄어드는 일과 준비할 것을 정리했습니다.'
 
 const GROUPS = [
-  { id: 'care', name: '의료와 돌봄', why: '나이 드는 사람이 늘어 치료, 재활, 돌봄이 필요한 곳이 많아집니다.', jobs: ['caregiver', 'nurse', 'pt', 'ot', 'vet', 'doctor', 'social', 'psych'] },
+  { id: 'care', name: '의료와 돌봄', why: '나이 드는 사람이 늘어 치료, 재활, 돌봄이 필요한 곳이 많아집니다.', jobs: ['caregiver', 'nurse', 'pt', 'ot', 'vet', 'doctor', 'social', 'psych', 'speech', 'rad'] },
   { id: 'tech', name: 'AI와 기술', why: '연구개발과 컴퓨터 프로그래밍 산업이 커지고, 공학과 정보통신 전문가가 늘 것으로 봤습니다.', jobs: ['dev', 'data', 'secu', 'airesearch', 'elec', 'mecheng'] },
-  { id: 'biz', name: '판단과 조언', why: '단순 사무는 자동화되지만 위험을 살피고 결정을 돕는 일은 늘 것으로 봤습니다.', jobs: ['cpa', 'tax', 'labor', 'consult', 'mkt', 'fund'] },
-  { id: 'content', name: '콘텐츠와 생활', why: '영상 서비스와 K콘텐츠, 반려동물처럼 사람들이 시간과 돈을 쓰는 곳이 넓어집니다.', jobs: ['video', 'anim', 'pr', 'groomer'] }
+  { id: 'biz', name: '판단과 조언', why: '단순 사무는 자동화되지만 위험을 살피고 결정을 돕는 일은 늘 것으로 봤습니다.', jobs: ['cpa', 'tax', 'labor', 'consult', 'mkt', 'fund', 'actuary', 'pr'] },
+  { id: 'content', name: '콘텐츠와 생활', why: '영상 서비스와 K콘텐츠, 운동, 반려동물처럼 사람들이 시간과 돈을 쓰는 곳이 넓어집니다.', jobs: ['video', 'groomer', 'anim', 'ux', 'trainer', 'curator'] }
 ]
 
 const COUNTS: [string, number, string][] = [
@@ -28,10 +28,12 @@ const COUNTS: [string, number, string][] = [
 const SHRINK: [string, string][] = [
   ['출납 창구 사무원', '연평균 −1.6%. 모바일 금융으로 창구를 찾는 일이 줄어듭니다.'],
   ['비서', '연평균 −1.3%. 일정과 문서 정리를 AI가 돕습니다.'],
+  ['가사 관리사', '연평균 −1.3%. 로봇 청소기 같은 가전과 배달 음식이 집안일을 덜어 줍니다.'],
   ['통번역가', '연평균 −1.2%. 단순 번역을 AI가 맡습니다.'],
   ['안내·접수원', '연평균 −1.1%. 키오스크와 챗봇이 대신합니다.'],
   ['자료 입력·사무 보조', '연평균 −1.0%. 입력 업무가 자동화됩니다.'],
-  ['웨딩플래너, 베이비시터', '다소 감소. 결혼과 출생이 줄어든 영향이 큽니다.']
+  ['베이비시터', '연평균 −1.0%. 어린아이가 줄고 공공 보육이 늘어납니다.'],
+  ['웨딩플래너', '다소 감소. 청년이 줄고 결혼을 늦게 하거나 하지 않는 사람이 늘어납니다.']
 ]
 
 export default function CareerFuture() {
@@ -116,7 +118,7 @@ export default function CareerFuture() {
         <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
           <div className="flex flex-col gap-3">
             <h2 id="less-title" className={bandTitle}>조금씩 줄어드는 일</h2>
-            <p className={`${body} max-w-[42em] text-[#444855]`}>이 길을 생각한다면 단순 반복보다 판단과 사람을 대하는 부분을 키우세요.</p>
+            <p className={`${body} max-w-[42em] text-[#444855]`}>이 길을 생각한다면 단순 반복보다 판단과 사람을 대하는 부분을 키우세요. 숫자는 2023년부터 2033년까지의 취업자 수 전망입니다.</p>
           </div>
           <ul className="border-b-2 border-night">
             {SHRINK.map(([name, why]) => (
@@ -146,10 +148,11 @@ export default function CareerFuture() {
 
       <div className={`${wrap} py-10 text-[15px] leading-[1.6] text-[#444855]`}>
         <p className="max-w-[58em]">
-          {CHECKED}에 확인했습니다. 직업별 분류와 증감률은 한국고용정보원 보고서를 전한 보도에서 옮겼고, 보고서 원문의 전체 표와는 맞춰 보지 못했습니다. 이 보고서는 사무,
-          의료, 예술, 생활 서비스 직업을 다룹니다. AI와 기술 직업은 따로 나온 인력수급전망의 직업군 방향만 확인했습니다. 전망은 예측이며 취업을 보장하지 않습니다.
+          {CHECKED}에 한국고용정보원 보고서 원문의 직업별 표와 맞춰 봤습니다. 늘고 주는 분류는 2035년까지, 증감률은 2023년부터 2033년까지의 전망이라 기간이 다릅니다. 증감률은
+          보고서에 숫자가 적힌 직업만 보여 드립니다. 이 보고서는 사무, 의료, 예술, 생활 서비스 직업을 다룹니다. AI와 기술 직업, 사회복지사는 따로 나온 인력수급전망의 직업군
+          방향만 확인했습니다. 전망은 예측이며 취업을 보장하지 않습니다.
         </p>
-        <SourceLinks ids={['outlook', 'outlookNews1', 'outlookNews2', 'outlookNews3', 'supply']} />
+        <SourceLinks ids={['outlook', 'supply']} />
       </div>
       <PickBar />
     </main>
