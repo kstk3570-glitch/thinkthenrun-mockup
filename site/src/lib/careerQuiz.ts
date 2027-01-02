@@ -145,7 +145,7 @@ export function profileOf(code: string, answers: (number | null)[]) {
   return scores
 }
 
-const isGrowing = (job: Job) => ['up2', 'up1', 'up'].includes(job.outlook ?? '')
+const isGrowing = (job: Job) => ['up2', 'up1'].includes(job.outlook ?? '')
 
 export type Match = { job: Job; fit: number; why: string[]; note?: string }
 
