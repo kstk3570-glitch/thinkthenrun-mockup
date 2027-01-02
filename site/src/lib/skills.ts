@@ -17,11 +17,10 @@ export type SkillPack = {
   url: string
   /** 받기 전에 알아야 할 조건 */
   needs: string
-  install: string
   skills: Skill[]
 }
 
-const installLine = (repo: string, skills: Skill[]) =>
+export const installLine = (repo: string, skills: Skill[]) =>
   `npx skills add ${repo} --skill ${skills.map((skill) => skill.name).join(' ')} -a claude-code`
 
 const three: Skill[] = [
@@ -67,7 +66,7 @@ const blender: Skill[] = [
     name: 'blender-core',
     title: 'Blender 다루기의 기본',
     when: '무엇을 하든 가장 먼저',
-    adds: '파일을 열어 살피고, 스크립트를 실행하고, 결과를 검사하는 도구가 들어 있습니다. 아래 네 개도 이 Skill의 실행 도구를 씁니다.',
+    adds: '파일을 열어 살피고, 스크립트를 실행하고, 결과를 검사하는 도구가 들어 있습니다. 다른 Blender Skill도 이 도구로 움직이니 꼭 먼저 설치하세요.',
     ask: '/blender-core scene.blend를 열어 물체 목록, 단위, 카메라 설정을 정리해 줘. 아직 아무것도 고치지 마.'
   },
   {
@@ -104,33 +103,32 @@ export const PACKS: SkillPack[] = [
   {
     id: 'three',
     label: 'Three.js',
-    title: 'Three.js에 쓰는 다섯 개',
-    intro: '웹 화면에서 움직이는 3D를 만들 때 씁니다. 처음이라면 위에서부터 하나씩 써 보세요.',
+    title: 'Three.js에 더 쓰는 네 개',
+    intro: '웹 화면에서 움직이는 3D를 만들 때 씁니다. 누르면 설명과 부탁 문장이 펼쳐집니다.',
     repo: 'CloudAI-X/threejs-skills',
     url: 'https://github.com/CloudAI-X/threejs-skills',
     needs: 'Three.js r186을 기준으로 쓴 Skill입니다. 내 프로젝트의 버전이 다르면 부탁할 때 버전을 함께 적으세요.',
-    install: installLine('CloudAI-X/threejs-skills', three),
     skills: three
   },
   {
     id: 'blender',
     label: 'Blender',
-    title: 'Blender에 쓰는 다섯 개',
-    intro: 'Blender를 열어 둔 채 말로 시키거나, 파일만 주고 뒤에서 작업하게 할 때 씁니다.',
+    title: 'Blender에 더 쓰는 세 개',
+    intro: '모양을 만들고, 빛을 놓고, 그림으로 뽑을 때 씁니다. 누르면 설명과 부탁 문장이 펼쳐집니다.',
     repo: 'EL4CTEO/blender-skills',
     url: 'https://github.com/EL4CTEO/blender-skills',
     needs: 'Blender 5.2 LTS 또는 5.3과 Python 3.9 이상이 필요합니다. blender-core는 꼭 함께 설치하세요. 열려 있는 Blender를 바로 움직이려면 Blender용 MCP 연결도 따로 해야 합니다.',
-    install: installLine('EL4CTEO/blender-skills', blender),
     skills: blender
   }
 ]
 
-export const FLOW: { title: string; skill: string; text: string }[] = [
-  { title: '만들기', skill: 'blender-geometry-nodes', text: '움직일 모양을 Blender에서 만듭니다.' },
-  { title: '내보내기', skill: 'blender-export-pipelines', text: '웹용 GLB로 뽑고 다시 열어 확인합니다.' },
-  { title: '불러오기', skill: 'threejs-loaders', text: '웹 페이지에 모형을 올립니다.' },
-  { title: '가볍게 하기', skill: 'threejs-performance', text: '휴대폰에서 재 보고 무거운 곳을 줄입니다.' }
-]
+/** 처음 쓰는 사람에게 권하는 순서 */
+export const STARTERS = ['blender-core', 'blender-export-pipelines', 'threejs-loaders'].map((name) => {
+  const pack = PACKS.find((item) => item.skills.some((skill) => skill.name === name))!
+  return { pack, skill: pack.skills.find((skill) => skill.name === name)! }
+})
+
+export const isStarter = (skill: Skill) => STARTERS.some((item) => item.skill === skill)
 
 export const ASKS: { bad: string; good: string; why: string }[] = [
   {

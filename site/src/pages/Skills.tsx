@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import PageMeta from '../components/PageMeta'
+import { FoldMark, foldRow } from '../components/Fold'
 import ToolsTabs from '../components/ToolsTabs'
 import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
-import { ASKS, CHECKED, FLOW, PACKS, type SkillPack } from '../lib/skills'
+import { ASKS, CHECKED, PACKS, STARTERS, installLine, isStarter, type Skill, type SkillPack } from '../lib/skills'
 import { organization, webPage, website } from '../lib/structured-data'
 import Scene from '../motion/Scene'
 
 const TITLE = 'Skill 쓰기 | ThinkThenRun'
-const DESCRIPTION = 'Three.js와 Blender 작업에 쓸 만한 Skill을 다섯 개씩 골랐습니다. 설치하는 법과 부탁하는 문장, 받기 전에 확인할 것을 정리했습니다.'
+const DESCRIPTION = 'Three.js와 Blender 작업에 쓸 만한 Skill을 다섯 개씩 골랐습니다. 처음 쓸 세 개와 설치하는 법과 부탁하는 문장, 받기 전에 확인할 것을 정리했습니다.'
 
 const loadSkills = () => import('../motion/skills').then((m) => ({ default: m.createSkills }))
 
@@ -57,39 +58,56 @@ function CopyButton({ text, label, tone = 'dark' }: { text: string; label: strin
   )
 }
 
+function SkillName({ pack, skill }: { pack: SkillPack; skill: Skill }) {
+  return (
+    <a
+      href={`${pack.url}/tree/main/skills/${skill.name}`}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${skill.name} 원본 보기`}
+      className={textLink}
+    >
+      {skill.name}
+    </a>
+  )
+}
+
+function Ask({ skill }: { skill: Skill }) {
+  return (
+    <div className="flex flex-col items-start gap-4 bg-white p-[clamp(20px,2.4vw,32px)]">
+      <h4 className="font-extrabold">이렇게 부탁하세요</h4>
+      <p className="grow text-[18px] leading-[1.7]">{skill.ask}</p>
+      <CopyButton text={skill.ask} label={`${skill.title} 부탁 문장`} />
+    </div>
+  )
+}
+
 function Pack({ pack }: { pack: SkillPack }) {
   return (
-    <section id={pack.id} aria-labelledby={`${pack.id}-title`} className={`scroll-mt-14 ${pack.id === 'blender' ? 'bg-fog' : ''}`}>
-      <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
+    <section aria-labelledby={`${pack.id}-title`} className="bg-fog">
+      <div className={`${wrap} flex flex-col gap-9 pb-[clamp(56px,7vw,104px)] ${pack.id === 'three' ? 'pt-[clamp(56px,7vw,104px)]' : ''}`}>
         <div className="flex flex-col items-start gap-3">
           <h2 id={`${pack.id}-title`} className={bandTitle}>{pack.title}</h2>
           <p className={`${body} max-w-[40em] text-[#444855]`}>{pack.intro}</p>
         </div>
-        <ul>
-          {pack.skills.map((skill) => (
-            <li key={skill.name} className="grid gap-x-12 gap-y-5 border-t-2 border-night py-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
-              <div className="flex flex-col items-start gap-2">
+        <div className="border-b-2 border-night">
+          {pack.skills.filter((skill) => !isStarter(skill)).map((skill) => (
+            <details key={skill.name} className="group border-t-2 border-night">
+              <summary className={foldRow}>
                 <h3 className={itemTitle}>{skill.title}</h3>
-                <a
-                  href={`${pack.url}/tree/main/skills/${skill.name}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${skill.name} 원본 보기`}
-                  className={`${textLink} text-magenta-deep`}
-                >
-                  {skill.name}
-                </a>
-                <p className="text-[19px] font-bold leading-[1.5]">{skill.when}</p>
-                <p className={`${body} text-[#444855]`}>{skill.adds}</p>
+                <span className="text-[17px] font-bold leading-[1.5]">{skill.when}</span>
+                <FoldMark />
+              </summary>
+              <div className="grid gap-x-12 gap-y-5 pb-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+                <div className="flex flex-col items-start gap-2">
+                  <p className={`${body} text-[#444855]`}>{skill.adds}</p>
+                  <SkillName pack={pack} skill={skill} />
+                </div>
+                <Ask skill={skill} />
               </div>
-              <div className={`flex flex-col items-start gap-4 p-[clamp(20px,2.4vw,32px)] ${pack.id === 'blender' ? 'bg-white' : 'bg-fog'}`}>
-                <h4 className="font-extrabold">이렇게 부탁하세요</h4>
-                <p className="text-[18px] leading-[1.7]">{skill.ask}</p>
-                <CopyButton text={skill.ask} label={`${skill.title} 부탁 문장`} />
-              </div>
-            </li>
+            </details>
           ))}
-        </ul>
+        </div>
         <p className={`${body} max-w-[44em]`}>
           <strong>준비할 것</strong> {pack.needs}
         </p>
@@ -127,6 +145,29 @@ export default function Skills() {
           className="h-[clamp(260px,32vw,460px)]"
         />
       </div>
+
+      <section aria-labelledby="start-title" className="bg-[#4CC3F5]">
+        <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
+          <div className="flex flex-col gap-3">
+            <h2 id="start-title" className={bandTitle}>처음이라면 이 3개부터</h2>
+            <p className={`${body} max-w-[42em]`}>
+              차례로 쓰면 Blender 모형 하나를 웹 페이지에 띄울 수 있습니다. 한 번에 다 시키지 말고 결과를 보고 넘어가세요.
+            </p>
+          </div>
+          <ol className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
+            {STARTERS.map(({ pack, skill }, i) => (
+              <li key={skill.name} className="flex flex-col gap-5 border-t-2 border-night pt-5">
+                <div className="flex grow flex-col items-start gap-1">
+                  <h3 className={itemTitle}>{i + 1}. {skill.title}</h3>
+                  <SkillName pack={pack} skill={skill} />
+                  <p className={body}>{skill.adds}</p>
+                </div>
+                <Ask skill={skill} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section aria-labelledby="what-title">
         <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
@@ -171,7 +212,7 @@ export default function Skills() {
 
       <section aria-labelledby="install-title" className="bg-night text-white">
         <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
-          <h2 id="install-title" className={bandTitle}>설치는 한 줄이면 됩니다</h2>
+          <h2 id="install-title" className={bandTitle}>한 줄씩 붙여 넣어 설치합니다</h2>
           <ol className="flex flex-col gap-10">
             <li className="flex flex-col gap-3">
               <h3 className={itemTitle}>1. 작업할 폴더에서 터미널을 엽니다</h3>
@@ -184,14 +225,20 @@ export default function Skills() {
               <div className="grid gap-6 lg:grid-cols-2">
                 {PACKS.map((pack) => (
                   <div key={pack.id} className="flex min-w-0 flex-col items-start gap-4 border-2 border-white/40 p-[clamp(20px,2.4vw,32px)]">
-                    <h4 className="text-[21px] font-extrabold">{pack.label} 다섯 개</h4>
-                    <code className="grow text-[15px] leading-[1.75] text-[#D5D8E2]">{pack.install}</code>
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                      <CopyButton text={pack.install} label={`${pack.label} 설치 명령`} tone="light" />
-                      <a href={pack.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-[#FF8CC0]">
-                        {pack.label} Skill 원본 보기
-                      </a>
-                    </div>
+                    <h4 className="text-[21px] font-extrabold">{pack.label}</h4>
+                    {[
+                      { name: '처음 쓰는 것만', skills: pack.skills.filter(isStarter) },
+                      { name: '다섯 개 모두', skills: pack.skills }
+                    ].map(({ name, skills }) => (
+                      <div key={name} className="flex w-full flex-col items-start gap-3 border-t border-white/40 pt-4">
+                        <h5 className="font-bold">{name}</h5>
+                        <code className="text-[15px] leading-[1.75] text-[#D5D8E2]">{installLine(pack.repo, skills)}</code>
+                        <CopyButton text={installLine(pack.repo, skills)} label={`${pack.label} ${name} 설치 명령`} tone="light" />
+                      </div>
+                    ))}
+                    <a href={pack.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:text-[#FF8CC0]">
+                      {pack.label} Skill 원본 보기
+                    </a>
                   </div>
                 ))}
               </div>
@@ -207,24 +254,6 @@ export default function Skills() {
       </section>
 
       {PACKS.map((pack) => <Pack key={pack.id} pack={pack} />)}
-
-      <section aria-labelledby="flow-title" className="bg-[#4CC3F5]">
-        <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
-          <div className="flex flex-col gap-3">
-            <h2 id="flow-title" className={bandTitle}>이어서 쓰면 Blender 모형이 웹까지 갑니다</h2>
-            <p className={`${body} max-w-[40em]`}>한 번에 다 시키지 말고 한 단계씩 결과를 보고 넘어가세요.</p>
-          </div>
-          <ol className="grid gap-x-[clamp(28px,4vw,56px)] gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {FLOW.map((step, i) => (
-              <li key={step.skill} className="border-t-2 border-night pt-4">
-                <h3 className="text-[21px] font-extrabold">{i + 1}. {step.title}</h3>
-                <p className="mt-1 text-[16px] font-bold">{step.skill}</p>
-                <p className={`${body} mt-2`}>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
 
       <section aria-labelledby="ask-title">
         <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>

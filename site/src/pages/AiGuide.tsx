@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import { FoldMark } from '../components/Fold'
 import ToolsTabs from '../components/ToolsTabs'
 import { bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { organization, webPage, website } from '../lib/structured-data'
-import { BUILT_WITH, CHECKED, GONE, JOBS, OLD_CATEGORY, type JobId } from '../lib/tools'
+import { BUILT_WITH, CHECKED, GONE, JOBS, OLD_CATEGORY, type JobId, type Tool } from '../lib/tools'
 import Scene from '../motion/Scene'
 import type { ToolsInput } from '../motion/tools'
 
@@ -14,6 +15,22 @@ const ids = JOBS.map((job) => job.id)
 
 const loadTools = (input: { current: ToolsInput }) => () =>
   import('../motion/tools').then((m) => ({ default: m.createTools(input) }))
+
+function ToolRow({ tool }: { tool: Tool }) {
+  return (
+    <li className="grid gap-x-10 gap-y-2 border-t-2 border-night py-7 md:grid-cols-[4fr_5fr_5fr_100px] md:items-baseline">
+      <div>
+        <h3 className={itemTitle}>{tool.name}</h3>
+        {tool.used && <p className="font-bold text-magenta-deep">이 사이트에 쓴 도구</p>}
+      </div>
+      <p className="text-[19px] font-bold leading-[1.5]">{tool.when}</p>
+      <p className={`${body} text-[#444855]`}>{tool.note}</p>
+      <a href={tool.url} target="_blank" rel="noreferrer" aria-label={`${tool.name} 공식 사이트 열기`} className={textLink}>
+        공식 사이트
+      </a>
+    </li>
+  )
+}
 
 export default function AiGuide() {
   const [params] = useSearchParams()
@@ -76,24 +93,17 @@ export default function AiGuide() {
           <h2 id="job-answer" className={`${bandTitle} max-w-[22em]`}>
             {job.answer}
           </h2>
-          <ul>
-            {job.tools.map((tool) => (
-              <li
-                key={tool.name}
-                className="grid gap-x-10 gap-y-2 border-t-2 border-night py-7 md:grid-cols-[4fr_5fr_5fr_100px] md:items-baseline"
-              >
-                <div>
-                  <h3 className={itemTitle}>{tool.name}</h3>
-                  {tool.used && <p className="font-bold text-magenta-deep">이 사이트에 쓴 도구</p>}
-                </div>
-                <p className="text-[19px] font-bold leading-[1.5]">{tool.when}</p>
-                <p className={`${body} text-[#444855]`}>{tool.note}</p>
-                <a href={tool.url} target="_blank" rel="noreferrer" aria-label={`${tool.name} 공식 사이트 열기`} className={textLink}>
-                  공식 사이트
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul>{job.tools.map((tool) => <ToolRow key={tool.name} tool={tool} />)}</ul>
+            {/* 일을 바꾸면 다시 접힌 채로 시작합니다. */}
+            <details key={job.id} className="group border-y-2 border-night">
+              <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-6 text-[21px] font-extrabold hover:text-magenta-deep [&::-webkit-details-marker]:hidden">
+                {job.label} 도구 {job.more.length}개 더 보기
+                <FoldMark />
+              </summary>
+              <ul>{job.more.map((tool) => <ToolRow key={tool.name} tool={tool} />)}</ul>
+            </details>
+          </div>
           {job.id === 'web3d' && (
             <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
               Three.js와 Blender를 AI에게 잘 시키는 Skill 10개 보기
