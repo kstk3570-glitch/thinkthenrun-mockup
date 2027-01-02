@@ -165,8 +165,12 @@ function TouchPad({ game, rootRef }: { game: Game; rootRef: React.RefObject<HTML
         </button>
       </div>
       {/* 총을 내린 곳에서도 끌 수 있게 총 단추와 따로 둡니다. */}
-      <button type="button" {...tap(() => game.toggleThermal())} className={`${round} touch-none bottom-[178px] right-8 landscape:bottom-[150px] landscape:right-[180px] h-14 w-14 text-[15px] leading-tight group-data-[thermal=true]/game:border-[#FFC21A] group-data-[thermal=true]/game:bg-[#FFC21A] group-data-[thermal=true]/game:text-night`}>
-        <span className="group-data-[thermal=true]/game:hidden">열화상</span>
+      <button type="button" {...tap(() => game.toggleThermal())} className="pointer-events-auto absolute touch-none select-none rounded-full border-2 border-white bg-white font-bold text-night shadow-[0_0_0_4px_rgba(8,10,16,0.55)] [text-shadow:none] bottom-[172px] right-6 landscape:bottom-[146px] landscape:right-[176px] h-[68px] w-[68px] text-[16px] leading-tight group-data-[thermal=true]/game:border-[#FFC21A] group-data-[thermal=true]/game:bg-[#FFC21A]">
+        <span className="block group-data-[thermal=true]/game:hidden">
+          열화상
+          <br />
+          켜기
+        </span>
         <span className="hidden group-data-[thermal=true]/game:block">
           열화상
           <br />
