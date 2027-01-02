@@ -10,10 +10,6 @@
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: image/svg+xml
 
-/assets/images/*.svg
-  Cache-Control: public, max-age=3600, must-revalidate
-  Content-Type: image/svg+xml
-
 /og/*.svg
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: image/svg+xml
@@ -41,10 +37,6 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Prevent SPA fallback for static assets
-/assets/images/*
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-
 /og/*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

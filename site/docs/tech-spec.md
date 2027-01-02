@@ -1,0 +1,110 @@
+# ThinkThenRun 기술스펙
+
+최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 9절에 따로 둔다.
+
+## 1. 구성
+
+| 대상 | 주소 | 호스팅 | 소스 |
+| --- | --- | --- | --- |
+| 홈페이지 | https://www.thinkthenrun.com | Cloudflare Pages (`thinkthenrun`) | 이 저장소의 `site/` |
+| 한줄모임초대 | https://thinkthenrun.com | Vercel | 별도 저장소 |
+| 코인 모의매매 작업 프로세스 | 로컬 전용 | 없음 | `site/coin-worker/` |
+
+- 홈페이지는 서버가 없는 정적 사이트다. 데이터베이스와 로그인도 없다.
+- 홈페이지와 한줄모임초대는 링크로만 잇는다. `www`와 apex 사이에 리디렉션을 걸지 않고, 운영 중에는 apex를 Pages로 옮기지 않는다.
+
+## 2. 화면
+
+| 경로 | 파일 | 내용 |
+| --- | --- | --- |
+| `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개 |
+| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 코인 실험실 3D 차트 |
+| `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
+| `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천 (`lib/tools.ts`) |
+| `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
+| `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
+| `/insights/tools` | | `/ai-guide`로 이동 |
+| 그 밖 | `pages/NotFound.tsx` | 안내 화면 |
+
+문의는 모든 화면 아래의 이메일 링크(hello@thinkthenrun.com)로 받는다. 문의 폼은 없다.
+
+## 3. 기술 스택
+
+| 영역 | 사용 기술 |
+| --- | --- |
+| 화면 | React 18, TypeScript 5, React Router 6 |
+| 빌드 | Vite 5, npm, Node.js 20 (GitHub Actions 기준) |
+| 스타일 | Tailwind CSS 3, PostCSS, Autoprefixer |
+| 글꼴 | Gothic A1 (Google Fonts), 없으면 기기 기본 글꼴 |
+| 3D 모션 | three.js 0.188을 직접 사용 |
+| 콘텐츠 | Markdown, gray-matter, marked (빌드할 때 변환) |
+| 성능 지표 | web-vitals |
+| 코인 작업 프로세스 | Python 3.11 이상, FastAPI, Uvicorn, CCXT, SQLite |
+| 배포 | GitHub Actions, Wrangler, Cloudflare Pages |
+
+React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, PostgreSQL, Redis, Celery, Docker는 쓰지 않는다.
+정확한 버전은 `site/package.json`과 `site/coin-worker/requirements.txt`가 기준이다.
+
+## 4. 3D 모션 규칙
+
+코드는 `src/motion/`에 있다. `stage.ts`가 렌더러, 조명, 그림자를 만들고 `MotionCanvas.tsx`가 재생을 맡는다.
+
+- 화면 폭이 1024px보다 작거나 터치 기기면 경량 설정을 쓴다. 3D 자체는 그대로 보여 준다.
+- 화면 배율은 경량 1.5, 일반 1.75까지만 쓴다. 평균 28fps보다 느려지면 1로 낮춘다.
+- 화면에서 200px 안으로 가까워지면 불러오고, 벗어나면 그리기를 멈춘다.
+- `prefers-reduced-motion`이 켜져 있으면 멈춘 채로 시작하고, 멈춤과 재생 단추를 둔다.
+- WebGL 컨텍스트를 잃으면 한 번 다시 만들고, 또 실패하면 3D를 숨긴다.
+- WebGL이 꺼진 곳(Claude Windows 앱 등)을 위해 `Scene`의 `fallback`에 평면 그림을 넣을 수 있다. 지금은 일부 화면에만 있다.
+
+## 5. 콘텐츠
+
+1. `content/posts/<slug>.md`에 글을 쓴다. 틀은 `content/_templates/post.md`에 있다.
+2. 목록에 보이려면 `content/insights.json`에 `slug`, `topic`, `shape`를 적는다. `shape` 그림은 `src/motion/relief.ts`에 있다.
+3. `npm run content`가 `src/content/generated.ts`, `public/rss.xml`, `public/sitemap.xml`, `public/robots.txt`를 만든다. 직접 고치지 않는다.
+
+2027-01-02 기준 글 파일은 81개이고 목록에는 14개를 건다. 나머지 67개는 지우지 않고 주소를 열어 둔다.
+
+## 6. 코인 모의매매
+
+- 공개 화면은 브라우저에서만 돈다. Binance 공개 시세(BTCUSDT, ETHUSDT)를 쓰고 실제 주문은 없다.
+- 차트는 WebSocket으로 진행 중인 봉까지 그린다. 연결이 막히면 5초마다 조회한다.
+- 매매 신호와 백테스트는 마감된 15분봉만 쓴다. 수수료 0.1%, 슬리피지 0.05%를 반영한다.
+- 모의매매 기록은 새로고침하면 사라진다.
+- 로컬 작업 프로세스는 `VITE_PAPER_WORKER=true`로 띄운 개발 서버에서만 연결된다. SQLite에 기록하고 처음 다섯 가지 전략만 계산한다.
+- 상세 규칙은 [설계](coin-trading-design.md), 검증 내역과 남은 결정은 [구현 현황](coin-trading-status.md), TriCore와 MT5는 [안내](tricore-mt5-guide.md)에 있다.
+
+## 7. 배포와 자동 실행
+
+| 워크플로 | 실행 시점 | 하는 일 |
+| --- | --- | --- |
+| `deploy-cloudflare` | master 푸시, 수동 | 빌드해서 www.thinkthenrun.com에 배포 |
+| `deploy-pages` | master 푸시, 수동 | GitHub Pages에 복사본 배포 |
+| `lighthouse-ci` | PR, 매주 월 05:00 KST | 공개 중인 사이트의 성능 측정. 기준 미달은 경고만 |
+| `automation` | 매일 03:00 KST | GitHub, ArXiv, RSS 수집과 AI 요약 초안 |
+| `content-publish` | 월·화·목·토 03:00 KST | `automation`과 거의 같은 수집 |
+
+- master에 병합하면 사이트에 바로 공개된다.
+- 자동 수집 결과는 워크플로 첨부 파일로만 남는다. 저장소나 사이트에 올라가지 않는다. 자세한 내용은 [자동화](automation.md)에 있다.
+- 비밀값은 GitHub Secrets에만 둔다: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RSS_URL`, `AI_API_URL`, `AI_API_KEY`, `AI_MODEL`.
+- 방문 분석(`VITE_GA_ID`)과 오류 추적(`VITE_SENTRY_DSN`)은 코드만 있다. 배포 워크플로가 값을 넘기지 않아 꺼져 있다.
+
+## 8. 검증
+
+`site/`에서 실행한다.
+
+```bash
+npm ci
+npm run build
+for t in scripts/test-*.mjs; do node "$t" || break; done
+python -m unittest discover -s coin-worker -p "test_*.py"
+```
+
+ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
+
+## 9. 남은 일과 결정
+
+- 실제 휴대폰에서 3D가 부드러운지 확인한다.
+- 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
+- 모의매매 기록을 새로고침 뒤에도 남길지 정한다.
+- `content-publish`와 `automation` 중 하나만 남길지 정한다.
+- 테스트넷 주문과 실거래는 승인 전까지 하지 않는다.
