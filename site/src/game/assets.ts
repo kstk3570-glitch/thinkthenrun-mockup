@@ -35,6 +35,11 @@ const at = (file: string) => `${import.meta.env.BASE_URL}boramae/${file}?v=${VER
 
 export async function loadAssets(onProgress: (ratio: number) => void): Promise<Assets> {
   const loader = new GLTFLoader()
+  // 모델 속 그림을 <img>로 읽습니다. 기본 방식은 blob 주소를 fetch해서, 이를 막는 보안 정책 아래에서는 그림이 빠집니다.
+  loader.register((parser) => {
+    parser.textureLoader = new TextureLoader(parser.options.manager)
+    return { name: 'plain-images' }
+  })
   let done = 0
   const count = <T,>(job: Promise<T>) =>
     job.then((value) => {
