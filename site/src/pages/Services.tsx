@@ -9,7 +9,7 @@ import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../li
 import Scene from '../motion/Scene'
 
 const TITLE = '서비스 | ThinkThenRun'
-const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 큰 날개 생물을 타고 서울 하늘을 날며 드론을 떨어뜨리는 3D 게임, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
+const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 바닷가 도시를 달리는 3D 자동차 경주 게임, 큰 날개 생물을 타고 서울 하늘을 날며 드론을 떨어뜨리는 3D 게임, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
 
 const EXAMPLES = [
   '다음 주 토요일 저녁 강남에서 회사 동료 10명 회식',
@@ -105,6 +105,32 @@ function InviteBand() {
             위 입체 카드는 이 페이지의 소개 모션입니다. 실제 초대장은 서비스에서 AI가 만듭니다.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function RaceBand() {
+  return (
+    <section aria-labelledby="race-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
+      <img
+        src={`${import.meta.env.BASE_URL}race/poster.jpg?v=1`}
+        alt="게임 화면. 노을 진 바닷가 도시에서 자동차들이 경주하고 있다."
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-transparent" />
+      <div className={`${wrap} relative flex w-full flex-col items-start gap-5 pb-[clamp(40px,5vw,72px)] pt-40`}>
+        <h2 id="race-title" className={bandTitle}>
+          바닷가 도시를 달려 새 차를 모읍니다
+        </h2>
+        <p className={`${body} max-w-[40em]`}>
+          <strong>너울 레이스</strong>는 지어낸 섬 도시 너울시를 달리는 3D 자동차 경주 게임입니다. 빌딩숲과 긴 다리, 풍차 언덕을 달리며 다섯 대와 겨루고, 모은 조개로 차 일곱
+          대를 하나씩 사세요.
+        </p>
+        <Link to="/services/race" className="inline-flex min-h-[52px] items-center bg-[#FFC21A] px-[26px] text-[17px] font-extrabold text-night hover:bg-white">
+          달리러 가기
+        </Link>
       </div>
     </section>
   )
@@ -294,6 +320,7 @@ export default function Services() {
         </div>
       </div>
       <InviteBand />
+      <RaceBand />
       <SeoulBand />
       <GameBand />
       <CoinBand />
