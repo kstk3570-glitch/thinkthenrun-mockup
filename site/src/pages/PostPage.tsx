@@ -183,6 +183,7 @@ export default function PostPage() {
         image={post.thumbnail || '/og-default.png'}
         imageAlt={post.title}
         type="article"
+        noindex={at < 0}
         jsonLd={jsonLd}
       />
       <header className="bg-fog">
