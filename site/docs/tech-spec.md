@@ -23,8 +23,7 @@
 | `/services/seoul` | `pages/Seoul.tsx` | 3D 게임 서울 하늘 여행. 큰 날개 생물 나래를 타고 서울 전체를 내려다보며 여행하고, 불을 뿜어 드론을 격추 |
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길. 들를 곳 17곳을 골라 아파트 1층에서 나갔다 돌아온다 |
 | `/services/factory` | `pages/Factory.tsx` | 체험용 서비스 소프트웨어 공장의 첫 화면. THINK, MAKE, CHECK, RUN 네 단계와 실제로 있었던 사례 하나, 사람이 정하는 일 네 가지 |
-| `/services/factory/products` | `pages/Products.tsx` | 상품 카탈로그(체험용). 종류 5개, 상품 9개의 상세 스펙과 에이전트용 파일 안내 |
-| `/services/factory/order` | `pages/Order.tsx` | AI 주문과 데모 결제 체험. `?item=<상품 id>`로 상품을 골라 연다 |
+| `/services/factory/products` | `pages/Products.tsx` | 상품 카탈로그(체험용). 종류 5개, 상품 9개의 상세 스펙, 상품마다 여는 주문과 데모 결제 칸, 에이전트용 파일 안내 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 10개(`lib/skills.ts`)와 플러그인, MCP 서버, 앱 등 18개(`lib/skill-extras.ts`). 처음 쓸 세 개만 펼치고 나머지는 접어 둠 |
@@ -102,7 +101,9 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 ## 5-2. 소프트웨어 공장 (체험용 서비스)
 
-공장, 상품, AI 주문 체험 세 화면을 `/services/factory` 아래의 서비스 하나로 묶는다. 세 화면은 `components/FactoryTabs.tsx`의 메뉴로 오간다. 홈페이지 첫 화면과 사이트 소개에는 공장 개념을 쓰지 않고, 첫 화면의 서비스 목록에 한 줄만 둔다(2027-01-02 결정).
+공장 소개와 상품 카탈로그 두 화면을 `/services/factory` 아래의 서비스 하나로 묶는다. 두 화면은 `components/FactoryTabs.tsx`의 메뉴로 오간다. 홈페이지 첫 화면과 사이트 소개에는 공장 개념을 쓰지 않고, 첫 화면의 서비스 목록에 한 줄만 둔다(2027-01-02 결정).
+
+데모 결제는 상품 카탈로그 안에서만 한다. 공장 소개와 나머지 서비스에는 가격, 결제 단추, 주문 칸으로 바로 가는 링크를 두지 않고, 카탈로그의 상품에도 사이트의 다른 서비스를 넣지 않는다(2027-01-02 결정). `test-order.mjs`가 상품에 다른 서비스 이름이 들어가면 멈춘다.
 
 상품, 가격, 기간, 환불 조건은 모두 예시다. 실제 주문을 받는 곳과 결제 연동은 없다.
 
@@ -124,11 +125,13 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 ### 주문 체험
 
+- 상품의 "주문하기 (데모)"를 누르면 그 자리에 주문 칸(`components/OrderPanel.tsx`)이 열린다. 한 번에 하나만 열린다. 직접 주문하거나 내 AI에게 맡긴다.
+- 맨 위의 "내 AI에게 골라 달라고 하기"는 적은 한 줄에 맞는 상품을 찾아 그 상품의 주문 칸을 연다.
 - 규칙은 `src/lib/order.ts`에 있다. AI 모델이나 서버를 부르지 않고 브라우저 안에서 정해 둔 규칙으로 대화를 만든다. 적은 글은 밖으로 보내거나 저장하지 않는다.
-- 순서는 주문, 견적, 한도 확인, 데모 결제, 제작, 사람 확인, 납품이다. 허락과 결제 기록의 이름은 AP2 0.2를 빌렸고 `demo: true`, `signature: null`을 붙인다.
+- AI에게 맡길 때의 순서는 주문, 견적, 한도 확인, 데모 결제, 제작, 사람 확인, 납품이다. 허락과 결제 기록의 이름은 AP2 0.2를 빌렸고 `demo: true`, `signature: null`을 붙인다.
 - 견적이 한도를 넘거나 한도가 0이면 결제하지 않고 멈춘다. 사람은 이번만 승인, 한도 안에서 다시 고르기(있을 때만), 그만두기 가운데 고른다.
 - 적은 글에 맞는 상품이 없으면 짐작하지 않고 고르게 한다.
-- 카드나 계좌를 적는 칸을 두지 않는다. 데모라는 표시는 맨 위, 대화 위, 승인 칸, 영수증에 둔다.
+- 카드나 계좌를 적는 칸을 두지 않는다. 데모라는 표시는 카탈로그 맨 위, 주문 단추, 주문 칸 맨 위, 승인 칸, 영수증에 둔다.
 
 ## 6. 코인 모의매매
 

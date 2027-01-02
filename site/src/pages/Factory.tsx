@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import FactoryTabs from '../components/FactoryTabs'
 import PageMeta from '../components/PageMeta'
-import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
+import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, wrap } from '../components/ui'
 import { organization, webPage, website } from '../lib/structured-data'
 import FactoryMotion from '../motion/FactoryMotion'
 import { usePlaying } from '../motion/usePlaying'
@@ -157,10 +157,7 @@ export default function Factory() {
           </div>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <Link to="/services/factory/products" className="inline-flex min-h-[52px] items-center bg-night px-[26px] text-[17px] font-bold text-white hover:bg-[#30333D]">
-              상품 보기
-            </Link>
-            <Link to="/services/factory/order" className={`${textLink} hover:!text-white`}>
-              AI 주문 체험하기
+              상품 카탈로그 보기
             </Link>
           </div>
         </div>

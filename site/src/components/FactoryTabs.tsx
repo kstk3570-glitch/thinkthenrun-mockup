@@ -3,11 +3,10 @@ import { wrap } from './ui'
 
 const TABS = [
   ['/services/factory', '공장'],
-  ['/services/factory/products', '상품'],
-  ['/services/factory/order', 'AI 주문 체험']
+  ['/services/factory/products', '상품 카탈로그']
 ]
 
-/** 소프트웨어 공장 서비스의 세 화면을 오가는 메뉴 */
+/** 소프트웨어 공장 서비스의 두 화면을 오가는 메뉴 */
 export default function FactoryTabs() {
   const { pathname } = useLocation()
   const here = pathname.replace(/\/+$/, '')

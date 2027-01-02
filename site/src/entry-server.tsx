@@ -17,7 +17,6 @@ export const paths = [
   '/',
   '/services/factory',
   '/services/factory/products',
-  '/services/factory/order',
   '/services',
   '/services/race',
   '/services/seoul',

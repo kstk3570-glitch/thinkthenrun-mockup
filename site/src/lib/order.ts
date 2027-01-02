@@ -68,7 +68,7 @@ export function openingLines(line: string, pick: Pick, limit: number): Line[] {
   return [
     {
       from: 'buyer', step: 0,
-      text: `카탈로그에서 상품 ${products.length}개의 스펙을 읽었습니다. ‘${name(pick)}’이 맞습니다.`,
+      text: `카탈로그에서 ‘${name(pick)}’ 스펙을 읽었습니다.`,
       record: { read: '/services/factory/catalog.json', selected: variant.id, human_review: product.metadata.human_review.required }
     },
     {
@@ -92,6 +92,19 @@ export function openingLines(line: string, pick: Pick, limit: number): Line[] {
           text: `허락받은 한도 ${won(limit)} 안입니다. 묻지 않고 결제로 넘어갑니다.`,
           record: { ...demo, constraint: 'payment.amount_range', max: limit, amount, result: 'pass' }
         }
+  ]
+}
+
+/** 사람이 직접 주문하고 데모로 결제할 때의 기록 */
+export function directLines(line: string, pick: Pick, number: string): Line[] {
+  const field = firstInput(pick.product)
+  return [
+    {
+      from: 'human', step: 0,
+      text: `직접 주문합니다. ${field.title}: ${line}`,
+      record: { ...demo, line_items: [{ item: { id: pick.variant.id }, quantity: 1 }], input: { [field.key]: line } }
+    },
+    ...closingLines(pick, 'human', number)
   ]
 }
 

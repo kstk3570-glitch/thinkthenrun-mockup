@@ -15,13 +15,12 @@ assert.equal(fs.readFileSync('public/services/factory/catalog.json', 'utf8').rep
 assert(catalog.demo && !catalog.ordering_enabled && !catalog.payment_enabled && /예시/.test(catalog.notice) && /example/.test(catalog.notice))
 for (const category of categories) assert(products.some((product) => product.metadata.category_id === category.id), `${category.name}: 상품이 없습니다`)
 
-const posts = fs.readdirSync('content/posts').map((file) => `/insights/${file.replace('.md', '')}`)
-const paths = ['/', '/services', '/services/race', '/career', '/services/factory', ...posts]
 for (const product of products) {
   const meta = product.metadata
   assert(meta.demo && meta.price_is_example && meta.terms_are_example && meta.human_review.required, product.id)
   assert(product.variants.every((variant) => variant.availability.available === false && Number.isInteger(variant.price.amount) && variant.price.currency === 'KRW'))
-  assert(paths.includes(new URL(meta.based_on.url).pathname), `${product.id}: 바탕이 된 화면이 없습니다`)
+  // 상품과 결제가 사이트의 다른 서비스로 이어지지 않게 합니다.
+  assert(!/\/services\/(?!factory)|한줄모임초대|너울 레이스|서울 하늘|보라매|코인/.test(JSON.stringify(product)), `${product.id}: 다른 서비스가 들어 있습니다`)
   for (const field of inputsOf(product)) {
     const example = field.examples[0]
     if (field.enum) assert(field.enum.includes(example), `${product.id}.${field.key}`)
@@ -45,8 +44,8 @@ for (const product of products) {
 }
 
 for (const [line, id] of [
-  ['토요일 2시 가평에서 가족 4명 캠핑 초대장', 'invite-one-line'],
-  ['보라매 하원길에 빠르게 달리기 기능을 더해 줘', 'game-feature'],
+  ['토요일 2시 가평에서 가족 4명 캠핑 초대장', 'invite-print'],
+  ['내 웹 게임에 빠르게 달리기 기능을 더해 줘', 'game-feature'],
   ['동네 목공방 소개 페이지', 'page-intro'],
   ['회의 요약 도구 비교 글', 'post-compare'],
   ['움직이는 로고 글자', 'motion-word'],

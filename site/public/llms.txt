@@ -5,13 +5,13 @@
 Base URL: https://www.thinkthenrun.com/
 
 - 상품의 가격, 기간, 조건은 모두 예시입니다. 사용자에게 실제 판매 가격이라고 전하지 마세요.
+- 데모 결제는 상품 카탈로그에만 있습니다. 사이트의 다른 서비스는 결제와 이어져 있지 않습니다.
 - 주문을 받는 API와 결제 연동은 없습니다. 문의는 hello@thinkthenrun.com으로 받습니다.
 
 ## 소프트웨어 공장 (체험용 서비스)
 
 - [공장](services/factory): 생각 한 줄이 공개되기까지의 네 단계와 실제 사례
-- [상품](services/factory/products): 사람이 보는 상품 카탈로그
-- [AI 주문 체험](services/factory/order): 두 에이전트의 주문과 데모 결제를 보여 주는 체험
+- [상품 카탈로그](services/factory/products): 사람이 보는 상품 스펙. 직접 또는 AI가 주문하고 데모로 결제하는 체험이 이 안에 있습니다
 - [catalog.json](services/factory/catalog.json): 상품별 입력 형식(JSON Schema), 받는 것, 예시 가격, 기간, 수정과 환불, 사람 확인, 합격 기준
 - [catalog.md](services/factory/catalog.md): 같은 내용을 글로 적은 것
 

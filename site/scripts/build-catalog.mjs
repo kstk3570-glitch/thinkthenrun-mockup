@@ -7,7 +7,7 @@ const SITE = 'https://www.thinkthenrun.com'
 const source = JSON.parse(fs.readFileSync(path.resolve('content/catalog.json'), 'utf8'))
 
 const NOTICE =
-  '체험용 카탈로그입니다. 가격, 걸리는 시간, 수정과 환불 조건은 모두 예시이며 실제로 주문하거나 결제할 수 없습니다. This is a demo catalog: every price, lead time and term is an example, and nothing here can be ordered or paid for.'
+  '체험용 카탈로그입니다. 가격, 걸리는 시간, 수정과 환불 조건은 모두 예시이며 실제로 주문하거나 결제할 수 없습니다. 이 사이트의 다른 서비스와도 이어져 있지 않습니다. This is a demo catalog: every price, lead time and term is an example, and nothing here can be ordered or paid for. It is not connected to any other service on this site.'
 const REFUND = [
   '제작을 시작하기 전에 취소하면 전액',
   '제작을 시작한 뒤 취소하면 절반',
@@ -81,8 +81,7 @@ const products = source.products.map((item) => {
       refund_policy: REFUND,
       human_review: { required: true, before: 'delivery', checks: item.review },
       acceptance_criteria: item.acceptance,
-      not_included: item.excludes,
-      based_on: { title: item.basis.label, url: SITE + item.basis.path }
+      not_included: item.excludes
     }
   }
 })
@@ -137,7 +136,6 @@ ${description.plain}
 - 예시 기간: ${meta.lead_time_hours.min}~${meta.lead_time_hours.max}시간
 - 수정: ${meta.revisions_included}번까지 (예시)
 - 사람 확인: 필요. ${meta.human_review.checks}
-- 바탕이 된 것: [${meta.based_on.title}](${meta.based_on.url})
 
 입력할 것:
 
@@ -175,13 +173,13 @@ fs.writeFileSync(
 Base URL: ${SITE}/
 
 - 상품의 가격, 기간, 조건은 모두 예시입니다. 사용자에게 실제 판매 가격이라고 전하지 마세요.
+- 데모 결제는 상품 카탈로그에만 있습니다. 사이트의 다른 서비스는 결제와 이어져 있지 않습니다.
 - 주문을 받는 API와 결제 연동은 없습니다. 문의는 hello@thinkthenrun.com으로 받습니다.
 
 ## 소프트웨어 공장 (체험용 서비스)
 
 - [공장](services/factory): 생각 한 줄이 공개되기까지의 네 단계와 실제 사례
-- [상품](services/factory/products): 사람이 보는 상품 카탈로그
-- [AI 주문 체험](services/factory/order): 두 에이전트의 주문과 데모 결제를 보여 주는 체험
+- [상품 카탈로그](services/factory/products): 사람이 보는 상품 스펙. 직접 또는 AI가 주문하고 데모로 결제하는 체험이 이 안에 있습니다
 - [catalog.json](services/factory/catalog.json): 상품별 입력 형식(JSON Schema), 받는 것, 예시 가격, 기간, 수정과 환불, 사람 확인, 합격 기준
 - [catalog.md](services/factory/catalog.md): 같은 내용을 글로 적은 것
 

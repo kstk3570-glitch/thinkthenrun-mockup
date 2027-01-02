@@ -1,6 +1,6 @@
 import data from '../content/catalog.json'
 
-// 화면도 에이전트가 읽는 파일(public/catalog.json)과 같은 내용을 씁니다. 고칠 때는 content/catalog.json을 고칩니다.
+// 화면도 에이전트가 읽는 파일(public/services/factory/catalog.json)과 같은 내용을 씁니다. 고칠 때는 content/catalog.json을 고칩니다.
 export type Product = (typeof data)['products'][number]
 export type Variant = Product['variants'][number]
 export type InputField = {

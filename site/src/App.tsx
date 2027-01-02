@@ -3,7 +3,6 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Factory from './pages/Factory'
 import Products from './pages/Products'
-import Order from './pages/Order'
 import Services from './pages/Services'
 import CoinTrading from './pages/CoinTrading'
 import Boramae from './pages/Boramae'
@@ -30,7 +29,6 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/factory" element={<Factory />} />
           <Route path="/services/factory/products" element={<Products />} />
-          <Route path="/services/factory/order" element={<Order />} />
           <Route path="/services/coin-trading" element={<CoinTrading />} />
           <Route path="/services/boramae" element={<Boramae />} />
           <Route path="/services/seoul" element={<Seoul />} />
