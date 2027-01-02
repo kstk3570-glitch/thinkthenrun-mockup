@@ -1,8 +1,8 @@
-import { Mesh, Object3D, TextureLoader, type Texture } from 'three'
+import { Mesh, Object3D, TextureLoader, type MeshStandardMaterial, type Texture } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 // Blender에서 만든 모델입니다. 만드는 코드는 site/blender에 있습니다.
-const MODELS = ['rifle', 'bot', 'drone', 'plow', 'people', 'trees', 'props', 'school', 'city', 'home', 'gates', 'street', 'folk', 'f4', 'f86', 'f5', 't33', 'c123', 'uh1'] as const
+const MODELS = ['rifle', 'bot', 'drone', 'plow', 'people', 'trees', 'props', 'school', 'city', 'home', 'gates', 'street', 'folk', 'walkers', 'hazards', 'f4', 'f86', 'f5', 't33', 'c123', 'uh1'] as const
 export type ModelName = (typeof MODELS)[number]
 
 export type MapData = {
@@ -30,7 +30,7 @@ export type MapData = {
 export type Assets = { models: Record<ModelName, Object3D>; map: MapData; ground: Texture; road: Texture; dispose: () => void }
 
 // PNG는 브라우저에 오래 저장되므로, 모델이나 지도를 바꾸면 이 숫자를 올립니다.
-const VERSION = 2
+const VERSION = 3
 const at = (file: string) => `${import.meta.env.BASE_URL}boramae/${file}?v=${VERSION}`
 
 export async function loadAssets(onProgress: (ratio: number) => void): Promise<Assets> {
@@ -65,7 +65,10 @@ export async function loadAssets(onProgress: (ratio: number) => void): Promise<A
         scene.traverse((node) => {
           if (!(node instanceof Mesh)) return
           node.geometry.dispose()
-          for (const material of [node.material].flat()) material.dispose()
+          for (const material of [node.material].flat() as MeshStandardMaterial[]) {
+            material.map?.dispose()
+            material.dispose()
+          }
         })
     }
   }

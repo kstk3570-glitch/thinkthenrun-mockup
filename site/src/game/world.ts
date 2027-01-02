@@ -142,11 +142,12 @@ export class Ground {
       const ux = dx / steps
       const uz = dz / steps
       // 비스듬한 벽에서도 걸리지 않게, 막히면 방향을 조금씩 틀어 봅니다.
-      for (const turn of [0, 0.35, -0.35, 0.8, -0.8, 1.25, -1.25]) {
+      for (const turn of [0, 0.35, -0.35, 0.8, -0.8, 1.25, -1.25, 1.65, -1.65]) {
         const c = Math.cos(turn)
         const q = Math.sin(turn)
-        const nx = p.x + (ux * c - uz * q) * c
-        const nz = p.z + (ux * q + uz * c) * c
+        const k = Math.max(c, 0.3)
+        const nx = p.x + (ux * c - uz * q) * k
+        const nz = p.z + (ux * q + uz * c) * k
         if (!clear(nx, nz)) continue
         p.set(nx, p.y, nz)
         break
@@ -234,6 +235,9 @@ export class Ground {
     }
   }
 }
+
+/** 세워 둔 차 한 대. refs는 화면에 그리는 묶음 속 자리입니다. */
+export type Parked = { kind: 'sedan' | 'suv' | 'van' | 'bus'; p: Vector3; tint: Color; circles: Circle[]; size: number[]; refs: { mesh: InstancedMesh; i: number; m: Matrix4 }[]; gone: boolean }
 
 type Lamp = { p: Vector3; on: boolean; dark: boolean; power: number; bare?: boolean }
 export type Spot = { stop: Stop; root: Group; /** 사람이 서는 자리 */ p: Vector3; turn: number; /** 플레이어가 다가갈 자리 */ front: [number, number] }
@@ -508,12 +512,12 @@ export class World {
     )
   }
 
-  private instance(source: Object3D, spots: Matrix4[], light?: Object3D, area = 64, tints?: Color[]) {
+  private instance(source: Object3D, spots: Matrix4[], light?: Object3D, area = 64, tints?: Color[], owners?: Parked[]) {
     // 지역별로 나눠 담으면 보이지 않는 묶음은 그리지 않습니다.
-    const groups = new Map<string, { m: Matrix4; tint?: Color }[]>()
+    const groups = new Map<string, { m: Matrix4; tint?: Color; owner?: Parked }[]>()
     spots.forEach((m, i) => {
       const key = `${Math.round(m.elements[12] / area)},${Math.round(m.elements[14] / area)}`
-      const item = { m, tint: tints?.[i] }
+      const item = { m, tint: tints?.[i], owner: owners?.[i] }
       const group = groups.get(key)
       if (group) group.push(item)
       else groups.set(key, [item])
@@ -526,11 +530,14 @@ export class World {
         for (const list of groups.values()) {
           const mesh = new InstancedMesh(node.geometry, node.material, list.length)
           const painted = tints && (node.material as MeshStandardMaterial).name === 'carpaint'
-          list.forEach(({ m, tint }, i) => {
-            mesh.setMatrixAt(i, m.clone().multiply(base))
+          list.forEach(({ m, tint, owner }, i) => {
+            const whole = m.clone().multiply(base)
+            mesh.setMatrixAt(i, whole)
+            owner?.refs.push({ mesh, i, m: whole })
             if (painted && tint) mesh.setColorAt(i, tint)
           })
-          mesh.castShadow = model === source
+          // 차의 작은 부품은 그림자를 따로 만들지 않습니다.
+          mesh.castShadow = model === source && (!owners || painted === true)
           mesh.receiveShadow = true
           mesh.computeBoundingSphere()
           this.scene.add(mesh)
@@ -540,6 +547,19 @@ export class World {
       })
     }
   }
+
+  readonly parked: Parked[] = []
+  /** 세워 둔 차를 없애거나 되돌립니다. */
+  showParked(car: Parked, on: boolean) {
+    car.gone = !on
+    car.circles.forEach((circle, i) => (circle.r = on ? car.size[i] : -99))
+    const none = new Matrix4().makeScale(0, 0, 0)
+    for (const { mesh, i, m } of car.refs) {
+      mesh.setMatrixAt(i, on ? m : none)
+      mesh.instanceMatrix.needsUpdate = true
+    }
+  }
+
   /** 거리에 따라 보이는 묶음. from보다 가깝거나 to보다 멀면 숨깁니다. */
   private far: { mesh: InstancedMesh; from: number; to: number }[] = []
 
@@ -875,7 +895,9 @@ export class World {
       for (let d = -reach; d <= reach; d += reach / 2) if (!inMap(x, n) || closed(x + dx * d, n + dn * d) || !ground.free(x + dx * d, -(n + dn * d), wide + 0.25)) return
       cars[kind].push(spot(x, n, turn))
       tints[kind].push(new Color(kind === 'bus' ? (rnd() < 0.5 ? '#2f7a4a' : '#2d5fa8') : PAINT[Math.floor(rnd() * PAINT.length)]))
-      for (let d = -reach; d <= reach; d += reach / (kind === 'bus' ? 4 : 2)) ground.addCircle(x + dx * d, -(n + dn * d), wide, kind === 'bus' ? 3.2 : 1.5)
+      const circles: Circle[] = []
+      for (let d = -reach; d <= reach; d += reach / (kind === 'bus' ? 4 : 2)) circles.push(ground.addCircle(x + dx * d, -(n + dn * d), wide, kind === 'bus' ? 3.2 : 1.5))
+      this.parked.push({ kind, p: at(x, n), tint: tints[kind][tints[kind].length - 1], circles, size: circles.map((circle) => circle.r), refs: [], gone: false })
     }
     const arms = new Map<string, { x: number; n: number; w: number; dx: number; dn: number }[]>()
     for (const [w, points] of map.roads) {
@@ -952,7 +974,7 @@ export class World {
         ground.addCircle(p.x, p.z, 0.45, 2.6)
       }
     }
-    for (const kind of Object.keys(cars) as (keyof typeof cars)[]) this.instance(part(kind), cars[kind], undefined, 130, tints[kind])
+    for (const kind of Object.keys(cars) as (keyof typeof cars)[]) this.instance(part(kind), cars[kind], undefined, 130, tints[kind], this.parked.filter((car) => car.kind === kind))
     this.instance(part('roadlamp'), poles, undefined, 130)
     this.instance(part('signal'), signals, undefined, 130)
     this.instance(part('shelter'), shelters, undefined, 130)
@@ -1113,7 +1135,8 @@ export class World {
     this.slides[1].position.x = this.slide * 1.34
     this.homeDoor.rotation.y = -1.5 * this.doorOpen
     for (const { mesh, from, to } of this.far) {
-      const d = mesh.boundingSphere!.center.distanceTo(eye) - mesh.boundingSphere!.radius
+      // 묶음 안에 들어와 있으면 0입니다.
+      const d = Math.max(0, mesh.boundingSphere!.center.distanceTo(eye) - mesh.boundingSphere!.radius)
       mesh.visible = d < to && d >= from
     }
     // 가까운 등 몇 개만 진짜 빛을 냅니다.

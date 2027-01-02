@@ -425,7 +425,7 @@ export default function GameScreen() {
     >
       <canvas ref={canvas} aria-label="눈 내린 보라매공원과 동네를 걷는 1인칭 게임 화면" className={`absolute inset-0 h-full w-full ${live ? 'cursor-none' : ''} ${state === 'poster' || state === 'loading' || state === 'failed' ? 'opacity-0' : ''}`} />
       {(state === 'poster' || state === 'loading' || state === 'failed') && (
-        <img src={`${import.meta.env.BASE_URL}boramae/poster.jpg`} alt="눈 내린 저녁의 보라매공원. 멀리 아파트 불빛이 보이고 제설 로봇이 길을 막고 있다." className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`${import.meta.env.BASE_URL}boramae/poster.jpg`} alt="눈 내린 저녁의 보라매공원. 행인이 걷는 길을 눈사람과 쓰러진 나무, 무인차가 막고 있다." className="absolute inset-0 h-full w-full object-cover" />
       )}
 
       {/* 게임 중 표시 */}
@@ -520,12 +520,12 @@ export default function GameScreen() {
       {state === 'poster' && (
         <Panel>
           <Title>집을 나서 눈 덮인 보라매를 걷고, 하루를 데려오세요</Title>
-          <p className="max-w-[36em] text-[17px] leading-[1.65]">보라매 현대아파트 1층에서 출발해 학교, 병원, 지하철역 가운데 고른 곳에 들렀다 돌아옵니다. 고장 난 제설 로봇이 길을 막고 있습니다.</p>
+          <p className="max-w-[36em] text-[17px] leading-[1.65]">보라매 현대아파트 1층에서 출발해 학교, 병원, 지하철역 가운데 고른 곳에 들렀다 돌아옵니다. 고장 난 제설 로봇과 장애물이 길을 막고 있습니다. 쏘아서 길을 여세요.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => void begin()} className={solid}>
               게임 불러오기
             </button>
-            <p className="text-[15px]">약 10MB를 내려받습니다.</p>
+            <p className="text-[15px]">약 17MB를 내려받습니다.</p>
           </div>
         </Panel>
       )}
@@ -572,7 +572,7 @@ export default function GameScreen() {
         <Panel>
           <Title>{state === 'down' ? '몸이 얼어붙었습니다' : '잠시 멈춤'}</Title>
           <p className="max-w-[36em] text-[17px] leading-[1.65]">
-            {state === 'down' ? '눈덩이를 맞으면 체온이 내려갑니다. 나무나 난간 뒤에 숨거나 화로 옆에서 몸을 녹이세요.' : touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다.' : 'WASD 걷기, 마우스 둘러보기, 왼쪽 단추 발사, 오른쪽 단추 조준, Shift 달리기, Space 뛰기, R 장전, V 열화상, E 작동'}
+            {state === 'down' ? '눈덩이를 맞으면 체온이 내려갑니다. 고장 난 차에 부딪혀도 내려갑니다. 나무나 난간 뒤에 숨거나 화로 옆에서 몸을 녹이세요.' : touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다.' : 'WASD 걷기, 마우스 둘러보기, 왼쪽 단추 발사, 오른쪽 단추 조준, Shift 달리기, Space 뛰기, R 장전, V 열화상, E 작동'}
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => go('start')} className={solid}>
@@ -620,6 +620,7 @@ export default function GameScreen() {
               ['도착 시각', result.clock],
               ['점수', result.score.toLocaleString('ko-KR')],
               ['멈춘 로봇', `${result.kills}대`],
+              ['치운 장애물', `${result.cleared}개`],
               ['명중률', `${result.accuracy}%`],
               ['하루의 물건', `${result.gifts}/3`]
             ].map(([name, value]) => (

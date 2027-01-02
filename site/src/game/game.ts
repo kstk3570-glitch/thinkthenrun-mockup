@@ -5,15 +5,18 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { loadAssets, type Assets } from './assets'
 import { Sound } from './audio'
+import { Crowd } from './crowd'
 import { Effects } from './effects'
 import { Squad, type Enemy, type Kind } from './enemies'
+import { HAZARDS, Hazards, KINDS, type Hazard, type HazardKind } from './hazards'
 import { dress } from './shading'
 import { Router, along, lengthOf, type Point } from './route'
 import { MOST, STOPS, type Stop } from './stops'
+import { Traffic, type Car } from './traffic'
 import { PLACES, World, at, type Spot } from './world'
 
 export type Phase = 'ready' | 'play' | 'paused' | 'down' | 'end' | 'walk'
-export type Result = { clock: string; score: number; accuracy: number; kills: number; total: number; gifts: number; stops: string[]; meters: number }
+export type Result = { clock: string; score: number; accuracy: number; kills: number; total: number; cleared: number; gifts: number; stops: string[]; meters: number }
 export type Trip = { meters: number; minutes: number }
 
 /** 화면 위 표시를 바꾸는 창구. React 쪽에서 채웁니다. */
@@ -86,6 +89,9 @@ export class Game {
   private shots = 0
   private hits = 0
   private kills = 0
+  private cleared = 0
+  private warned = -9
+  private blocks: [HazardKind, number, number, number][] = []
   private gifts = new Set<string>()
   private ammo = MAG
   private reserve = 120
@@ -128,6 +134,9 @@ export class Game {
   private size = { w: 1, h: 1 }
   private people: Record<string, Object3D> = {}
   readonly squad: Squad
+  readonly hazards: Hazards
+  readonly traffic: Traffic
+  readonly crowd: Crowd
   readonly camera = new PerspectiveCamera(72, 1, 0.02, 900)
   private effects: Effects
 
@@ -159,6 +168,23 @@ export class Game {
       this.hurt(damage, dir)
       this.velocity.addScaledVector(dir, 14)
       this.shake = 1
+    }
+
+    this.hazards = new Hazards(assets, this.world)
+    this.crowd = new Crowd(assets, this.world, lite)
+    this.traffic = new Traffic(assets, this.world, lite ? 5 : 9)
+    this.traffic.onHit = (car, speed) => {
+      const dir = new Vector3(-Math.sin(car.yaw), 0, -Math.cos(car.yaw))
+      this.hurt(18 + speed * 2, dir.clone().negate())
+      this.velocity.addScaledVector(dir, 11)
+      this.shake = 1
+      this.hud.toast('고장 난 차에 부딪혔습니다')
+    }
+    this.traffic.onNear = (distance) => this.sound.honk(1 - distance / 34)
+    this.traffic.onCrash = (car, p) => {
+      const dir = new Vector3(-Math.sin(car.yaw), 0, -Math.cos(car.yaw))
+      for (const item of this.hazards.near(p, 0.4)) if (!item.car) this.clear(item, 999, dir, false)
+      this.wreck(car, 45, dir, false)
     }
 
     const rifle = dress(assets.models.rifle, { snow: 0, shadow: false })
@@ -264,8 +290,10 @@ export class Game {
       { kind: 'boss' as const, at: [...PLACES.lawn] as Point, range: 125, used: false }
     ]
     let bots = 0
+    const blocks: typeof this.blocks = (this.blocks = [])
     let seed = 7
     const rnd = () => ((seed = (seed * 16807) % 2147483647) % 10000) / 10000
+    const event = (): Point => events[0].at
     const leg = (from: Point, to: Point, goal: string, end: Partial<Stage>, lines: [string, string][], calm = false) => {
       const path = this.router.find(from, to)
       const length = lengthOf(path)
@@ -290,6 +318,22 @@ export class Game {
             bots++
           }
         }
+        if (!calm) {
+          // 길을 가로막는 장애물 한두 줄. 쏘아서 치우거나 돌아갑니다.
+          for (let d = d0 + 24 + rnd() * 8; d < d1 - 9; d += 40 + rnd() * 12) {
+            const { p, dir } = along(path, d)
+            if (quiet(p) || near(p, event(), 9)) continue
+            const turn = Math.atan2(-dir[0], dir[1])
+            for (let side = -3.4 - rnd(); side < 3.2; ) {
+              const kind = KINDS[Math.floor(rnd() * KINDS.length)]
+              const { wide } = HAZARDS[kind]
+              side += wide
+              const slip = (rnd() - 0.5) * 0.9
+              blocks.push([kind, p[0] + dir[1] * side + dir[0] * slip, p[1] - dir[0] * side + dir[1] * slip, turn + (rnd() - 0.5) * 0.3])
+              side += wide + 0.15 + rnd() * 0.7
+            }
+          }
+        }
         stages.push({ kind: calm ? 'back' : 'walk', goal, target, from: start, path: piece, reach: 7, spawn, lines: i ? [] : lines, ...(last ? end : {}) })
         start = target
       }
@@ -304,7 +348,7 @@ export class Game {
         .map((event) => ({ event, k: path.reduce((best, p, j) => (Math.hypot(p[0] - event.at[0], p[1] - event.at[1]) < Math.hypot(path[best][0] - event.at[0], path[best][1] - event.at[1]) ? j : best), 0) }))
         .filter(({ event, k }) => near(path[k], event.at, event.range))
         .sort((a, b) => a.k - b.k)
-      const opening: [string, string][] = i ? [] : [[stop.who[1], '하루는 잘 있어요. 동네 제설 로봇들이 고장 났다니 조심히 오세요.'], ['나', '로봇만 멈추면 돼요. 금방 갈게요.']]
+      const opening: [string, string][] = i ? [] : [[stop.who[1], '하루는 잘 있어요. 동네 제설 로봇들이 고장 났다니 조심히 오세요.'], ['나', '길을 막은 건 쏘아서 치우면 돼요. 빨간 불이 깜박이는 무인차도 조심하고요.']]
       for (const { event } of found) {
         event.used = true
         if (event.kind === 'power') {
@@ -399,15 +443,20 @@ export class Game {
   }
 
   private reset() {
-    this.score = this.shots = this.hits = this.kills = this.clock = this.done = 0
+    this.score = this.shots = this.hits = this.kills = this.cleared = this.clock = this.done = 0
     this.gifts.clear()
     this.ended = 0
     this.companion = null
     this.world.doorOpen = 0
     this.plan()
     this.seat()
+    this.hazards.reset()
     this.layItems()
+    for (const block of this.blocks) this.hazards.put(...block)
     this.enter(0)
+    const start = at(...this.world.homeFront)
+    this.crowd.reset(start)
+    this.traffic.reset(start)
     this.hud.text('score', '0')
   }
 
@@ -525,6 +574,8 @@ export class Game {
     } else {
       // 여기부터 집까지는 총과 로봇 없이 하루와 걷습니다.
       this.squad.clear()
+      this.hazards.clearRoad()
+      this.traffic.settle()
       this.world.setPower(true)
       this.companion = this.people.haru
       this.trail = []
@@ -545,7 +596,7 @@ export class Game {
   }
 
   private result(): Result {
-    return { clock: this.clockText(), score: this.score, accuracy: this.shots ? Math.round((this.hits / this.shots) * 100) : 0, kills: this.kills, total: this.total, gifts: this.gifts.size, stops: this.route.map((id) => STOPS.find((stop) => stop.id === id)!.name), meters: Math.round(this.meters / 10) * 10 }
+    return { clock: this.clockText(), score: this.score, accuracy: this.shots ? Math.round((this.hits / this.shots) * 100) : 0, kills: this.kills, total: this.total, cleared: this.cleared, gifts: this.gifts.size, stops: this.route.map((id) => STOPS.find((stop) => stop.id === id)!.name), meters: Math.round(this.meters / 10) * 10 }
   }
 
   private strolling = false
@@ -587,6 +638,8 @@ export class Game {
   walk() {
     this.sound.start()
     this.squad.clear()
+    this.hazards.clearRoad()
+    this.traffic.settle()
     this.effects.clear()
     this.world.setPower(true)
     for (const item of this.pickups) item.object.visible = false
@@ -664,9 +717,22 @@ export class Game {
       this.cool = 0.25
       return
     }
+    const aim = new Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion)
+    const person = this.crowd.hit(this.p, aim, 90)
+    if (person < this.world.ground.ray(this.p, aim, 90) + 0.4) {
+      // 사람이 겨냥되면 방아쇠가 잠깁니다.
+      this.cool = 0.2
+      if (this.time - this.warned > 1.6) {
+        this.warned = this.time
+        this.sound.deny()
+        this.hud.toast('사람이 있어 쏘지 않습니다')
+      }
+      return
+    }
     this.ammo--
     this.shots++
     this.cool = 0.092
+    this.crowd.startle(this.p, 24)
     this.sound.shot()
     const moving = Math.hypot(this.velocity.x, this.velocity.z) / 6
     const spread = (0.004 + moving * 0.014 + this.recoil * 0.012) * (1 - this.aimed * 0.82)
@@ -708,6 +774,14 @@ export class Game {
       const a = o.dot(dir)
       if (a > 0 && a < t + 0.5 && o.lengthSq() - a * a < 0.15) [t, target, drum] = [a - 0.3, null, item]
     }
+    let car: Car | null = null
+    let block: Hazard | null = null
+    const ride = this.traffic.hit(from, dir, t)
+    if (ride) [t, target, drum, car] = [ride.t, null, null, ride.car]
+    const thing = this.hazards.hit(from, dir, t + (target || drum || car ? 0 : 0.7))
+    if (thing) [t, target, drum, car, block] = [thing.t, null, null, null, thing.item]
+    // 흩어진 총알이 사람 쪽으로 가면 그 앞에서 사라집니다.
+    if (this.crowd.hit(from, dir, t) < t) [t, target, drum, car, block] = [0.5, null, null, null, null]
     const end = from.clone().addScaledVector(dir, t)
     const muzzle = new Vector3()
     this.flash.getWorldPosition(muzzle)
@@ -726,7 +800,18 @@ export class Game {
       this.hits++
       this.effects.sparks(end, 10)
       this.hurtDrum(drum, 21)
-    } else if (t < 139) {
+    } else if (car) {
+      this.hits++
+      this.effects.sparks(end, 9)
+      this.sound.hit(false)
+      this.wreck(car, 21, dir, true)
+    } else if (block) {
+      this.hits++
+      if (block.soft) this.effects.snow(end, 7)
+      else this.effects.sparks(end, 7, 4)
+      this.sound.hit(false)
+      this.clear(block, 21, dir, true)
+    } else if (t < 139 && t > 0.6) {
       if (end.y < 0.3) this.effects.snow(end.setY(0.05), 6)
       else {
         this.effects.sparks(end, 4, 3)
@@ -766,16 +851,55 @@ export class Game {
     this.drums = this.drums.filter((d) => d !== drum)
     drum.object.removeFromParent()
     this.world.ground.removeCircle(drum.circle)
-    this.effects.explosion(drum.p, 1.25)
-    const d = drum.p.distanceTo(this.p)
+    this.blast(drum.p, 1.25)
+  }
+
+  /** 터지면서 가까운 로봇과 장애물을 함께 부숩니다. 행인은 놀라기만 합니다. */
+  private blast(p: Vector3, scale: number) {
+    this.effects.explosion(p, scale)
+    this.crowd.startle(p, 34)
+    const d = p.distanceTo(this.p)
     this.sound.explode(clamp(1.1 - d / 60, 0.15, 1))
     this.shake = Math.max(this.shake, clamp(1 - d / 22, 0, 1))
     for (const enemy of [...this.squad.enemies]) {
-      const e = enemy.center.distanceTo(drum.p)
-      if (e < 7.5) this.strike(enemy, enemy.kind === 'plow' ? 160 : 150 * (1 - e / 10), enemy.center.sub(drum.p).normalize(), false)
+      const e = enemy.center.distanceTo(p)
+      if (e < 7.5) this.strike(enemy, enemy.kind === 'plow' ? 160 : 150 * (1 - e / 10), enemy.center.sub(p).normalize(), false)
     }
-    if (d < 6) this.hurt(45 * (1 - d / 7), this.p.clone().sub(drum.p))
-    for (const other of [...this.drums]) if (other.p.distanceTo(drum.p) < 6) setTimeout(() => this.hurtDrum(other, 99), 160)
+    if (d < 6) this.hurt(45 * (1 - d / 7), this.p.clone().sub(p))
+    for (const other of [...this.drums]) if (other.p.distanceTo(p) < 6) setTimeout(() => this.hurtDrum(other, 99), 160)
+    for (const item of this.hazards.near(p, 3.4)) setTimeout(() => this.clear(item, 110, item.p.clone().sub(p).setY(0).normalize(), true), 90)
+    for (const car of this.traffic.cars) if (car.p.distanceTo(p) < 6) setTimeout(() => this.wreck(car, 90, car.p.clone().sub(p).setY(0).normalize(), true), 180)
+  }
+
+  /** 장애물을 깎고, 다 깎이면 없앱니다. */
+  private clear(item: Hazard, damage: number, dir: Vector3, mine: boolean) {
+    if (!this.hazards.damage(item, damage, dir)) return
+    const near = clamp(1 - item.p.distanceTo(this.p) / 55, 0.1, 1)
+    if (item.car) this.blast(item.p.clone().setY(0.8), 1.5)
+    else {
+      this.sound.smash(near, item.soft)
+      for (const circle of item.circles) this.effects.snow(new Vector3(circle.x, item.h * 0.5, circle.z), item.soft ? 9 : 4, 4)
+    }
+    if (mine) this.count(item.name, item.score)
+  }
+
+  private wreck(car: Car, damage: number, dir: Vector3, mine: boolean) {
+    if (car.hp <= 0) return
+    car.hp -= damage
+    car.jolt = 1
+    if (car.hp > 0) return
+    this.traffic.remove(car)
+    const spots = [-1, 0, 1].map((k) => ({ x: car.p.x + Math.sin(car.yaw) * k * 1.5, z: car.p.z + Math.cos(car.yaw) * k * 1.5, r: 0.9 }))
+    this.hazards.burst(car.p, car.half.y, spots, [car.tint, '#22242a', '#8a8f98', '#b9d2dd'], 28, dir)
+    this.blast(car.p.clone().setY(0.8), 1.5)
+    if (mine) this.count(car.name, car.score)
+  }
+
+  private count(name: string, score: number) {
+    this.cleared++
+    this.addScore(score)
+    this.hud.hit(false, true)
+    this.hud.toast(`${name} 치움 +${score}`)
   }
 
   private hurt(damage: number, dir: Vector3) {
@@ -835,6 +959,14 @@ export class Game {
       if (this.phase === 'play') this.progress(dt)
     }
     if (this.companion && this.active) this.stroll(dt)
+    this.hazards.update(dt, this.p)
+    if (this.active || this.ended) {
+      const eye = this.p
+      const feet = this.crowd.walkers.map((w) => w.p)
+      if (this.companion) feet.push(this.companion.position)
+      this.crowd.update(dt, eye)
+      this.traffic.update(dt, eye, feet, [...this.hazards.items.flatMap((item) => item.circles.map((c) => new Vector3(c.x, 0, c.z))), ...this.squad.enemies.map((enemy) => enemy.p)])
+    }
     this.talk(dt)
     this.pose(dt)
     for (const fire of this.world.fires) {
@@ -862,6 +994,13 @@ export class Game {
     const before = this.p.clone()
     const feet = new Vector3(this.p.x, this.p.y - EYE, this.p.z)
     this.world.ground.move(feet, this.velocity.x * dt, this.velocity.z * dt, 0.34)
+    this.traffic.push(feet, 0.34)
+    for (const w of this.crowd.walkers) {
+      const ox = feet.x - w.p.x
+      const oz = feet.z - w.p.z
+      const d = Math.hypot(ox, oz)
+      if (d < 0.6 && d > 0.01) this.world.ground.move(feet, (ox / d) * (0.6 - d), (oz / d) * (0.6 - d), 0.34)
+    }
     for (const person of this.companion ? [] : Object.values(this.people)) {
       const ox = feet.x - person.position.x
       const oz = feet.z - person.position.z
@@ -1141,7 +1280,9 @@ export class Game {
       g.arc(ox * k, oz * k, r, 0, 7)
       g.fill()
     }
+    for (const car of this.traffic.cars) if (car.p.distanceTo(this.p) < 54) dot(car.p.x, car.p.z, 2.6, car.rogue ? '#ff4a3a' : '#8fb7ff')
     if (this.phase !== 'walk') {
+      for (const item of this.hazards.items) if (item.p.distanceTo(this.p) < 54) dot(item.p.x, item.p.z, 1.7, '#cfeaff')
       for (const enemy of this.squad.enemies) if (enemy.awake && enemy.p.distanceTo(this.p) < 56) dot(enemy.p.x, enemy.p.z, enemy.kind === 'plow' ? 4.5 : 2.6, '#ff4a3a')
       for (const item of this.pickups) if (item.p.distanceTo(this.p) < 40) dot(item.p.x, item.p.z, 1.9, item.kind === 'gift' ? '#ff7fbc' : item.kind === 'heal' ? '#ff8a72' : '#ffc21a')
       if (!this.boss) {
@@ -1178,6 +1319,9 @@ export class Game {
     document.removeEventListener('visibilitychange', this.onHide)
     this.sound.stop()
     this.squad.dispose()
+    this.hazards.dispose()
+    this.crowd.dispose()
+    this.traffic.dispose()
     this.effects.dispose()
     this.world.dispose()
     this.assets.dispose()

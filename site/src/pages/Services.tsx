@@ -115,7 +115,7 @@ function GameBand() {
     <section aria-labelledby="game-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
       <img
         src={`${import.meta.env.BASE_URL}boramae/poster.jpg`}
-        alt="게임 화면. 눈 내린 저녁, 보라매 현대아파트 앞길을 고장 난 제설 로봇이 막고 있다."
+        alt="게임 화면. 눈 내린 저녁, 보라매 현대아파트 둘레 길을 눈사람과 장애물, 무인차가 막고 있다."
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
