@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import FlatCandles from '../components/FlatCandles'
 import TradingDemo from '../components/TradingDemo'
 import EvaluationResults from '../components/EvaluationResults'
 import WorkerTrading from './WorkerTrading'
@@ -152,7 +153,7 @@ function BrowserTrading() {
           {run && <LiveScene key={`${symbol}-${run.candles[0].time}`} run={run} label={`최근 24시간 시세의 입체 봉차트, ${strategyName(preview.strategy)} 전략이 사고판 자리 표시`} />}
         </div>
         <p className={`${wrap} pb-10 pt-4 text-[17px] leading-[1.65] text-[#D5D8E2]`}>
-          최근 24시간의 실제 시세입니다. 아래에서 전략을 바꾸면 사고파는 자리가 바뀝니다. 흰 뿔은 산 자리, 노란 뿔은 판 자리입니다.
+          최근 24시간의 실제 시세입니다. 아래에서 전략을 바꾸면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.
         </p>
       </div>
 
@@ -243,5 +244,5 @@ function BrowserTrading() {
 function LiveScene({ run, label }: { run: CandleRun; label: string }) {
   const input = useRef(run)
   input.current = run
-  return <Scene load={loadCandles(input)} watch={run} tone="light" label={label} className="h-full" />
+  return <Scene load={loadCandles(input)} watch={run} tone="light" label={label} fallback={<FlatCandles run={run} />} className="h-full" />
 }

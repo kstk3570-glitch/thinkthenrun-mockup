@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import MotionCanvas, { type MotionClock } from './MotionCanvas'
 import type { BuildMotion } from './stage'
 import { usePlaying } from './usePlaying'
@@ -12,13 +12,16 @@ type Props = {
   tone?: 'light' | 'dark'
   start?: number
   className: string
+  /** 3D를 그릴 수 없을 때 대신 보여 줄 그림 */
+  fallback?: ReactNode
   children?: ReactNode
 }
 
 /** 3D 모션과 멈춤 단추를 묶은 화면 */
-export default function Scene({ load, watch, label, tone = 'dark', start = 2, className, children }: Props) {
+export default function Scene({ load, watch, label, tone = 'dark', start = 2, className, fallback, children }: Props) {
   const clock = useRef<MotionClock>({ time: start, dirty: true })
   const [playing, setPlaying] = usePlaying()
+  const [failed, setFailed] = useState(false)
   const seen = useRef(watch)
   if (seen.current !== watch) {
     seen.current = watch
@@ -28,10 +31,11 @@ export default function Scene({ load, watch, label, tone = 'dark', start = 2, cl
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <div role="img" aria-label={label} className="absolute inset-0">
-        <MotionCanvas load={load} clock={clock} playing={playing} className="h-full w-full touch-pan-y" />
+        <MotionCanvas load={load} clock={clock} playing={playing} className="h-full w-full touch-pan-y" onFail={() => setFailed(true)} />
+        {failed && fallback}
       </div>
       {children}
-      <button
+      {!failed && <button
         type="button"
         onClick={() => {
           // 바뀌는 도중에 멈춰도 완성된 모습으로 섭니다.
@@ -44,7 +48,7 @@ export default function Scene({ load, watch, label, tone = 'dark', start = 2, cl
         }`}
       >
         {playing ? '멈춤' : '재생'}
-      </button>
+      </button>}
     </div>
   )
 }

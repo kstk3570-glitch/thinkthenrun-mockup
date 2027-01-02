@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import FlatCandles from '../components/FlatCandles'
 import { Facts, bandTitle, body, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { readInvite } from '../lib/invite'
 import { trySample } from '../lib/sampleMarket'
@@ -136,6 +137,7 @@ function CoinBand() {
         load={loadCandles(input)}
         watch={run}
         tone="light"
+        fallback={<FlatCandles run={run} />}
         label="입체 봉차트 위에서 이동평균선과 사고판 자리가 바뀌는 모션"
         className="mt-4 h-[clamp(300px,38vw,560px)]"
       />
@@ -143,7 +145,7 @@ function CoinBand() {
         <div className="grid gap-x-14 gap-y-8 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
             <p className="text-[17px] leading-[1.65] text-[#D5D8E2]">
-              막대를 움직이면 사고파는 자리가 바뀝니다. 흰 뿔은 산 자리, 노란 뿔은 판 자리입니다.
+              막대를 움직이면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.
             </p>
             {(
               [
