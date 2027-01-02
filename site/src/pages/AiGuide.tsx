@@ -34,7 +34,10 @@ function ToolRow({ tool }: { tool: Tool }) {
 
 export default function AiGuide() {
   const [params] = useSearchParams()
-  const [index, setIndex] = useState(() => Math.max(0, ids.indexOf(OLD_CATEGORY[params.get('category') ?? ''] ?? 'image')))
+  const [index, setIndex] = useState(() => {
+    const asked = params.get('category') ?? ''
+    return ids.indexOf(ids.find((id) => id === asked) ?? OLD_CATEGORY[asked] ?? 'image')
+  })
   const input = useRef<ToolsInput>({ index, ids, pick: setIndex })
   input.current.index = index
   const job = JOBS[index]
