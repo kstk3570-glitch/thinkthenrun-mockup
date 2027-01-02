@@ -119,17 +119,17 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 ### 지도와 모델
 
-- 모델은 `site/blender/`의 Python 코드로 Blender에서 만들어 `public/boramae/*.glb`에 담는다. `park.py`는 공원과 둘레 건물, `town.py`는 아파트 1층, 건물 입구, 자동차와 가로등, 동네 사람, `actors.py`는 로봇과 아이들, `hazards.py`는 장애물과 무인차 센서, `walkers.py`는 행인 8명이다. 다시 만들 때는 `sh blender/build.sh`를 실행하고 `src/game/assets.ts`의 `VERSION`을 올린다.
-- 행인은 MakeHuman의 CC0 자료(npm 꾸러미 `ara3d-data` 1.4.0의 `assets`)로 만든 가상의 인물이다. 자료는 저장소에 넣지 않았고, `walkers.glb`를 다시 만들 때만 `build.sh`의 두 번째 인자로 폴더를 준다.
+- 모델은 `site/blender/`의 Python 코드로 Blender에서 만들어 `public/boramae/*.bin`에 담는다(7-4절). `park.py`는 공원과 둘레 건물, `town.py`는 아파트 1층, 건물 입구, 자동차와 가로등, 동네 사람, `actors.py`는 로봇과 아이들, `hazards.py`는 장애물과 무인차 센서, `walkers.py`는 행인 8명이다. 다시 만들 때는 `sh blender/build.sh`를 실행하고 `src/game/assets.ts`의 `VERSION`을 올린다.
+- 행인은 MakeHuman의 CC0 자료(npm 꾸러미 `ara3d-data` 1.4.0의 `assets`)로 만든 가상의 인물이다. 자료는 저장소에 넣지 않았고, `walkers.bin`을 다시 만들 때만 `build.sh`의 두 번째 인자로 폴더를 준다.
 - 지도는 공원을 둘러싼 가로세로 1,040m다. Overture Maps 2026-12-16 자료(OpenStreetMap 포함, ODbL)로 길과 건물 950채를, Meta·World Resources Institute의 1m 나무 높이 자료(CC BY 4.0)로 나무를 놓는다. 페이지의 출처 표시를 지우지 않는다.
-- `ground.png`는 길, 광장, 물, `road.png`는 차도, `map.json`은 막힌 곳, 길, 나무, 간판 자리, `blender/park-map.json`은 건물 윤곽과 높이다. 땅의 높낮이는 넣지 않았다.
+- `ground.webp`는 길, 광장, 물, `road.webp`는 차도(둘 다 무손실), `map.json`은 막힌 곳, 길, 나무, 간판 자리, `blender/park-map.json`은 건물 윤곽과 높이다. 땅의 높낮이는 넣지 않았다.
 - S-Map(smap.seoul.go.kr)은 권리 보유 표시가 있어 모델을 가져오지 않는다.
 - 지어낸 것: 아파트 1층 안쪽과 "하루네" 집, 건물 입구와 겉모습, 가게 간판, 돌봄교실. 학교는 이름을 적지 않는다.
 
 ### 코드와 기기
 
 - `src/game/`: `GameScreen.tsx` 화면, 조작, 들를 곳 고르기, `game.ts` 진행과 사격, `stops.ts` 들를 곳, `route.ts` 길 찾기(A*), `enemies.ts` 로봇, `hazards.ts` 장애물과 조각, `traffic.ts` 무인차, `crowd.ts` 행인, `world.ts` 동네와 충돌, `shading.ts` 눈과 열화상, `effects.ts` 입자, `audio.ts` 효과음(파일 없음).
-- 게임 파일 약 17MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
+- 게임 파일(PC 약 4.4MB, 휴대폰 약 2.9MB)은 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 느릴 때 낮추는 방식은 7-4절에 있다. 멈췄거나 들를 곳을 고르는 동안은 화면을 가끔만 그린다.
 - 걸음은 네 가지다(`game.ts`의 `SPEED`). 걷기 초속 4.5m, 빠르게 걷기 6m, 달리기 7m, 빠르게 달리기 9.5m이고, 하루와 함께면 조금 느리다. 빠르게 걷기(Q)와 빠르게 달리기(F)는 켜 두는 방식이며 휴대폰에서는 왼쪽 단추로 켠다. 달리기는 앞으로 갈 때만 되고, 쏘거나 조준하면 느려진다.
 - 터치 단추는 `click`이 아니라 `pointerdown`으로 받는다(`GameScreen.tsx`의 `tap`). 한 손가락으로 걷는 동안 다른 손가락이 누르면 `click`이 오지 않기 때문이다. 열화상 단추는 총을 내린 곳에서도 보인다. 꺼져 있으면 흰 바탕에 "열화상 켜기", 켜져 있으면 노란 바탕에 "열화상 끄기"로 보인다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
@@ -140,7 +140,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 건물 48만 채, 길 23만 조각, 간판 9만 개는 Overture Maps 2026-12-16 자료(OpenStreetMap 포함)에서 가져온다. 건물 높이는 13.5%만 자료가 있고 나머지는 이웃 아파트, 넓이, 가게 수로 짐작한다. 땅 높이는 AWS Terrain Tiles를 다듬어 쓴다. 페이지의 출처 표시를 지우지 않는다.
 - 간판에는 상호를 쓰지 않고 업종 24가지만 적는다. 명소 13곳, 여행자, 차, 사람, 나무는 `blender/seoul/models.py`로 만든다.
 - 타는 생물 '나래'는 `blender/seoul/steed.py`가 만든다. 두루미의 색(흰 몸, 검은 날개 끝, 붉은 정수리)을 쓴 독자적인 생물이며 영화나 게임 속 생물의 이름과 모습을 쓰지 않는다. 몸과 날개막은 한 덩어리이고 뼈 26개로 움직인다. 녹화된 동작 없이 `src/seoul/steed.ts`가 상승, 가속, 활강, 선회와 바람에 맞춰 날갯짓과 꼬리, 목, 날개막의 흔들림을 계산한다.
-- **드론:** `blender/seoul/drones.py`가 아홉 종류(레이싱, 날개형, 방제, 촬영, 기둥, 헬기형, 틸트로터, 택배, 행렬)와 모함, 호위를 `drones.glb`에 담는다. 실제 드론의 짜임(모터, 팔, 카메라, 착륙 다리, 상태등)을 따르되 특정 제품의 모양이나 상표는 쓰지 않는다. 프로펠러는 `prop2`, `prop3` 두 모델을 나눠 쓰고 `src/seoul/rotors.ts`가 모든 드론의 것을 세 번의 그리기로 처리한다. 모터 자리를 바꾸면 `drones.ts`의 `ROTORS`도 맞춘다. 여러 프로펠러로 뜨는 기체는 움직이는 쪽으로 기울고, 틸트로터는 달릴 때 프로펠러를 앞으로 눕힌다. 체력, 점수, 무리 구성은 `src/seoul/drones.ts`의 `KINDS`, `TRIP`(여행 중 무리)을, 단계별 무리는 `src/seoul/levels.ts`의 `LIST`를 고친다. 종류마다 `steer()`에 나는 방식, `attack()`에 쏘는 방식이 있다.
+- **드론:** `blender/seoul/drones.py`가 아홉 종류(레이싱, 날개형, 방제, 촬영, 기둥, 헬기형, 틸트로터, 택배, 행렬)와 모함, 호위를 `drones.bin`에 담는다. 실제 드론의 짜임(모터, 팔, 카메라, 착륙 다리, 상태등)을 따르되 특정 제품의 모양이나 상표는 쓰지 않는다. 프로펠러는 `prop2`, `prop3` 두 모델을 나눠 쓰고 `src/seoul/rotors.ts`가 모든 드론의 것을 세 번의 그리기로 처리한다. 모터 자리를 바꾸면 `drones.ts`의 `ROTORS`도 맞춘다. 여러 프로펠러로 뜨는 기체는 움직이는 쪽으로 기울고, 틸트로터는 달릴 때 프로펠러를 앞으로 눕힌다. 체력, 점수, 무리 구성은 `src/seoul/drones.ts`의 `KINDS`, `TRIP`(여행 중 무리)을, 단계별 무리는 `src/seoul/levels.ts`의 `LIST`를 고친다. 종류마다 `steer()`에 나는 방식, `attack()`에 쏘는 방식이 있다.
 - **싸움 규칙:** 드론은 나래와 함께 움직이는 자리에서 날고, 탄은 쏜 순간의 나래를 겨누므로 돌거나 오르내리면 빗나간다. 불은 앞쪽 165m 안의 드론을 스스로 겨누고, 게이지가 0이 되면 45%까지 식어야 다시 나온다. 모함은 호위 넷이 남아 있는 동안 불이 통하지 않는다. 여행 중에는 체력이 0이 되어도 드론이 물러날 뿐 끝나지 않는다.
 - **열 단계 도전:** 예전의 '하늘 지키기'를 대신한다. 단계마다 목적지 명소가 하나씩 있고, 앞 단계의 목적지가 다음 단계의 출발지다. 목적지 반경에 들어가면 화면 전환 없이 다음 단계가 시작되고, 하늘의 시각도 그 단계에 맞춰 흐른다. 난이도(무리, 체력, 탄 간격, 피해, 들이받기 간격과 빠르기)는 `levels.ts`의 `rules`에서 1단계와 10단계 값 사이를 고르게 나눈다. 단계 중에는 480m보다 높이 오르지 못하고, 지도에서 명소로 건너뛸 수 없다.
 - **들이받기와 추락:** 모함과 호위를 뺀 드론 하나(8단계부터 둘)가 멈춰 떨면 빨간 원이 줄어들고, 다 줄면 돌진한다. 돌진하는 동안에는 조금만 방향을 꺾으므로 돌거나 오르내리면 빗나간다. 부딪히거나 체력이 0이 되면 `game.ts`의 `drop()`이 추락 장면(약 3초, 둘레에서 가장 높은 지붕에 내려앉음)을 보여 주고 단계를 끝낸다. 같은 단계부터 다시 하면 그 단계를 시작할 때의 점수로 돌아가고, 1단계부터 다시 시작할 수도 있다.
@@ -151,7 +151,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - `src/seoul/`: `SkyScreen.tsx` 화면과 조작, `game.ts` 비행과 여행, `steed.ts` 나래의 움직임, `drones.ts` 드론과 싸움, `levels.ts` 열 단계의 목적지와 난이도, `rotors.ts` 프로펠러, `fire.ts` 불과 폭발, `city.ts` 칸 불러오기와 건물, 길, 간판, `life.ts` 차, 사람, 나무, 전철, 배, 분수, `sky.ts` 시각별 하늘과 빛, `shade.ts` 창문과 불빛 셰이더, `places.ts` 여행지 21곳과 코스 4개, `data.ts` 자료 풀기, `sound.ts` 소리.
 - 시각은 1초에 48초씩 흐르고 아침, 낮, 노을, 밤으로 바로 바꿀 수 있다. 도장은 브라우저(`localStorage`)에만 남는다.
 - 자료는 gzip으로 눌러 담고 브라우저의 `DecompressionStream`으로 푼다(Chrome 80, Safari 16.4, Firefox 113 이상).
-- 화면이 33fps보다 느린 상태가 이어지면 해상도, 불빛 번짐, 불러오는 범위를 낮춘다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+- 처음에 받는 것은 PC 약 2.5MB, 휴대폰 약 1.6MB이고 둘레의 칸이 더해진다. 한 칸의 건물과 길은 아홉으로 나눠(`city.ts`의 `split`) 화면 밖의 것은 그리지 않는다. 느릴 때 낮추는 방식은 7-4절에 있다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
 ## 7-3. 너울 레이스 (게임)
 
@@ -162,10 +162,19 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - **움직임:** `car.ts`가 가속, 옆 미끄러짐, 드리프트, 부스터, 점프, 벽과 나무 충돌을 계산한다. 상대 차도 같은 계산을 쓰고, 거리가 벌어지면 힘을 최대 7% 조절한다. 계산은 8.5ms 이하로 나눠 화면이 느려도 결과가 비슷하다.
 - 코스 진행은 지난 자리 둘레에서만 찾으므로(`Track.follow`) 길을 가로질러도 건너뛰지 않는다. 벗어나면 돌아가기 단추가 나온다.
 - 자유 주행에서만 다른 차가 다닌다(PC 18대, 휴대폰 9대). 도시에 사람은 두지 않는다.
-- 자동차는 `blender/race/cars.py`로 만들어 `public/race/*.glb`(약 2.6MB)에 담는다. 다시 만들 때는 `sh blender/race/build.sh`를 실행하고 `src/race/models.ts`의 `VERSION`을 올린다. `public/race/*`는 1년 동안 저장된다. 건물, 바다, 하늘, 다리, 대관람차는 파일 없이 `world.ts`와 `sky.ts`가 그린다.
+- 자동차는 `blender/race/cars.py`로 만들어 `public/race/*.bin`(PC 약 0.5MB, 휴대폰 약 0.4MB)에 담는다. 다시 만들 때는 `sh blender/race/build.sh`를 실행하고 `src/race/models.ts`의 `VERSION`을 올린다. `public/race/*`는 1년 동안 저장된다. 건물, 바다, 하늘, 다리, 대관람차는 파일 없이 `world.ts`와 `sky.ts`가 그린다.
 - `src/race/`: `RaceScreen.tsx` 화면과 조작, `game.ts` 진행과 경주, 상대 차, 카메라, `car.ts` 움직임, `map.ts` 지도와 코스, `world.ts` 도시, `sky.ts` 낮, 노을, 밤, `models.ts` 차 불러오기, `cars.ts` 차와 코스 값, `save.ts` 저장, `sound.ts` 소리(파일 없음).
 - 휴대폰은 가속이 저절로 되고 왼쪽 막대로 방향을, 오른쪽 단추로 브레이크, 드리프트, 부스터를 쓴다. 달리는 중의 단추는 `tap()`이나 `Hold`로 만든다.
-- 38fps보다 느린 상태가 이어지면 해상도, 번짐, 그림자를 차례로 낮춘다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+- 조개는 가까이 남아 있는 것만 그린다(PC 240m, 휴대폰 150m). 느릴 때 낮추는 방식은 7-4절에 있다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+
+## 7-4. 게임을 가볍게 하는 방법 (세 게임 공통)
+
+- **모델 담기:** `blender/pack/pack.mjs`가 Blender의 `.glb`를 meshopt로 누르고 gzip으로 한 번 더 눌러 `.bin`으로 만든다. 세 `build.sh`가 마지막에 부른다. 좌표는 작은 모델 0.5mm, 큰 모델 2~8mm까지만 다듬어 모습이 바뀌지 않는다. 읽는 코드는 `src/lib/models.ts`다.
+- **휴대폰용 모델:** 같은 스크립트가 면을 줄인 것을 `public/<게임>/lite/`에 만든다. 줄이는 비율은 `pack.mjs`의 `LITE`에 있고, 보라매 하원길은 `src/game/assets.ts`의 `LITE` 목록도 같이 고친다. `.glb` 없이 `node blender/pack/pack.mjs <게임>`만 실행하면 `lite/`만 다시 만든다. 그 뒤에는 게임마다 `VERSION`을 올린다.
+- **자동 조절:** `src/lib/tuner.ts`가 노는 동안의 속도를 재어 42fps보다 느리면 한 단계, 21fps보다 느리면 두 단계 낮춘다. 단계별 해상도, 그림자, 보이는 거리는 게임마다 `game.ts`의 `LOOKS`에 있다. 휴대폰은 54fps 이상이 12초 이어지면 한 단계 되돌려 보고, 또 느려지면 그 판에서는 다시 올리지 않는다. 휴대폰이 찾은 단계는 `localStorage`의 `pace-boramae`, `pace-seoul`, `pace-race`에 적어 다음에 그 단계에서 시작한다.
+- **120Hz 휴대폰:** 한 번 걸러 그려 초당 60장으로 맞춘다. 열과 배터리를 아끼기 위해서다.
+- `.bin`은 `DecompressionStream`으로 풀므로 세 게임 모두 Chrome 80, Safari 16.4, Firefox 113 이상이 필요하다.
+- 잰 값(갤럭시 크기 화면, 한 장면에 그리는 삼각형 수): 보라매 집 앞 복도 35만에서 14만, 서울 도심 74만에서 36만, 너울 경주 출발선 96만에서 47만. 실제 휴대폰의 초당 화면 수는 아직 재지 못했다.
 
 ## 8. 진로
 

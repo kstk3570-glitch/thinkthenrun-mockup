@@ -286,7 +286,8 @@ export class World {
   private sun = new DirectionalLight('#8fa4d8', 1.15)
   private sky = makeSky()
   private near: number
-  private reach: number
+  /** 나무와 차, 등이 보이는 거리(m). 느린 기기에서는 game.ts가 줄입니다. */
+  reach: number
   private lights: PointLight[] = []
   private pools!: InstancedMesh
   private halos: Sprite[] = []
@@ -541,7 +542,7 @@ export class World {
           mesh.receiveShadow = true
           mesh.computeBoundingSphere()
           this.scene.add(mesh)
-          this.far.push({ mesh, from: model === light ? this.near : 0, to: light && model === source ? this.near : this.reach })
+          this.far.push({ mesh, from: model === light ? this.near : 0, to: light && model === source ? this.near : Infinity })
           this.disposables.push(mesh)
         }
       })
@@ -1137,7 +1138,7 @@ export class World {
     for (const { mesh, from, to } of this.far) {
       // 묶음 안에 들어와 있으면 0입니다.
       const d = Math.max(0, mesh.boundingSphere!.center.distanceTo(eye) - mesh.boundingSphere!.radius)
-      mesh.visible = d < to && d >= from
+      mesh.visible = d < to && d >= from && d < this.reach
     }
     // 가까운 등 몇 개만 진짜 빛을 냅니다.
     const near = this.lamps

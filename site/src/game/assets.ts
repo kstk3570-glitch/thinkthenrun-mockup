@@ -1,8 +1,10 @@
 import { Mesh, Object3D, TextureLoader, type MeshStandardMaterial, type Texture } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { loadModel } from '../lib/models'
 
 // Blender에서 만든 모델입니다. 만드는 코드는 site/blender에 있습니다.
 const MODELS = ['rifle', 'bot', 'drone', 'plow', 'people', 'trees', 'props', 'school', 'city', 'home', 'gates', 'street', 'folk', 'walkers', 'hazards', 'f4', 'f86', 'f5', 't33', 'c123', 'uh1'] as const
+/** 휴대폰에서는 면을 줄인 것(public/boramae/lite)을 씁니다. 목록은 blender/pack/pack.mjs의 LITE와 같습니다. */
+const LITE = new Set<string>(['walkers', 'home', 'trees', 'street', 'hazards', 'props', 'school', 'people', 'folk', 'bot', 'plow', 'c123', 'f4', 'f5'])
 export type ModelName = (typeof MODELS)[number]
 
 export type MapData = {
@@ -29,17 +31,11 @@ export type MapData = {
 
 export type Assets = { models: Record<ModelName, Object3D>; map: MapData; ground: Texture; road: Texture; dispose: () => void }
 
-// PNG는 브라우저에 오래 저장되므로, 모델이나 지도를 바꾸면 이 숫자를 올립니다.
-const VERSION = 3
+// 파일은 브라우저에 오래 저장되므로, 모델이나 지도를 바꾸면 이 숫자를 올립니다.
+const VERSION = 4
 const at = (file: string) => `${import.meta.env.BASE_URL}boramae/${file}?v=${VERSION}`
 
-export async function loadAssets(onProgress: (ratio: number) => void): Promise<Assets> {
-  const loader = new GLTFLoader()
-  // 모델 속 그림을 <img>로 읽습니다. 기본 방식은 blob 주소를 fetch해서, 이를 막는 보안 정책 아래에서는 그림이 빠집니다.
-  loader.register((parser) => {
-    parser.textureLoader = new TextureLoader(parser.options.manager)
-    return { name: 'plain-images' }
-  })
+export async function loadAssets(lite: boolean, onProgress: (ratio: number) => void): Promise<Assets> {
   let done = 0
   const count = <T,>(job: Promise<T>) =>
     job.then((value) => {
@@ -53,9 +49,9 @@ export async function loadAssets(onProgress: (ratio: number) => void): Promise<A
         return response.json() as Promise<MapData>
       })
     ),
-    count(new TextureLoader().loadAsync(at('ground.png'))),
-    count(new TextureLoader().loadAsync(at('road.png'))),
-    ...MODELS.map((name) => count(loader.loadAsync(at(`${name}.glb`)).then((gltf) => gltf.scene as Object3D)))
+    count(new TextureLoader().loadAsync(at('ground.webp'))),
+    count(new TextureLoader().loadAsync(at('road.webp'))),
+    ...MODELS.map((name) => count(loadModel(at(`${lite && LITE.has(name) ? 'lite/' : ''}${name}.bin`)) as Promise<Object3D>))
   ])
   const models = Object.fromEntries(MODELS.map((name, i) => [name, scenes[i]])) as Record<ModelName, Object3D>
   return {

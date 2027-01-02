@@ -523,7 +523,7 @@ export default function RaceScreen() {
             <button type="button" onClick={() => void load()} className={solid}>
               시동 걸기
             </button>
-            <p className={`text-[15px] ${shade}`}>약 3MB를 받습니다. 조개와 차는 이 브라우저에 저장됩니다.</p>
+            <p className={`text-[15px] ${shade}`}>약 1MB를 받습니다. 조개와 차는 이 브라우저에 저장됩니다.</p>
           </div>
         </Panel>
       )}

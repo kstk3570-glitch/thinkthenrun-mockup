@@ -69,8 +69,14 @@ export class World {
     this.landmarks()
     scene.add(this.group)
   }
+  private casters: Mesh[] = []
+  /** 도시의 그림자를 켜고 끈다. 차의 그림자는 그대로 남는다. */
+  shade(on: boolean) {
+    for (const mesh of this.casters) mesh.castShadow = on
+  }
   private add(mesh: Mesh, cast = true, receive = true) {
     mesh.castShadow = cast
+    if (cast) this.casters.push(mesh)
     mesh.receiveShadow = receive
     mesh.matrixAutoUpdate = false
     mesh.updateMatrix()
@@ -322,10 +328,10 @@ export class World {
   }
 
   private trees(lite: boolean) {
-    const round = mergeGeometries([tint(new CylinderGeometry(0.16, 0.26, 2.6, 6).translate(0, 1.3, 0), '#7a5a40'), tint(new IcosahedronGeometry(1.9, 1).scale(1, 0.95, 1).translate(0, 4, 0), '#5f9441'), tint(new IcosahedronGeometry(1.35, 1).translate(1, 3.3, 0.5), '#578a3c'), tint(new IcosahedronGeometry(1.2, 1).translate(-0.9, 4.9, -0.3), '#6da24b')])
+    const round = mergeGeometries([tint(new CylinderGeometry(0.16, 0.26, 2.6, 6).translate(0, 1.3, 0), '#7a5a40'), tint(new IcosahedronGeometry(1.9, 1).scale(1, 0.95, 1).translate(0, 4, 0), '#5f9441'), tint(new IcosahedronGeometry(1.35, lite ? 0 : 1).translate(1, 3.3, 0.5), '#578a3c'), tint(new IcosahedronGeometry(1.2, lite ? 0 : 1).translate(-0.9, 4.9, -0.3), '#6da24b')])
     const pine = mergeGeometries([tint(new CylinderGeometry(0.15, 0.24, 2, 6).translate(0, 1, 0), '#6b4d38'), ...[[2, 2.8, 2.6], [1.55, 2.5, 4.3], [1, 2.3, 6]].map(([r, h, y]) => tint(new ConeGeometry(r, h, 8).translate(0, y, 0), '#3c6b47'))])
     const leaf = (a: number) => {
-      const g = new PlaneGeometry(0.75, 3, 1, 4).translate(0, 1.5, 0)
+      const g = new PlaneGeometry(0.75, 3, 1, lite ? 3 : 4).translate(0, 1.5, 0)
       const p = g.attributes.position
       for (let i = 0; i < p.count; i++) {
         const t = p.getY(i) / 3

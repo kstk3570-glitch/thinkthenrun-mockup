@@ -374,7 +374,9 @@ def overview():
         d.rectangle((x - .6, y - .6, x + .6, y + .6), fill=('#b9a48f', '#e6e1d6', '#9fb2bf', '#d3cabb', '#e3d9c0', '#6f7478', '#b5bcc0')[b[1]])
     for k, p, z in R_ALL:
         if (k & 15) < 3: d.line(q(p), fill='#8b8d92', width=2 if (k & 15) < 2 else 1)
-    im.save(f'{OUT}/seoul.jpg', quality=80, optimize=True, progressive=True)
+    im.save(f'{OUT}/seoul.webp', quality=80, method=6)
+    os.makedirs(f'{OUT}/lite', exist_ok=True)
+    im.resize((2048, 2048 * im.height // im.width), Image.LANCZOS).save(f'{OUT}/lite/seoul.webp', quality=78, method=6)
 
 
 if __name__ == '__main__':
