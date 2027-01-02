@@ -1,18 +1,11 @@
 import { Mesh, TextureLoader, type Object3D, type Texture } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-
-// 지도와 모델을 만드는 코드는 site/blender/seoul에 있습니다. 파일을 바꾸면 이 숫자를 올립니다.
-const VERSION = 4
-const at = (file: string) => `${import.meta.env.BASE_URL}seoul/${file}?v=${VERSION}`
+import { loadModel, unzip } from '../lib/models'
+import { at, mapImage } from './files'
 
 export type Info = { x0: number; y0: number; tile: number; cols: number; rows: number; cell: number; shops: string[] }
 export type Section = (name: string) => { at: number; n: number }
 
-async function inflate(file: string) {
-  const response = await fetch(at(file))
-  if (!response.ok || !response.body) throw new Error(`지도를 불러오지 못했습니다 (${file}, ${response.status})`)
-  return new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-}
+const inflate = async (file: string) => new Uint8Array(await unzip(at(file)))
 
 /** 이웃 값과의 차이로 담긴 16비트 수를 되돌립니다. */
 function restore(bytes: Uint8Array, start: number, n: number, step: number) {
@@ -75,20 +68,19 @@ export class Terrain {
 
 export type Assets = { info: Info; terrain: Terrain; skyline: Pack; map: Texture; models: Record<string, Mesh>; scenes: Object3D[] }
 
-export async function loadAssets(onProgress: (ratio: number) => void): Promise<Assets> {
+export async function loadAssets(lite: boolean, onProgress: (ratio: number) => void): Promise<Assets> {
   let done = 0
   const count = <T,>(job: Promise<T>) =>
     job.then((value) => {
       onProgress(++done / 8)
       return value
     })
-  const loader = new GLTFLoader()
   const [info, ground, skyline, map, ...scenes] = await Promise.all([
     count(fetch(at('city.json')).then((r) => r.json() as Promise<Info>)),
     count(inflate('ground.bin')),
     count(loadPack('skyline.bin')),
-    count(new TextureLoader().loadAsync(at('seoul.jpg'))),
-    ...['traveler', 'street', 'landmarks', 'drones'].map((name) => count(loader.loadAsync(at(`${name}.glb`)).then((g) => g.scene as Object3D)))
+    count(new TextureLoader().loadAsync(mapImage(lite))),
+    ...['traveler', 'street', 'landmarks', 'drones'].map((name) => count(loadModel(at(`${lite && name !== 'traveler' ? 'lite/' : ''}${name}.bin`)) as Promise<Object3D>))
   ])
   const w = (info.cols * info.tile) / info.cell + 1
   const n = ground.length / 2

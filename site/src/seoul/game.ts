@@ -4,6 +4,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { City } from './city'
+import { Tuner } from '../lib/tuner'
 import { loadAssets, type Assets } from './data'
 import { Battle, type BattleHud, type Tally } from './drones'
 import { SMOKE, SPARK } from './fire'
@@ -37,6 +38,21 @@ const TOP = 1150
 /** 단계 도전에서는 높이 달아나지 못하게 한다. */
 const LEVEL_TOP = 480
 const GRAVITY = 20
+
+/** 그래픽 단계. ratio: 화면 배율, reach: 건물을 불러오는 거리(m), bloom: 빛 번짐 */
+const LOOKS = {
+  lite: [
+    { ratio: 1.4, reach: 2000, bloom: false },
+    { ratio: 1.1, reach: 1600, bloom: false },
+    { ratio: 0.85, reach: 1300, bloom: false },
+    { ratio: 0.7, reach: 1000, bloom: false }
+  ],
+  full: [
+    { ratio: 1.75, reach: 3400, bloom: true },
+    { ratio: 1, reach: 2550, bloom: false },
+    { ratio: 0.75, reach: 1900, bloom: false }
+  ]
+}
 
 export class Game {
   readonly input: Input = { turn: 0, push: 0, rise: 0, boost: false, fire: false }
@@ -91,7 +107,7 @@ export class Game {
   private time = 0
   private last = 0
   private frame = 0
-  private slow = 0
+  private tuner: Tuner
   private lowered = false
   private ratio = 1
   private width = 1
@@ -105,7 +121,7 @@ export class Game {
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false })
     try {
       await document.fonts?.load('800 64px "Gothic A1"', '음식점카페').catch(() => {})
-      const assets = await loadAssets((r) => onProgress(r * 0.6))
+      const assets = await loadAssets(lite, (r) => onProgress(r * 0.6))
       return new Game(renderer, assets, hud, lite)
     } catch (error) {
       renderer.dispose()
@@ -121,8 +137,6 @@ export class Game {
     private lite: boolean
   ) {
     this.renderer = renderer
-    this.ratio = Math.min(window.devicePixelRatio || 1, lite ? 1.4 : 1.75)
-    renderer.setPixelRatio(this.ratio)
     renderer.toneMapping = ACESFilmicToneMapping
     renderer.shadowMap.enabled = !lite
     renderer.shadowMap.type = PCFShadowMap
@@ -136,6 +150,9 @@ export class Game {
       this.composer.addPass(this.bloom)
       this.composer.addPass(new OutputPass())
     }
+
+    this.tuner = new Tuner('seoul', LOOKS[lite ? 'lite' : 'full'].length, lite, this.adapt)
+    this.adapt(this.tuner.level)
 
     const [skin, stone] = this.materials
     const { models, terrain } = assets
@@ -365,6 +382,7 @@ export class Game {
     this.sound.start()
     this.running = true
     this.last = performance.now()
+    this.tuner.rest()
     cancelAnimationFrame(this.frame)
     this.frame = requestAnimationFrame(this.loop)
   }
@@ -407,22 +425,26 @@ export class Game {
   private loop = (now: number) => {
     if (!this.running || this.disposed) return
     this.frame = requestAnimationFrame(this.loop)
+    if (this.tuner.skip(now)) return
     const real = (now - this.last) / 1000
     this.last = now
     this.step(clamp(real, 0.001, 0.06))
     this.draw()
-    // 느린 기기에서는 해상도와 번짐을 낮춘다.
-    this.slow = clamp(this.slow + (real > 1 / 33 ? real : -real * 0.5), 0, 4)
-    if (this.slow > 3 && this.ratio > 0.75) {
-      this.ratio = this.ratio > 1 ? 1 : 0.75
-      this.slow = 0
+    this.tuner.note(real)
+  }
+
+  /** 그래픽 단계(LOOKS)를 적용한다. */
+  private adapt = (level: number) => {
+    const look = LOOKS[this.lite ? 'lite' : 'full'][level]
+    this.ratio = Math.min(window.devicePixelRatio || 1, look.ratio)
+    this.renderer.setPixelRatio(this.ratio)
+    this.city.reach = look.reach
+    if (!look.bloom) {
       this.composer?.dispose()
       this.bloom?.dispose()
       this.composer = this.bloom = null
-      this.city.reach *= 0.75
-      this.renderer.setPixelRatio(this.ratio)
-      this.resize(this.width, this.height)
     }
+    if (this.running) this.resize(this.width, this.height)
   }
 
   private solid(x: number, y: number) {

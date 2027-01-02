@@ -1,4 +1,5 @@
 import {
+  Box3,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -126,6 +127,27 @@ class Mold {
     return g
   }
 }
+const PARTS = 3
+/** 한 칸(2km)을 아홉으로 나눠, 화면 밖이나 뒤쪽의 건물과 길은 그리지 않게 한다. 꼭짓점은 함께 쓴다. */
+function split(whole: BufferGeometry, half: number) {
+  const { array: at } = whole.attributes.position
+  const index = whole.index!.array
+  const cell = (v: number) => Math.min(PARTS - 1, Math.max(0, Math.floor(((at[v] + half) / (half * 2)) * PARTS)))
+  const lists: number[][] = Array.from({ length: PARTS * PARTS }, () => [])
+  for (let i = 0; i < index.length; i += 3) lists[cell(index[i] * 3 + 2) * PARTS + cell(index[i] * 3)].push(index[i], index[i + 1], index[i + 2])
+  return lists
+    .filter((list) => list.length)
+    .map((list) => {
+      const part = new BufferGeometry()
+      for (const name in whole.attributes) part.setAttribute(name, whole.attributes[name])
+      part.setIndex(new BufferAttribute(new Uint32Array(list), 1))
+      const box = new Box3()
+      for (const v of list) box.expandByPoint(corner.fromArray(at, v * 3))
+      part.boundingSphere = box.getBoundingSphere(new Sphere())
+      return part
+    })
+}
+const corner = new Vector3()
 const drop = (c: Uint8Array, n: number) => {
   const out = new Uint8Array(n * 3)
   for (let i = 0; i < n; i++) {
@@ -613,10 +635,12 @@ export class City {
       }
     yield
     if (m.v) {
-      const mesh = new Mesh(m.make('aRoad'), this.road)
-      mesh.receiveShadow = true
-      mesh.renderOrder = -2
-      group.add(mesh)
+      for (const part of split(m.make('aRoad'), size / 2)) {
+        const mesh = new Mesh(part, this.road)
+        mesh.receiveShadow = true
+        mesh.renderOrder = -2
+        group.add(mesh)
+      }
     }
     yield
     m.reset()
@@ -825,9 +849,13 @@ export class City {
     }
     yield
     if (m.v) {
-      const mesh = new Mesh(m.make('aWall'), this.building)
-      mesh.castShadow = mesh.receiveShadow = true
-      group.add(mesh)
+      const whole = m.make('aWall')
+      yield
+      for (const part of split(whole, size / 2)) {
+        const mesh = new Mesh(part, this.building)
+        mesh.castShadow = mesh.receiveShadow = true
+        group.add(mesh)
+      }
     }
     yield
 

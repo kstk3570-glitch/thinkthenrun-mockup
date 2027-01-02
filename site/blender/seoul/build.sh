@@ -8,3 +8,4 @@ mkdir -p "$1/raw" "$1/dem"
 python3 fetch.py "$1" building segment place water land_use land land_cover
 python3 city.py "$1/raw" $OUT
 python3 models.py $OUT
+(cd ../pack && npm install --silent && node pack.mjs seoul)

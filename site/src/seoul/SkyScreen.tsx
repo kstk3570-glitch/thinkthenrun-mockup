@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import type { Game, Hud, Summary } from './game'
+import { mapImage } from './files'
 import { LEVELS } from './levels'
 import { COURSES, FREE, PLACES, spot, type Course, type Place } from './places'
 
@@ -191,7 +192,7 @@ export default function SkyScreen() {
     const map = box.querySelector<HTMLCanvasElement>('[data-hud="map"]')!
     const g = map.getContext('2d')!
     const picture = new Image()
-    picture.src = `${BASE}seoul.jpg`
+    picture.src = mapImage(true)
     const lock = box.querySelector<HTMLElement>('[data-hud="lock"]')!
     const seek = box.querySelector<HTMLElement>('[data-hud="seek"]')!
     const hurt = box.querySelector<HTMLElement>('[data-hud="hurt"]')!
@@ -662,7 +663,7 @@ export default function SkyScreen() {
             <button type="button" onClick={() => void load()} className={solid}>
               서울 불러오기
             </button>
-            <p className={`text-[15px] ${shade}`}>처음에 약 5MB를 받고, 날아가는 동네를 그때그때 더 받습니다.</p>
+            <p className={`text-[15px] ${shade}`}>처음에 약 3MB를 받고, 날아가는 동네를 그때그때 더 받습니다.</p>
           </div>
         </Panel>
       )}
@@ -797,7 +798,7 @@ export default function SkyScreen() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
             <div className="relative hidden self-start sm:block" style={{ aspectRatio: `${AREA.w}/${AREA.h * 0.72}` }}>
               <div className="absolute inset-0 overflow-hidden">
-                <img src={`${BASE}seoul.jpg`} alt="" className="absolute left-0 top-[-5.56%] w-full" />
+                <img src={mapImage(true)} alt="" className="absolute left-0 top-[-5.56%] w-full" />
               </div>
               {PLACES.map((p) => {
                 const s = spot(p)

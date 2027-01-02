@@ -567,7 +567,7 @@ export default function GameScreen() {
             <button type="button" onClick={() => void begin()} className={solid}>
               게임 불러오기
             </button>
-            <p className="text-[15px]">약 17MB를 내려받습니다.</p>
+            <p className="text-[15px]">약 {touch ? 3 : 4}MB를 내려받습니다.</p>
           </div>
         </Panel>
       )}
