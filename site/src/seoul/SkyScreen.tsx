@@ -242,6 +242,9 @@ export default function SkyScreen() {
         if (!show) return
         node.style.transform = `translate(${(x * box.clientWidth).toFixed(1)}px, ${(y * box.clientHeight).toFixed(1)}px)`
         ;(node.firstElementChild as HTMLElement).style.transform = `translate(-50%, -50%) scale(${(1 + left * 1.3).toFixed(2)})`
+        // 화면 가장자리에서도 글자가 잘리지 않게 안쪽으로 민다.
+        const px = x * box.clientWidth
+        ;(node.lastElementChild as HTMLElement).style.marginLeft = `${(Math.min(box.clientWidth - 84, Math.max(84, px)) - px).toFixed(0)}px`
         node.toggleAttribute('data-alert', !left)
       },
       hurt: () => void hurt.animate([{ opacity: 0.85 }, { opacity: 0 }], 480),
@@ -510,7 +513,7 @@ export default function SkyScreen() {
       className={`w-full select-none overflow-hidden bg-night font-display text-white [&:fullscreen]:h-screen ${wide ? 'fixed inset-0 z-[100] h-[100dvh]' : 'relative h-[clamp(480px,calc(100svh-190px),980px)]'}`}
     >
       <canvas ref={canvas} aria-label="서울을 하늘에서 내려다보는 게임 화면" className={`absolute inset-0 h-full w-full touch-none ${live ? 'cursor-grab active:cursor-grabbing' : ''} ${showCanvas ? '' : 'opacity-0'}`} />
-      {!showCanvas && <img src={`${BASE}poster.jpg?v=3`} alt="해 질 녘 서울 위에서 나래가 드론에 불을 뿜는 장면" className="absolute inset-0 h-full w-full object-cover" />}
+      {!showCanvas && <img src={`${BASE}poster.jpg?v=4`} alt="해 질 녘 서울 위에서 나래가 드론에 불을 뿜는 장면" className="absolute inset-0 h-full w-full object-cover" />}
 
       {/* 비행 중 표시 */}
       <div className={`pointer-events-none absolute inset-0 z-10 text-[15px] font-bold ${live ? '' : 'invisible'}`}>
@@ -562,7 +565,7 @@ export default function SkyScreen() {
         {[0, 1].map((i) => (
           <div key={i} data-hud="danger" aria-hidden="true" className="group absolute left-0 top-0 opacity-0">
             <i className="absolute block h-[74px] w-[74px] rounded-full border-[5px] border-[#FF4A3A] group-data-[alert]:bg-[#FF4A3A]/35" />
-            <p className={`absolute -translate-x-1/2 translate-y-11 whitespace-nowrap bg-[#E2452F] px-2 py-0.5 text-[16px] font-extrabold`}>들이받기, 피하세요</p>
+            <p className="absolute -translate-x-1/2 translate-y-11 whitespace-nowrap bg-[#E2452F] px-2 py-0.5 text-[16px] font-extrabold">들이받기, 피하세요</p>
           </div>
         ))}
         <div data-hud="pops" aria-hidden="true" className={shade} />

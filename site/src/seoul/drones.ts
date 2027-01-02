@@ -1,7 +1,8 @@
-import { DoubleSide, Group, Mesh, Vector3, type Material, type PerspectiveCamera, type Scene } from 'three'
+import { DoubleSide, Group, Matrix4, Mesh, Vector3, type Material, type PerspectiveCamera, type Scene } from 'three'
 import type { Assets } from './data'
 import { FLAME, Fire, SMOKE, SPARK } from './fire'
 import type { Rules } from './levels'
+import { Rotors, type Rotor } from './rotors'
 import { modelMaterial } from './shade'
 import type { Sound } from './sound'
 
@@ -11,29 +12,67 @@ const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 
-export type Kind = 'top' | 'ray' | 'jelly' | 'fly' | 'worm' | 'boss' | 'pod'
+export type Kind = 'quad' | 'wing' | 'spray' | 'cam' | 'train' | 'heli' | 'cargo' | 'coax' | 'tilt' | 'boss' | 'pod'
 /** 이름, 체력, 맞는 범위(m), 점수, 부서질 때 나오는 조각 색 */
 export const KINDS: Record<Kind, { name: string; hp: number; r: number; score: number; colors: string[] }> = {
-  top: { name: '팽이 드론', hp: 34, r: 5.5, score: 100, colors: ['#ffc21a', '#2557a7', '#e8442f'] },
-  ray: { name: '가오리 드론', hp: 84, r: 7.5, score: 200, colors: ['#2b6f8f', '#dff0ef', '#184259'] },
-  jelly: { name: '해파리 드론', hp: 70, r: 6.5, score: 150, colors: ['#b77bd8', '#efd9ff', '#6d3f93'] },
-  fly: { name: '잠자리 드론', hp: 50, r: 6, score: 250, colors: ['#2f8a57', '#d83a2b', '#ffc21a'] },
-  worm: { name: '마디벌레 드론', hp: 330, r: 7, score: 800, colors: ['#e2702a', '#2b3040', '#eef1f4'] },
-  pod: { name: '대장의 호위', hp: 105, r: 5, score: 300, colors: ['#c8372f', '#39405a', '#eef1f4'] },
-  boss: { name: '대장 드론', hp: 760, r: 12, score: 3000, colors: ['#39405a', '#c8372f', '#ffc21a', '#eef1f4'] }
+  quad: { name: '레이싱 드론', hp: 34, r: 5.5, score: 100, colors: ['#1c2029', '#e8442f', '#ffc21a'] },
+  wing: { name: '날개형 드론', hp: 84, r: 7.5, score: 200, colors: ['#eef1f4', '#ff6a1f', '#1b2a44'] },
+  spray: { name: '방제 드론', hp: 76, r: 6.5, score: 150, colors: ['#2f8a57', '#ffc21a', '#dff0ef'] },
+  cam: { name: '촬영 드론', hp: 50, r: 6, score: 250, colors: ['#dfe4ea', '#178f8f', '#2b3040'] },
+  coax: { name: '기둥 드론', hp: 62, r: 6, score: 200, colors: ['#7a4fc0', '#eef1f4', '#57c7ff'] },
+  heli: { name: '헬기형 드론', hp: 92, r: 6.5, score: 300, colors: ['#c8372f', '#eef1f4', '#16202e'] },
+  tilt: { name: '틸트로터 드론', hp: 80, r: 7, score: 300, colors: ['#26406e', '#ffc21a', '#eef1f4'] },
+  cargo: { name: '택배 드론', hp: 150, r: 7, score: 350, colors: ['#c79a63', '#3a5fc8', '#eef1f4'] },
+  train: { name: '행렬 드론', hp: 330, r: 7, score: 800, colors: ['#e2702a', '#2b3040', '#eef1f4'] },
+  pod: { name: '모함의 호위', hp: 105, r: 5, score: 300, colors: ['#c8372f', '#39405a', '#eef1f4'] },
+  boss: { name: '모함 드론', hp: 760, r: 12, score: 3000, colors: ['#39405a', '#c8372f', '#ffc21a', '#eef1f4'] }
 }
 /** 여행 중에 차례로 나타나는 무리 */
 const TRIP: Kind[][] = [
-  ['top', 'top', 'top'],
-  ['ray', 'ray'],
-  ['jelly', 'jelly', 'top', 'top'],
-  ['fly', 'fly', 'fly'],
-  ['worm'],
-  ['ray', 'fly', 'fly', 'jelly'],
+  ['quad', 'quad', 'quad'],
+  ['wing', 'wing'],
+  ['spray', 'coax', 'quad', 'quad'],
+  ['cam', 'cam', 'heli'],
+  ['train'],
+  ['cargo', 'tilt', 'cam'],
   ['boss']
 ]
 /** 멀리서도 생김새가 보이도록 키운다. */
-const SCALE: Record<Kind, number> = { top: 1.5, ray: 1.5, jelly: 1.5, fly: 1.7, worm: 1.45, pod: 1.6, boss: 1.35 }
+const SCALE: Record<Kind, number> = { quad: 1.5, wing: 1.5, spray: 1.45, cam: 1.5, coax: 1.45, heli: 1.5, tilt: 1.5, cargo: 1.35, train: 1.5, pod: 1.5, boss: 1.15 }
+
+const four = (x: number, front: number, back: number, y: number, r: number, blades: 2 | 3 = 2, rear = y): Rotor[] => [
+  { at: [x, y, -front], r, blades, turn: 1, axis: 'y' },
+  { at: [-x, y, -front], r, blades, turn: -1, axis: 'y' },
+  { at: [x, rear, back], r, blades, turn: -1, axis: 'y' },
+  { at: [-x, rear, back], r, blades, turn: 1, axis: 'y' }
+]
+const six = (radius: number, y: number, r: number, blades: 2 | 3): Rotor[] =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = ((i + 0.5) / 6) * TAU
+    return { at: [Math.cos(a) * radius, y, -Math.sin(a) * radius], r, blades, turn: i % 2 ? 1 : -1, axis: 'y' } as Rotor
+  })
+/** 부품마다 달린 프로펠러. 자리는 blender/seoul/drones.py의 모터와 맞춘다. */
+const ROTORS: Record<string, Rotor[]> = {
+  quadBody: four(2.35, 2.1, 2.1, 0.67, 1.55, 3),
+  wingBody: [{ at: [0, 0.1, 2.85], r: 1.5, blades: 2, turn: 1, axis: 'z' }],
+  sprayBody: six(3.7, 0.92, 1.7, 2),
+  camBody: four(2.9, 2.3, 2.2, 0.97, 1.75, 2, 0.72),
+  trainHead: four(2.62, 2.17, 2.17, 0.72, 1.7, 3),
+  trainCar: four(1.75, 1.45, 1.45, 0.72, 1.15, 2),
+  heliBody: [
+    { at: [0, 2.28, -0.1], r: 4.9, blades: 2, turn: 1, axis: 'y' },
+    { at: [0.52, 0.9, 5.3], r: 0.95, blades: 3, turn: 1, axis: 'x' }
+  ],
+  cargoBody: [...four(3.1, 3.1, 3.1, 1.27, 1.9), ...four(3.1, 3.1, 3.1, -0.14, 1.9).map((o) => ({ ...o, turn: -o.turn as 1 | -1 }))],
+  coaxBody: [
+    { at: [0, 2.2, 0], r: 3.4, blades: 3, turn: 1, axis: 'y' },
+    { at: [0, 1.5, 0], r: 3.4, blades: 3, turn: -1, axis: 'y' }
+  ],
+  tiltPodR: [{ at: [0, 0, -1.12], r: 2.3, blades: 3, turn: 1, axis: 'z' }],
+  tiltPodL: [{ at: [0, 0, -1.12], r: 2.3, blades: 3, turn: -1, axis: 'z' }],
+  bossCore: six(8.9, 0.45, 2.95, 3),
+  bossPod: [{ at: [0, 0.62, 0], r: 1.75, blades: 3, turn: 1, axis: 'y' }]
+}
 const RANGE = 165
 const SEGMENTS = 8
 
@@ -59,7 +98,9 @@ type Enemy = {
   burn: number
   dying: number
   spin: number
-  /** 마디벌레가 지나온 길 */
+  /** 프로펠러가 돈 각도 */
+  prop: number
+  /** 행렬 드론이 지나온 길 */
   trail: Vector3[]
   owner: Enemy | null
   /** 들이받기: 알리고 나서 지난 시간(초). 0이면 평소처럼 난다. */
@@ -95,6 +136,7 @@ export class Battle {
   readonly aim = { yaw: 0, pitch: 0, breath: 0 }
   shake = 0
   readonly fire: Fire
+  private rotors: Rotors
 
   private skin = modelMaterial('drone', { glow: 'totalEmissiveRadiance += diffuseColor.rgb * (uNight * .42 + .06) + diffuseColor.rgb * vGlow * .5;' }, { side: DoubleSide })
   private hot = modelMaterial('drone-hot', { glow: 'totalEmissiveRadiance += diffuseColor.rgb * .3 + vec3(.95, .26, .04);' }, { side: DoubleSide })
@@ -128,6 +170,7 @@ export class Battle {
   ) {
     this.fire = new Fire(scene, lite ? 260 : 560)
     this.fire.dress(this.skin)
+    this.rotors = new Rotors(scene, assets.models.prop2.geometry, assets.models.prop3.geometry, this.skin)
   }
 
   get fighting() {
@@ -206,6 +249,7 @@ export class Battle {
     this.bolts = []
     this.target = null
     this.fire.clear()
+    this.rotors.clear()
     this.hud.lock(0, 0, 0, false, false)
     this.hud.seek(0, false)
     for (let i = 0; i < 2; i++) this.hud.danger(i, 0, 0, 0, false)
@@ -219,7 +263,7 @@ export class Battle {
     const round = Math.floor(this.wave / waves.length)
     this.wave++
     const boss = list[0] === 'boss'
-    if (boss || !rules) this.hud.banner(boss ? '대장 드론이 나타났습니다' : '드론이 나타났습니다', boss ? '호위 넷을 먼저 떨어뜨리세요' : '')
+    if (boss || !rules) this.hud.banner(boss ? '모함 드론이 나타났습니다' : '드론이 나타났습니다', boss ? '호위 넷을 먼저 떨어뜨리세요' : '')
     this.sound.alarm(boss)
     // 작은 기기에서는 수를 조금 줄인다.
     const crew = this.lite && list.length > 6 ? list.filter((_, i) => i % 4 !== 3) : list
@@ -238,50 +282,29 @@ export class Battle {
       const mesh = this.part(model)
       mesh.position.set(x, y, z)
       into.add(mesh)
+      mesh.userData.rotors = ROTORS[key] ?? ROTORS[model]
       parts[key] = mesh
       return mesh
     }
-    if (kind === 'top') {
-      put('body', 'topBody')
-      put('ring', 'topRing')
-    } else if (kind === 'ray') {
-      put('body', 'rayBody')
-      put('wingR', 'rayWingR', 1, 0.1, 0)
-      put('wingL', 'rayWingL', -1, 0.1, 0)
-      put('tail', 'rayTail', 0, 0, 2.9)
-    } else if (kind === 'jelly') {
-      put('bell', 'jellyBell')
-      put('core', 'jellyCore')
-      parts.arms = Array.from({ length: 6 }, (_, k) => {
-        const a = (k / 6) * TAU
-        return put('arm', 'jellyArm', Math.cos(a) * 1.9, -0.2, Math.sin(a) * 1.9)
-      })
-    } else if (kind === 'fly') {
-      put('body', 'flyBody')
-      parts.wings = Array.from({ length: 4 }, (_, k) => {
-        const wing = put('wing', 'flyWing', (k % 2 ? -1 : 1) * 0.35, 0.75, k < 2 ? -0.7 : 0.25)
-        if (k % 2) wing.scale.x = -1
-        return wing
-      })
-    } else if (kind === 'worm') {
-      put('head', 'wormHead')
-      parts.body = Array.from({ length: SEGMENTS }, (_, k) => {
-        const mesh = put('seg', 'wormSeg')
-        mesh.scale.setScalar(1 - k * 0.055)
-        return mesh
-      })
+    if (kind === 'train') {
+      put('body', 'trainHead')
+      parts.cars = Array.from({ length: SEGMENTS }, () => put('car', 'trainCar'))
     } else if (kind === 'boss') {
-      put('core', 'bossCore')
-      put('ringA', 'bossRingA')
-      put('ringB', 'bossRingB')
-    } else put('pod', 'bossPod')
+      put('body', 'bossCore')
+      put('radar', 'bossRadar')
+    } else if (kind === 'pod') put('body', 'bossPod')
+    else put('body', `${kind}Body`)
+    if (kind === 'tilt') {
+      put('tiltPodR', 'tiltPod', 3.9, 0.85, -0.1)
+      put('tiltPodL', 'tiltPod', -3.9, 0.85, -0.1)
+    }
     group.rotation.order = 'YXZ'
     group.scale.setScalar(SCALE[kind])
     this.scene.add(group)
     const info = KINDS[kind]
     const at = kind === 'boss' ? new Vector3(0, 90, 330) : new Vector3(side * (150 + i * 16), 40 + i * 7, 150 + (i % 3) * 30)
     const hp = info.hp * tough
-    const e: Enemy = { kind, group, parts, hp, max: hp, r: info.r, t: i * 0.9, seed: Math.random() * 100, at, v: new Vector3(), goal: at.clone(), world: new Vector3(), was: new Vector3(), speed: new Vector3(), wait: rand(2.5, 5) + i * 0.5, move: 0, shots: 0, burn: 0, dying: 0, spin: i, trail: [], owner, ram: 0, rush: null, drift: new Vector3(), away: 0 }
+    const e: Enemy = { kind, group, parts, hp, max: hp, r: info.r, t: i * 0.9, seed: Math.random() * 100, at, v: new Vector3(), goal: at.clone(), world: new Vector3(), was: new Vector3(), speed: new Vector3(), wait: rand(2.5, 5) + i * 0.5, move: 0, shots: 0, burn: 0, dying: 0, spin: i, prop: Math.random() * 6, trail: [], owner, ram: 0, rush: null, drift: new Vector3(), away: 0 }
     this.enemies.push(e)
     if (kind === 'boss') for (let k = 0; k < 4; k++) this.spawn('pod', k, 1, tough, e)
     return e
@@ -294,8 +317,8 @@ export class Battle {
     let pull = 3
     let drag = 2.6
     e.move -= dt
-    if (e.kind === 'top') {
-      // 팽이: 나사처럼 돌며 떼를 짓다가 하나씩 들이받으러 온다.
+    if (e.kind === 'quad') {
+      // 레이싱: 떼를 지어 맴돌다가 하나씩 들이받으러 온다.
       if (!this.rules && e.move < -7 - (s % 5)) e.move = 2.1
       if (e.move > 0.9) {
         goal.set(0, 1, 6)
@@ -305,27 +328,48 @@ export class Battle {
         goal.set(Math.sin(t * 0.33) * 26 + Math.cos(t * 1.9 + s) * r, 8 + Math.sin(t * 1.9 + s) * r * 0.55, 66 + Math.sin(t * 0.5) * 16)
         pull = 6
       }
-    } else if (e.kind === 'ray') {
-      // 가오리: 커다란 8자를 그리며 미끄러진다.
+    } else if (e.kind === 'wing') {
+      // 날개형: 커다란 8자를 그리며 미끄러진다.
       const u = t * 0.62 + s
       goal.set(Math.sin(u) * 56, 9 + Math.sin(u * 2) * 14, 68 + Math.cos(u) * 30)
       pull = 4
-    } else if (e.kind === 'jelly') {
-      // 해파리: 갓을 오므릴 때마다 톡톡 떠오른다.
-      const beat = Math.pow(Math.max(0, Math.sin(t * 2.1)), 3)
-      goal.set(Math.sin(t * 0.21 + s) * 46, 6 + Math.sin(t * 0.34 + s * 2) * 13, 62 + Math.sin(t * 0.27 + s) * 20)
-      e.v.y += (beat * 42 - 11) * dt
-      pull = 1.3
-      drag = 1.5
-    } else if (e.kind === 'fly') {
-      // 잠자리: 잠깐 멈췄다가 다른 자리로 쏜살같이 옮긴다.
+    } else if (e.kind === 'spray') {
+      // 방제: 밭을 훑듯 옆으로 길게 오가며 내려앉았다 떠오른다.
+      goal.set(Math.asin(Math.sin(t * 0.55 + s)) * 30, 12 + Math.sin(t * 1.1 + s * 2) * 8, 62 + Math.sin(t * 0.27 + s) * 18)
+      pull = 2.6
+    } else if (e.kind === 'cam') {
+      // 촬영: 제자리에 딱 멈췄다가 다른 자리로 쏜살같이 옮긴다.
       if (e.move <= 0) {
         e.move = rand(0.9, 1.9)
         goal.set(rand(-52, 52), rand(-7, 23), rand(42, 84))
       }
       pull = 17
       drag = 6.2
-    } else if (e.kind === 'worm') {
+    } else if (e.kind === 'coax') {
+      // 기둥: 나사처럼 돌며 솟았다 가라앉는다.
+      const r = 20 + 9 * Math.sin(t * 0.6 + s)
+      goal.set(Math.sin(s) * 24 + Math.cos(t * 2.3 + s) * r, 8 + Math.sin(t * 0.9 + s) * 19, 66 + Math.sin(t * 2.3 + s) * r * 0.8)
+      pull = 8
+      drag = 3.4
+    } else if (e.kind === 'heli') {
+      // 헬기형: 옆으로 크게 휘돌며 앞을 가로지른다.
+      const u = t * 0.5 + s
+      goal.set(Math.sin(u) * 62, 15 - Math.cos(u * 2) * 9, 72 - Math.abs(Math.cos(u)) * 18)
+      pull = 5
+    } else if (e.kind === 'tilt') {
+      // 틸트로터: 프로펠러를 세워 떠 있다가 눕혀서 반대쪽으로 내달린다.
+      if (e.move <= 0) {
+        e.move = rand(2.6, 3.8)
+        goal.set(-Math.sign(goal.x || 1) * rand(44, 66), rand(-4, 24), rand(52, 88))
+      }
+      pull = 7
+      drag = 3.6
+    } else if (e.kind === 'cargo') {
+      // 택배: 무거워서 천천히 떠가며 좌우로 출렁인다.
+      goal.set(Math.sin(t * 0.3 + s) * 36, 10 + Math.sin(t * 0.45 + s) * 9, 76 + Math.cos(t * 0.3 + s) * 14)
+      pull = 1.8
+      drag = 2
+    } else if (e.kind === 'train') {
       goal.set(Math.sin(t * 0.55 + s) * 72, 10 + Math.sin(t * 1.5) * 16, 72 + Math.cos(t * 0.95) * 30)
       pull = 5
     } else if (e.kind === 'boss') {
@@ -353,7 +397,7 @@ export class Battle {
     e.at.addScaledVector(e.v, dt)
   }
 
-  private pose(e: Enemy, dt: number, time: number) {
+  private pose(e: Enemy, dt: number) {
     const { group, parts, t } = e
     const one = (name: string) => parts[name] as Mesh
     // 기울기는 나래와 견준 움직임에서 얻는다.
@@ -362,65 +406,87 @@ export class Battle {
     let yaw = face
     let pitch = clamp(-e.v.y / 90, -0.5, 0.5)
     let roll = lean
-    if (e.kind === 'top') {
-      one('body').rotation.y += dt * 5
-      one('ring').rotation.y -= dt * 13
-      pitch = clamp(e.v.z / 80, -0.6, 0.6) + Math.sin(t * 3.1) * 0.12
-      roll = lean * 1.1 + Math.cos(t * 2.7) * 0.12
-    } else if (e.kind === 'ray') {
-      const w = Math.sin(t * 3.4)
-      one('wingR').rotation.z = w * 0.42 + 0.06
-      one('wingL').rotation.z = -w * 0.42 - 0.06
-      one('tail').rotation.set(Math.sin(t * 3.4 - 1.2) * 0.25, Math.sin(t * 1.7) * 0.4, 0)
-      yaw = Math.atan2(e.v.x, e.v.z * 0.6 - 26)
-      roll = clamp(e.v.x / 48, -1.1, 1.1)
-      group.position.y += -w * 0.5
-    } else if (e.kind === 'jelly') {
-      const beat = Math.max(0, Math.sin(t * 2.1))
-      one('bell').scale.set(1.12 - beat * 0.24, 0.9 + beat * 0.3, 1.12 - beat * 0.24)
-      ;(parts.arms as Mesh[]).forEach((arm, i) => {
-        const a = (i / 6) * TAU
-        const sway = 0.3 - beat * 0.38 + Math.sin(t * 2.1 - 1 + i) * 0.14
-        arm.rotation.set(-Math.sin(a) * sway - e.v.z * 0.006, t * 0.3, Math.cos(a) * sway - e.v.x * 0.008)
-        arm.scale.y = 1 + beat * 0.2
-      })
-      pitch *= 0.5
-    } else if (e.kind === 'fly') {
-      ;(parts.wings as Mesh[]).forEach((wing, i) => {
-        const s = i % 2 ? -1 : 1
-        wing.rotation.set(0, s * (i < 2 ? 0.28 : -0.28), s * Math.sin(time * 58 + i * 1.5) * 0.5)
-      })
-      pitch = clamp(e.v.z / 60, -0.7, 0.7)
-      roll = clamp(e.v.x / 45, -1.1, 1.1)
-    } else if (e.kind === 'worm') {
+    // 여러 프로펠러로 뜨는 기체는 가려는 쪽으로 몸을 기울인다.
+    const hover = (k: number) => {
+      pitch = clamp(e.v.z / k, -0.75, 0.75)
+      roll = clamp(e.v.x / k, -1.1, 1.1)
+    }
+    const shiver = Math.sin(t * 13 + e.seed) * 0.02
+    if (e.kind === 'quad') {
+      hover(46)
+      roll += Math.sin(t * 3.1) * 0.12
+    } else if (e.kind === 'wing') {
+      // 나는 쪽을 보고 깊게 기울여 돈다. 들이받을 때는 나래를 마주 본다.
+      if (!e.ram) yaw = Math.atan2(e.v.x * 1.5, e.v.z + 20)
+      roll = clamp(e.v.x / 44, -1.15, 1.15) * (e.ram ? 1 : -1)
+      pitch = clamp(e.v.y / 70, -0.45, 0.45)
+    } else if (e.kind === 'spray') {
+      hover(60)
+      roll += shiver
+    } else if (e.kind === 'cam') {
+      hover(50)
+      pitch += shiver
+    } else if (e.kind === 'coax') {
+      hover(64)
+      one('body').rotation.y = Math.sin(t * 0.8) * 0.5
+    } else if (e.kind === 'heli') {
+      hover(58)
+      yaw += clamp(e.v.x / 90, -0.6, 0.6)
+      pitch -= 0.1
+    } else if (e.kind === 'tilt') {
+      const run = clamp(Math.hypot(e.v.x, e.v.z) / 46, 0, 1)
+      yaw = face + wrap(Math.atan2(e.v.x, e.v.z) - face) * run * (e.ram ? 0 : 0.85)
+      // 프로펠러 축: 떠 있을 때는 위, 달릴 때는 앞
+      for (const side of ['tiltPodR', 'tiltPodL']) one(side).rotation.x = (Math.PI / 2) * (1 - run)
+      roll = clamp(e.v.x / 60, -0.9, 0.9) * (1 - run)
+      pitch = clamp(e.v.y / 80, -0.4, 0.4)
+    } else if (e.kind === 'cargo') {
+      hover(44)
+      roll += Math.sin(t * 1.7 + e.seed) * 0.1
+    } else if (e.kind === 'train') {
       yaw = Math.atan2(e.v.x, e.v.z)
-      pitch = Math.atan2(e.v.y, Math.hypot(e.v.x, e.v.z) + 1)
+      pitch = Math.atan2(e.v.y, Math.hypot(e.v.x, e.v.z) + 1) * 0.5
       roll = Math.sin(t * 2) * 0.3
     } else if (e.kind === 'boss') {
-      one('ringA').rotation.set(Math.sin(t * 0.7) * 0.5, t * 0.9, Math.cos(t * 0.6) * 0.5)
-      one('ringB').rotation.set(t * 0.75, 0, 1.1 + Math.sin(t * 0.5) * 0.3)
-      pitch = 0
-      roll = Math.sin(t * 0.8) * 0.12
-    } else one('pod').rotation.y += dt * 6
+      one('radar').rotation.y = t * 1.6
+      pitch = 0.16 + Math.sin(t * 0.6) * 0.05
+      roll = Math.sin(t * 0.8) * 0.1
+    } else {
+      hover(40)
+      one('body').rotation.y = Math.sin(t * 1.3) * 0.6
+    }
     if (e.dying) {
       e.spin += dt * 9
       roll += e.spin
       pitch += e.spin * 0.4
     }
-    group.rotation.set(pitch, -(this.heading + yaw), e.kind === 'worm' || e.kind === 'ray' ? -roll : roll)
+    group.rotation.set(pitch, -(this.heading + yaw), e.kind === 'train' ? -roll : roll)
   }
 
+  /** 드론에 달린 프로펠러를 모두 돌린다. */
+  private whirl(e: Enemy, dt: number) {
+    e.prop += dt * (e.dying ? 7 : 25)
+    for (const child of e.group.children) {
+      const rotors = child.userData.rotors as Rotor[] | undefined
+      if (!rotors || !child.visible) continue
+      child.updateMatrix()
+      this.whole.multiplyMatrices(e.group.matrix, child.matrix)
+      for (let i = 0; i < rotors.length; i++) this.rotors.add(this.whole, rotors[i], e.prop * (rotors[i].r > 3 ? 0.7 : 1) + i, !e.dying)
+    }
+  }
+  private whole = new Matrix4()
+
   private follow(e: Enemy) {
-    // 마디는 머리가 지나온 길을 그대로 밟는다.
+    // 뒤따르는 기체는 앞장선 기체가 지나온 길을 그대로 밟는다.
     const { trail } = e
     if (!trail.length || trail[0].distanceTo(e.at) > 0.6) trail.unshift(e.at.clone())
     if (trail.length > 260) trail.length = 260
-    const body = e.parts.body as Mesh[]
+    const body = e.parts.cars as Mesh[]
     const inverse = e.group.matrixWorld.copy(e.group.matrix).invert()
     let k = 0
     let run = 0
     body.forEach((seg, i) => {
-      const want = 3.3 + (i + 0.5) * 3.5
+      const want = 4.6 + (i + 0.5) * 4.2
       while (k < trail.length - 1 && run < want) run += trail[k].distanceTo(trail[++k])
       const p = this.toWorld(trail[k] ?? e.at, new Vector3())
       const ahead = this.toWorld(trail[Math.max(0, k - 3)] ?? e.at, new Vector3())
@@ -428,7 +494,7 @@ export class Battle {
       ahead.applyMatrix4(inverse)
       if (ahead.distanceToSquared(seg.position) > 0.04) {
         seg.up.set(0, 1, 0)
-        seg.rotation.set(Math.atan2(ahead.y - seg.position.y, Math.hypot(ahead.x - seg.position.x, ahead.z - seg.position.z)), Math.atan2(-(ahead.x - seg.position.x), -(ahead.z - seg.position.z)), Math.sin(e.t * 3 - i * 0.7) * 0.35, 'YXZ')
+        seg.rotation.set(0.4 * Math.atan2(ahead.y - seg.position.y, Math.hypot(ahead.x - seg.position.x, ahead.z - seg.position.z)), Math.atan2(-(ahead.x - seg.position.x), -(ahead.z - seg.position.z)), Math.sin(e.t * 3 - i * 0.7) * 0.35, 'YXZ')
       }
       seg.visible = i < Math.ceil((e.hp / e.max) * SEGMENTS) || !!e.dying
     })
@@ -458,8 +524,8 @@ export class Battle {
     const ready = this.enemies.filter((e) => !e.dying && !e.away && !e.ram && !e.owner && e.kind !== 'boss' && e.at.z > 30 && e.at.length() < 125)
     if (!ready.length || this.enemies.some((e) => e.ram)) return
     for (let i = 0; i < Math.min(rules.ram.crew, ready.length); i++) {
-      // 팽이가 가장 자주 들이받는다.
-      const tops = ready.filter((e) => e.kind === 'top' && !e.ram)
+      // 레이싱 드론이 가장 자주 들이받는다.
+      const tops = ready.filter((e) => e.kind === 'quad' && !e.ram)
       const pool = tops.length && Math.random() < 0.7 ? tops : ready.filter((e) => !e.ram)
       const e = pool[Math.floor(Math.random() * pool.length)]
       e.ram = 0.001 + i * -0.8
@@ -532,22 +598,36 @@ export class Battle {
     e.wait -= dt
     if (e.wait > 0) return
     const trip = this.rules?.calm ?? 1.35
-    if (e.kind === 'ray') {
+    if (e.kind === 'wing') {
       for (const s of [0.02, 0.07]) this.shoot(e, f, s, 58)
       e.wait = rand(3, 4.6) * trip
-    } else if (e.kind === 'fly') {
+    } else if (e.kind === 'cam') {
       this.shoot(e, f, 0.03, 76, 1.2)
       e.wait = ++e.shots % 3 ? 0.16 : rand(3, 4.8) * trip
-    } else if (e.kind === 'jelly') {
+    } else if (e.kind === 'heli') {
+      // 기관포처럼 다섯 발을 잇달아 쏜다.
+      this.shoot(e, f, 0.045, 70, 1.1)
+      e.wait = ++e.shots % 5 ? 0.13 : rand(3.6, 5) * trip
+    } else if (e.kind === 'tilt') {
+      this.shoot(e, f, 0.02, 84, 1.4)
+      e.wait = ++e.shots % 2 ? 0.25 : rand(3, 4.2) * trip
+    } else if (e.kind === 'coax') {
+      for (let i = 0; i < 3; i++) this.shoot(e, f, 0.14, 48, 1.4)
+      e.wait = rand(3.6, 5) * trip
+    } else if (e.kind === 'cargo') {
+      // 느리지만 크고 아픈 탄
+      this.shoot(e, f, 0.03, 42, 2.9)
+      e.wait = rand(3.4, 4.8) * trip
+    } else if (e.kind === 'spray') {
       for (let i = 0; i < 4; i++) this.shoot(e, f, 0.22, 34, 1.9)
       e.wait = rand(4.4, 6) * trip
-    } else if (e.kind === 'worm') {
+    } else if (e.kind === 'train') {
       this.shoot(e, f, 0.05, 62, 1.7)
       e.wait = ++e.shots % 4 ? 0.3 : 3.4 * trip
     } else if (e.kind === 'boss') {
       if (++e.shots % 9 === 0 && this.enemies.length < (this.lite ? 7 : 10)) {
         for (let i = 0; i < 2; i++) {
-          const child = this.spawn('top', i, i ? 1 : -1, this.rules?.tough ?? 1)
+          const child = this.spawn('quad', i, i ? 1 : -1, this.rules?.tough ?? 1)
           child.at.copy(e.at)
           child.v.set(i ? 60 : -60, 30, -20)
         }
@@ -617,6 +697,7 @@ export class Battle {
     }
     this.pickRam(dt)
 
+    this.rotors.clear()
     let alive = 0
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const e = this.enemies[i]
@@ -642,19 +723,20 @@ export class Battle {
       }
       if (e.was.lengthSq()) e.speed.subVectors(e.world, e.was).divideScalar(dt)
       e.group.position.copy(e.world)
-      this.pose(e, dt, time)
+      this.pose(e, dt)
       e.group.updateMatrix()
-      if (e.kind === 'worm') this.follow(e)
+      if (e.kind === 'train') this.follow(e)
+      this.whirl(e, dt)
       e.burn = Math.max(0, e.burn - dt)
       const material = e.burn > 0 || e.dying || e.rush || (e.ram > 0 && Math.sin(e.ram * 26) > 0) ? this.hot : this.skin
       for (const child of e.group.children) (child as Mesh).material = material
       if (e.dying) {
         if (Math.random() < dt * 40) this.fire.add(Math.random() < 0.5 ? FLAME : SMOKE, e.world.x, e.world.y, e.world.z, e.speed.x * 0.7, e.speed.y * 0.5, e.speed.z * 0.7, 0.8, e.r * 0.5, e.r * 1.5, 0.5, 6)
-        const long = e.kind === 'boss' ? 2.4 : e.kind === 'worm' ? 1.4 : 0.75
+        const long = e.kind === 'boss' ? 2.4 : e.kind === 'train' ? 1.4 : 0.75
         if (e.kind === 'boss' && Math.random() < dt * 7) this.fire.boom(this.tmp.copy(e.world).add(new Vector3(rand(-7, 7), rand(-7, 7), rand(-7, 7))), e.speed, 3.5, KINDS.boss.colors, true)
         if (e.dying > long) {
           this.fire.boom(e.world, this.tmp.copy(e.speed), e.kind === 'boss' ? 13 : e.dying >= 9 ? e.r * 0.4 : e.r, KINDS[e.kind].colors, this.lite)
-          this.sound.boom(e.kind === 'boss' ? 1 : e.kind === 'worm' ? 0.7 : 0.45)
+          this.sound.boom(e.kind === 'boss' ? 1 : e.kind === 'train' ? 0.7 : 0.45)
           if (e.kind === 'boss') this.shake = 1
           this.scene.remove(e.group)
           this.enemies.splice(i, 1)
@@ -671,13 +753,14 @@ export class Battle {
       }
       alive++
       this.attack(e, f, dt)
-      if (!this.rules && e.kind === 'top' && e.move > 0 && e.at.length() < 9) {
+      if (!this.rules && e.kind === 'quad' && e.move > 0 && e.at.length() < 9) {
         this.hit(9)
         e.move = 0
         e.v.set(rand(-60, 60), 50, 70)
       }
     }
 
+    this.rotors.flush()
     this.aimAt(f, dt)
     this.breathe(f, dt)
     this.fly(f, dt)
@@ -738,7 +821,7 @@ export class Battle {
     const from = f.mouth
     for (const e of this.enemies) {
       if (e.dying || e.away) continue
-      const spots = e.kind === 'worm' ? [e.world, ...(e.parts.body as Mesh[]).filter((m, i) => m.visible && i % 2 === 1).map((m) => m.position.clone().applyMatrix4(e.group.matrix))] : [e.world]
+      const spots = e.kind === 'train' ? [e.world, ...(e.parts.cars as Mesh[]).filter((m, i) => m.visible && i % 2 === 1).map((m) => m.position.clone().applyMatrix4(e.group.matrix))] : [e.world]
       for (const p of spots) {
         const along = (p.x - from.x) * dir.x + (p.y - from.y) * dir.y + (p.z - from.z) * dir.z
         if (along < 0 || along > RANGE) continue
@@ -825,6 +908,7 @@ export class Battle {
   dispose() {
     this.clear()
     this.fire.dispose()
+    this.rotors.dispose()
     this.skin.dispose()
     this.hot.dispose()
   }

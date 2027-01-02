@@ -17,16 +17,16 @@ export type Level = { n: number; place: Place; hour: number; note: string; rules
 
 // 앞 단계의 목적지가 다음 단계의 출발지다.
 const LIST: [string, string, Kind[][]][] = [
-  ['namsan', '팽이가 들이받으러 옵니다', [['top', 'top', 'top'], ['top', 'top', 'top', 'top']]],
-  ['hongdae', '가오리가 두 발씩 쏩니다', [['ray', 'top', 'top'], ['ray', 'ray', 'top']]],
-  ['assembly', '해파리가 탄을 흩뿌립니다', [['jelly', 'jelly', 'top', 'top'], ['ray', 'jelly', 'top', 'top']]],
-  ['boramae', '잠자리가 쏜살같이 옮겨 다닙니다', [['fly', 'fly', 'top', 'top'], ['fly', 'fly', 'ray', 'jelly']]],
-  ['b63', '마디벌레가 길을 막습니다', [['worm', 'top', 'top'], ['ray', 'ray', 'fly', 'fly']]],
-  ['banpo', '무리가 커집니다', [['ray', 'ray', 'jelly', 'top', 'top', 'top'], ['fly', 'fly', 'fly', 'jelly', 'jelly']]],
-  ['gangnam', '마디벌레와 떼가 번갈아 옵니다', [['fly', 'fly', 'ray', 'ray', 'top', 'top'], ['worm', 'fly', 'fly', 'top', 'top']]],
-  ['forest', '이제 둘이 잇달아 들이받습니다', [['worm', 'ray', 'ray', 'top', 'top', 'top'], ['jelly', 'jelly', 'fly', 'fly', 'fly', 'top']]],
-  ['bongeun', '쉴 틈이 없습니다', [['ray', 'ray', 'fly', 'fly', 'top', 'top', 'top'], ['worm', 'jelly', 'jelly', 'fly', 'fly', 'top', 'top']]],
-  ['lotte', '대장이 마지막 길을 지킵니다', [['boss', 'top', 'top', 'top'], ['worm', 'fly', 'fly', 'fly', 'top', 'top', 'top']]]
+  ['namsan', '레이싱 드론이 들이받으러 옵니다', [['quad', 'quad', 'quad'], ['quad', 'quad', 'quad', 'quad']]],
+  ['hongdae', '날개형 드론이 두 발씩 쏩니다', [['wing', 'quad', 'quad'], ['wing', 'wing', 'quad']]],
+  ['assembly', '방제 드론이 탄을 흩뿌립니다', [['spray', 'spray', 'quad', 'quad'], ['wing', 'spray', 'quad', 'quad']]],
+  ['boramae', '촬영 드론과 기둥 드론이 나타납니다', [['cam', 'cam', 'quad', 'quad'], ['coax', 'coax', 'cam', 'spray']]],
+  ['b63', '행렬 드론이 길을 막습니다', [['train', 'quad', 'quad'], ['heli', 'wing', 'cam', 'coax']]],
+  ['banpo', '헬기형 드론이 잇달아 쏩니다', [['heli', 'heli', 'spray', 'quad', 'quad', 'quad'], ['cam', 'cam', 'coax', 'coax', 'wing']]],
+  ['gangnam', '택배 드론이 큰 탄을 떨어뜨립니다', [['cargo', 'cam', 'wing', 'wing', 'quad', 'quad'], ['train', 'cargo', 'coax', 'quad', 'quad']]],
+  ['forest', '틸트로터 드론이 오고, 이제 둘이 잇달아 들이받습니다', [['tilt', 'tilt', 'heli', 'quad', 'quad', 'quad'], ['train', 'spray', 'cam', 'cam', 'quad']]],
+  ['bongeun', '온갖 드론이 쉴 틈 없이 옵니다', [['tilt', 'heli', 'cargo', 'cam', 'coax', 'quad', 'quad'], ['train', 'wing', 'spray', 'cam', 'tilt', 'quad', 'quad']]],
+  ['lotte', '모함이 마지막 길을 지킵니다', [['boss', 'quad', 'quad', 'quad'], ['train', 'tilt', 'heli', 'cam', 'cargo', 'quad', 'quad']]]
 ]
 
 export const LEVELS: Level[] = LIST.map(([id, note, waves], i) => {

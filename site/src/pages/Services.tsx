@@ -114,7 +114,7 @@ function SeoulBand() {
   return (
     <section aria-labelledby="seoul-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
       <img
-        src={`${import.meta.env.BASE_URL}seoul/poster.jpg?v=3`}
+        src={`${import.meta.env.BASE_URL}seoul/poster.jpg?v=4`}
         alt="게임 화면. 거대한 날개 생물 나래가 해 질 녘 서울 위에서 드론에 불을 뿜고 있다."
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"

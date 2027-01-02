@@ -391,14 +391,13 @@ for name, make in (('traveler', traveler), ('street', street), ('drones', lambda
             for i, o in enumerate(parts): r = max(o.dimensions); o.scale = (3 / r,) * 3; o.location = (i % 6 * 3.6, -(i // 6) * 4.5, 0)
             eye, target, lens = (16, -15, 9), (9, -2, 1), 45
         elif name == 'drones':
-            at = {'top': (0, 0), 'ray': (13, 0), 'jelly': (26, 0), 'fly': (0, -15), 'worm': (13, -15), 'boss': (31, -17)}
+            at = {'quad': (0, 0), 'wing': (12, 0), 'spray': (24, 0), 'cam': (36, 0), 'train': (0, -14), 'heli': (11, -14), 'cargo': (22, -14), 'coax': (31, -14), 'tilt': (40, -14), 'boss': (18, -38), 'prop': (-6, 0)}
             for o in parts:
                 x, y = next(v for k, v in at.items() if o.name.startswith(k)); o.location += Vector((x, y, 0))
-                if o.name == 'wormSeg': o.location.y -= 3
-                if o.name == 'flyWing': o.location.x += .5
-                if o.name == 'bossPod': o.location.x -= 13
-                if o.name == 'bossRingB': o.rotation_euler = (1.2, .3, 0)
-            eye, target, lens = (-4, 32, 26), (15, -8, 0), 40
+                if o.name == 'trainCar': o.location.y -= 5
+                if o.name == 'tiltPod': o.location += Vector((3.9, 0, .8))
+                if o.name == 'bossPod': o.location.x -= 17
+            eye, target, lens = (12, 40, 30), (20, -14, 0), 36
         else:
             for o in parts:
                 if o.name in ('magpie', 'wingL', 'wingR'): o.location += Vector((1.7, .5, 1))
