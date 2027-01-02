@@ -9,7 +9,7 @@ import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../li
 import Scene from '../motion/Scene'
 
 const TITLE = '서비스 | ThinkThenRun'
-const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대와, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
+const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
 
 const EXAMPLES = [
   '다음 주 토요일 저녁 강남에서 회사 동료 10명 회식',
@@ -105,6 +105,32 @@ function InviteBand() {
             위 입체 카드는 이 페이지의 소개 모션입니다. 실제 초대장은 서비스에서 AI가 만듭니다.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function GameBand() {
+  return (
+    <section aria-labelledby="game-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
+      <img
+        src={`${import.meta.env.BASE_URL}boramae/poster.jpg`}
+        alt="게임 화면. 눈 내린 저녁의 보라매공원에서 고장 난 제설 로봇이 길을 막고 있다."
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-transparent" />
+      <div className={`${wrap} relative flex w-full flex-col items-start gap-5 pb-[clamp(40px,5vw,72px)] pt-40`}>
+        <h2 id="game-title" className={bandTitle}>
+          눈 덮인 보라매공원을 건너 아이를 데리러 갑니다
+        </h2>
+        <p className={`${body} max-w-[40em]`}>
+          <strong>보라매 하원길</strong>은 실제 공원 지도 위에서 하는 3D 데모게임입니다. 고장 난 제설 로봇을 멈추고 돌봄교실까지 가세요. 설치 없이
+          브라우저에서 바로 합니다.
+        </p>
+        <Link to="/services/boramae" className="inline-flex min-h-[52px] items-center bg-[#FFC21A] px-[26px] text-[17px] font-extrabold text-night hover:bg-white">
+          게임 하러 가기
+        </Link>
       </div>
     </section>
   )
@@ -242,6 +268,7 @@ export default function Services() {
         </div>
       </div>
       <InviteBand />
+      <GameBand />
       <CoinBand />
     </main>
   )

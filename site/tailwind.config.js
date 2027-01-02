@@ -14,6 +14,7 @@ export default {
         fog: '#e8eaef',
         magenta: { DEFAULT: '#f2308b', deep: '#b3125f' }
       },
+      keyframes: { fade: { from: { opacity: '0' }, to: { opacity: '1' } } },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['"Gothic A1"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif']
