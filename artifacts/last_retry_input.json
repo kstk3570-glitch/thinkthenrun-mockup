@@ -1,9 +1,0 @@
-[
-  {
-    "title": "Towards Democratized Academic LLM Hosting: Practical insights from needs, implementations, and governance across Dutch institutions",
-    "summary": "Academic LLM hosting is emerging as an operational infrastructure domain with recurring socio-technical patterns, tensions, and governance requirements across institutions. Based on a workshop with academic infrastructure, research-support, education, and policy-adjacent stakeholders, this paper synthesizes current practices and open questions around institutionally governed LLM services for Dutch academia. It highlights challenges around deployment models, energy and utilization, governance, tooling, commercial integration, and research and education use cases, and identifies emerging directions for service pathways, coordination, and responsible operation.",
-    "published": "2026-11-25T13:45:25Z",
-    "updated": "2026-11-25T13:45:25Z",
-    "id": "http://arxiv.org/abs/2611.34383v1"
-  }
-]

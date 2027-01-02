@@ -10,33 +10,15 @@
 - 자연어 → 코드 변환 (바이브코딩)
 - 테스트 자동화
 - 3D 모션그래픽 구현
-- 한줄모임초대 서비스 운영 / 자동매매 개발 예정
+- 코인 모의매매 화면과 로컬 작업 프로세스
 
-## 기술 스택
-
-### 프론트엔드 (홈페이지)
-- **프레임워크 / 스타일**: Vite + React + TypeScript + Tailwind CSS
-- **2D 고성능 캔버스/파티클**: HTML5 Canvas 또는 PixiJS
-- **3D / 인터랙티브 그래픽**: Three.js + React Three Fiber (`@react-three/fiber`) + Drei
-- **애니메이션**: GSAP, Framer Motion
-- **배포·엣지**: Cloudflare Pages + Workers
-
-### 향후 백엔드 (코인자동매매)
-- **언어**: Python 3.11+
-- **프레임워크**: FastAPI
-- **거래소 연동**: CCXT (Binance)
-- **데이터베이스**: PostgreSQL + Redis
-- **실시간**: WebSocket
-- **스케줄러**: APScheduler / Celery
+## 기술 스택과 그래픽 규칙
+현재 구현은 `site/docs/tech-spec.md`를 기준으로 합니다. 거기에 없는 라이브러리는 먼저 제안하고 승인을 받은 뒤 추가합니다.
 
 ## 프로젝트
 - **홈페이지 URL**: https://www.thinkthenrun.com
-- **한줄모임초대**: 현재 운영 중 / **코인자동매매**: 개발 예정
-
-## 반응형 그래픽 규칙
-1. **뷰포트별 분기 명세**: 데스크톱 풀 3D → 태블릿 경량 셰이더 → 모바일 2D/정적 히어로처럼 폴백 기준을 코드로 고정합니다.
-2. **리사이즈·DPR 상한**: `devicePixelRatio`는 `Math.min(window.devicePixelRatio, 2)`로 캡핑해 배터리·발열을 막습니다.
-3. **접근성·성능 게이트**: `prefers-reduced-motion` 대응과 WebGL 컨텍스트 손실(`webglcontextlost`) 복구 핸들러를 반드시 구현합니다.
+- **한줄모임초대**: 운영 중, 별도 저장소
+- **코인 모의매매**: `/services/coin-trading`에 공개. 실제 주문은 없음
 
 ## 매매 시스템 규칙
 1. **리스크 관리**: 일일 손실 한도, 포지션 사이즈 제한
