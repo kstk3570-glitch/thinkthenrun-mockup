@@ -22,7 +22,7 @@
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
-| `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 다섯 개씩. 처음 쓸 세 개는 펼치고 일곱 개는 접어 둠 (`lib/skills.ts`) |
+| `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 10개(`lib/skills.ts`)와 플러그인, MCP 서버, 앱 등 18개(`lib/skill-extras.ts`). 처음 쓸 세 개만 펼치고 나머지는 접어 둠 |
 | `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
 | `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
 | `/insights/tools` | | `/ai-guide`로 이동 |
@@ -72,6 +72,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 도구는 `src/lib/tools.ts`의 `JOBS`에 적는다. `tools`는 바로 보이고 `more`는 "더 보기"로 접힌다. 분류를 더하면 소개 화면에도 나온다. 3D 모형은 `src/motion/tools.ts`에 따로 만든다.
 - `/ai-guide?category=<id>`로 분류를 바로 연다. 예전 분류 이름은 `OLD_CATEGORY`가 새 이름으로 잇는다.
 - Skill은 `src/lib/skills.ts`에 적는다. `STARTERS`에 든 세 개는 맨 위에 펼치고 나머지는 접는다.
+- Three.js, Blender 묶음 밖의 것은 `src/lib/skill-extras.ts`의 `EXTRAS`에 적는다. 묶음은 Blender 연결, 도시·공간·얼굴, 모든 작업, 목소리·디자인·영상이다. 항목마다 종류(`kind`), 조심할 것(`watch`), 설치 명령, 라이선스를 적는다.
 - 도구와 Skill을 고치면 확인한 날짜(`CHECKED`)도 고친다.
 
 ## 6. 코인 모의매매

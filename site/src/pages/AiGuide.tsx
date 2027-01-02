@@ -109,7 +109,7 @@ export default function AiGuide() {
           </div>
           {job.id === 'web3d' && (
             <Link to="/ai-guide/skills" className={`${textLink} self-start`}>
-              Three.js와 Blender를 AI에게 잘 시키는 Skill 10개 보기
+              Three.js와 Blender를 AI에게 잘 시키는 Skill 보기
             </Link>
           )}
           <p className="text-[15px] leading-[1.6] text-[#565B69]">
