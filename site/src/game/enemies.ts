@@ -376,6 +376,15 @@ export class Squad {
     })
   }
 
+  /** 멀리 지나친 로봇만 치웁니다. */
+  leave(from: Vector3, range: number) {
+    this.enemies = this.enemies.filter((enemy) => {
+      if (enemy.p.distanceTo(from) < range) return true
+      enemy.root.removeFromParent()
+      return false
+    })
+  }
+
   clear() {
     for (const enemy of this.enemies) enemy.root.removeFromParent()
     for (const shot of this.shots) {

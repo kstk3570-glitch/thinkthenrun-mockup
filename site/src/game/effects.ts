@@ -200,6 +200,9 @@ export class Effects {
     this.dust.clear()
   }
 
+  /** 지붕 아래에 있으면 눈이 내리지 않습니다. */
+  sheltered = false
+
   update(dt: number, time: number, eye: Vector3, thermal: number) {
     this.fire.update(dt)
     this.dust.update(dt)
@@ -207,6 +210,7 @@ export class Effects {
     u.uTime.value = time
     u.uEye.value.copy(eye)
     u.uDim.value = 1 - thermal * 0.85
+    this.flakes.visible = !this.sheltered
     for (const t of this.tracers) {
       if (!t.mesh.visible) continue
       t.life -= dt

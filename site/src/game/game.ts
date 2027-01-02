@@ -8,10 +8,13 @@ import { Sound } from './audio'
 import { Effects } from './effects'
 import { Squad, type Enemy, type Kind } from './enemies'
 import { dress } from './shading'
-import { PLACES, World, at } from './world'
+import { Router, along, lengthOf, type Point } from './route'
+import { MOST, STOPS, type Stop } from './stops'
+import { PLACES, World, at, type Spot } from './world'
 
 export type Phase = 'ready' | 'play' | 'paused' | 'down' | 'end' | 'walk'
-export type Result = { clock: string; score: number; accuracy: number; kills: number; total: number; gifts: number; late: boolean }
+export type Result = { clock: string; score: number; accuracy: number; kills: number; total: number; gifts: number; stops: string[]; meters: number }
+export type Trip = { meters: number; minutes: number }
 
 /** 화면 위 표시를 바꾸는 창구. React 쪽에서 채웁니다. */
 export type Hud = {
@@ -28,56 +31,28 @@ export type Hud = {
 }
 
 type Stage = {
+  kind: 'out' | 'walk' | 'power' | 'boss' | 'stop' | 'back' | 'home'
   goal: string
-  target: readonly [number, number]
-  from: readonly [number, number]
+  target: Point
+  from: Point
+  /** 목표까지의 길. 작은 지도에 그리고 표지를 세웁니다. */
+  path: Point[]
   /** 목표에 이만큼 가까워지면 끝 */
-  reach?: number
-  /** 적을 모두 멈춰야 끝 */
-  clear?: boolean
+  reach: number
   /** 오래 눌러 작동 */
   use?: string
+  spot?: Spot
+  last?: boolean
   spawn: [Kind, number, number][]
   lines: [string, string][]
 }
 
-const STAGES: Stage[] = [
-  {
-    goal: '연못 길을 따라 잔디광장 쪽으로',
-    target: PLACES.pondGate, from: PLACES.start, reach: 7,
-    spawn: [['bot', -163, -176], ['bot', -158, -150], ['bot', -166, -128], ['drone', -152, -118]],
-    lines: [['돌봄 선생님', '하루가 창문에 붙어서 기다리고 있어요. 공원 제설 로봇들이 고장 났다니 조심히 오세요.'], ['나', '공원만 가로지르면 돼요. 금방 갈게요.']]
-  },
-  {
-    goal: '정전된 길을 지나 배전함 켜기',
-    target: PLACES.power, from: [-142, -96], reach: 3, use: '전기 켜기',
-    spawn: [['bot', -124, -66], ['bot', -106, -46], ['bot', -98, -22], ['drone', -92, -34], ['bot', -76, 4], ['drone', -70, 18]],
-    lines: [['나', '여기부터 불이 다 나갔네. 열화상 안경을 쓰면 로봇이 보일 거야.']]
-  },
-  {
-    goal: '폭주한 제설차 멈추기',
-    target: PLACES.lawn, from: [-52, 38], clear: true,
-    spawn: [['plow', 62, -30], ['bot', 20, -12], ['bot', 84, -60]],
-    lines: [['돌봄 선생님', '불이 다시 들어왔어요! 그런데 잔디광장 쪽에서 큰 소리가 나요.'], ['나', '제설차까지 고장 났네. 눈 더미 뒤로 피하고, 주황색 경광등이나 뒤쪽 송풍기를 노리자.']]
-  },
-  {
-    goal: '에어파크를 지나 돌봄교실로',
-    target: [-3, 172], from: PLACES.lawnExit, reach: 6,
-    spawn: [['bot', -10, 92], ['bot', 12, 112], ['drone', 20, 122], ['bot', 30, 140], ['bot', -14, 140], ['drone', 2, 150], ['bot', 14, 164], ['bot', -18, 160]],
-    lines: [['나', '저기 비행기들이 보인다. 에어파크만 지나면 돌봄교실이야.']]
-  },
-  {
-    goal: '돌봄교실로 들어가기',
-    target: [0, 190.5], from: [-3, 170], reach: 3,
-    spawn: [],
-    lines: [['나', '이제 총은 내려도 되겠다.']]
-  }
-]
-const TOTAL = STAGES.reduce((n, s) => n + s.spawn.length, 0) + 2
+/** 총을 쓰지 않는 구간 */
+const CALM = ['out', 'stop', 'back', 'home']
 
-const GIFTS: [number, number, string][] = [[-244, -162, '하루가 잃어버린 장갑 한 짝'], [118, -84, '하루가 아끼는 팽이'], [57, 137, '하루가 그린 비행기 그림']]
-const CRATES: [number, number][] = [[-151, -140], [-136, -86], [-88, -14], [-50, 30], [-30, 8], [60, 4], [128, -40], [40, -84], [-14, 66], [14, 128], [-12, 156]]
-const DRUMS: [number, number][] = [[-162, -152], [-167, -131], [-110, -48], [-82, 2], [10, -20], [90, -52], [66, -70], [8, 114], [26, 142], [-16, 142], [12, 160]]
+const GIFTS: [number, number, string][] = [[-244, -162, '하루가 잃어버린 장갑 한 짝'], [228, -158, '하루가 아끼는 팽이'], [57, 137, '하루가 그린 비행기 그림']]
+const CRATES: [number, number][] = [[292, -150], [250, -176], [180, -160], [110, -144], [335, -32], [318, 60], [352, 150], [300, 250], [270, 8], [168, 30], [60, 62], [-90, 160], [-118, 232], [-190, 158], [-262, 120], [-330, -4], [-190, -84], [322, -170], [392, -150], [450, -140], [418, -262], [-151, -140], [-136, -86], [-88, -14], [-50, 30], [-30, 8], [60, 4], [128, -40], [40, -84], [-14, 66], [14, 128], [-12, 156]]
+const DRUMS: [number, number][] = [[280, -182], [212, -164], [146, -150], [326, 20], [330, 96], [240, 14], [120, 46], [-104, 196], [-136, 268], [-210, 150], [-278, 100], [-176, -70], [312, -206], [452, -170], [-162, -152], [-167, -131], [-110, -48], [-82, 2], [10, -20], [90, -52], [66, -70], [8, 114], [26, 142], [-16, 142], [12, 160]]
 
 const EYE = 1.62
 const MAG = 30
@@ -97,7 +72,14 @@ export class Game {
   private velocity = new Vector3()
   private heat = 100
   private sinceHurt = 9
+  private stages: Stage[] = []
   private stage = 0
+  private route: string[] = ['care']
+  private router: Router
+  private total = 0
+  private meters = 0
+  private goal: Point = [0, 0]
+  private done = 0
   private clock = 0
   private time = 0
   private score = 0
@@ -201,7 +183,7 @@ export class Game {
     this.camera.rotation.order = 'YXZ'
     scene.add(this.camera, this.flashLight)
 
-    for (const name of ['haru', 'kidb', 'kidc', 'teacher']) {
+    for (const name of ['haru', 'kidb', 'kidc']) {
       const person = assets.models.people.getObjectByName(name)!
       this.people[name] = person
       scene.add(person)
@@ -218,10 +200,14 @@ export class Game {
       this.composer.addPass(new OutputPass())
     }
 
+    const { map } = assets
+    const road = this.world.onRoad
+    this.router = new Router(this.world.ground, map.x0, map.y0, map.size, (x, n) => this.world.onPath(x, -n) || road(x, -n))
+
     // 작은 지도의 바탕
     const { mask, maskSize } = this.world
     this.mapBase = document.createElement('canvas')
-    const m = (this.mapBase.width = this.mapBase.height = 1024)
+    const m = (this.mapBase.width = this.mapBase.height = 1300)
     const g = this.mapBase.getContext('2d')!
     const image = g.createImageData(m, m)
     const step = maskSize / m
@@ -230,7 +216,7 @@ export class Game {
         const k = (Math.floor(y * step) * maskSize + Math.floor(x * step)) * 4
         const wx = assets.map.x0 + ((x + 0.5) / m) * assets.map.size
         const wn = assets.map.y0 + assets.map.size - ((y + 0.5) / m) * assets.map.size
-        const color = mask[k + 2] > 110 ? [52, 108, 138] : this.world.ground.wall(wx, -wn) ? [22, 23, 31] : mask[k] > 110 ? [196, 198, 210] : mask[k + 1] > 50 ? [104, 88, 92] : [74, 78, 94]
+        const color = mask[k + 2] > 110 ? [52, 108, 138] : this.world.ground.wall(wx, -wn) ? [22, 23, 31] : road(wx, -wn) ? [128, 132, 146] : mask[k] > 110 ? [196, 198, 210] : mask[k + 1] > 50 ? [104, 88, 92] : [74, 78, 94]
         image.data.set([...color, 255], (y * m + x) * 4)
       }
     g.putImageData(image, 0, 0)
@@ -256,25 +242,187 @@ export class Game {
 
   // ---- 진행
 
+  /** 아파트에서 고른 곳들을 차례로 들렀다 돌아오는 길을 구간으로 나눕니다. */
+  private plan() {
+    const { world } = this
+    const flat = (v: Vector3): Point => [v.x, -v.z]
+    const door = flat(world.homeAt(11.1, 20.7))
+    const inside = flat(world.homeAt(0, 2.4))
+    const front = world.homeFront
+    const turns: Point[] = [door, flat(world.homeAt(0, 20.6)), inside, front]
+    const hall: Point[] = [door]
+    for (let d = 2; d < lengthOf(turns); d += 2) hall.push(along(turns, d).p)
+    hall.push(front)
+    const spots = this.route.map((id) => world.spots.find((spot) => spot.stop.id === id)!)
+    const stages: Stage[] = [
+      { kind: 'out', goal: '1층 복도를 지나 밖으로', target: front, from: door, path: hall, reach: 2.6, spawn: [], lines: [['나', `하루가 ${spots[spots.length - 1].stop.name}에서 기다린다. 가자.`]] }
+    ]
+    const near = ([x, n]: Point, [a, b]: readonly [number, number], r: number) => Math.hypot(x - a, n - b) < r
+    const quiet = (p: Point) => near(p, front, 34) || spots.some((spot) => near(p, spot.front, 20))
+    const events = [
+      { kind: 'power' as const, at: this.router.find(front, [...PLACES.power] as Point).slice(-1)[0], range: 62, used: false },
+      { kind: 'boss' as const, at: [...PLACES.lawn] as Point, range: 125, used: false }
+    ]
+    let bots = 0
+    let seed = 7
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) % 10000) / 10000
+    const leg = (from: Point, to: Point, goal: string, end: Partial<Stage>, lines: [string, string][], calm = false) => {
+      const path = this.router.find(from, to)
+      const length = lengthOf(path)
+      const parts = Math.max(1, Math.round(length / 92))
+      let start = from
+      for (let i = 0; i < parts; i++) {
+        const [d0, d1] = [(length * i) / parts, (length * (i + 1)) / parts]
+        const last = i === parts - 1
+        const piece = [start]
+        for (let d = d0 + 4; d < d1; d += 4) piece.push(along(path, d).p)
+        const target = last ? to : along(path, d1).p
+        piece.push(target)
+        const spawn: Stage['spawn'] = []
+        if (!calm) {
+          const want = Math.min(5, Math.max(2, Math.round((d1 - d0) / 20)))
+          for (let j = 0; j < want && bots < 34; j++) {
+            const { p, dir } = along(path, d0 + (d1 - d0) * (0.38 + (0.6 * (j + 0.5)) / want))
+            const side = (rnd() < 0.5 ? -1 : 1) * (1.5 + rnd() * 5)
+            const at: Point = [p[0] - dir[1] * side, p[1] + dir[0] * side]
+            if (quiet(at) || near(at, start, 20)) continue
+            spawn.push([(j + i) % 3 === 2 ? 'drone' : 'bot', ...at])
+            bots++
+          }
+        }
+        stages.push({ kind: calm ? 'back' : 'walk', goal, target, from: start, path: piece, reach: 7, spawn, lines: i ? [] : lines, ...(last ? end : {}) })
+        start = target
+      }
+    }
+    let here = front
+    spots.forEach((spot, i) => {
+      const { stop } = spot
+      const last = i === spots.length - 1
+      const path = this.router.find(here, spot.front)
+      const found = events
+        .filter((event) => !event.used)
+        .map((event) => ({ event, k: path.reduce((best, p, j) => (Math.hypot(p[0] - event.at[0], p[1] - event.at[1]) < Math.hypot(path[best][0] - event.at[0], path[best][1] - event.at[1]) ? j : best), 0) }))
+        .filter(({ event, k }) => near(path[k], event.at, event.range))
+        .sort((a, b) => a.k - b.k)
+      const opening: [string, string][] = i ? [] : [[stop.who[1], '하루는 잘 있어요. 동네 제설 로봇들이 고장 났다니 조심히 오세요.'], ['나', '로봇만 멈추면 돼요. 금방 갈게요.']]
+      for (const { event } of found) {
+        event.used = true
+        if (event.kind === 'power') {
+          leg(here, event.at, '정전된 길을 지나 배전함 켜기', { kind: 'power', reach: 3, use: '전기 켜기' }, [...opening.splice(0), ['나', '여기부터 불이 다 나갔네. 열화상 안경을 쓰면 로봇이 보일 거야.']])
+          here = event.at
+        } else {
+          const way = this.router.find(here, event.at)
+          const length = lengthOf(way)
+          const edge = along(way, Math.max(0, length - 46)).p
+          if (length > 70) {
+            leg(here, edge, '잔디광장으로', {}, opening.splice(0))
+            here = edge
+          }
+          stages.push({
+            kind: 'boss', goal: '폭주한 제설차 멈추기', target: event.at, from: here, path: [here, event.at], reach: 0,
+            spawn: [['plow', 62, -30], ['bot', 20, -12], ['bot', 84, -60]],
+            lines: [...opening.splice(0), ['나', '제설차까지 고장 났네. 눈 더미 뒤로 피하고, 주황색 경광등이나 뒤쪽 송풍기를 노리자.']]
+          })
+          here = event.at
+        }
+      }
+      leg(here, spot.front, `${stop.name}까지`, { kind: 'stop', reach: 3, use: last ? '하루 만나기' : `${stop.item} 받기`, spot, last }, opening)
+      here = spot.front
+    })
+    leg(here, front, '하루와 함께 집으로', { reach: 2.5 }, [], true)
+    const back = [...hall].reverse()
+    stages.push({ kind: 'home', goal: '1층 안쪽 집 문 앞으로', target: door, from: front, path: back, reach: 1.9, use: '문 열기', spawn: [], lines: [['하루', '우리 집이다! 내가 먼저 벨 누를래.']] })
+    this.stages = stages
+    this.total = stages.reduce((n, stage) => n + stage.spawn.length, 0)
+    this.meters = stages.reduce((n, stage) => n + lengthOf(stage.path), 0)
+    this.world.setPower(!events[0].used)
+  }
+
+  /** 고른 차례대로 걸을 때의 길이 */
+  trip(route: string[]): Trip {
+    this.route = route
+    this.plan()
+    const { meters } = this
+    return { meters: Math.round(meters / 10) * 10, minutes: Math.max(2, Math.round(meters / 170 + this.total * 0.05 + route.length * 0.3)) }
+  }
+
+  choose(route: string[]) {
+    this.route = route.slice(0, MOST)
+    this.reset()
+  }
+
+  /** 들를 곳을 고르는 화면의 지도. 북쪽이 위입니다. 길은 trip()이 짜 둔 것을 그립니다. */
+  overview(canvas: HTMLCanvasElement, route: string[]) {
+    const g = canvas.getContext('2d')!
+    const { x0, y0, size } = this.assets.map
+    const w = canvas.width
+    const k = w / size
+    const put = ([x, n]: Point): Point => [(x - x0) * k, (y0 + size - n) * k]
+    g.clearRect(0, 0, w, w)
+    g.drawImage(this.mapBase, 0, 0, w, w)
+    g.lineWidth = w / 110
+    g.lineJoin = 'round'
+    g.strokeStyle = '#ffc21a'
+    for (const stage of route.length ? this.stages : []) {
+      g.beginPath()
+      stage.path.forEach((p, i) => (i ? g.lineTo(...put(p)) : g.moveTo(...put(p))))
+      g.stroke()
+    }
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    const dot = (p: Point, r: number, fill: string, label = '', ink = '#15161c') => {
+      const [x, y] = put(p)
+      g.fillStyle = fill
+      g.strokeStyle = '#15161c'
+      g.lineWidth = w / 260
+      g.beginPath()
+      g.arc(x, y, r, 0, 7)
+      g.fill()
+      g.stroke()
+      if (!label) return
+      g.fillStyle = ink
+      g.font = `800 ${r * 1.15}px "Gothic A1", sans-serif`
+      g.fillText(label, x, y + r * 0.08)
+    }
+    for (const spot of this.world.spots) if (!route.includes(spot.stop.id)) dot(spot.front, w / 95, '#ffffff')
+    dot(this.world.homeFront, w / 36, '#f2308b', '집', '#ffffff')
+    route.forEach((id, i) => dot(this.world.spots.find((spot) => spot.stop.id === id)!.front, w / 36, '#ffc21a', String(i + 1)))
+  }
+
+  /** 지도에서 누른 곳과 가장 가까운 들를 곳 */
+  pick(u: number, v: number): Stop | null {
+    const { x0, y0, size } = this.assets.map
+    const x = x0 + u * size
+    const n = y0 + size - v * size
+    const near = this.world.spots.map((spot) => ({ spot, d: Math.hypot(spot.front[0] - x, spot.front[1] - n) })).sort((a, b) => a.d - b.d)[0]
+    return near.d < 45 ? near.spot.stop : null
+  }
+
   private reset() {
-    this.score = this.shots = this.hits = this.kills = this.clock = 0
+    this.score = this.shots = this.hits = this.kills = this.clock = this.done = 0
     this.gifts.clear()
     this.ended = 0
     this.companion = null
+    this.world.doorOpen = 0
+    this.plan()
     this.seat()
-    this.world.setPower(false)
     this.layItems()
     this.enter(0)
     this.hud.text('score', '0')
   }
 
-  /** 선생님과 아이들을 돌봄교실 앞에 세웁니다. */
+  /** 하루는 마지막으로 들를 곳에서 기다리고, 다른 아이들은 돌봄교실 앞에 있습니다. */
   private seat() {
-    const spots: [string, number, number, number][] = [['teacher', 0.95, 194.35, Math.PI + 0.12], ['haru', -0.1, 194.05, Math.PI], ['kidb', -1.15, 194.4, Math.PI - 0.15], ['kidc', 2.1, 194.45, Math.PI + 0.25]]
+    const spots: [string, number, number, number][] = [['kidb', -1.15, 194.4, Math.PI - 0.15], ['kidc', 2.1, 194.45, Math.PI + 0.25]]
     for (const [name, x, n, turn] of spots) {
       this.people[name].position.copy(at(x, n, 0.16))
       this.people[name].rotation.set(0, turn, 0)
     }
+    const spot = this.world.spots.find((s) => s.stop.id === this.route[this.route.length - 1])!
+    const { haru } = this.people
+    if (spot.stop.kind === 'school') haru.position.copy(at(-0.1, 194.05, 0.16))
+    else haru.position.copy(spot.p)
+    haru.rotation.set(0, spot.turn, 0)
   }
 
   private layItems() {
@@ -285,17 +433,11 @@ export class Game {
     }
     this.pickups = []
     this.drums = []
-    const open = (x: number, n: number, r: number): [number, number] => {
-      for (let i = 0; i < 80 && !this.world.ground.free(x, -n, r); i++) {
-        x += Math.cos(i * 2.4) * 0.3 * Math.sqrt(i + 1)
-        n += Math.sin(i * 2.4) * 0.3 * Math.sqrt(i + 1)
-      }
-      return [x, n]
-    }
+    const open = (x: number, n: number, r: number) => this.world.open(x, n, r)
     CRATES.forEach(([x, n], i) => this.drop(i % 3 === 2 ? 'heal' : 'ammo', ...open(x, n, 0.5)))
     for (const [x, n, name] of GIFTS) this.drop('gift', ...open(x, n, 0.5), name)
     for (const spot of DRUMS) {
-      const [x, n] = open(...spot, 0.5)
+      const [x, n] = open(...spot, 0.6)
       const object = this.world.prop('drum')
       object.position.copy(at(x, n))
       this.world.scene.add(object)
@@ -324,14 +466,16 @@ export class Game {
 
   private enter(index: number, again = false) {
     this.stage = index
-    const stage = STAGES[index]
-    this.squad.clear()
+    const stage = this.stages[index]
+    // 지나친 로봇이 가까이 있으면 계속 따라옵니다.
+    if (again || index === 0 || (CALM.includes(stage.kind) && stage.kind !== 'stop') || stage.kind === 'boss') this.squad.clear()
+    else this.squad.leave(this.p, 60)
     if (!again) this.bossLeft = Infinity
     this.boss = null
     if (again || index === 0) {
       const [x, n] = stage.from
       this.p.copy(at(x, n, EYE))
-      const [tx, tn] = index === 0 ? [-164, -180] : stage.target
+      const [tx, tn] = along(stage.path, 6).p
       this.yaw = Math.atan2(-(tx - x), tn - n)
       this.pitch = 0
       this.velocity.set(0, 0, 0)
@@ -339,7 +483,10 @@ export class Game {
       this.ammo = MAG
       this.reserve = Math.max(this.reserve, 120)
       this.reloading = 0
-      if (index === 0) this.reserve = 120
+      if (index === 0) {
+        this.reserve = 120
+        this.lowered = 1
+      }
     }
     for (const [kind, x, n] of stage.spawn) {
       const enemy = this.squad.spawn(kind, x, n, kind === 'plow')
@@ -352,7 +499,8 @@ export class Game {
     this.hud.flag('boss', !!this.boss)
     this.hud.bar('boss', this.boss ? this.boss.hp / this.boss.max : 1)
     this.hud.text('goal', stage.goal)
-    if (!again) {
+    this.goal = stage.target
+    if (!again && stage.lines.length) {
       this.lines = stage.lines.map(([who, line]) => [who, line, 2.2 + line.length * 0.07])
       this.lineWait = index === 0 ? 1 : 0.3
     }
@@ -360,12 +508,32 @@ export class Game {
   }
 
   private next() {
-    if (this.stage === 1) {
+    const stage = this.stages[this.stage]
+    if (stage.kind === 'power') {
       this.world.setPower(true)
       this.sound.power()
     }
-    if (this.stage === STAGES.length - 1) return this.finish()
+    if (stage.kind === 'home') return this.finish()
     this.enter(this.stage + 1)
+    if (stage.kind !== 'stop') return
+    const { stop } = stage.spot!
+    this.done++
+    this.sound.pickup()
+    if (!stage.last) {
+      this.hud.toast(`${stop.item} 챙김 (${this.done}/${this.route.length})`)
+      this.lines = [[stop.who[1], stop.say, 2.2 + stop.say.length * 0.07]]
+    } else {
+      // 여기부터 집까지는 총과 로봇 없이 하루와 걷습니다.
+      this.squad.clear()
+      this.world.setPower(true)
+      this.companion = this.people.haru
+      this.trail = []
+      this.thermal = false
+      this.hud.flag('thermal', false)
+      this.hud.toast('하루를 만났습니다')
+      this.lines = [[stop.who[1], stop.meet, 2.2 + stop.meet.length * 0.07], ['하루', '나 진짜 오래 기다렸어! 눈 엄청 많이 왔지?', 4], ['나', '로봇도 다 멈췄어. 이제 천천히 집에 가자.', 3.6]]
+    }
+    this.lineWait = 0.2
   }
 
   private finish() {
@@ -377,8 +545,10 @@ export class Game {
   }
 
   private result(): Result {
-    return { clock: this.clockText(), score: this.score, accuracy: this.shots ? Math.round((this.hits / this.shots) * 100) : 0, kills: this.kills, total: TOTAL, gifts: this.gifts.size, late: this.clock > 720 }
+    return { clock: this.clockText(), score: this.score, accuracy: this.shots ? Math.round((this.hits / this.shots) * 100) : 0, kills: this.kills, total: this.total, gifts: this.gifts.size, stops: this.route.map((id) => STOPS.find((stop) => stop.id === id)!.name), meters: Math.round(this.meters / 10) * 10 }
   }
+
+  private strolling = false
 
   /** 마우스 잠금을 풀 때 부르는 함수 */
   release: (() => void) | null = null
@@ -391,7 +561,7 @@ export class Game {
   start() {
     this.sound.start()
     if (this.phase === 'down') this.enter(this.stage, true)
-    this.setPhase(this.companion ? 'walk' : 'play')
+    this.setPhase(this.strolling ? 'walk' : 'play')
   }
 
   restart() {
@@ -399,11 +569,21 @@ export class Game {
     this.effects.clear()
     this.thermal = false
     this.hud.flag('thermal', false)
+    this.strolling = false
     this.reset()
     this.setPhase('play')
   }
 
-  /** 총과 로봇 없이 하루와 공원을 걷습니다. */
+  /** 들를 곳을 다시 고르는 화면으로 */
+  again() {
+    this.effects.clear()
+    this.thermal = this.strolling = false
+    this.hud.flag('thermal', false)
+    this.reset()
+    this.setPhase('ready')
+  }
+
+  /** 총과 로봇 없이 하루와 동네를 걷습니다. */
   walk() {
     this.sound.start()
     this.squad.clear()
@@ -412,14 +592,17 @@ export class Game {
     for (const item of this.pickups) item.object.visible = false
     this.companion = this.people.haru
     this.ended = 0
-    this.p.copy(at(0, 188, EYE))
-    this.yaw = Math.PI
-    this.pitch = -0.06
+    this.strolling = true
+    this.world.doorOpen = 0
+    const [hx, hn] = this.world.homeFront
+    this.p.copy(at(hx, hn, EYE))
+    this.yaw = this.world.home.rotation.y + Math.PI
+    this.pitch = 0
     this.trail = []
-    this.companion.position.copy(at(0.9, 189, 0))
-    this.lines = [['하루', '와, 눈이다! 우리 비행기 보고 가요.', 4], ['나', '그래, 천천히 걸어가자.', 3]]
+    this.companion.position.copy(this.world.homeAt(1.1, -3.6))
+    this.lines = [['하루', '조금만 더 놀다 들어가요. 비행기 보러 갈래!', 4], ['나', '그래, 천천히 걸어가자.', 3]]
     this.lineWait = 0.8
-    this.hud.text('goal', '하루와 함께 공원 산책')
+    this.hud.text('goal', '하루와 함께 동네 산책')
     this.setPhase('walk')
   }
 
@@ -651,7 +834,7 @@ export class Game {
       this.squad.update(dt, this.p, true)
       if (this.phase === 'play') this.progress(dt)
     }
-    if (this.phase === 'walk') this.stroll(dt)
+    if (this.companion && this.active) this.stroll(dt)
     this.talk(dt)
     this.pose(dt)
     for (const fire of this.world.fires) {
@@ -661,7 +844,7 @@ export class Game {
     }
     const wave = Math.sin(this.time * 7) * 0.35
     const haru = this.people.haru.getObjectByName('haru_arm_r')
-    if (haru) haru.rotation.set(0, 0, this.stage === STAGES.length - 1 && !this.companion ? 2.5 + wave : 0)
+    if (haru) haru.rotation.set(0, 0, !this.companion || this.ended ? 2.5 + wave : 0)
   }
 
   private move(dt: number) {
@@ -669,7 +852,7 @@ export class Game {
     const length = Math.hypot(input.x, input.y)
     const k = length > 1 ? 1 / length : 1
     const sprint = input.sprint && input.y > 0.4 && !input.fire && this.aimed < 0.3
-    const speed = this.phase === 'walk' ? (sprint ? 6 : 3) : sprint ? 7 : 4.5 - this.aimed * 1.9
+    const speed = this.companion ? (sprint ? 6.6 : 3.8) : sprint ? 7 : 4.5 - this.aimed * 1.9
     const s = Math.sin(this.yaw)
     const c = Math.cos(this.yaw)
     const wx = (input.x * c - input.y * s) * k * speed
@@ -706,7 +889,10 @@ export class Game {
   private fight(dt: number) {
     this.cool -= dt
     this.recoil = Math.max(0, this.recoil - dt * 2.2)
-    const safe = this.stage === STAGES.length - 1
+    const stage = this.stages[this.stage]
+    // 들를 곳과 집 앞에서는 총을 내립니다.
+    const [fx, fn] = stage.spot?.front ?? this.world.homeFront
+    const safe = (CALM.includes(stage.kind) && stage.kind !== 'stop') || !!this.companion || Math.hypot(fx - this.p.x, fn + this.p.z) < 17
     this.lowered = damp(this.lowered, safe ? 1 : 0, 4, dt)
     this.hud.flag('armed', !safe)
     if (this.reloading > 0) {
@@ -751,11 +937,42 @@ export class Game {
   }
 
   private progress(dt: number) {
-    const stage = STAGES[this.stage]
-    const [tx, tn] = this.boss ? [this.boss.p.x, -this.boss.p.z] : stage.target
-    const d = Math.hypot(tx - this.p.x, tn + this.p.z)
-    this.hud.text('distance', `${Math.round(d)}m`)
-    const spot = at(tx, tn, this.boss ? 4.6 : 2.3).project(this.camera)
+    const stage = this.stages[this.stage]
+    const here: Point = [this.p.x, -this.p.z]
+    // 길에서 가장 가까운 자리를 찾아, 그 조금 앞에 표지를 세웁니다.
+    let best = 0
+    let gap = Infinity
+    stage.path.forEach(([x, n], i) => {
+      const d = Math.hypot(x - here[0], n - here[1])
+      if (d < gap) [best, gap] = [i, d]
+    })
+    const rest = lengthOf([here, ...stage.path.slice(best + 1)])
+    let d = this.boss ? Math.hypot(this.boss.p.x - here[0], this.boss.p.z + here[1]) : Math.hypot(stage.target[0] - here[0], stage.target[1] - here[1])
+    // 벽에 가리지 않고 보이는 가장 먼 자리
+    const way = [here, ...stage.path.slice(Math.min(best + 1, stage.path.length - 1))]
+    let ahead = along(way, 2).p
+    for (let far = Math.min(26, rest); far > 2; far -= 3) {
+      const { p } = along(way, far)
+      const dx = p[0] - here[0]
+      const dn = p[1] - here[1]
+      const wide = 0.5 / (Math.hypot(dx, dn) || 1)
+      // 몸 너비만큼 양옆도 트여 있어야 걸어갈 수 있습니다.
+      if ([-1, 0, 1].some((side) => !this.world.ground.sees(at(here[0] - dn * wide * side * 0.6, here[1] + dx * wide * side * 0.6, 1.2), at(p[0] - dn * wide * side, p[1] + dx * wide * side, 1.2)))) continue
+      ahead = p
+      break
+    }
+    this.goal = this.boss ? [this.boss.p.x, -this.boss.p.z] : ahead
+    const [tx, tn] = this.goal
+    // 이어지는 걷기 구간까지 더한 거리
+    let meters = this.boss ? d : Math.max(d, rest)
+    for (let i = this.stage; this.stages[i].goal === this.stages[i + 1]?.goal; i++) meters += lengthOf(this.stages[i + 1].path)
+    this.hud.text('distance', `${Math.round(meters)}m`)
+    // 길을 앞질러 갔으면 다음 구간으로 넘깁니다.
+    if (stage.kind === 'walk' || stage.kind === 'back') {
+      const after = this.stages[this.stage + 1]
+      if (after && after.goal === stage.goal && after.path.slice(2, 12).some(([x, n]) => Math.hypot(x - here[0], n - here[1]) < 7)) d = 0
+    }
+    const spot = at(tx, tn, this.boss ? 4.6 : stage.kind === 'home' || stage.kind === 'out' ? 1.3 : 2.3).project(this.camera)
     const behind = spot.z > 1
     let x = behind ? -spot.x : spot.x
     let y = behind ? -1 : spot.y
@@ -766,8 +983,8 @@ export class Game {
     }
     this.hud.marker((x * 0.5 + 0.5) * 100, (0.5 - y * 0.5) * 100, d > 3)
     this.hud.text('clock', this.clockText())
-    this.hud.flag('prompt', !!stage.use && d < stage.reach!)
-    if (stage.use && d < stage.reach!) {
+    this.hud.flag('prompt', !!stage.use && d < stage.reach)
+    if (stage.use && d < stage.reach) {
       this.hud.text('prompt', stage.use)
       this.hold = this.input.use ? this.hold + dt : Math.max(0, this.hold - dt * 2)
       this.hud.bar('hold', clamp(this.hold / 1.4, 0, 1))
@@ -777,13 +994,13 @@ export class Game {
         this.addScore(500)
         this.next()
       }
-    } else if (stage.clear) {
+    } else if (stage.kind === 'boss') {
       if (!this.boss) this.next()
-    } else if (!stage.use && d < stage.reach!) this.next()
+    } else if (!stage.use && d < stage.reach) this.next()
   }
 
   private clockText() {
-    const s = 19 * 3600 + 48 * 60 + Math.floor(this.clock)
+    const s = 18 * 3600 + 40 * 60 + Math.floor(this.clock)
     return [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':')
   }
 
@@ -801,11 +1018,10 @@ export class Game {
   }
 
   private stroll(dt: number) {
-    this.lowered = 1
     const kid = this.companion!
     const last = this.trail[this.trail.length - 1]
     if (!last || last.distanceTo(this.p) > 0.4) this.trail.push(this.p.clone())
-    if (this.trail.length > 60) this.trail.shift()
+    if (this.trail.length > 90) this.trail.shift()
     const gap = Math.hypot(kid.position.x - this.p.x, kid.position.z - this.p.z)
     // 지나온 자국을 따라 조금 뒤에서 걷습니다.
     while (this.trail.length > 1 && Math.hypot(this.trail[0].x - kid.position.x, this.trail[0].z - kid.position.z) < 0.5) this.trail.shift()
@@ -824,6 +1040,8 @@ export class Game {
     kid.rotation.z = pace ? Math.sin(this.time * 9) * 0.05 : 0
     const swing = pace ? Math.sin(this.time * 9) * 0.6 : 0
     kid.getObjectByName('haru_arm_l')?.rotation.set(swing, 0, 0)
+    if (this.phase !== 'walk') return
+    this.lowered = 1
     this.hud.marker(0, 0, false)
     this.hud.text('distance', '')
   }
@@ -852,13 +1070,17 @@ export class Game {
       // 마지막에는 총을 내린 채 아이들을 바라봅니다.
       const t = clamp(this.ended / 2.4, 0, 1)
       const e = t * t * (3 - 2 * t)
+      this.world.doorOpen = e
       const from = this.p
-      camera.position.lerpVectors(from, at(-0.15, 190.6, 1.42), e)
-      const want = at(0.35, 194.2, 1.18)
+      camera.position.lerpVectors(from, this.world.homeAt(10.2, 20.62, 1.38), e)
+      const want = this.world.homeAt(13.4, 20.75, 1.1)
       const yaw = Math.atan2(-(want.x - camera.position.x), -(want.z - camera.position.z))
+      // 하루가 먼저 현관에 들어가 돌아봅니다.
+      this.people.haru.position.copy(this.world.homeAt(12.3 + e * 0.75, 20.78, 0.06))
+      this.people.haru.rotation.set(0, this.world.home.rotation.y + Math.PI / 2, 0)
       let turn = ((yaw - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI
       if (turn < -Math.PI) turn += Math.PI * 2
-      camera.rotation.set(this.pitch * (1 - e) - 0.17 * e, this.yaw + turn * e, 0)
+      camera.rotation.set(this.pitch * (1 - e) - 0.1 * e, this.yaw + turn * e, 0)
       this.lowered = 1
     } else {
       const bobY = Math.abs(Math.sin((this.bob * Math.PI) / 1.55)) * 0.035 * moving * (1 - this.aimed * 0.8)
@@ -892,8 +1114,9 @@ export class Game {
 
   render() {
     this.world.update(this.camera.position, this.time, this.thermalMix)
+    this.effects.sheltered = this.world.ground.inside(this.camera.position.x, this.camera.position.z)
     this.effects.update(this.phase === 'paused' || this.phase === 'down' ? 0 : this.passed, this.time, this.camera.position, this.thermalMix)
-    if (this.bloom) this.bloom.strength = 0.42 + this.thermalMix * 0.15
+    if (this.bloom) this.bloom.strength = (this.effects.sheltered ? 0.16 : 0.42) + this.thermalMix * 0.15
     if (this.composer) this.composer.render()
     else this.renderer.render(this.world.scene, this.camera)
     this.hud.map(this.drawMap)
@@ -921,7 +1144,23 @@ export class Game {
     if (this.phase !== 'walk') {
       for (const enemy of this.squad.enemies) if (enemy.awake && enemy.p.distanceTo(this.p) < 56) dot(enemy.p.x, enemy.p.z, enemy.kind === 'plow' ? 4.5 : 2.6, '#ff4a3a')
       for (const item of this.pickups) if (item.p.distanceTo(this.p) < 40) dot(item.p.x, item.p.z, 1.9, item.kind === 'gift' ? '#ff7fbc' : item.kind === 'heal' ? '#ff8a72' : '#ffc21a')
-      if (!this.boss) dot(STAGES[this.stage].target[0], -STAGES[this.stage].target[1], 4, '#ffc21a')
+      if (!this.boss) {
+        g.strokeStyle = '#ffc21a'
+        g.lineWidth = 1.8
+        g.lineJoin = 'round'
+        g.beginPath()
+        for (let i = this.stage, first = true; i < this.stages.length && i < this.stage + 3; i++) {
+          for (const [x, n] of this.stages[i].path) {
+            if (first) g.moveTo(x - this.p.x, -n - this.p.z)
+            else g.lineTo(x - this.p.x, -n - this.p.z)
+            first = false
+          }
+          if (this.stages[i + 1]?.goal !== this.stages[i].goal) break
+        }
+        g.stroke()
+        const { target } = this.stages[this.stage]
+        dot(target[0], -target[1], 4, '#ffc21a')
+      }
     }
     g.rotate(-this.yaw)
     g.fillStyle = '#ffffff'

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import type { Game, Hud, Phase, Result } from './game'
+import { MOST, STOPS } from './stops'
 
 type State = 'poster' | 'loading' | 'failed' | Phase
 
 const solid = 'pointer-events-auto inline-flex min-h-[52px] items-center justify-center bg-[#FFC21A] px-7 text-[17px] font-extrabold text-night hover:bg-white'
 const outline = 'pointer-events-auto inline-flex min-h-[52px] items-center justify-center border-2 border-white px-6 text-[17px] font-bold text-white hover:bg-white hover:text-night'
-const shade = '[text-shadow:0_1px_6px_rgba(0,0,0,0.75)]'
+const shade = '[text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_1px_9px_rgba(0,0,0,0.8)]'
 
 const KEYS: Record<string, [0 | 1, number]> = { KeyW: [1, 1], ArrowUp: [1, 1], KeyS: [1, -1], ArrowDown: [1, -1], KeyA: [0, -1], ArrowLeft: [0, -1], KeyD: [0, 1], ArrowRight: [0, 1] }
 
@@ -173,6 +174,77 @@ function Panel({ children, dim = true }: { children: ReactNode; dim?: boolean })
 
 const Title = ({ children }: { children: ReactNode }) => <h2 className="text-balance text-[clamp(30px,4.6vw,60px)] font-extrabold leading-[1.15] tracking-[-0.03em]">{children}</h2>
 
+/** 출발 전에 들를 곳을 차례로 고르는 화면 */
+function Planner({ game, touch, route, setRoute, children }: { game: Game; touch: boolean; route: string[]; setRoute: (route: string[]) => void; children: ReactNode }) {
+  const map = useRef<HTMLCanvasElement>(null)
+  const toggle = (id: string) => setRoute(route.includes(id) ? route.filter((other) => other !== id) : route.length < MOST ? [...route, id] : route)
+  const trip = route.length ? game.trip(route) : null
+  useEffect(() => {
+    if (map.current) game.overview(map.current, route)
+  }, [game, route])
+  const last = STOPS.find((stop) => stop.id === route[route.length - 1])
+  return (
+    <div className="absolute inset-0 z-20 overflow-y-auto bg-night/85 p-[clamp(16px,3vw,40px)]">
+      <div className="mx-auto flex min-h-full max-w-[1240px] flex-col justify-center gap-5 md:flex-row md:items-center md:gap-10">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <h2 className="text-[clamp(24px,3vw,38px)] font-extrabold leading-[1.2] tracking-[-0.02em]">어디에 들를까요?</h2>
+          <p className="text-[16px] leading-[1.6]">
+            집에서 출발해 누른 순서대로 들렀다가 집으로 돌아옵니다. 최대 {MOST}곳까지 고르고, 하루는 마지막 곳에서 기다립니다.
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {STOPS.map((stop) => {
+              const order = route.indexOf(stop.id)
+              return (
+                <li key={stop.id}>
+                  <button
+                    type="button"
+                    aria-pressed={order >= 0}
+                    title={stop.note}
+                    disabled={order < 0 && route.length >= MOST}
+                    onClick={() => toggle(stop.id)}
+                    className={`inline-flex min-h-11 items-center gap-2 border-2 px-3.5 text-[16px] font-bold disabled:opacity-45 ${order >= 0 ? 'border-[#FFC21A] bg-[#FFC21A] text-night' : 'border-white/70 enabled:hover:bg-white enabled:hover:text-night'}`}
+                  >
+                    {order >= 0 && <span className="tabular-nums">{order + 1}</span>}
+                    {stop.name}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="max-w-[44em] text-[15px] leading-[1.65] text-white/85">
+            {touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다. 왼쪽을 끝까지 밀면 달립니다.' : 'WASD로 걷고 마우스로 둘러봅니다. 왼쪽 단추로 쏘고 오른쪽 단추로 조준합니다. Shift 달리기, R 장전, V 열화상, E 작동, Esc 멈춤.'}
+          </p>
+          <div className="sticky -bottom-[clamp(16px,3vw,40px)] -mx-3 flex flex-wrap gap-3 bg-night px-3 py-3">
+            <p role="status" className="basis-full text-[16px] leading-[1.6]">
+              {trip ? (
+                <>
+                  모두 <strong className="text-[#FFC21A]">{trip.meters.toLocaleString('ko-KR')}m</strong>, {trip.minutes}분쯤 걸립니다. 하루는 {last!.name}에 있습니다.
+                </>
+              ) : (
+                '들를 곳을 하나 이상 골라 주세요.'
+              )}
+            </p>
+            {children}
+          </div>
+        </div>
+        <canvas
+          ref={map}
+          width={880}
+          height={880}
+          role="img"
+          aria-label="보라매공원과 주변 지도. 고른 길이 노란 선으로 보입니다."
+          onClick={(event) => {
+            const box = event.currentTarget.getBoundingClientRect()
+            const stop = game.pick((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height)
+            if (stop) toggle(stop.id)
+          }}
+          className="aspect-square w-full max-w-[420px] shrink-0 cursor-pointer self-center md:w-[40%] lg:max-w-[520px]"
+        />
+      </div>
+    </div>
+  )
+}
+
 export default function GameScreen() {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -181,6 +253,7 @@ export default function GameScreen() {
   const [progress, setProgress] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
   const [muted, setMuted] = useState(false)
+  const [route, setRoute] = useState<string[]>(['kiosk', 'care'])
   const [touch] = useState(() => window.matchMedia('(pointer: coarse)').matches)
   const [full, setFull] = useState(false)
   const [docked, setDocked] = useState(true)
@@ -350,7 +423,7 @@ export default function GameScreen() {
       data-armed="true"
       className={`group/game w-full select-none overflow-hidden bg-night font-display text-white [&:fullscreen]:h-screen ${cover ? 'fixed inset-0 z-[100] h-[100dvh]' : 'relative h-[clamp(430px,calc(100svh-250px),980px)] sm:h-[clamp(430px,calc(100svh-180px),980px)]'}`}
     >
-      <canvas ref={canvas} aria-label="눈 내린 보라매공원을 걷는 1인칭 게임 화면" className={`absolute inset-0 h-full w-full ${live ? 'cursor-none' : ''} ${state === 'poster' || state === 'loading' || state === 'failed' ? 'opacity-0' : ''}`} />
+      <canvas ref={canvas} aria-label="눈 내린 보라매공원과 동네를 걷는 1인칭 게임 화면" className={`absolute inset-0 h-full w-full ${live ? 'cursor-none' : ''} ${state === 'poster' || state === 'loading' || state === 'failed' ? 'opacity-0' : ''}`} />
       {(state === 'poster' || state === 'loading' || state === 'failed') && (
         <img src={`${import.meta.env.BASE_URL}boramae/poster.jpg`} alt="눈 내린 저녁의 보라매공원. 멀리 아파트 불빛이 보이고 제설 로봇이 길을 막고 있다." className="absolute inset-0 h-full w-full object-cover" />
       )}
@@ -419,7 +492,7 @@ export default function GameScreen() {
 
         <p data-hud="toast" className={`absolute left-1/2 top-[30%] -translate-x-1/2 whitespace-nowrap text-[18px] text-[#FFC21A] opacity-0 transition-opacity duration-300 data-[on=true]:opacity-100 ${shade}`} />
 
-        <div data-hud="say" className={`absolute left-1/2 w-[min(88vw,680px)] -translate-x-1/2 text-center opacity-0 transition-opacity data-[on=true]:opacity-100 ${touch ? 'top-[24%] landscape:w-[56vw]' : 'bottom-[13%]'} ${shade}`}>
+        <div data-hud="say" className={`absolute left-1/2 w-max max-w-[min(88vw,680px)] -translate-x-1/2 bg-night/60 px-4 py-2 text-center opacity-0 transition-opacity data-[on=true]:opacity-100 ${touch ? 'top-[24%] landscape:max-w-[56vw]' : 'bottom-[13%]'} ${shade}`}>
           <p data-hud="say-who" className="text-[#FFC21A]" />
           <p data-hud="say-line" className="text-balance break-keep text-[clamp(16px,1.6vw,20px)] leading-[1.5]" />
         </div>
@@ -446,20 +519,20 @@ export default function GameScreen() {
 
       {state === 'poster' && (
         <Panel>
-          <Title>아이가 기다리는 돌봄교실까지, 눈 덮인 보라매공원을 건너세요</Title>
-          <p className="max-w-[36em] text-[17px] leading-[1.65]">제설 로봇들이 고장 나 길을 막았습니다. 로봇을 멈추고 저녁 8시 전에 하루를 데리러 가세요. 한 판에 5분쯤 걸립니다.</p>
+          <Title>집을 나서 눈 덮인 보라매를 걷고, 하루를 데려오세요</Title>
+          <p className="max-w-[36em] text-[17px] leading-[1.65]">보라매 현대아파트 1층에서 출발해 학교, 병원, 지하철역 가운데 고른 곳에 들렀다 돌아옵니다. 고장 난 제설 로봇이 길을 막고 있습니다.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => void begin()} className={solid}>
               게임 불러오기
             </button>
-            <p className="text-[15px]">약 5MB를 내려받습니다.</p>
+            <p className="text-[15px]">약 10MB를 내려받습니다.</p>
           </div>
         </Panel>
       )}
       {state === 'loading' && (
         <Panel>
           <p role="status" className="text-[20px] font-bold tabular-nums">
-            공원에 눈을 쌓는 중 {Math.round(progress * 100)}%
+            동네에 눈을 쌓는 중 {Math.round(progress * 100)}%
           </p>
           <div className="h-2.5 w-full max-w-[520px] bg-white/25">
             <div className="h-full origin-left bg-[#FFC21A] transition-transform" style={{ transform: `scaleX(${progress})` }} />
@@ -477,20 +550,23 @@ export default function GameScreen() {
           </button>
         </Panel>
       )}
-      {state === 'ready' && (
-        <Panel dim={false}>
-          <p className={`max-w-[38em] text-[17px] leading-[1.7] ${shade}`}>
-            {touch ? '왼쪽을 끌어 걷고, 오른쪽을 끌어 둘러봅니다. 왼쪽을 끝까지 밀면 달립니다.' : 'WASD로 걷고 마우스로 둘러봅니다. 왼쪽 단추로 쏘고 오른쪽 단추로 조준합니다. Shift 달리기, R 장전, V 열화상, E 작동, Esc 멈춤.'}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => go('start')} className={solid}>
-              출발하기
-            </button>
-            <button type="button" onClick={toggleFull} className={outline}>
-              {full ? '전체 화면 끄기' : '전체 화면'}
-            </button>
-          </div>
-        </Panel>
+      {state === 'ready' && game.current && (
+        <Planner game={game.current} touch={touch} route={route} setRoute={setRoute}>
+          <button
+            type="button"
+            disabled={!route.length}
+            onClick={() => {
+              game.current?.choose(route)
+              go('start')
+            }}
+            className={`${solid} disabled:opacity-45`}
+          >
+            출발하기
+          </button>
+          <button type="button" onClick={toggleFull} className={outline}>
+            {full ? '전체 화면 끄기' : '전체 화면'}
+          </button>
+        </Planner>
       )}
       {(state === 'paused' || state === 'down') && (
         <Panel>
@@ -502,8 +578,8 @@ export default function GameScreen() {
             <button type="button" onClick={() => go('start')} className={solid}>
               {state === 'down' ? '이 구간부터 다시' : '이어서 하기'}
             </button>
-            <button type="button" onClick={() => go('restart')} className={outline}>
-              처음부터
+            <button type="button" onClick={() => game.current?.again()} className={outline}>
+              들를 곳 다시 고르기
             </button>
             <button
               type="button"
@@ -536,9 +612,11 @@ export default function GameScreen() {
       )}
       {state === 'end' && result && (
         <div className="absolute inset-0 z-20 flex animate-[fade_1s_2.2s_both] flex-col justify-end gap-5 overflow-y-auto bg-gradient-to-t from-night/95 via-night/30 to-transparent p-[clamp(20px,4vw,56px)]">
-          <Title>{result.late ? '조금 늦었지만, 하루를 만났습니다' : '하루를 만났습니다'}</Title>
+          <Title>하루와 집에 도착했습니다</Title>
+          <p className="max-w-[36em] text-[17px] leading-[1.65]">집에서 나와 {result.stops.join(', ')}에 들렀다가 돌아왔습니다.</p>
           <dl className="flex flex-wrap gap-x-10 gap-y-3">
             {[
+              ['걸은 길', `${result.meters.toLocaleString('ko-KR')}m`],
               ['도착 시각', result.clock],
               ['점수', result.score.toLocaleString('ko-KR')],
               ['멈춘 로봇', `${result.kills}대`],
@@ -553,10 +631,10 @@ export default function GameScreen() {
           </dl>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => go('walk')} className={solid}>
-              총을 내려놓고 하루와 산책하기
+              하루와 동네 산책하기
             </button>
-            <button type="button" onClick={() => go('restart')} className={outline}>
-              다시 하기
+            <button type="button" onClick={() => game.current?.again()} className={outline}>
+              다른 곳 들르기
             </button>
             {cover && (
               <button
