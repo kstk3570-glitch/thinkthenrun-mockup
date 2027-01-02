@@ -1,9 +1,8 @@
-const CACHE_VERSION = 'v2'
+const CACHE_VERSION = 'v3'
 const CACHE_NAME = `thinkthenrun-${CACHE_VERSION}`
 
 const PRECACHE_URLS = [
   '/',
-  '/index.html',
   '/manifest.json',
   '/favicon.svg',
   '/logo.png',
@@ -56,11 +55,14 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const responseClone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put('/', responseClone))
+          // 화면마다 HTML이 다르므로 자기 주소로만 담습니다.
+          if (response.ok && !response.redirected) {
+            const responseClone = response.clone()
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone))
+          }
           return response
         })
-        .catch(() => caches.match('/'))
+        .catch(async () => (await caches.match(event.request, { ignoreSearch: true })) ?? caches.match('/'))
     )
     return
   }

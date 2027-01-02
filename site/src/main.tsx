@@ -17,10 +17,18 @@ if ('serviceWorker' in navigator) {
   })
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <React.StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </React.StrictMode>
 )
+
+// 빌드할 때 담아 둔 화면과 주소가 같으면 그대로 이어받습니다.
+// 주소 뒤에 ?가 붙으면 처음 고른 항목이 다를 수 있어 새로 그립니다.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const path = window.location.pathname.slice(base.length).replace(/\/+$/, '') || '/'
+if (root.dataset.page === path && !window.location.search) ReactDOM.hydrateRoot(root, app)
+else ReactDOM.createRoot(root).render(app)

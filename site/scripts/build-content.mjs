@@ -89,21 +89,16 @@ const listed = JSON.parse(fs.readFileSync(path.resolve('content/insights.json'),
 const publicDir = path.resolve('public')
 fs.mkdirSync(publicDir, { recursive: true })
 const BASE_URL = 'https://www.thinkthenrun.com'
-const today = new Date().toISOString().slice(0, 10)
+// 글만 고친 날짜를 압니다. 나머지 화면은 빌드한 날을 적으면 거짓이 되므로 비워 둡니다.
 const entries = [
-  { path: '/', lastmod: today },
-  { path: '/services', lastmod: today },
-  { path: '/services/boramae', lastmod: today },
-  { path: '/services/seoul', lastmod: today },
-  { path: '/ai-guide', lastmod: today },
-  { path: '/ai-guide/skills', lastmod: today },
-  ...['', '/jobs', '/type', '/future'].map((page) => ({ path: `/career${page}`, lastmod: today })),
-  { path: '/insights', lastmod: today },
-  ...listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
-]
+  ...['/', '/services', '/services/boramae', '/services/seoul', '/services/coin-trading', '/ai-guide', '/ai-guide/skills'],
+  ...['/career', '/career/jobs', '/career/type', '/career/future', '/insights']
+].map((path) => ({ path, lastmod: '' })).concat(
+  listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
+)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.map((entry) => `  <url><loc>${BASE_URL}${entry.path}</loc><lastmod>${entry.lastmod}</lastmod></url>`).join('\n')}
+${entries.map((entry) => `  <url><loc>${BASE_URL}${entry.path}</loc>${entry.lastmod && `<lastmod>${entry.lastmod}</lastmod>`}</url>`).join('\n')}
 </urlset>
 `
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap)

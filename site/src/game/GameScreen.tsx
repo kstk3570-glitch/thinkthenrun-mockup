@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useMediaQuery } from '../lib/useMediaQuery'
 import type { Game, Hud, Phase, Result } from './game'
 import { MOST, STOPS } from './stops'
 
@@ -287,7 +288,7 @@ export default function GameScreen() {
   const [result, setResult] = useState<Result | null>(null)
   const [muted, setMuted] = useState(false)
   const [route, setRoute] = useState<string[]>(['kiosk', 'care'])
-  const [touch] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const touch = useMediaQuery('(pointer: coarse)')
   const [full, setFull] = useState(false)
   const [docked, setDocked] = useState(true)
   // 휴대폰에서는 주소창과 상관없이 게임이 화면을 다 쓰게 합니다.

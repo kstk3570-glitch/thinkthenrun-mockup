@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useMediaQuery } from '../lib/useMediaQuery'
 import type { Game, Hud, Summary } from './game'
 import { COURSES, FREE, PLACES, spot, type Course, type Place } from './places'
 
@@ -120,7 +121,7 @@ export default function SkyScreen() {
   const [hint, setHint] = useState(true)
   const [full, setFull] = useState(false)
   const [docked, setDocked] = useState(true)
-  const [touch] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const touch = useMediaQuery('(pointer: coarse)')
   const live = state === 'play'
   const liveRef = useRef(live)
   liveRef.current = live
