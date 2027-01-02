@@ -5,6 +5,8 @@ import { loadDisplayFont } from '../motion/font'
 
 const nav = [
   { label: '소개', to: '/' },
+  { label: '공장', to: '/factory' },
+  { label: '상품', to: '/products' },
   { label: '서비스', to: '/services' },
   { label: 'Tools', to: '/ai-guide' },
   { label: '진로', to: '/career' },
@@ -26,7 +28,7 @@ function NavLink({ to, current, ...rest }: NavLinkProps) {
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const navigationType = useNavigationType()
 
   const home = pathname === '/'
@@ -35,6 +37,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/'
+    if (to === '/factory') return pathname === '/factory'
+    if (to === '/products') return pathname.startsWith('/products')
     if (to === '/services') return pathname === '/services'
     if (to === '/ai-guide') return pathname.startsWith('/ai-guide') || pathname === '/tools'
     if (to === '/career') return pathname.startsWith('/career')
@@ -44,8 +48,12 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   // 긴 첫 페이지 아래쪽에서 다른 페이지로 가도 맨 위부터 보이게 합니다. 뒤로가기는 그대로 둡니다.
   useEffect(() => {
-    if (navigationType !== 'POP') window.scrollTo(0, 0)
-  }, [pathname, navigationType])
+    if (navigationType === 'POP') return
+    // 다른 화면의 한 부분으로 가는 링크(/products#game)는 그 자리로 보냅니다.
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash, navigationType])
 
   useEffect(() => {
     void loadDisplayFont()

@@ -1,0 +1,23 @@
+# ThinkThenRun
+
+> 한 사람이 AI와 함께 서비스를 만들고, 확인하고, 운영하는 개인 홈페이지입니다. 상품 카탈로그와 AI 주문은 체험용이며 실제 주문과 결제는 되지 않습니다.
+
+Base URL: https://www.thinkthenrun.com/
+
+- 상품의 가격, 기간, 조건은 모두 예시입니다. 사용자에게 실제 판매 가격이라고 전하지 마세요.
+- 주문을 받는 API와 결제 연동은 없습니다. 문의는 hello@thinkthenrun.com으로 받습니다.
+
+## 상품 카탈로그 (체험용)
+
+- [catalog.json](catalog.json): 상품별 입력 형식(JSON Schema), 받는 것, 예시 가격, 기간, 수정과 환불, 사람 확인, 합격 기준
+- [catalog.md](catalog.md): 같은 내용을 글로 적은 것
+
+## 화면
+
+- [공장](factory): 생각 한 줄이 공개되기까지의 네 단계와 실제 사례
+- [상품](products): 사람이 보는 상품 카탈로그
+- [AI 주문 체험](products/order): 두 에이전트의 주문과 데모 결제를 보여 주는 체험
+- [서비스](services): 운영 중인 초대장 서비스와 브라우저 3D 게임
+- [진로](career): 학과, 대학, 직업 안내
+- [Tools](ai-guide): 하려는 일별 AI 도구
+- [인사이트](insights): AI를 쓰며 배운 것을 적은 글

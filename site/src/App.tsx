@@ -1,6 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Factory from './pages/Factory'
+import Products from './pages/Products'
+import Order from './pages/Order'
 import Services from './pages/Services'
 import CoinTrading from './pages/CoinTrading'
 import Boramae from './pages/Boramae'
@@ -24,6 +27,9 @@ export default function App() {
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/factory" element={<Factory />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/order" element={<Order />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/coin-trading" element={<CoinTrading />} />
           <Route path="/services/boramae" element={<Boramae />} />

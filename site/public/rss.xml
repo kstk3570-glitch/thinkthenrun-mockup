@@ -6,7 +6,7 @@
     <description>3D 모션과 모의매매를 만든 기록, AI 도구 이야기</description>
     <image><url>https://www.thinkthenrun.com/logo.png</url><title>ThinkThenRun</title><link>https://www.thinkthenrun.com/insights</link></image>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:33:59 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:39:18 GMT</lastBuildDate>
   <item>
     <title>이달의 모션, 1월: 눈밭을 구르는 구슬</title>
     <link>https://www.thinkthenrun.com/insights/motion-2027-01</link>
@@ -423,9 +423,9 @@
     <title>막대 4,968개로 THINK를 RUN으로 바꾸기</title>
     <link>https://www.thinkthenrun.com/insights/making-think-run</link>
     <guid isPermaLink="true">https://www.thinkthenrun.com/insights/making-think-run</guid>
-    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-    <description>첫 화면의 글자는 그림도 영상도 아닙니다. 높이만 바뀌는 막대 수천 개입니다. 어떻게 움직이는지 순서대로 적었습니다.</description>
-    <content:encoded>&lt;p&gt;이 사이트에 들어오면 막대가 솟아 THINK가 되고, 몇 초 뒤 RUN으로 바뀝니다. 가로 92개, 세로 54개, 모두 4,968개의 막대가 서 있습니다. 막대는 자리를 옮기지 않습니다. 높이와 색만 바뀝니다.&lt;/p&gt;
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>첫 화면 ‘모션’ 칸의 글자는 그림도 영상도 아닙니다. 높이만 바뀌는 막대 수천 개입니다. 어떻게 움직이는지 순서대로 적었습니다.</description>
+    <content:encoded>&lt;p&gt;첫 화면에서 &lt;a href=&quot;/#work&quot;&gt;모션&lt;/a&gt; 칸으로 내려가면 막대가 솟아 THINK가 되고, 몇 초 뒤 RUN으로 바뀝니다. 가로 92개, 세로 54개, 모두 4,968개의 막대가 서 있습니다. 막대는 자리를 옮기지 않습니다. 높이와 색만 바뀝니다.&lt;/p&gt;
 &lt;h2 id=&quot;글자를-높이로-바꾸기&quot;&gt;글자를 높이로 바꾸기&lt;/h2&gt;
 &lt;p&gt;먼저 보이지 않는 종이에 THINK를 아주 굵게 씁니다. 그 종이를 막대 수만큼 칸으로 나누고, 칸마다 글자가 얼마나 덮였는지 셉니다. 많이 덮인 칸의 막대는 높이 솟고, 빈 칸의 막대는 바닥에 남습니다.&lt;/p&gt;
 &lt;p&gt;글자 가장자리는 반쯤만 덮입니다. 그래서 막대도 반쯤만 올라옵니다. 이 중간 높이 덕분에 글자의 비스듬한 획이 계단처럼 보이지 않습니다.&lt;/p&gt;
