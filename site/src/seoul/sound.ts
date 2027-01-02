@@ -4,6 +4,7 @@ export class Sound {
   private out!: GainNode
   private wind!: GainNode
   private tone!: BiquadFilterNode
+  private beat!: GainNode
   private muted = false
 
   start() {
@@ -29,6 +30,12 @@ export class Sound {
     this.tone.Q.value = 0.5
     this.wind = ctx.createGain()
     this.wind.gain.value = 0
+    const deep = ctx.createBiquadFilter()
+    deep.type = 'lowpass'
+    deep.frequency.value = 210
+    this.beat = ctx.createGain()
+    this.beat.gain.value = 0
+    source.connect(deep).connect(this.beat).connect(this.out)
     source.connect(this.tone).connect(this.wind).connect(this.out)
     source.start()
   }
@@ -41,6 +48,14 @@ export class Sound {
     if (!this.ctx) return
     this.wind.gain.setTargetAtTime(0.05 + ratio * 0.22, this.ctx.currentTime, 0.3)
     this.tone.frequency.setTargetAtTime(260 + ratio * 900, this.ctx.currentTime, 0.3)
+  }
+  /** 큰 날개가 공기를 미는 소리 */
+  flap(power: number) {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime
+    this.beat.gain.cancelScheduledValues(t)
+    this.beat.gain.setTargetAtTime(0.16 + power * 0.34, t, 0.07)
+    this.beat.gain.setTargetAtTime(0, t + 0.2, 0.13)
   }
   private note(f: number, delay: number, length: number, volume: number) {
     if (!this.ctx) return

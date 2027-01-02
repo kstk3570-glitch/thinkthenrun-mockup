@@ -392,7 +392,7 @@ export default function SkyScreen() {
       className={`w-full select-none overflow-hidden bg-night font-display text-white [&:fullscreen]:h-screen ${wide ? 'fixed inset-0 z-[100] h-[100dvh]' : 'relative h-[clamp(480px,calc(100svh-190px),980px)]'}`}
     >
       <canvas ref={canvas} aria-label="서울을 하늘에서 내려다보는 게임 화면" className={`absolute inset-0 h-full w-full touch-none ${live ? 'cursor-grab active:cursor-grabbing' : ''} ${showCanvas ? '' : 'opacity-0'}`} />
-      {!showCanvas && <img src={`${BASE}poster.jpg`} alt="방패연을 타고 해 질 녘 서울 위를 나는 여행자" className="absolute inset-0 h-full w-full object-cover" />}
+      {!showCanvas && <img src={`${BASE}poster.jpg`} alt="큰 날개를 펼친 나래를 타고 해 질 녘 서울 위를 나는 여행자" className="absolute inset-0 h-full w-full object-cover" />}
 
       {/* 비행 중 표시 */}
       <div className={`pointer-events-none absolute inset-0 z-10 text-[15px] font-bold ${live ? '' : 'invisible'}`}>
@@ -485,8 +485,8 @@ export default function SkyScreen() {
 
       {state === 'poster' && (
         <Panel clear>
-          <Title>방패연을 타고 서울을 내려다보며 여행하세요</Title>
-          <p className={`max-w-[38em] text-[17px] leading-[1.65] ${shade}`}>실제 지도로 만든 서울 전체가 무대입니다. 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지나 명소 21곳에서 도장을 모읍니다.</p>
+          <Title>나래를 타고 서울을 내려다보며 여행하세요</Title>
+          <p className={`max-w-[38em] text-[17px] leading-[1.65] ${shade}`}>나래는 두루미를 닮은 거대한 날개 생물입니다. 실제 지도로 만든 서울 전체를 함께 날며 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지나 명소 21곳에서 도장을 모읍니다.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => void load()} className={solid}>
               서울 불러오기

@@ -6,7 +6,7 @@ import { COURSES, PLACES } from '../seoul/places'
 import SkyScreen from '../seoul/SkyScreen'
 
 const TITLE = '서울 하늘 여행 | ThinkThenRun'
-const DESCRIPTION = '방패연을 타고 실제 지도로 만든 3D 서울을 내려다보며 여행하는 게임. 낮과 밤의 도시를 브라우저에서 바로 날아다닐 수 있습니다.'
+const DESCRIPTION = '거대한 날개 생물 나래를 타고 실제 지도로 만든 3D 서울을 내려다보며 여행하는 게임. 낮과 밤의 도시를 브라우저에서 바로 날아다닐 수 있습니다.'
 
 const link = 'font-bold underline underline-offset-4 hover:text-magenta-deep'
 const out = { target: '_blank', rel: 'noreferrer', className: link } as const
@@ -19,12 +19,12 @@ export default function Seoul() {
         title={TITLE}
         description={DESCRIPTION}
         image="/og/seoul.jpg"
-        imageAlt="방패연을 타고 서울 위를 나는 게임 화면"
+        imageAlt="거대한 날개 생물 나래를 타고 서울 위를 나는 게임 화면"
         jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/services/seoul', TITLE, DESCRIPTION), organization] }}
       />
       <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-3 py-[clamp(24px,3vw,44px)]`}>
         <h1 className={bandTitle}>서울 하늘 여행</h1>
-        <p className="max-w-[28em] pb-1 text-[17px] leading-[1.6]">건물 48만 채가 실제 자리에 선 서울을 방패연을 타고 내려다봅니다.</p>
+        <p className="max-w-[28em] pb-1 text-[17px] leading-[1.6]">건물 48만 채가 실제 자리에 선 서울을 거대한 날개 생물 나래를 타고 내려다봅니다.</p>
       </div>
       <SkyScreen />
 
@@ -47,7 +47,7 @@ export default function Seoul() {
             {[
               ['실제 지도', '건물 윤곽, 길, 한강, 산의 높이와 가게 위치를 공개 지도 자료에서 가져왔습니다. 높이 자료가 있는 건물은 일곱 채 중 한 채쯤이고, 나머지는 주변 건물과 넓이를 보고 짐작했습니다.'],
               ['가게와 거리', '간판 9만여 개를 실제 가게 자리에 달고, 상호 대신 업종만 적었습니다. 자료가 오래되어 지금과 다른 곳도 있습니다. 차와 사람, 나무는 길을 따라 지어냈습니다.'],
-              ['낮과 밤', '명소 13곳과 여행자, 자동차는 Blender로 만들고 Three.js로 움직입니다. 창문 불빛, 가로등, 노을은 시각에 맞춰 브라우저가 그 자리에서 계산합니다.']
+              ['낮과 밤', '명소 13곳과 나래, 자동차는 Blender로 만들고 Three.js로 움직입니다. 창문 불빛, 가로등, 노을은 시각에 맞춰 브라우저가 그 자리에서 계산합니다.']
             ].map(([name, text]) => (
               <div key={name} className="flex flex-col gap-2">
                 <h3 className={itemTitle}>{name}</h3>

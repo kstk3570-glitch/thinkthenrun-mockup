@@ -2,7 +2,7 @@ import { Mesh, TextureLoader, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 // 지도와 모델을 만드는 코드는 site/blender/seoul에 있습니다. 파일을 바꾸면 이 숫자를 올립니다.
-const VERSION = 1
+const VERSION = 2
 const at = (file: string) => `${import.meta.env.BASE_URL}seoul/${file}?v=${VERSION}`
 
 export type Info = { x0: number; y0: number; tile: number; cols: number; rows: number; cell: number; shops: string[] }

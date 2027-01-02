@@ -4,6 +4,7 @@ import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import bpy, bmesh
 from mathutils import Vector, Matrix
+import steed
 from kit import reset, obj, place, box, cyl, ball, tube, skin, loft, both, flat, join, cut, mirror, look
 
 OUT = sys.argv[1]
@@ -48,7 +49,7 @@ def save(name, objects):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objects: o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_vertex_color='ACTIVE', export_texcoords=False, export_animations=False)
-    print('SAVED', name, [(o.name, sum(len(p.vertices) - 2 for p in o.data.polygons)) for o in objects])
+    print('SAVED', name, [(o.name, sum(len(p.vertices) - 2 for p in o.data.polygons)) for o in objects if o.type == 'MESH'])
 
 
 def ring(points, material, close=True):
@@ -281,43 +282,9 @@ def peace():
 
 # ---------- 여행자 ----------
 def traveler():
-    """방패연에 매달려 나는 여행자와 까치"""
+    """큰 날개 생물 나래와 그 등에 앉은 여행자, 길잡이 까치"""
     skin_, hair, coat, dark, red = '#f2c49b', '#3b2a25', '#ffb81f', '#27324f', '#e2452f'
-    out = []
-    # 방패연: 한지와 대나무 살, 가운데 둥근 방구멍
-    W, H = 2.5, 3.1
-    def cloth(x0, x1, y0, y1, color, n=6):
-        z = lambda x, y: 2.1 + .34 * (1 - (x / (W / 2)) ** 2) + .1 * y
-        rows = []
-        for i in range(n + 1):
-            x = x0 + (x1 - x0) * i / n
-            rows.append([(x, y0, z(x, y0)), (x, y1, z(x, y1)), (x, y1, z(x, y1) - .03), (x, y0, z(x, y0) - .03)])
-        return ring(rows, C(color))
-    z0 = lambda x, y: 2.1 + .34 * (1 - (x / (W / 2)) ** 2) + .1 * y
-    k = [cloth(-W / 2, W / 2, .98, H / 2, '#e2452f'), cloth(-W / 2, W / 2, .72, .98, '#fff6e2', 6), cloth(-W / 2, W / 2, -H / 2, -.95, '#2b58a8'), cloth(-W / 2, W / 2, -.95, -.75, '#fff6e2')]
-    k += [cloth(-W / 2, -.5, -.75, .72, '#fff6e2', 3), cloth(.5, W / 2, -.75, .72, '#fff6e2', 3)]
-    # 가운데 원판에 구멍
-    hole = []
-    for r0 in (.34, 1):
-        row = []
-        for i in range(24):
-            a = TAU * i / 24; c, s = math.cos(a), math.sin(a)
-            if r0 == 1: m = max(abs(c) / .5, abs(s) / .735); x, y = c / m, s / m - .015
-            else: x, y = c * r0, s * r0 - .015
-            row.append((x, y, z0(x, y)))
-        hole.append(row)
-    k.append(ring([hole[0], hole[1], [(x, y, z - .03) for x, y, z in hole[1]], [(x, y, z - .03) for x, y, z in hole[0]], hole[0]], C('#fff6e2'), False))
-    k.append(tube([(.37 * math.cos(TAU * i / 20), .37 * math.sin(TAU * i / 20) - .015, z0(.37 * math.cos(TAU * i / 20), .37 * math.sin(TAU * i / 20)) + .01) for i in range(21)], .035, C('#27324f'), 5))
-    for pts in ([(-W / 2, -H / 2), (0, 0), (W / 2, H / 2)], [(W / 2, -H / 2), (0, 0), (-W / 2, H / 2)], [(-W / 2, H / 2), (0, H / 2), (W / 2, H / 2)], [(0, -H / 2), (0, 0), (0, H / 2)]):
-        q = [(a[0] + (b[0] - a[0]) * t / 4, a[1] + (b[1] - a[1]) * t / 4) for a, b in zip(pts, pts[1:]) for t in range(5)]
-        k.append(tube([(x, y, z0(x, y) - .05) for x, y in q], .022, C('#c99a5b'), 5))
-    bar = [(-.62, .12, 1.5), (.62, .12, 1.5)]
-    k.append(tube(bar, .035, C('#8a5a33'), 8))
-    for s in (-1, 1):
-        for y in (-1.2, 1.3): k.append(tube([(s * .6, .12, 1.5), (s * 1.02, y, z0(1.02, y) - .09)], .009, C('#e9e2d0'), 4))
-    for s, c in ((-1, '#e2452f'), (1, '#ffb81f'), (0, '#2b58a8')):
-        k.append(tube([(s * .9, -H / 2, z0(.9, -H / 2)), (s * 1.0, -H / 2 - .5, 1.95), (s * .86, -H / 2 - 1.0, 2.05), (s * 1.0, -H / 2 - 1.55, 1.9), (s * .9, -H / 2 - 2.1, 2.0)], [.05, .045, .04, .03, .01], C(c), 4))
-    out.append(finish(k, 'kite', 30))
+    out = steed.build()
     # 몸: 머리가 큰 비율
     b = [loft([(-.16, 0, 0, .01, .01), (-.15, 0, 0, .17, .15), (0, 0, 0, .24, .2), (.3, 0, 0, .22, .18), (.42, 0, 0, .12, .11), (.45, 0, 0, .01, .01)], C(coat), 18)]
     place(b[0], (0, 0, .42), (math.pi / 2, 0, 0))
@@ -326,12 +293,12 @@ def traveler():
     b += [ball(.29, head, C(skin_), (1, .95, .97), 24), ball(.315, (0, -.035, 1.2), C(hair), (1, .97, .92), 24), ball(.325, (0, -.02, 1.24), C(red), (1, 1, .8), 24), cyl(.327, .09, (0, -.02, 1.22), C('#fff2d6'), seg=24, bevel=.03), ball(.075, (0, -.04, 1.52), C('#fff2d6'), seg=10)]
     for s in (-1, 1):
         b += [ball(.042, (s * .11, .275, 1.12), C('#241c1c'), (1, .5, 1.3), 10), ball(.05, (s * .18, .235, 1.04), C('#f09a86'), (1, .5, .7), 10)]
-        b += [tube([(s * .2, 0, .8), (s * .36, .05, 1.0), (s * .4, .1, 1.24), (s * .38, .12, 1.45)], [.085, .08, .075, .07], C(coat), 10), ball(.085, (s * .38, .12, 1.5), C('#fff2d6'), seg=12)]
+        b += [tube([(s * .2, 0, .8), (s * .31, .2, .68), (s * .27, .42, .62), (s * .18, .6, .64)], [.085, .08, .075, .07], C(coat), 10), ball(.085, (s * .17, .65, .65), C('#fff2d6'), seg=12)]
     b += [box((.36, .2, .46), (0, -.27, .62), C('#2f8f8a'), .07), box((.26, .08, .2), (0, -.39, .54), C('#27756f'), .03), cyl(.075, .4, (0, -.27, .9), C('#e9dfc4'), axis='X', seg=12, bevel=.02)]
     b += [box((.1, .02, .08), (.06, -.435, .56), C('#fff2d6')), box((.05, .24, .03), (-.14, -.05, .84), C('#27756f')), box((.05, .24, .03), (.14, -.05, .84), C('#27756f'))]
     out.append(finish(b, 'body', 50))
     for s, n in ((-1, 'legL'), (1, 'legR')):
-        l = [tube([(s * .11, 0, .36), (s * .12, .05, .1), (s * .12, -.06, -.16)], [.11, .095, .085], C(dark), 10), box((.16, .3, .13), (s * .12, 0, -.24), C('#fff2d6'), .05), box((.17, .31, .05), (s * .12, 0, -.3), C(red), .02)]
+        l = [tube([(s * .11, 0, .36), (s * .42, .2, .3), (s * .6, .1, -.1)], [.12, .11, .09], C(dark), 10), box((.16, .32, .13), (s * .62, .16, -.17), C('#fff2d6'), .05), box((.17, .33, .05), (s * .62, .16, -.24), C(red), .02)]
         out.append(finish(l, n, 50, (s * .11, 0, .34)))
     sc = [tube([(.05, -.1, .88), (.09, -.5, .93), (.05, -.9, .86), (.1, -1.25, .92)], [.05, .075, .07, .05], C(red), 6)]
     out.append(finish(sc, 'scarf', 50, (.05, -.1, .88)))
@@ -425,6 +392,6 @@ for name, make in (('traveler', traveler), ('street', street), ('landmarks', lam
         else:
             for o in parts:
                 if o.name in ('magpie', 'wingL', 'wingR'): o.location += Vector((1.7, .5, 1))
-            eye, target, lens = (2.6, 5.2, 2.2), (.3, 0, 1.3), 42
+            eye, target, lens = (9, 11, 8), (0, -1, 0), 38
         look(f'{SHOT}/{name}.png', eye, target, lens=lens)
         s.render.resolution_x, s.render.resolution_y = 1000, 700; s.render.filepath = f'{SHOT}/{name}.png'; bpy.ops.render.render(write_still=True)

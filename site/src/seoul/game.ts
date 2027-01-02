@@ -10,6 +10,7 @@ import { LANDMARKS, PLACES, spot, type Course, type Place } from './places'
 import { modelMaterial, shared } from './shade'
 import { Sky } from './sky'
 import { Sound } from './sound'
+import { Steed } from './steed'
 
 export type Input = { turn: number; push: number; rise: number; boost: boolean }
 export type Summary = { minutes: number; km: number; stops: number }
@@ -47,6 +48,7 @@ export class Game {
   private sky: Sky
   private life: Life
   private hero = new Group()
+  private steed: Steed
   private bird = new Group()
   private beacon: Mesh<CylinderGeometry, ShaderMaterial>
   private rings: Mesh<TorusGeometry, ShaderMaterial>[] = []
@@ -60,7 +62,7 @@ export class Game {
   private tilt = 0
   private yaw = 0
   private pitch = 0.56
-  private view = { yaw: 0, pitch: 0.56, far: 17 }
+  private view = { yaw: 0, pitch: 0.56, far: 25 }
   private boost = 0
   private course: Course | null = null
   private next = 0
@@ -117,17 +119,14 @@ export class Game {
 
     const [skin, stone] = this.materials
     const { models, terrain } = assets
-    for (const name of ['kite', 'body', 'legL', 'legR', 'scarf']) {
-      models[name].material = skin
-      models[name].castShadow = true
-      this.hero.add(models[name])
-    }
+    this.steed = new Steed(models, skin)
+    this.steed.onBeat = (power) => this.sound.flap(power)
+    this.hero.add(this.steed.group)
     for (const name of ['magpie', 'wingL', 'wingR']) {
       models[name].material = skin
       this.bird.add(models[name])
     }
-    this.hero.scale.setScalar(1.15)
-    this.bird.scale.setScalar(1.5)
+    this.bird.scale.setScalar(1.9)
     this.hero.rotation.order = this.bird.rotation.order = 'YXZ'
     this.scene.add(this.hero, this.bird)
     for (const [name, x, y, turn] of LANDMARKS) {
@@ -372,34 +371,31 @@ export class Game {
     let floor = 0
     for (const a of [0, 0.6, 1.3]) {
       const d = this.speed * a
-      floor = Math.max(floor, this.solid(this.x + sin * d, this.y + cos * d) + 9)
+      floor = Math.max(floor, this.solid(this.x + sin * d, this.y + cos * d) + 11)
     }
+    // 날개가 옆 건물에 닿지 않게 양쪽도 살핀다.
+    for (const s of [-6, 6]) floor = Math.max(floor, this.solid(this.x + cos * s, this.y - sin * s) + 6)
     if (this.z < floor) this.z += (floor - this.z) * damp(3.2, dt) + 4 * dt
-    this.z = clamp(this.z, this.solid(this.x, this.y) + 5, terrain.at(this.x, this.y) + TOP)
+    this.z = clamp(this.z, this.solid(this.x, this.y) + 6, terrain.at(this.x, this.y) + TOP)
     const rising = input.rise
     this.tilt += ((rising > 0 ? 0.28 : rising < 0 ? -0.32 : 0) - (this.speed / 400) * 0.25 - this.tilt) * damp(3, dt)
 
     this.pos.set(this.x, this.z, -this.y)
     hero.position.copy(this.pos)
-    hero.position.y += Math.sin(this.time * 1.6) * 0.18
-    hero.rotation.set(this.tilt, -this.heading, -this.bank * 0.5)
-    models.kite.rotation.z = Math.sin(this.time * 2.1) * 0.03
-    const kick = Math.min(1, this.speed / 120)
-    models.legL.rotation.x = -0.25 - kick * 0.75 + Math.sin(this.time * 2.6) * 0.12
-    models.legR.rotation.x = -0.25 - kick * 0.75 + Math.sin(this.time * 2.6 + 1.6) * 0.12
-    models.scarf.rotation.set(Math.sin(this.time * 7) * 0.14, Math.sin(this.time * 5) * 0.2, 0)
+    hero.rotation.set(this.tilt, -this.heading, -this.bank * 0.62)
+    this.steed.update(dt, { time: this.time, speed: this.speed, rise: input.rise, bank: this.bank, push: input.push, boost: input.boost || this.boost > 0 })
 
     // 까치는 목적지 쪽으로 앞장선다.
     const g = this.goalPlace ? spot(this.goalPlace) : null
     const toward = g ? Math.atan2(g.x - this.x, g.y - this.y) : this.heading + Math.sin(this.time * 0.4) * 0.5
     const off = clamp(Math.atan2(Math.sin(toward - this.heading), Math.cos(toward - this.heading)), -1.2, 1.2)
-    const bx = this.x + Math.sin(this.heading + off * 0.8 + 0.25) * 4.6
-    const by = this.y + Math.cos(this.heading + off * 0.8 + 0.25) * 4.6
+    const bx = this.x + Math.sin(this.heading + off * 0.8 + 0.42) * 10.5
+    const by = this.y + Math.cos(this.heading + off * 0.8 + 0.42) * 10.5
     const k = damp(7, dt)
-    if (bird.position.distanceTo(this.pos) > 30) bird.position.set(bx, this.z, -by)
+    if (bird.position.distanceTo(this.pos) > 45) bird.position.set(bx, this.z, -by)
     bird.position.x += this.x - ox + (bx - bird.position.x) * k
     bird.position.z += -(this.y - oy) + (-by - bird.position.z) * k
-    bird.position.y += (this.z + 1.5 + Math.sin(this.time * 2.3) * 0.25 - bird.position.y) * k
+    bird.position.y += (this.z + 3 + Math.sin(this.time * 2.3) * 0.25 - bird.position.y) * k
     bird.rotation.set(0.05, -(this.heading + off), -off * 0.3)
     const flap = Math.sin(this.time * 11) * (0.35 + 0.35 * Math.max(0, Math.sin(this.time * 0.9)))
     models.wingL.rotation.y = flap
@@ -419,7 +415,7 @@ export class Game {
     if (!this.clickable && Math.abs(input.turn) > 0.1) this.yaw += (0 - this.yaw) * damp(1.2, dt)
     view.yaw += (this.yaw - view.yaw) * damp(8, dt)
     view.pitch += (this.pitch - view.pitch) * damp(6, dt)
-    const far = this.top ? 34 : 17 + Math.min(6, this.speed * 0.02)
+    const far = (this.top ? 42 : 25 + Math.min(7, this.speed * 0.022)) * (this.width < this.height ? 1.3 : 1)
     view.far += (far - view.far) * damp(3, dt)
     const a = this.heading + view.yaw - this.bank * 0.12
     const flat = Math.cos(view.pitch) * view.far
