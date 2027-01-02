@@ -115,6 +115,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 
 - `src/game/`: `GameScreen.tsx` 화면, 조작, 들를 곳 고르기, `game.ts` 진행과 사격, `stops.ts` 들를 곳, `route.ts` 길 찾기(A*), `enemies.ts` 로봇, `hazards.ts` 장애물과 조각, `traffic.ts` 무인차, `crowd.ts` 행인, `world.ts` 동네와 충돌, `shading.ts` 눈과 열화상, `effects.ts` 입자, `audio.ts` 효과음(파일 없음).
 - 게임 파일 약 17MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
+- 터치 단추는 `click`이 아니라 `pointerdown`으로 받는다(`GameScreen.tsx`의 `tap`). 한 손가락으로 걷는 동안 다른 손가락이 누르면 `click`이 오지 않기 때문이다. 열화상 단추는 총을 내린 곳에서도 보인다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
 ## 7-2. 서울 하늘 여행 (게임)

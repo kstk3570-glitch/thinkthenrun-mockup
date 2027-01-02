@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import type { Game, Hud, Phase, Result } from './game'
 import { MOST, STOPS } from './stops'
 
@@ -65,6 +65,18 @@ function makeHud(root: HTMLElement, onPhase: (phase: Phase, result?: Result) => 
     }
   }
 }
+
+/** 걷는 손가락을 떼지 않고도 눌리는 단추. 브라우저는 두 번째 손가락에 click을 보내지 않으므로 닿는 순간 움직입니다. */
+const tap = (run: () => void) => ({
+  onPointerDown: (event: ReactPointerEvent) => {
+    event.preventDefault()
+    run()
+  },
+  // 키보드와 화면 읽기 프로그램으로 누를 때
+  onClick: (event: ReactMouseEvent) => {
+    if (event.detail === 0) run()
+  }
+})
 
 function TouchPad({ game, rootRef }: { game: Game; rootRef: React.RefObject<HTMLDivElement> }) {
   const [stick, setStick] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null)
@@ -145,16 +157,22 @@ function TouchPad({ game, rootRef }: { game: Game; rootRef: React.RefObject<HTML
         >
           발사
         </button>
-        <button type="button" aria-pressed={aim} onClick={() => setAim((game.input.aim = !aim))} className={`${round} bottom-[150px] right-[112px] h-14 w-14 text-[15px] ${aim ? 'bg-white/50' : ''}`}>
+        <button type="button" aria-pressed={aim} {...tap(() => setAim((game.input.aim = !game.input.aim)))} className={`${round} touch-none bottom-[150px] right-[112px] h-14 w-14 text-[15px] ${aim ? 'bg-white/50' : ''}`}>
           조준
         </button>
-        <button type="button" onClick={() => game.reload()} className={`${round} bottom-[82px] right-[130px] h-14 w-14 text-[15px]`}>
+        <button type="button" {...tap(() => game.reload())} className={`${round} touch-none bottom-[82px] right-[130px] h-14 w-14 text-[15px]`}>
           장전
         </button>
-        <button type="button" onClick={() => game.toggleThermal()} className={`${round} bottom-[178px] right-8 h-14 w-14 text-[15px] leading-tight`}>
-          열화상
-        </button>
       </div>
+      {/* 총을 내린 곳에서도 끌 수 있게 총 단추와 따로 둡니다. */}
+      <button type="button" {...tap(() => game.toggleThermal())} className={`${round} touch-none bottom-[178px] right-8 h-14 w-14 text-[15px] leading-tight group-data-[thermal=true]/game:border-[#FFC21A] group-data-[thermal=true]/game:bg-[#FFC21A] group-data-[thermal=true]/game:text-night`}>
+        <span className="group-data-[thermal=true]/game:hidden">열화상</span>
+        <span className="hidden group-data-[thermal=true]/game:block">
+          열화상
+          <br />
+          끄기
+        </span>
+      </button>
       <button
         type="button"
         className="pointer-events-auto absolute left-1/2 top-[56%] hidden min-h-[52px] -translate-x-1/2 touch-none bg-[#FFC21A] px-6 text-[17px] font-extrabold text-night group-data-[prompt=true]/game:block"
@@ -511,7 +529,7 @@ export default function GameScreen() {
       {live && touch && game.current && <TouchPad game={game.current} rootRef={root} />}
       {live && (
         <div className={`absolute z-10 flex gap-2 ${touch ? 'portrait:right-3.5 portrait:top-28 landscape:left-1/2 landscape:top-3 landscape:-translate-x-1/2' : 'hidden'}`}>
-          <button type="button" onClick={() => game.current?.pause()} className="min-h-11 border-2 border-white/80 bg-night/50 px-4 text-[15px] font-bold">
+          <button type="button" {...tap(() => game.current?.pause())} className="min-h-11 touch-none border-2 border-white/80 bg-night/50 px-4 text-[15px] font-bold">
             멈춤
           </button>
         </div>
