@@ -80,7 +80,7 @@ export const JOBS: Job[] = [
       { name: 'Zapier', url: 'https://zapier.com', when: '쓰는 앱이 많고 빨리 연결할 때', note: '단계마다 요금이 세어집니다.' },
       { name: 'Make', url: 'https://www.make.com', when: '갈림길이 많은 흐름을 눈으로 그릴 때', note: '흐름이 그림으로 보여 고치기 쉽습니다.' },
       { name: 'n8n', url: 'https://n8n.io', when: '내 서버에서 돌리고 싶을 때', note: '한 번 실행을 한 번으로 셉니다. 서버 관리는 직접 합니다.' },
-      { name: 'GitHub Actions', url: 'https://github.com/features/actions', when: '코드 저장소에서 정해진 시간에 돌릴 때', note: '이 사이트의 논문 수집과 배포를 맡고 있습니다.', used: true }
+      { name: 'GitHub Actions', url: 'https://github.com/features/actions', when: '코드 저장소에서 정해진 시간에 돌릴 때', note: '고친 내용을 이 사이트에 자동으로 올립니다.', used: true }
     ]
   },
   {
@@ -111,7 +111,6 @@ export const BUILT_WITH = [
   { part: '3D 모션', tool: 'Three.js', how: '첫 화면의 막대부터 이 페이지의 모형까지 코드로 그립니다.' },
   { part: '화면', tool: 'React, Tailwind CSS', how: '페이지와 단추, 글 목록을 만듭니다.' },
   { part: '코드 작업', tool: 'Claude Code', how: '첫 화면을 3D로 바꾸는 일을 함께했습니다.' },
-  { part: '논문 모으기', tool: 'GitHub Actions, arXiv', how: '매일 새 논문을 모아 글감으로 쌓아 둡니다.' },
-  { part: '공개', tool: 'Cloudflare Pages', how: '고친 내용을 사이트에 올립니다.' },
+  { part: '공개', tool: 'GitHub Actions, Cloudflare Pages', how: '고친 내용을 사이트에 올립니다.' },
   { part: '모의매매', tool: 'Python, FastAPI', how: '긴 기간의 모의매매를 내 컴퓨터에서 돌립니다.' }
 ]
