@@ -1,20 +1,44 @@
 import type { evaluate } from '../trading/engine'
 
+const percent = (value: number) => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(2)}%`
+
 export default function EvaluationResults({ result }: { result: ReturnType<typeof evaluate> }) {
-  return <div className="mt-4 space-y-2 text-sm">
-    <p className="text-xs text-muted">단순 보유는 전략과 같은 초기 매수 비중과 진입 비용을 적용합니다. 미청산 자산은 종가로 평가합니다.</p>
-    <div className="overflow-x-auto"><table className="w-full text-left">
-      <thead><tr><th>구간</th><th>전략 수익률</th><th>전략 MDD</th><th>보유 수익률</th><th>보유 MDD</th><th>체결</th></tr></thead>
-      <tbody>{([['전체', result.overall], ['훈련', result.training], ['검증', result.validation]] as const).map(([label, row]) =>
-        row && <tr key={label}>
-          <td className="py-2">{label} · {row.bars}봉</td>
-          <td>{row.strategyReturn.toFixed(2)}%</td><td>{row.strategyDrawdown.toFixed(2)}%</td>
-          <td>{row.holdReturn.toFixed(2)}%</td><td>{row.holdDrawdown.toFixed(2)}%</td><td>{row.trades}</td>
-        </tr>)}</tbody>
-    </table></div>
-    <p className="text-xs text-muted">평가 종료 · {new Date(result.overall.end + 900000).toLocaleString('ko-KR')}</p>
-    <p className="text-xs text-muted">{result.validation
-      ? '앞 약 70%와 뒤 약 30%를 분리합니다. 검증은 초기 자금으로 다시 시작하며 이전 봉은 지표 계산에만 사용합니다.'
-      : '구간 분리에 필요한 봉이 부족합니다.'} 설정값 자동 최적화는 수행하지 않습니다.</p>
-  </div>
+  return (
+    <div className="mt-7 flex flex-col gap-5">
+      <div className="grid grid-cols-3 gap-4">
+        {[
+          ['이 규칙대로', percent(result.overall.strategyReturn)],
+          ['그냥 들고 있기', percent(result.overall.holdReturn)],
+          ['사고판 횟수', `${result.overall.trades}번`]
+        ].map(([name, value]) => (
+          <div key={name}>
+            <p className="text-[clamp(22px,3vw,40px)] font-extrabold leading-[1.2] tabular-nums">{value}</p>
+            <p className="text-[15px] text-[#565B69]">{name}</p>
+          </div>
+        ))}
+      </div>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="구간별 백테스트 결과">
+        <table className="w-full min-w-[560px] text-left text-[17px] tabular-nums">
+          <thead className="text-[15px] text-[#565B69]">
+            <tr>{['구간', '전략 수익률', '전략 최대 낙폭', '보유 수익률', '보유 최대 낙폭', '체결'].map((name) => <th key={name} className="py-2 pr-4 font-bold">{name}</th>)}</tr>
+          </thead>
+          <tbody>
+            {([['전체', result.overall], ['훈련', result.training], ['검증', result.validation]] as const).map(([label, row]) => row && (
+              <tr key={label} className="border-t border-[#A9AEBC]">
+                <td className="py-3 pr-4 font-bold">{label} {row.bars}봉</td>
+                <td>{percent(row.strategyReturn)}</td><td>{row.strategyDrawdown.toFixed(2)}%</td>
+                <td>{percent(row.holdReturn)}</td><td>{row.holdDrawdown.toFixed(2)}%</td><td>{row.trades}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-[15px] leading-[1.6] text-[#565B69]">
+        {result.validation
+          ? '앞 70%를 훈련, 뒤 30%를 검증으로 나누고 검증은 처음 자금으로 다시 시작합니다.'
+          : '구간을 나누기에는 봉이 부족합니다.'}{' '}
+        단순 보유에도 같은 매수 비중과 비용을 적용했습니다. {new Date(result.overall.end + 900000).toLocaleString('ko-KR')}까지의 시세입니다.
+      </p>
+    </div>
+  )
 }

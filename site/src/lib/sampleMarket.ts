@@ -1,9 +1,10 @@
 import { backtest, type Candle, type Settings } from '../trading/engine'
+import type { CandleRun } from '../motion/candles'
 
 const BAR = 900000
 
 /** 소개 화면용으로 지어낸 시세입니다. 실제 시장 가격이 아닙니다. */
-export const sampleCandles: Candle[] = (() => {
+const sampleCandles: Candle[] = (() => {
   let seed = 11
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const out: Candle[] = []
@@ -16,9 +17,7 @@ export const sampleCandles: Candle[] = (() => {
   return out
 })()
 
-export const barIndex = (time: number) => time / BAR - 1
-
-export const average = (end: number, period: number) => {
+const average = (end: number, period: number) => {
   let sum = 0
   for (let i = end - period + 1; i <= end; i++) sum += sampleCandles[i].close
   return sum / period
@@ -29,7 +28,10 @@ export function trySample(fast: number, slow: number) {
   const settings: Settings = { initial: 1000, allocation: 100, fast, slow, strategy: 'sma' }
   const { portfolio, equity } = backtest(sampleCandles, settings)
   const hold = sampleCandles[sampleCandles.length - 1].close / sampleCandles[0].open - 1
-  return { fast, slow, fills: portfolio.fills, result: equity / 1000 - 1, hold }
+  const run: CandleRun = {
+    candles: sampleCandles,
+    fills: portfolio.fills,
+    lines: [fast, slow].map((period) => sampleCandles.map((_, i) => average(i, Math.min(period, i + 1))))
+  }
+  return { ...run, fast, slow, result: equity / 1000 - 1, hold }
 }
-
-export type SampleRun = ReturnType<typeof trySample>

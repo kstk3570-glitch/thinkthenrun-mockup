@@ -1,7 +1,8 @@
-export type Candle = { time: number; open: number; close: number }
+/** high·low는 TriCore처럼 고가와 저가로 판단하는 전략에만 필요합니다. */
+export type Candle = { time: number; open: number; close: number; high?: number; low?: number }
 export type Fill = { time: number; side: 'buy' | 'sell'; price: number; quantity: number; fee: number; realized: number }
 export type Portfolio = { cash: number; quantity: number; cost: number; lastTime: number; fills: Fill[] }
-export type Strategy = 'sma' | 'ema' | 'rsi' | 'channel' | 'momentum'
+export type Strategy = 'sma' | 'ema' | 'rsi' | 'channel' | 'momentum' | 'tricore'
 export type Settings = { initial: number; allocation: number; fast: number; slow: number; strategy?: Strategy }
 export const defaults: Settings = { initial: 1000, allocation: 25, fast: 7, slow: 25, strategy: 'sma' }
 export const feeRate = 0.001
@@ -11,8 +12,29 @@ export function createPortfolio(initial: number): Portfolio {
   return { cash: initial, quantity: 0, cost: 0, lastTime: 0, fills: [] }
 }
 
+/** TriCore 표시기와 같은 계산: 직전 slow봉 박스 위로 처음 나가면 매수, 직전 fast봉 저가 아래로 내려가면 매도 */
+function triCoreSignal(candles: Candle[], index: number, { fast, slow }: Settings): 'buy' | 'sell' | null {
+  if (index < slow + 1) return null
+  const high = (i: number) => candles[i].high ?? NaN
+  const low = (i: number) => candles[i].low ?? NaN
+  const above = (i: number) => {
+    let top = -Infinity
+    for (let j = i - slow; j < i; j++) top = Math.max(top, high(j))
+    return high(i) > top
+  }
+  let floor = Infinity
+  for (let j = index - fast; j < index; j++) floor = Math.min(floor, low(j))
+  // 한 봉이 양쪽을 모두 건드리면 손절선을 먼저 따릅니다.
+  if (low(index) < floor) return 'sell'
+  return above(index) && !(index > slow + 1 && above(index - 1)) ? 'buy' : null
+}
+
+/** 첫 신호가 나온 뒤 체결까지 더 필요한 봉 수 */
+const lead = (settings: Settings) => (settings.strategy === 'tricore' ? 2 : 1)
+
 export function signal(candles: Candle[], index: number, settings: Settings): 'buy' | 'sell' | null {
   if (index < settings.slow) return null
+  if (settings.strategy === 'tricore') return triCoreSignal(candles, index, settings)
   const closes = candles.slice(Math.max(0, index-settings.slow*3), index+1).map(c => c.close)
   const last = closes[closes.length-1]
   if (settings.strategy === 'rsi') {
@@ -110,9 +132,13 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
     settings.fast < 2 || settings.slow <= settings.fast || settings.slow > 100) {
     throw new Error('Invalid evaluation settings')
   }
-  const warmup = Math.max(0, start - settings.slow - 1)
+  const warmup = Math.max(0, start - settings.slow - lead(settings))
   for (let i = warmup; i < end; i++) {
     const candle = candles[i]
+    if (settings.strategy === 'tricore' && !(Number(candle.low) > 0 && Number(candle.high) >= Math.max(candle.open, candle.close) &&
+      Number(candle.low) <= Math.min(candle.open, candle.close))) {
+      throw new Error('TriCore needs high and low prices')
+    }
     if (![candle.time, candle.open, candle.close].every(Number.isFinite) || candle.open <= 0 || candle.close <= 0 ||
       (i > warmup && candle.time - candles[i - 1].time !== 900000)) {
       throw new Error('Invalid or missing 15-minute candle')
@@ -125,7 +151,7 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
   let holdDrawdown = 0
   let holdCash = settings.initial
   let holdQuantity = 0
-  const firstTradable = Math.max(start, settings.slow + 1)
+  const firstTradable = Math.max(start, settings.slow + lead(settings))
   for (let i = start; i < end; i++) {
     portfolio = step(portfolio, candles, i, settings)
     if (i === firstTradable) {
@@ -154,7 +180,7 @@ export function evaluateWindow(candles: Candle[], settings: Settings, start: num
 export function evaluate(candles: Candle[], settings: Settings) {
   if (candles.length <= settings.slow + 1) throw new Error('Insufficient candles')
   const overall = evaluateWindow(candles, settings, 0, candles.length)
-  const minimum = settings.slow + 2
+  const minimum = settings.slow + lead(settings) + 1
   if (candles.length < minimum * 2) return { overall, training: null, validation: null }
   const split = Math.min(candles.length - minimum, Math.max(minimum, Math.floor(candles.length * 0.7)))
   return {

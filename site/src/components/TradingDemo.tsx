@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { actionButton, body, itemTitle, labTitle, plainButton as btn } from './ui'
 
 type Scenario = 'normal' | 'partial' | 'canceled' | 'timeout'
 type DemoEvent = { id: string; side: string; filled: number; price: number; fee: number; outcome: string }
@@ -21,7 +22,6 @@ const phases: Record<string, string> = {
   blocked: '후속 주문 차단', unknown: '결과 불명확', pending: '응답 대기',
   filled: '전량 체결', open: '주문 접수', review: '검토 필요'
 }
-const btn = 'rounded-full border border-line px-4 py-2 text-sm font-bold hover:bg-rose-50 disabled:opacity-50'
 const explanations: Record<string, string> = {
   settled: '확인된 체결을 반영하고 다음 봉을 평가합니다. 신호가 없으면 자산은 유지됩니다.',
   partial: '일부 수량만 체결되어 주문 상태를 재확인합니다.',
@@ -79,52 +79,52 @@ export default function TradingDemo({ worker = false }: { worker?: boolean }) {
     finally { setLoading(false) }
   }
   const current = report?.steps[index]
-  return <section className="rounded-2xl border border-line bg-white/75 p-5">
-    <h2 className="text-xl font-extrabold">가상 체결 시나리오</h2>
-    <p className="mt-1 text-sm text-muted">
-      합성 시세로 주문 흐름을 재생합니다. {worker ? '로컬 작업 프로세스에서 실행합니다.' : '미리 생성한 오프라인 검증 결과를 재생합니다.'}
-      {' '}실제 주문은 발생하지 않습니다.
+  return <section aria-labelledby="demo-title" className="font-display text-night">
+    <h2 id="demo-title" className={labTitle}>주문이 꼬이면 어떻게 되나</h2>
+    <p className={`${body} mt-3 max-w-[40em] text-[#444855]`}>
+      지어낸 시세로 주문이 처리되는 과정을 한 단계씩 보여 줍니다. {worker ? '로컬 작업 프로세스에서 실행합니다.' : '미리 계산해 둔 결과를 재생합니다.'}
+      {' '}실제 주문은 없습니다.
     </p>
     <div className="mt-4 flex flex-wrap items-center gap-2">
-      <select aria-label="검증 시나리오" className={btn} value={scenario} disabled={loading}
+      <select aria-label="검증 시나리오" className="min-h-[52px] border-2 border-night bg-white px-4 text-[17px] font-bold" value={scenario} disabled={loading}
         onChange={e => { setScenario(e.target.value as Scenario); setPlaying(false); setReport(null); setError('') }}>
         {Object.entries(names).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
-      <button className={btn} disabled={loading} onClick={() => void run()}>{loading ? '불러오는 중' : '시나리오 재생'}</button>
+      <button className={actionButton} disabled={loading} onClick={() => void run()}>{loading ? '불러오는 중' : '시나리오 재생'}</button>
       {report && <button className={btn} onClick={() => setPlaying(p => !p)} disabled={index >= report.steps.length - 1}>
         {playing ? '일시정지' : '계속'}
       </button>}
     </div>
-    {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
-    {report && current && <div className="mt-4 space-y-2 text-sm">
-      <p className="font-bold">{names[report.scenario]} · 단계 {index + 1} / {report.steps.length}</p>
-      <progress aria-label="시나리오 재생 진행률" className="w-full" value={index + 1} max={report.steps.length} />
+    {error && <p role="alert" className="mt-3 text-[17px] font-bold text-magenta-deep">{error}</p>}
+    {report && current && <div className="mt-7 space-y-4 text-[17px] leading-[1.65]">
+      <p className="font-bold">{names[report.scenario]}, 단계 {index + 1} / {report.steps.length}</p>
+      <progress aria-label="시나리오 재생 진행률" className="block h-3 w-full appearance-none border-0 bg-white [&::-moz-progress-bar]:bg-magenta [&::-webkit-progress-bar]:bg-white [&::-webkit-progress-value]:bg-magenta" value={index + 1} max={report.steps.length} />
       <p>{phases[current.phase] ?? current.phase} · 현금 {current.cash.toFixed(2)} USDT · 보유 {current.quantity.toFixed(8)}</p>
-      <section className="rounded-xl border border-line bg-white p-4" aria-label="시나리오 단계 상세">
-        <h3 className="font-bold">단계 상세 · {current.candle ?? '—'}번 합성 봉</h3>
+      <section className="border-t-2 border-night pt-5" aria-label="시나리오 단계 상세">
+        <h3 className={itemTitle}>단계 상세, {current.candle ?? '—'}번 봉</h3>
         <p className="mt-1">{explanations[current.phase] ?? '주문 상태를 확인합니다.'}</p>
-        <dl className="mt-3 grid gap-2 sm:grid-cols-2">
-          <div><dt className="text-muted">합성 시가</dt><dd>{current.price?.toFixed(3) ?? '—'}</dd></div>
-          <div><dt className="text-muted">이전 봉 신호</dt><dd>{current.signal === 'buy' ? '매수' : current.signal === 'sell' ? '매도' : '없음'}</dd></div>
-          <div><dt className="text-muted">주문 상태</dt><dd>{phases[current.phase] ?? current.phase}</dd></div>
-          <div><dt className="text-muted">미확인 주문</dt><dd>{current.active ? `${current.active.side === 'buy' ? '매수' : '매도'} · ${current.active.amount.toFixed(8)}` : '없음'}</dd></div>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
+          <div><dt className="text-[15px] text-[#565B69]">합성 시가</dt><dd>{current.price?.toFixed(3) ?? '—'}</dd></div>
+          <div><dt className="text-[15px] text-[#565B69]">이전 봉 신호</dt><dd>{current.signal === 'buy' ? '매수' : current.signal === 'sell' ? '매도' : '없음'}</dd></div>
+          <div><dt className="text-[15px] text-[#565B69]">주문 상태</dt><dd>{phases[current.phase] ?? current.phase}</dd></div>
+          <div><dt className="text-[15px] text-[#565B69]">미확인 주문</dt><dd>{current.active ? `${current.active.side === 'buy' ? '매수' : '매도'} · ${current.active.amount.toFixed(8)}` : '없음'}</dd></div>
         </dl>
-        {current.active && <p className="mt-2 break-all text-xs text-muted">주문 ID · {current.active.id}</p>}
+        {current.active && <p className="mt-2 break-all text-[15px] text-[#565B69]">주문 ID · {current.active.id}</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           <button className={btn} disabled={index === 0} onClick={() => { setPlaying(false); setIndex(i => Math.max(0,i-1)) }}>이전 단계</button>
           <button className={btn} disabled={index === report.steps.length-1} onClick={() => { setPlaying(false); setIndex(i => Math.min(report.steps.length-1,i+1)) }}>다음 단계</button>
         </div>
-        <label className="mt-3 block">단계 이동
-          <input className="block w-full" type="range" min={0} max={report.steps.length-1} value={index}
+        <label className="mt-5 block font-bold">단계 이동
+          <input className="block h-11 w-full cursor-grab accent-magenta" type="range" min={0} max={report.steps.length-1} value={index}
             onChange={e => { setPlaying(false); setIndex(Number(e.target.value)) }} />
         </label>
         <h4 className="mt-3 font-bold">이 단계까지 확인된 체결</h4>
-        {!current.events?.length ? <p className="text-muted">확인된 체결이 없습니다.</p> :
+        {!current.events?.length ? <p className="text-[#565B69]">확인된 체결이 없습니다.</p> :
           <ul>{current.events.map(e => <li key={e.id}>{e.side === 'buy' ? '매수' : '매도'} · {e.filled.toFixed(8)} · {e.price.toFixed(3)} · 수수료 {e.fee.toFixed(4)}</li>)}</ul>}
       </section>
-      <details><summary className="cursor-pointer font-bold">전체 단계 목록</summary>
-        <ol className="mt-2 space-y-1">{report.steps.map((s,i) => <li key={i}>
-          <button className={btn} aria-current={index === i ? 'step' : undefined}
+      <details><summary className="min-h-11 cursor-pointer font-bold">전체 단계 목록</summary>
+        <ol className="mt-3 flex flex-wrap gap-2">{report.steps.map((s,i) => <li key={i}>
+          <button className={`${btn} aria-[current=step]:bg-night aria-[current=step]:text-white`} aria-current={index === i ? 'step' : undefined}
             onClick={() => { setPlaying(false); setIndex(i) }}>{i+1} · {phases[s.phase] ?? s.phase}</button>
         </li>)}</ol>
       </details>

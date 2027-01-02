@@ -1,4 +1,3 @@
-import type { Candle } from './engine'
 import type { ChartCandle } from './tricore'
 
 export type Symbol = 'BTCUSDT' | 'ETHUSDT'
@@ -18,8 +17,4 @@ export async function getChartCandles(symbol: Symbol, signal: AbortSignal): Prom
   if (!candles.length || Date.now() - candles[candles.length - 1].time > 1800000 ||
     candles.some((c,i) => i > 0 && c.time-candles[i-1].time !== 900000)) throw new Error('오래되었거나 누락된 시세')
   return candles
-}
-
-export async function getCandles(symbol: Symbol, signal: AbortSignal): Promise<Candle[]> {
-  return (await getChartCandles(symbol, signal)).map(({time,open,close}) => ({time,open,close}))
 }

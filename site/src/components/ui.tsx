@@ -22,3 +22,12 @@ export function Facts({ items, line }: { items: [string, ReactNode][]; line: str
     </dl>
   )
 }
+
+// 실험실 조작부
+export const actionButton =
+  'inline-flex min-h-[52px] items-center justify-center bg-night px-6 text-[17px] font-bold text-white enabled:hover:bg-[#30333D] disabled:cursor-not-allowed disabled:opacity-35'
+export const plainButton =
+  'inline-flex min-h-[52px] items-center justify-center border-2 border-night px-5 text-[17px] font-bold enabled:hover:bg-night enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35'
+export const field =
+  'mt-1.5 block min-h-[52px] w-full min-w-0 border-2 border-night bg-white px-4 text-[17px] font-normal tabular-nums text-night disabled:opacity-50'
+export const labTitle = 'text-[clamp(26px,2.8vw,38px)] font-extrabold leading-[1.25] tracking-[-0.02em]'

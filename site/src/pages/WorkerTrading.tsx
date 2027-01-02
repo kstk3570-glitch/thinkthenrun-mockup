@@ -113,7 +113,7 @@ export default function WorkerTrading() {
             <label key={key}>{label}<input type="number" className="block w-full rounded border p-2" disabled={state.running || !!state.coordinator_session?.running || !!review}
               value={Number.isNaN(draft[key]) ? '' : draft[key]} onChange={e => setDraft({ ...draft, [key]: e.target.valueAsNumber })} /></label>)}
         </div>
-        <StrategySelector settings={draft} disabled={!!review}
+        <StrategySelector triCore={false} symbol={symbol} settings={draft} disabled={!!review}
           onChange={setDraft} />
         {!state.strategy_api_version && <p role="status" className="text-sm text-amber-700">현재 작업 서버는 이전 버전입니다. 실행 중인 세션 종료 후 서버를 재시작하면 새 전략을 적용할 수 있습니다.</p>}
         <button className={btn + ' mt-3'} disabled={busy || !!review || state.running || !!state.coordinator_session?.running || (!state.strategy_api_version && (draft.strategy ?? 'sma') !== 'sma') || !validConfiguration({ ...draft, symbol, risk_limit: riskLimit })}
