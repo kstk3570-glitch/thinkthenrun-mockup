@@ -2,7 +2,7 @@ import { Mesh, TextureLoader, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 // 지도와 모델을 만드는 코드는 site/blender/seoul에 있습니다. 파일을 바꾸면 이 숫자를 올립니다.
-const VERSION = 2
+const VERSION = 3
 const at = (file: string) => `${import.meta.env.BASE_URL}seoul/${file}?v=${VERSION}`
 
 export type Info = { x0: number; y0: number; tile: number; cols: number; rows: number; cell: number; shops: string[] }
@@ -79,7 +79,7 @@ export async function loadAssets(onProgress: (ratio: number) => void): Promise<A
   let done = 0
   const count = <T,>(job: Promise<T>) =>
     job.then((value) => {
-      onProgress(++done / 7)
+      onProgress(++done / 8)
       return value
     })
   const loader = new GLTFLoader()
@@ -88,7 +88,7 @@ export async function loadAssets(onProgress: (ratio: number) => void): Promise<A
     count(inflate('ground.bin')),
     count(loadPack('skyline.bin')),
     count(new TextureLoader().loadAsync(at('seoul.jpg'))),
-    ...['traveler', 'street', 'landmarks'].map((name) => count(loader.loadAsync(at(`${name}.glb`)).then((g) => g.scene as Object3D)))
+    ...['traveler', 'street', 'landmarks', 'drones'].map((name) => count(loader.loadAsync(at(`${name}.glb`)).then((g) => g.scene as Object3D)))
   ])
   const w = (info.cols * info.tile) / info.cell + 1
   const n = ground.length / 2

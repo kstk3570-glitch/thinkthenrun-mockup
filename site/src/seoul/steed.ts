@@ -6,7 +6,7 @@ const TAU = Math.PI * 2
 const TAIL = ['tail1', 'tail2', 'tail3', 'tail4', 'tail5']
 const FLAPS: [string, number, number][] = [['flap1', 0.55, 0], ['flap2', 0.8, 1.3], ['flap3', 0.6, 2.4]]
 
-export type Flight = { time: number; speed: number; rise: number; bank: number; push: number; boost: boolean }
+export type Flight = { time: number; speed: number; rise: number; bank: number; push: number; boost: boolean; aim: { yaw: number; pitch: number; breath: number } }
 
 /** 여행자가 타는 큰 날개 생물 나래. 정해진 동작을 되풀이하지 않고 비행 상태와 바람에 맞춰 뼈를 움직인다. */
 export class Steed {
@@ -56,7 +56,13 @@ export class Steed {
     this.group.scale.setScalar(1.15)
   }
 
-  update(dt: number, { time: t, speed, rise, bank, push, boost }: Flight) {
+  /** 불이 나오는 입 안쪽의 화면 좌표 */
+  mouth(out: Vector3) {
+    this.bones.head.updateWorldMatrix(true, false)
+    return this.bones.head.localToWorld(out.set(0, -0.28, -1.5))
+  }
+
+  update(dt: number, { time: t, speed, rise, bank, push, boost, aim }: Flight) {
     const { bones, models } = this
     const fast = clamp(speed / 260, 0, 1)
     // 바람: 주기가 다른 물결을 겹쳐 되풀이가 눈에 띄지 않게 한다.
@@ -96,10 +102,13 @@ export class Steed {
     this.group.position.y = heave * 0.42 + this.gust * 0.22
     bones.root.rotation.set(-heave * 0.035 + wind(2) * 0.02, 0, this.gust * 0.05)
     bones.hip.rotation.set(heave * 0.07 - 0.03, 0, 0)
-    bones.neck1.rotation.set(0.06 - heave * 0.07 + wind(3) * 0.03, -bank * 0.16 + wind(4) * 0.04, 0)
-    bones.neck2.rotation.set(0.02 + heave * 0.05 - fast * 0.07, -bank * 0.2 + wind(4.6) * 0.05, -bank * 0.06)
-    bones.head.rotation.set(-0.1 + heave * 0.05 + rise * 0.08, -bank * 0.22 + wind(5.4) * 0.09, -bank * 0.1 + wind(6) * 0.05)
-    bones.jaw.rotation.x = -0.03 - Math.max(0, Math.sin(t * 0.41) - 0.86) * 1.9 - (boost ? 0.1 : 0)
+    // 드론을 겨누면 목을 그쪽으로 틀고, 불을 뿜는 동안 턱을 벌리고 머리를 떤다.
+    const calm = 1 - aim.breath * 0.7
+    const roar = aim.breath * Math.sin(t * 47) * 0.012
+    bones.neck1.rotation.set(0.06 - heave * 0.07 + wind(3) * 0.03 * calm + aim.pitch * 0.2 + aim.breath * 0.1, -bank * 0.16 * calm + wind(4) * 0.04 * calm - aim.yaw * 0.26, 0)
+    bones.neck2.rotation.set(0.02 + heave * 0.05 - fast * 0.07 + aim.pitch * 0.3, -bank * 0.2 * calm + wind(4.6) * 0.05 * calm - aim.yaw * 0.32, -bank * 0.06)
+    bones.head.rotation.set(-0.1 + heave * 0.05 + rise * 0.08 * calm + aim.pitch * 0.5 - aim.breath * 0.06 + roar, -bank * 0.22 * calm + wind(5.4) * 0.09 * calm - aim.yaw * 0.42 + roar, -bank * 0.1 + wind(6) * 0.05)
+    bones.jaw.rotation.x = -0.03 - Math.max(0, Math.sin(t * 0.41) - 0.86) * 1.9 - (boost ? 0.1 : 0) - aim.breath * 0.52
 
     // 꼬리는 마디마다 앞 마디를 뒤늦게 따라간다.
     let yaw = bank * 0.3

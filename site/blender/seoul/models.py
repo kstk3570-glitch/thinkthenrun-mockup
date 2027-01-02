@@ -4,6 +4,7 @@ import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import bpy, bmesh
 from mathutils import Vector, Matrix
+import drones
 import steed
 from kit import reset, obj, place, box, cyl, ball, tube, skin, loft, both, flat, join, cut, mirror, look
 
@@ -369,7 +370,7 @@ def street():
 
 
 LAND = [ntower, lotte, b63, assembly, palace, gwanghwamun, sungnyemun, heunginjimun, gyeonghoeru, ddp, olympic, worldcup, peace]
-for name, make in (('traveler', traveler), ('street', street), ('landmarks', lambda: [f() for f in LAND])):
+for name, make in (('traveler', traveler), ('street', street), ('drones', lambda: drones.build(C, finish)), ('landmarks', lambda: [f() for f in LAND])):
     if ONLY and name not in ONLY: continue
     reset()
     parts = make()
@@ -389,6 +390,15 @@ for name, make in (('traveler', traveler), ('street', street), ('landmarks', lam
         elif name == 'street':
             for i, o in enumerate(parts): r = max(o.dimensions); o.scale = (3 / r,) * 3; o.location = (i % 6 * 3.6, -(i // 6) * 4.5, 0)
             eye, target, lens = (16, -15, 9), (9, -2, 1), 45
+        elif name == 'drones':
+            at = {'top': (0, 0), 'ray': (13, 0), 'jelly': (26, 0), 'fly': (0, -15), 'worm': (13, -15), 'boss': (31, -17)}
+            for o in parts:
+                x, y = next(v for k, v in at.items() if o.name.startswith(k)); o.location += Vector((x, y, 0))
+                if o.name == 'wormSeg': o.location.y -= 3
+                if o.name == 'flyWing': o.location.x += .5
+                if o.name == 'bossPod': o.location.x -= 13
+                if o.name == 'bossRingB': o.rotation_euler = (1.2, .3, 0)
+            eye, target, lens = (-4, 32, 26), (15, -8, 0), 40
         else:
             for o in parts:
                 if o.name in ('magpie', 'wingL', 'wingR'): o.location += Vector((1.7, .5, 1))
