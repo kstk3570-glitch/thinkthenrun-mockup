@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { OUTLOOK, SOURCES, jobById, majorById, rateText, typesOfJob, type Job } from '../lib/career'
+import { OUTLOOK, SOURCES, jobById, majorById, majorPath, rateText, typesOfJob, type Job } from '../lib/career'
 import { MAX_JOBS, toggleJob, usePicks } from '../lib/careerPicks'
 import { body, itemTitle, textLink } from './ui'
 
@@ -56,7 +56,7 @@ export function JobCard({ job, from, children }: { job: Job; from?: string; chil
             <dt className="text-[#565B69]">{from ? '다른 학과' : '관련 학과'}</dt>
             <dd className="flex flex-wrap gap-x-4">
               {majors.map((id) => (
-                <Link key={id} to={`/career?major=${id}`} className="inline-flex min-h-8 items-center font-bold underline underline-offset-4 hover:text-magenta-deep">
+                <Link key={id} to={majorPath(id)} className="inline-flex min-h-8 items-center font-bold underline underline-offset-4 hover:text-magenta-deep">
                   {majorById(id)!.name}
                 </Link>
               ))}
