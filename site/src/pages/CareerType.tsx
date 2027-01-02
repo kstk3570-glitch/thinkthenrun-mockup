@@ -2,14 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import CareerHeader from '../components/CareerHeader'
 import { JobCard, PickBar, SourceLinks } from '../components/CareerJobs'
+import CareerQuiz from '../components/CareerQuiz'
 import PageMeta from '../components/PageMeta'
-import { bandTitle, body, field, itemTitle, pageMain, plainButton, textLink, wrap } from '../components/ui'
+import { actionButton, bandTitle, body, field, itemTitle, pageMain, plainButton, textLink, wrap } from '../components/ui'
 import { JOBS, QUESTIONS, TYPES, jobById, jobsFor, topTypes } from '../lib/career'
-import { MAX_JOBS, setMine, toggleJob, usePicks } from '../lib/careerPicks'
+import { MAX_JOBS, setMine, setQuiz, toggleJob, usePicks } from '../lib/careerPicks'
+import { QUIZ_LENGTH } from '../lib/careerQuiz'
 import { organization, webPage, website } from '../lib/structured-data'
 
 const TITLE = '성격유형과 직업 선택 | ThinkThenRun'
-const DESCRIPTION = '문장 18개로 내 직업 흥미유형을 가늠하고, 닮은 직업과 고르는 순서를 봅니다. 답은 저장하지 않습니다.'
+const DESCRIPTION = '내 성격유형을 고르고 질문 다섯 개에 답하면 맞는 직업을 추천합니다. 답은 저장하지 않습니다.'
 const ANSWERS = ['아니다', '보통', '그렇다']
 
 const STEPS: [string, string][] = [
@@ -107,7 +109,7 @@ function ScoreTable() {
 }
 
 export default function CareerType() {
-  const { mine } = usePicks()
+  const { mine, quiz } = usePicks()
   const [answers, setAnswers] = useState<(number | null)[]>(() => QUESTIONS.map(() => null))
   const resultRef = useRef<HTMLElement>(null)
   const { hash } = useLocation()
@@ -127,7 +129,11 @@ export default function CareerType() {
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
   }
   const finish = () => show(TYPES.map((_, type) => QUESTIONS.reduce((sum, [kind], i) => sum + (kind === type ? answers[i] ?? 0 : 0), 0)))
-  const pickType = (i: number) => show(TYPES.map((_, k) => (k === i ? 6 : 0)))
+  /** 유형을 고르면 그 유형의 질문을 처음부터 묻습니다. 문장 18개의 점수가 있으면 이어서 씁니다. */
+  const pickType = (type: number, base: number[] | null) => {
+    setQuiz({ type, base, answers: Array(QUIZ_LENGTH).fill(null) }, base)
+    requestAnimationFrame(() => document.getElementById('quiz')?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+  }
 
   return (
     <main id="main" tabIndex={-1} className={pageMain}>
@@ -137,14 +143,15 @@ export default function CareerType() {
         imageAlt="ThinkThenRun 성격유형과 직업 선택"
         jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/career/type', TITLE, DESCRIPTION), organization] }}
       />
-      <CareerHeader index={2}>끌리는 일의 모양을 여섯 가지로 나눠 봅니다. 내 유형과 닮은 직업, 그리고 고르는 순서를 알려 드립니다.</CareerHeader>
+      <CareerHeader index={2}>내 성격유형을 고르고 질문 다섯 개에 답해 보세요. 맞는 직업과 그 까닭을 알려 드립니다.</CareerHeader>
 
       <section aria-labelledby="types-title">
         <div className={`${wrap} flex flex-col gap-9 py-[clamp(48px,6vw,88px)]`}>
           <div className="flex flex-col gap-4">
-            <h2 id="types-title" className={bandTitle}>여섯 가지 흥미유형</h2>
+            <h2 id="types-title" className={bandTitle}>내 성격유형을 고르세요</h2>
             <p className={`${body} max-w-[44em]`}>
-              심리학자 홀랜드가 직업 흥미를 나눈 방식입니다. 이미 내 유형을 안다면 바로 고르고, 모르면 아래 문장에 답해 보세요.
+              가장 나와 가까운 것 하나를 누르면 그 유형에 맞춘 질문이 나옵니다. 심리학자 홀랜드가 직업 흥미를 나눈 여섯 유형입니다.{' '}
+              <a href="#ask" className="font-bold underline underline-offset-4 hover:text-magenta-deep">잘 모르겠다면 문장 18개로 알아보세요.</a>
             </p>
           </div>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -152,8 +159,8 @@ export default function CareerType() {
               <li key={type.name}>
                 <button
                   type="button"
-                  aria-pressed={top[0] === i}
-                  onClick={() => pickType(i)}
+                  aria-pressed={quiz?.type === i}
+                  onClick={() => pickType(i, quiz ? quiz.base : mine)}
                   className="group flex h-full w-full items-stretch gap-4 border-2 border-night text-left hover:bg-fog aria-pressed:bg-night aria-pressed:text-white"
                 >
                   <span aria-hidden="true" className="w-4 shrink-0 border-r-2 border-night" style={{ background: type.color }} />
@@ -168,12 +175,14 @@ export default function CareerType() {
         </div>
       </section>
 
-      <section aria-labelledby="ask-title" className="bg-[#4CC3F5]">
+      {quiz && <CareerQuiz key={quiz.type} quiz={quiz} />}
+
+      <section id="ask" aria-labelledby="ask-title" className="scroll-mt-14 bg-[#4CC3F5]">
         <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
           <div className="flex flex-col gap-4">
-            <h2 id="ask-title" className={bandTitle}>문장 18개로 가늠해 보기</h2>
+            <h2 id="ask-title" className={bandTitle}>내 유형을 모르겠다면</h2>
             <p className={`${body} max-w-[44em]`}>
-              잘하는지보다 하고 싶은지를 떠올리며 답하세요. 답은 이 화면에서만 쓰고 저장하거나 보내지 않습니다.
+              문장 18개에 답하면 가까운 유형을 알려 드립니다. 잘하는지보다 하고 싶은지를 떠올리며 답하세요. 답은 이 화면에서만 쓰고 저장하거나 보내지 않습니다.
             </p>
           </div>
           <ol className="grid gap-x-12 border-b-2 border-night lg:grid-cols-2">
@@ -221,17 +230,21 @@ export default function CareerType() {
         </div>
       </section>
 
-      {mine && (
+      {mine && !quiz && (
         <section ref={resultRef} aria-labelledby="result-title" className="scroll-mt-14">
           <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
             {top.length ? (
               <>
                 <h2 id="result-title" className={bandTitle}>
-                  {mine.filter((value) => value > 0).length === 1 ? `${TYPES[top[0]].name}이라면`
-                    : mine[top[0]] === mine[top[1]]
+                  {mine[top[0]] === mine[top[1]]
                       ? `${TYPES[top[0]].name}과 ${TYPES[top[1]].name}이 함께 높습니다`
                       : `${TYPES[top[0]].name}이 가장 높고, 다음은 ${TYPES[top[1]].name}입니다`}
                 </h2>
+                <div className="flex flex-wrap gap-3">
+                  {top.map((i) => (
+                    <button key={i} type="button" onClick={() => pickType(i, mine)} className={actionButton}>{TYPES[i].name} 질문 {QUIZ_LENGTH}개에 이어서 답하기</button>
+                  ))}
+                </div>
                 <dl className="grid gap-3 lg:max-w-[760px]">
                   {TYPES.map((type, i) => (
                     <div key={type.name} className="grid grid-cols-[72px_minmax(0,1fr)_48px] items-center gap-4">

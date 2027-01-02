@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { OUTLOOK, SOURCES, jobById, majorById, rateText, typesOfJob, type Job } from '../lib/career'
 import { MAX_JOBS, toggleJob, usePicks } from '../lib/careerPicks'
@@ -28,7 +29,7 @@ export function outlookText(job: Job) {
   return `${OUTLOOK[job.outlook]}${job.rate ? `, ${rateText(job.rate)}` : ''}`
 }
 
-export function JobCard({ job, from }: { job: Job; from?: string }) {
+export function JobCard({ job, from, children }: { job: Job; from?: string; children?: ReactNode }) {
   const types = typesOfJob(job)
   const majors = job.majors.filter((id) => id !== from)
   return (
@@ -38,6 +39,7 @@ export function JobCard({ job, from }: { job: Job; from?: string }) {
         <PickButton job={job} />
       </div>
       <p className="text-[19px] font-bold leading-[1.5]">{job.what}</p>
+      {children}
       <dl className={`${body} grid w-full grid-cols-[92px_minmax(0,1fr)] gap-x-3 gap-y-2`}>
         <dt className="text-[#565B69]">들어가는 길</dt>
         <dd>{job.how}</dd>
