@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import FlatCandles from '../components/FlatCandles'
+import LiveChart from '../components/LiveChart'
 import PaperMonitor, { type EquityPoint, type LogEntry } from '../components/PaperMonitor'
 import TradingDemo from '../components/TradingDemo'
 import EvaluationResults from '../components/EvaluationResults'
@@ -33,8 +34,6 @@ function BrowserTrading() {
   const [symbol, setSymbol] = useState<Symbol>('BTCUSDT')
   const [candles, setCandles] = useState<Candle[]>([])
   const [error, setError] = useState('')
-  const [lastRefresh, setLastRefresh] = useState<number | null>(null)
-  const [latency, setLatency] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
   const runningRef = useRef(false)
   runningRef.current = running
@@ -46,6 +45,10 @@ function BrowserTrading() {
   const [test, setTest] = useState<ReturnType<typeof evaluate> | null>(null)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [live, setLive] = useState<number | null>(null)
+  const liveRef = useRef(live)
+  liveRef.current = live
+  const heard = useRef(0)
+  const onPrice = (price: number | null) => { if (price !== null) heard.current = performance.now(); setLive(price) }
   const [points, setPoints] = useState<EquityPoint[]>([])
   const [log, setLog] = useState<LogEntry[]>([])
   const commit = (p: Portfolio) => { portfolioRef.current = p; setPortfolio(p) }
@@ -65,10 +68,9 @@ function BrowserTrading() {
       pending = true
       controller = new AbortController()
       const timeout = window.setTimeout(() => controller?.abort(), 15000)
-      const started = performance.now()
       try {
         const data = await getChartCandles(symbol, controller.signal)
-        if (active) { failures = 0; setCandles(data); setError(''); setLastRefresh(Date.now()); setLatency(Math.round(performance.now() - started)) }
+        if (active) { failures = 0; setCandles(data); setError('') }
       } catch {
         if (!active) return
         failures++
@@ -113,16 +115,18 @@ function BrowserTrading() {
   // 지금 가격은 손익을 보여 줄 때만 씁니다. 매매 판단은 마감된 봉으로만 합니다.
   const watching = running || portfolio.quantity > 0
   useEffect(() => {
-    if (!watching) { setLive(null); return }
+    if (!watching) return
     const controller = new AbortController()
     let pending = false
     const refresh = async () => {
       if (pending) return
       pending = true
       try {
-        const price = await getPrice(symbol, controller.signal)
+        // 실시간 차트가 방금 받은 가격이 있으면 그대로 씁니다.
+        const fresh = liveRef.current !== null && performance.now() - heard.current < 10000
+        const price = fresh ? liveRef.current! : await getPrice(symbol, controller.signal)
         if (controller.signal.aborted) return
-        setLive(price)
+        if (!fresh) setLive(price)
         const p = portfolioRef.current
         // 오래 켜 두면 점을 하나 걸러 덜어 내 처음부터의 흐름을 남깁니다.
         if (running) setPoints((old) => [...(old.length >= 600 ? old.filter((_, i) => i % 2 === 0) : old), { time: Date.now(), equity: p.cash + p.quantity * price }])
@@ -149,7 +153,7 @@ function BrowserTrading() {
     // TriCore 자동 박스 길이는 종목마다 달라, 직접 바꾸지 않았다면 새 종목에 맞춥니다.
     const fit = (s: Settings) => isTriCore(s.strategy) && s.slow === triCoreBox(symbol) ? { ...s, slow: triCoreBox(value) } : s
     setDraft(fit); setSettings(fit)
-    setSymbol(value); setCandles([]); setTest(null); setError(''); setMessage(''); setLastRefresh(null)
+    setSymbol(value); setCandles([]); setTest(null); setError(''); setMessage('')
     resetPaper(settings.initial); setLive(null)
   }
   const apply = () => {
@@ -188,12 +192,8 @@ function BrowserTrading() {
           </div>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
             <div>
-              <p className="text-[clamp(32px,4.4vw,60px)] font-extrabold leading-[1.18] tracking-[-0.03em] tabular-nums">{latest ? `${money(latest.close)} USDT` : '시세 대기 중'}</p>
-              <p role="status" className="text-[15px] leading-[1.6] text-[#D5D8E2]">
-                {latest && `${new Date(latest.time + 900000).toLocaleString('ko-KR')}에 마감한 15분봉`}
-                {latest && lastRefresh && `, ${new Date(lastRefresh).toLocaleTimeString('ko-KR')} 확인 (${latency} ms)`}
-                {!latest && !error && '시세를 불러오는 중입니다.'}
-              </p>
+              <p className="text-[clamp(32px,4.4vw,60px)] font-extrabold leading-[1.18] tracking-[-0.03em] tabular-nums">{price !== null ? `${money(price)} USDT` : '시세 대기 중'}</p>
+              <p className="text-[15px] leading-[1.6] text-[#D5D8E2]">{live !== null ? (import.meta.env.VITE_PROPOSAL ? 'Binance 시세 기록의 가격' : 'Binance에서 지금 거래되는 가격') : latest ? `${new Date(latest.time + 900000).toLocaleString('ko-KR')}에 마감한 가격` : '시세를 불러오는 중입니다.'}</p>
             </div>
             <div role="group" aria-label="거래 종목" className="flex">
               {SYMBOLS.map(([value, name]) => (
@@ -206,12 +206,14 @@ function BrowserTrading() {
           </div>
           {error && <p role="alert" className="text-[17px] font-bold text-[#FF8CC0]">{error}</p>}
         </div>
-        <div className="mt-4 h-[clamp(300px,38vw,560px)]">
+        <div className={`${wrap} pt-10`}><LiveChart symbol={symbol} onPrice={onPrice} /></div>
+        <div className={`${wrap} pt-[clamp(48px,6vw,88px)]`}>
+          <h2 className={bandTitle}>전략이 사고판 자리</h2>
+          <p className="mt-3 max-w-[40em] text-[17px] leading-[1.65] text-[#D5D8E2]">최근 24시간의 Binance 시세에 전략을 돌린 결과입니다. 아래에서 전략을 바꾸면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.</p>
+        </div>
+        <div className="mt-4 h-[clamp(300px,38vw,560px)] pb-8">
           {run && <LiveScene key={`${symbol}-${run.candles[0].time}`} run={run} label={`최근 24시간 시세의 입체 봉차트, ${strategyName(preview.strategy)} 전략이 사고판 자리 표시`} />}
         </div>
-        <p className={`${wrap} pb-10 pt-4 text-[17px] leading-[1.65] text-[#D5D8E2]`}>
-          최근 24시간의 실제 시세입니다. 아래에서 전략을 바꾸면 사고파는 자리가 바뀝니다. 흰 표시는 산 자리, 노란 표시는 판 자리입니다.
-        </p>
       </div>
 
       <section aria-labelledby="strategy-title" className="bg-[#FFC21A]">

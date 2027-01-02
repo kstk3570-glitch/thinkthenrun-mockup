@@ -42,7 +42,7 @@ export default function TriCoreChart({ symbol, rule }: {
       finally { pending = false }
     }
     void refresh()
-    const timer = window.setInterval(() => void refresh(), 60000)
+    const timer = window.setInterval(() => void refresh(), 20000)
     const clock = window.setInterval(() => setNow(Date.now()), 1000)
     return () => { active = false; controller.abort(); window.clearInterval(timer); window.clearInterval(clock) }
   }, [symbol])
