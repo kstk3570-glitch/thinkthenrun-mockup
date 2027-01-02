@@ -2,8 +2,13 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
 import App from './App'
+import departments from './content/departments.json'
 import { posts } from './content/generated'
+import { MAJORS, majorPath } from './lib/career'
+import { setDepartments, type Departments } from './lib/departments'
 import { serverHead } from './lib/head'
+
+setDepartments(departments as unknown as Departments)
 
 const base = import.meta.env.BASE_URL
 
@@ -18,6 +23,7 @@ export const paths = [
   '/ai-guide',
   '/ai-guide/skills',
   '/career',
+  ...MAJORS.map((major) => majorPath(major.id)),
   '/career/jobs',
   '/career/type',
   '/career/future',

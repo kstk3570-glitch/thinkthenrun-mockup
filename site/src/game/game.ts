@@ -3,6 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import { Tuner } from '../lib/tuner'
 import { loadAssets, type Assets } from './assets'
 import { Sound } from './audio'
 import { Crowd } from './crowd'
@@ -69,6 +70,22 @@ export type Pace = 'normal' | 'brisk' | 'dash'
 /** 1초에 가는 미터. 괄호 안 뒤쪽은 하루와 함께일 때 */
 const SPEED = { normal: [4.5, 3.8], brisk: [6, 5], run: [7, 6.6], dash: [9.5, 9] } as const
 
+/** 그래픽 단계. ratio: 화면 배율, shade: 그림자를 몇 번에 한 번 새로 그리나, reach: 나무와 차가 보이는 거리(m), bloom: 빛 번짐 */
+const LOOKS = {
+  lite: [
+    { ratio: 1.25, shade: 2, reach: 130, bloom: false },
+    { ratio: 1, shade: 3, reach: 130, bloom: false },
+    { ratio: 0.8, shade: 4, reach: 110, bloom: false },
+    { ratio: 0.65, shade: 6, reach: 95, bloom: false }
+  ],
+  full: [
+    { ratio: 1.5, shade: 1, reach: 190, bloom: true },
+    { ratio: 1, shade: 1, reach: 190, bloom: true },
+    { ratio: 1, shade: 1, reach: 190, bloom: false },
+    { ratio: 0.75, shade: 1, reach: 160, bloom: false }
+  ]
+}
+
 export class Game {
   phase: Phase = 'ready'
   readonly sound = new Sound()
@@ -120,7 +137,8 @@ export class Game {
   private frame = 0
   private passed = 0
   private last = 0
-  private slow = { sum: 0, count: 0, level: 0 }
+  private tuner: Tuner
+  private beat = 0
   private ended = 0
   private boss: Enemy | null = null
   private bossLeft = 0
@@ -151,7 +169,7 @@ export class Game {
     // 3D를 쓸 수 없는 기기라면 모델을 받기 전에 알려 줍니다.
     const renderer = new WebGLRenderer({ canvas, antialias: lite, powerPreference: 'high-performance' })
     try {
-      const assets = await loadAssets(onProgress)
+      const assets = await loadAssets(lite, onProgress)
       return new Game(renderer, assets, hud, lite)
     } catch (error) {
       renderer.dispose()
@@ -161,7 +179,7 @@ export class Game {
 
   readonly world: World
 
-  private constructor(private renderer: WebGLRenderer, private assets: Assets, private hud: Hud, lite: boolean) {
+  private constructor(private renderer: WebGLRenderer, private assets: Assets, private hud: Hud, private lite: boolean) {
     renderer.toneMapping = ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.15
     renderer.shadowMap.enabled = true
@@ -222,8 +240,6 @@ export class Game {
       scene.add(person)
     }
 
-    const pixels = lite ? 1.25 : 1.5
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixels))
     if (!lite) {
       const target = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 })
       this.composer = new EffectComposer(renderer, target)
@@ -232,6 +248,11 @@ export class Game {
       this.composer.addPass(this.bloom)
       this.composer.addPass(new OutputPass())
     }
+
+    this.tuner = new Tuner('boramae', LOOKS[lite ? 'lite' : 'full'].length, lite, this.adapt)
+    this.adapt(this.tuner.level)
+    // 휴대폰은 그림자를 render()에서 몇 번에 한 번만 새로 그립니다.
+    renderer.shadowMap.autoUpdate = !lite
 
     const { map } = assets
     const road = this.world.onRoad
@@ -267,6 +288,7 @@ export class Game {
   resize(w: number, h: number) {
     if (!w || !h) return
     this.size = { w, h }
+    this.beat = -1
     this.camera.aspect = w / h
     this.renderer.setSize(w, h, false)
     this.composer?.setPixelRatio(this.renderer.getPixelRatio())
@@ -936,30 +958,30 @@ export class Game {
 
   private tick = (now: number) => {
     this.frame = requestAnimationFrame(this.tick)
+    if (this.tuner.skip(now)) return
+    // 멈췄거나 들를 곳을 고르는 동안은 메뉴가 화면을 덮으므로 가끔만 그립니다.
+    if ((this.phase === 'paused' || this.phase === 'ready') && ++this.beat % 15) return
     const elapsed = this.last ? (now - this.last) / 1000 : 0
     this.last = now
-    this.adapt(elapsed)
+    if (this.active) this.tuner.note(elapsed)
+    else this.tuner.rest()
     this.step(Math.min(elapsed, 0.05))
     this.render()
   }
 
-  /** 프레임이 밀리면 해상도, 번짐, 그림자 순으로 줄입니다. */
-  private adapt(elapsed: number) {
-    if (!elapsed || elapsed > 0.5 || !this.active || this.slow.level >= 3) return
-    this.slow.sum += elapsed
-    if (++this.slow.count < 75) return
-    if (this.slow.sum / this.slow.count > 1 / 34) {
-      this.slow.level++
-      if (this.slow.level === 1) this.renderer.setPixelRatio(1)
-      if (this.slow.level === 2) {
-        this.composer?.dispose()
-        this.composer = null
-      }
-      if (this.slow.level === 3) this.renderer.setPixelRatio(0.75)
-      this.resize(this.size.w, this.size.h)
+  /** 그래픽 단계(LOOKS)를 적용합니다. */
+  private adapt = (level: number) => {
+    const look = LOOKS[this.lite ? 'lite' : 'full'][level]
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, look.ratio))
+    this.shade = look.shade
+    this.world.reach = look.reach
+    if (!look.bloom) {
+      this.composer?.dispose()
+      this.composer = null
     }
-    this.slow.sum = this.slow.count = 0
+    this.resize(this.size.w, this.size.h)
   }
+  private shade = 1
 
   step(dt: number) {
     if (this.phase === 'paused' || this.phase === 'down') return
@@ -1275,6 +1297,7 @@ export class Game {
     this.effects.sheltered = this.world.ground.inside(this.camera.position.x, this.camera.position.z)
     this.effects.update(this.phase === 'paused' || this.phase === 'down' ? 0 : this.passed, this.time, this.camera.position, this.thermalMix)
     if (this.bloom) this.bloom.strength = (this.effects.sheltered ? 0.16 : 0.42) + this.thermalMix * 0.15
+    if (this.lite) this.renderer.shadowMap.needsUpdate = this.beat++ % this.shade === 0
     if (this.composer) this.composer.render()
     else this.renderer.render(this.world.scene, this.camera)
     this.hud.map(this.drawMap)

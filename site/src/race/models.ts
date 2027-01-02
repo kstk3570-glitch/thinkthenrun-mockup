@@ -1,20 +1,19 @@
 import { Color, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type BufferGeometry, type Material, type Object3D } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { loadModel } from '../lib/models'
 import type { Car } from './car'
 import { shared } from './sky'
 
 /** 모델을 다시 만들면 숫자를 올린다. 예전 파일이 저장소에 남아 있을 수 있기 때문이다. */
-const VERSION = 1
+const VERSION = 2
 const NAMES = ['pebble', 'breeze', 'gull', 'boulder', 'cloud', 'swallow', 'bolt', 'sedan', 'van']
 export type Model = { body: Object3D; wheel: Object3D; wheels: [number, number, number, number]; size: [number, number] }
 
-export async function loadModels(onProgress: (ratio: number) => void) {
-  const loader = new GLTFLoader()
+export async function loadModels(lite: boolean, onProgress: (ratio: number) => void) {
   let done = 0
   const models: Record<string, Model> = {}
   await Promise.all(
     NAMES.map(async (name) => {
-      const { scene } = await loader.loadAsync(`${import.meta.env.BASE_URL}race/${name}.glb?v=${VERSION}`)
+      const scene = await loadModel(`${import.meta.env.BASE_URL}race/${lite ? 'lite/' : ''}${name}.bin?v=${VERSION}`)
       const body = scene.getObjectByName(name)!
       const wheel = scene.getObjectByName(`${name}_wheel`)!
       models[name] = { body, wheel, wheels: body.userData.wheels, size: body.userData.size }

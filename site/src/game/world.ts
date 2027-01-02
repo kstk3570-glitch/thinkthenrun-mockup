@@ -286,7 +286,8 @@ export class World {
   private sun = new DirectionalLight('#8fa4d8', 1.15)
   private sky = makeSky()
   private near: number
-  private reach: number
+  /** 나무와 차, 등이 보이는 거리(m). 느린 기기에서는 game.ts가 줄입니다. */
+  reach: number
   private lights: PointLight[] = []
   private pools!: InstancedMesh
   private halos: Sprite[] = []
@@ -422,7 +423,8 @@ export class World {
           normal = normalize((viewMatrix * vec4(normalize(bump), 0.0)).xyz);
         }`
     })
-    const floor = new Mesh(new PlaneGeometry(2400, 2400), material)
+    // 한 장으로 두면 화면 크기에 따라 깊이 계산이 어긋나 실내 바닥 위로 눈 덮인 땅이 비친다. 50m씩 나눈다.
+    const floor = new Mesh(new PlaneGeometry(2400, 2400, 48, 48), material)
     floor.rotation.x = -Math.PI / 2
     floor.receiveShadow = true
     this.scene.add(floor)
@@ -541,7 +543,7 @@ export class World {
           mesh.receiveShadow = true
           mesh.computeBoundingSphere()
           this.scene.add(mesh)
-          this.far.push({ mesh, from: model === light ? this.near : 0, to: light && model === source ? this.near : this.reach })
+          this.far.push({ mesh, from: model === light ? this.near : 0, to: light && model === source ? this.near : Infinity })
           this.disposables.push(mesh)
         }
       })
@@ -1137,7 +1139,7 @@ export class World {
     for (const { mesh, from, to } of this.far) {
       // 묶음 안에 들어와 있으면 0입니다.
       const d = Math.max(0, mesh.boundingSphere!.center.distanceTo(eye) - mesh.boundingSphere!.radius)
-      mesh.visible = d < to && d >= from
+      mesh.visible = d < to && d >= from && d < this.reach
     }
     // 가까운 등 몇 개만 진짜 빛을 냅니다.
     const near = this.lamps

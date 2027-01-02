@@ -20,8 +20,8 @@ function FlatCareer({ index }: { index: number }) {
   )
 }
 
-/** 진로 메뉴 네 화면이 함께 쓰는 머리 */
-export default function CareerHeader({ index, children }: { index: number; children: ReactNode }) {
+/** 진로 메뉴가 함께 쓰는 머리. title은 메뉴 아래의 학과 화면에서만 적습니다. */
+export default function CareerHeader({ index, title, children }: { index: number; title?: string; children: ReactNode }) {
   const input = useRef<CareerInput>({ index })
   input.current.index = index
   return (
@@ -32,15 +32,15 @@ export default function CareerHeader({ index, children }: { index: number; child
             <Link
               key={to}
               to={to}
-              aria-current={i === index ? 'page' : undefined}
-              className="inline-flex min-h-11 items-center justify-center px-4 text-[17px] font-bold hover:bg-white aria-[current=page]:bg-night aria-[current=page]:text-white sm:px-5"
+              aria-current={i !== index ? undefined : title ? 'true' : 'page'}
+              className="inline-flex min-h-11 items-center justify-center px-4 text-[17px] font-bold hover:bg-white aria-[current]:bg-night aria-[current]:text-white sm:px-5"
             >
               {label}
             </Link>
           ))}
         </nav>
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h1 className={pageTitle}>{CAREER_TABS[index].label}</h1>
+          <h1 className={pageTitle}>{title ?? CAREER_TABS[index].label}</h1>
           <p className="max-w-[25em] pb-2 text-[clamp(18px,1.5vw,21px)] font-bold leading-[1.6]">{children}</p>
         </div>
       </div>

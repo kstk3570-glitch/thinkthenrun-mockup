@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { Car, collide, type Drive } from './car'
 import { CARS, COLORS, RIVAL_NAMES, TRAFFIC, carOf, clockOf, type Course } from './cars'
 import { IslandMap, Track, random, type Edge } from './map'
+import { Tuner } from '../lib/tuner'
 import { CarView, loadModels, type Model } from './models'
 import { Sky, shared, type Hour } from './sky'
 import { Sound } from './sound'
@@ -38,6 +39,22 @@ export const GATE_STEPS = [110, 150, 190]
 export const GATE_PRIZE = 80
 type Rival = { car: Car; view: CarView; name: string; color: string; at: number; lane: number; stuck: number; time: number | null; skill: number; phase: number }
 type Traffic = { car: Car; view: CarView; edge: Edge; out: boolean; s: number; wait: number; hurt: number; passed: boolean; on: boolean }
+
+/** 그래픽 단계. ratio: 화면 배율, shade: 도시의 그림자(끄면 차 그림자만 남는다), bloom: 빛 번짐 */
+const LOOKS = {
+  lite: [
+    { ratio: 1.4, shade: true, bloom: false },
+    { ratio: 1.1, shade: true, bloom: false },
+    { ratio: 0.9, shade: false, bloom: false },
+    { ratio: 0.7, shade: false, bloom: false }
+  ],
+  full: [
+    { ratio: 1.6, shade: true, bloom: true },
+    { ratio: 1, shade: true, bloom: true },
+    { ratio: 1, shade: true, bloom: false },
+    { ratio: 1, shade: false, bloom: false }
+  ]
+}
 
 export class Game {
   readonly input: Input = { gas: 0, steer: 0, hand: false, boost: false, back: false }
@@ -78,8 +95,7 @@ export class Game {
   private time = 0
   private last = 0
   private frame = 0
-  private slow = 0
-  private lowered = 0
+  private tuner: Tuner
   private ratio = 1
   private size = [1, 1]
   private disposed = false
@@ -93,7 +109,7 @@ export class Game {
   static async create(canvas: HTMLCanvasElement, hud: Hud, lite: boolean, onProgress: (ratio: number) => void) {
     const renderer = new WebGLRenderer({ canvas, antialias: lite, powerPreference: 'high-performance' })
     try {
-      const models = await loadModels((r) => onProgress(r * 0.7))
+      const models = await loadModels(lite, (r) => onProgress(r * 0.7))
       await new Promise((r) => setTimeout(r, 30))
       const game = new Game(renderer, models, hud, lite)
       onProgress(0.9)
@@ -106,8 +122,6 @@ export class Game {
   }
 
   private constructor(private renderer: WebGLRenderer, private models: Record<string, Model>, private hud: Hud, private lite: boolean) {
-    this.ratio = Math.min(window.devicePixelRatio || 1, lite ? 1.4 : 1.6)
-    renderer.setPixelRatio(this.ratio)
     renderer.toneMapping = ACESFilmicToneMapping
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = PCFShadowMap
@@ -121,6 +135,8 @@ export class Game {
       this.composer.addPass(new UnrealBloomPass(new Vector2(4, 4), 0.28, 0.5, 0.95))
       this.composer.addPass(new OutputPass())
     }
+    this.tuner = new Tuner('race', LOOKS[lite ? 'lite' : 'full'].length, lite, this.adapt)
+    this.adapt(this.tuner.level)
     this.scene.add(this.lamp, this.lamp.target)
     this.makeShells()
     this.makeGuides()
@@ -225,13 +241,14 @@ export class Game {
     // 가리비 모양 조개
     const s = new Shape()
     s.moveTo(-0.16, -0.5)
-    for (let i = 0; i <= 28; i++) {
-      const a = Math.PI * (1.08 - (i / 28) * 1.16)
-      const r = 0.56 + 0.035 * Math.cos(i * 1.8)
+    const fine = this.lite ? 14 : 28
+    for (let i = 0; i <= fine; i++) {
+      const a = Math.PI * (1.08 - (i / fine) * 1.16)
+      const r = 0.56 + 0.035 * Math.cos(i * (this.lite ? 3.6 : 1.8))
       s.lineTo(Math.cos(a) * r, -0.1 + Math.sin(a) * r)
     }
     s.lineTo(0.16, -0.5)
-    const g = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 2 }).translate(0, 0, -0.05)
+    const g = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: this.lite ? 1 : 2 }).translate(0, 0, -0.05)
     const ribs = [-0.9, -0.45, 0, 0.45, 0.9].flatMap((a) => [-1, 1].map((d) => new BoxGeometry(0.045, 0.74, 0.03).translate(0, 0.32, 0).rotateZ(-a * 0.72).translate(0, -0.42, d * 0.13).toNonIndexed()))
     const geo = mergeGeometries([g, ...ribs])
     const rnd = random(31)
@@ -654,14 +671,17 @@ export class Game {
   private spinThings(dt: number) {
     const a = this.time * 2.2
     const { me } = this
+    const far = (this.lite ? 150 : 240) ** 2
+    // 가까이 남아 있는 조개만 앞에서부터 채워 그린다.
+    let n = 0
     for (let i = 0; i < this.shellAt.length; i++) {
       const s = this.shellAt[i]
-      const near = (s.x - me.x) ** 2 + (s.z - me.z) ** 2 < 240 ** 2
-      const k = near && s.gone <= this.time ? 1 : 0
+      if (s.gone > this.time || (s.x - me.x) ** 2 + (s.z - me.z) ** 2 > far) continue
       this.q.setFromAxisAngle(this.v.set(0, 1, 0), a + i * 0.5)
-      this.m.compose(this.v.set(s.x, s.y + Math.sin(a + i * 0.5) * 0.12, s.z), this.q, scale.setScalar(k))
-      this.shells.setMatrixAt(i, this.m)
+      this.m.compose(this.v.set(s.x, s.y + Math.sin(a + i * 0.5) * 0.12, s.z), this.q, this.one)
+      this.shells.setMatrixAt(n++, this.m)
     }
+    this.shells.count = n
     this.shells.instanceMatrix.needsUpdate = true
     for (const g of this.gates) {
       g.group.visible = this.mode !== 'race'
@@ -786,14 +806,16 @@ export class Game {
     if (this.running || this.disposed) return
     this.running = true
     this.last = performance.now()
+    this.tuner.rest()
     const loop = (now: number) => {
       if (!this.running) return
       this.frame = requestAnimationFrame(loop)
+      if (this.tuner.skip(now)) return
       const raw = (now - this.last) / 1000
       this.last = now
       this.step(Math.min(0.05, raw))
       this.draw()
-      this.watch(raw)
+      this.tuner.note(raw)
     }
     this.frame = requestAnimationFrame(loop)
   }
@@ -802,17 +824,16 @@ export class Game {
     cancelAnimationFrame(this.frame)
     this.sound.pause()
   }
-  /** 느린 기기에서는 해상도, 그림자, 번짐을 차례로 낮춘다. */
-  private watch(raw: number) {
-    if (raw > 0.2 || this.lowered > 2) return
-    this.slow += (raw - this.slow) * 0.02
-    if (this.slow < 1 / 38 || this.time < 4) return
-    this.lowered++
-    this.slow = 0
-    if (this.lowered === 1) this.ratio = Math.min(this.ratio, 1)
-    else if (this.lowered === 2 && this.composer) this.composer = null
-    else this.sky.sun.castShadow = false
-    this.resize(...(this.size as [number, number]))
+  /** 그래픽 단계(LOOKS)를 적용한다. */
+  private adapt = (level: number) => {
+    const look = LOOKS[this.lite ? 'lite' : 'full'][level]
+    this.ratio = Math.min(window.devicePixelRatio || 1, look.ratio)
+    if (!look.bloom) {
+      this.composer?.dispose()
+      this.composer = null
+    }
+    this.world.shade(look.shade)
+    if (this.running) this.resize(...(this.size as [number, number]))
   }
   resize(w: number, h: number) {
     if (w < 2 || h < 2) return
@@ -836,7 +857,6 @@ export class Game {
 }
 
 const paint = new Color()
-const scale = new Vector3()
 
 /** 먼지, 타이어 연기, 부스터 불꽃 */
 class Puffs {

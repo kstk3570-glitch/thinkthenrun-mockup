@@ -135,8 +135,8 @@ edge = Image.new('L', water.size, 255); ImageDraw.Draw(edge).rectangle((m, m, PX
 solid = Image.composite(edge, solid, edge)
 small = lambda im, blur=1.3: im.resize((PX, PX), Image.LANCZOS).filter(ImageFilter.GaussianBlur(blur))
 # 채널: 길, 광장, 물. 차도는 따로 담는다.
-Image.merge('RGB', (small(path), small(plaza), small(dry))).quantize(128, dither=Image.Dither.NONE).convert('RGB').save(f'{OUT}/ground.png', optimize=True)
-small(road, 1).resize((2048, 2048), Image.LANCZOS).quantize(16, dither=Image.Dither.NONE).convert('L').save(f'{OUT}/road.png', optimize=True)
+Image.merge('RGB', (small(path), small(plaza), small(dry))).quantize(128, dither=Image.Dither.NONE).convert('RGB').save(f'{OUT}/ground.webp', lossless=True, quality=100, method=6)
+small(road, 1).resize((2048, 2048), Image.LANCZOS).quantize(16, dither=Image.Dither.NONE).convert('L').save(f'{OUT}/road.webp', lossless=True, quality=100, method=6)
 blk = np.array(solid.resize((GRID, GRID), Image.BOX)) > 110
 rows = []
 for row in blk:
