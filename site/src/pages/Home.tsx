@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { CAREER_SHAPES, CAREER_TABS } from '../components/careerMenu'
 import PageMeta from '../components/PageMeta'
 import { insightPosts } from '../lib/insights'
 import { JOBS } from '../lib/tools'
@@ -158,6 +159,25 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section id="career" title="진로" className="bg-[#6FDDA8]">
+        <p className="max-w-[40em] text-[clamp(19px,1.8vw,24px)] font-bold leading-[1.55]">
+          학과를 고르는 일부터 직업을 정하는 일까지, 공공 자료와 짧은 질문으로 돕습니다.
+        </p>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CAREER_TABS.map(({ label, to, about }, i) => (
+            <li key={to}>
+              <Link to={to} className="group flex h-full items-center gap-5 border-2 border-night p-5 hover:bg-[#9BEBC5] sm:flex-col sm:items-start">
+                <svg viewBox="-48 -44 96 92" aria-hidden="true" className="h-[88px] w-[92px] shrink-0 sm:h-[120px] sm:w-[125px]">{CAREER_SHAPES[i]}</svg>
+                <span className="flex flex-col gap-1.5">
+                  <span className={`${itemTitle} underline-offset-4 group-hover:underline`}>{label}</span>
+                  <span className="text-[17px] leading-[1.65]">{about}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="insight" title="AI 인사이트">

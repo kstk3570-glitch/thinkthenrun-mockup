@@ -17,7 +17,7 @@
 
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
-| `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
+| `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스, 진로 네 화면, 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
 | `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 서울 하늘 여행 소개, 보라매 하원길 소개, 코인 실험실 3D 차트 |
 | `/services/seoul` | `pages/Seoul.tsx` | 3D 게임 서울 하늘 여행. 큰 날개 생물 나래를 타고 서울 전체를 내려다보며 여행 |
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길. 들를 곳 17곳을 골라 아파트 1층에서 나갔다 돌아온다 |
@@ -141,6 +141,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 추천은 내 흥미 점수와 직업 점수의 상관계수에 일감 2.5, 길 0.25, 전망 0.2를 더해 다섯 개를 보여 준다. 내 흥미 점수는 글자마다 0.5에서 1점, 답마다 2점이다. 글자와 흥미의 짝은 마이어스 브릭스 컴퍼니 안내서(`SOURCES.bridge`)에 적힌 것만 쓴다.
 - 직업이나 질문을 고치면 `node scripts/test-career.mjs`로 모든 답 조합을 확인한다.
 - 답, 유형, 담은 직업은 `lib/careerPicks.ts`가 메모리에만 둔다. 저장하거나 보내지 않고 새로고침하면 사라진다.
+- 메뉴 이름, 주소, 소개 글, 평면 그림은 `components/careerMenu.tsx`에 적는다. 소개 화면의 진로 부분도 여기서 읽는다.
 - 네 화면의 머리 모션은 `src/motion/career.ts`이고, 3D가 꺼진 곳에는 평면 그림이 나온다.
 
 ## 9. 배포와 자동 실행
