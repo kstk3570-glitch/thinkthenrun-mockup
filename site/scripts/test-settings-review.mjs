@@ -7,7 +7,8 @@ const ts = require('typescript')
 const source = readFileSync(new URL('../src/components/SettingsReview.tsx', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React } }).outputText
 const exports = {}
-runInNewContext(compiled, { exports })
+// 검증 함수만 쓰므로 화면용 모듈은 빈 값으로 둡니다.
+runInNewContext(compiled, { exports, require: () => ({}) })
 const valid = { symbol: 'BTCUSDT', initial: 1000, allocation: 25, fast: 7, slow: 25, risk_limit: 5 }
 assert.equal(exports.validConfiguration(valid), true)
 for (const change of [
