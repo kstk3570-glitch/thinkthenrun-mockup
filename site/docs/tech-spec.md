@@ -25,6 +25,7 @@
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 10개(`lib/skills.ts`)와 플러그인, MCP 서버, 앱 등 18개(`lib/skill-extras.ts`). 처음 쓸 세 개만 펼치고 나머지는 접어 둠 |
+| `/ai-guide/nvidia-build` | `pages/NvidiaBuild.tsx` | build.nvidia.com 소개와 연결. 메인 화면과 메뉴 네 곳을 새 창으로 연다 |
 | `/career` | `pages/Career.tsx` | 메뉴 이름은 진로. 학과 묶음 53개를 계열별로 늘어놓고 이름으로 찾는다 |
 | `/career/majors/<id>` | `pages/CareerMajor.tsx` | 학과 하나의 배우는 것, 직업, 그 학과가 있는 대학 목록. 학과마다 주소가 있다(53개) |
 | `/career/jobs` | `pages/CareerJobs.tsx` | 학과별 진로와 직업. 관심 직업을 세 개까지 담는다 |
@@ -95,6 +96,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - Skill은 `src/lib/skills.ts`에 적는다. `STARTERS`에 든 세 개는 맨 위에 펼치고 나머지는 접는다.
 - Three.js, Blender 묶음 밖의 것은 `src/lib/skill-extras.ts`의 `EXTRAS`에 적는다. 묶음은 Blender 연결, 도시·공간·얼굴, 모든 작업, 목소리·디자인·영상이다. 항목마다 종류(`kind`), 조심할 것(`watch`), 설치 명령, 라이선스를 적는다.
 - 도구와 Skill을 고치면 확인한 날짜(`CHECKED`)도 고친다.
+- NVIDIA Build 화면은 메인 화면을 안에 띄우지 않고 새 창으로 연다. build.nvidia.com이 `X-Frame-Options: SAMEORIGIN`과 `frame-ancestors`로 다른 사이트의 iframe을 막기 때문이다(2027-01-02 확인). 화면을 복제하거나 프록시로 우회하지 않는다. 메뉴 이름과 이용 조건을 고치면 `NvidiaBuild.tsx`의 `CHECKED`도 고친다.
 
 ## 6. 코인 모의매매
 
