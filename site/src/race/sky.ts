@@ -62,7 +62,7 @@ export class Sky {
     this.dome = new Mesh(new SphereGeometry(10, 32, 20), new ShaderMaterial({ uniforms: u(), vertexShader: view, fragmentShader: SKY, side: BackSide, depthWrite: false }))
     this.dome.renderOrder = -2
     this.dome.frustumCulled = false
-    this.sea = new Mesh(new PlaneGeometry(14000, 14000).rotateX(-Math.PI / 2), new ShaderMaterial({ uniforms: u(), vertexShader: 'varying vec3 vWorld; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: SEA }))
+    this.sea = new Mesh(new PlaneGeometry(14000, 14000, 64, 64).rotateX(-Math.PI / 2), new ShaderMaterial({ uniforms: u(), vertexShader: 'varying vec3 vWorld; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: SEA }))
     scene.add(this.dome, this.sea, this.sun, this.sun.target, this.fill, this.ambient)
     scene.fog = new FogExp2('#ffffff', 0.0007)
     this.reach = lite ? 46 : 80
