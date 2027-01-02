@@ -6,8 +6,6 @@
   "scripts": {
     "dev": "vite",
     "content": "node scripts/build-content.mjs",
-    "publish:drafts": "node scripts/publish-drafts.mjs",
-    "publish:drafts:dry": "node scripts/publish-drafts.mjs --dry-run",
     "predev": "npm run content",
     "prebuild": "npm run content",
     "build": "tsc --noEmit && vite build",
