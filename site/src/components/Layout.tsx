@@ -35,7 +35,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/'
     if (to === '/services') return pathname === '/services'
-    if (to === '/ai-guide') return pathname === '/ai-guide' || pathname === '/tools'
+    if (to === '/ai-guide') return pathname.startsWith('/ai-guide') || pathname === '/tools'
     if (to === '/insights') return pathname.startsWith('/insights')
     return false
   }

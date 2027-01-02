@@ -1,6 +1,6 @@
 # ThinkThenRun 기술스펙
 
-최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 10절에 따로 둔다.
+최종 갱신 2027-01-02 · 지금 코드에 실제로 있는 것만 적는다. 계획은 10절에 따로 둔다. 기능을 더하거나 바꾸면 같은 PR에서 이 문서도 고친다.
 
 ## 1. 구성
 
@@ -17,11 +17,12 @@
 
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
-| `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개 |
+| `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
 | `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 보라매 하원길 소개, 코인 실험실 3D 차트 |
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
-| `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천 (`lib/tools.ts`) |
+| `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
+| `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 다섯 개씩. 처음 쓸 세 개는 펼치고 일곱 개는 접어 둠 (`lib/skills.ts`) |
 | `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
 | `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
 | `/insights/tools` | | `/ai-guide`로 이동 |
@@ -65,6 +66,13 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 3. `npm run content`가 `src/content/generated.ts`, `public/rss.xml`, `public/sitemap.xml`, `public/robots.txt`를 만든다. 직접 고치지 않는다.
 
 2027-01-02 기준 글 파일은 81개이고 목록에는 14개를 건다. 나머지 67개는 지우지 않고 주소를 열어 둔다.
+
+### Tools와 Skill
+
+- 도구는 `src/lib/tools.ts`의 `JOBS`에 적는다. `tools`는 바로 보이고 `more`는 "더 보기"로 접힌다. 분류를 더하면 소개 화면에도 나온다. 3D 모형은 `src/motion/tools.ts`에 따로 만든다.
+- `/ai-guide?category=<id>`로 분류를 바로 연다. 예전 분류 이름은 `OLD_CATEGORY`가 새 이름으로 잇는다.
+- Skill은 `src/lib/skills.ts`에 적는다. `STARTERS`에 든 세 개는 맨 위에 펼치고 나머지는 접는다.
+- 도구와 Skill을 고치면 확인한 날짜(`CHECKED`)도 고친다.
 
 ## 6. 코인 모의매매
 

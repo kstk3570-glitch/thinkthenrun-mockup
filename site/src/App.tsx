@@ -6,6 +6,7 @@ import CoinTrading from './pages/CoinTrading'
 import Boramae from './pages/Boramae'
 import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
+import Skills from './pages/Skills'
 import PostPage from './pages/PostPage'
 import NotFound from './pages/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/services/boramae" element={<Boramae />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/ai-guide" element={<AiGuide />} />
+          <Route path="/ai-guide/skills" element={<Skills />} />
           <Route path="/insights/tools" element={<Navigate to="/ai-guide" replace />} />
           <Route path="/insights/:slug" element={<PostPage />} />
           <Route path="*" element={<NotFound />} />
