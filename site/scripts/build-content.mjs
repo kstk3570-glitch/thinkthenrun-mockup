@@ -94,6 +94,7 @@ const entries = [
   { path: '/', lastmod: today },
   { path: '/services', lastmod: today },
   { path: '/services/boramae', lastmod: today },
+  { path: '/services/seoul', lastmod: today },
   { path: '/ai-guide', lastmod: today },
   { path: '/ai-guide/skills', lastmod: today },
   { path: '/insights', lastmod: today },

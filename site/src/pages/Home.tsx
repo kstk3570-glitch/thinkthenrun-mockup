@@ -20,6 +20,13 @@ const services = [
     cta: '서비스 열기'
   },
   {
+    title: '서울 하늘 여행',
+    status: '3D 게임',
+    desc: '방패연을 타고 실제 지도로 만든 서울을 내려다보며 낮과 밤을 여행합니다.',
+    to: '/services/seoul',
+    cta: '여행 떠나기'
+  },
+  {
     title: '코인 자동매매 실험실',
     status: '모의매매',
     desc: 'Binance 현물 시세로 이동평균 전략을 검증합니다. 실제 돈은 쓰지 않는 모의매매입니다.',

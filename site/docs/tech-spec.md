@@ -18,7 +18,8 @@
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
 | `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
-| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 보라매 하원길 소개, 코인 실험실 3D 차트 |
+| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 서울 하늘 여행 소개, 보라매 하원길 소개, 코인 실험실 3D 차트 |
+| `/services/seoul` | `pages/Seoul.tsx` | 3D 게임 서울 하늘 여행. 방패연을 타고 서울 전체를 내려다보며 여행 |
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
@@ -92,6 +93,17 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 게임 파일 약 5MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
+## 7-2. 서울 하늘 여행 (게임)
+
+- 무대는 서울과 바로 주변 38km x 32km다. 2km 칸 304개로 나눠 `public/seoul/<열>_<행>.bin`에 담고, 날고 있는 곳 둘레(일반 3.4km, 경량 2km)만 받는다. 모두 합쳐 약 12MB다.
+- 건물 48만 채, 길 23만 조각, 간판 9만 개는 Overture Maps 2026-12-16 자료(OpenStreetMap 포함)에서 가져온다. 건물 높이는 13.5%만 자료가 있고 나머지는 이웃 아파트, 넓이, 가게 수로 짐작한다. 땅 높이는 AWS Terrain Tiles를 다듬어 쓴다. 페이지의 출처 표시를 지우지 않는다.
+- 간판에는 상호를 쓰지 않고 업종 24가지만 적는다. 명소 13곳, 여행자, 차, 사람, 나무는 `blender/seoul/models.py`로 만든다.
+- 다시 만들 때는 `sh blender/seoul/build.sh <자료 폴더>`를 실행하고 `src/seoul/data.ts`의 `VERSION`을 올린다. `public/seoul/*`는 1년 동안 저장되므로 숫자를 올리지 않으면 예전 파일이 남는다.
+- `src/seoul/`: `SkyScreen.tsx` 화면과 조작, `game.ts` 비행과 여행, `city.ts` 칸 불러오기와 건물, 길, 간판, `life.ts` 차, 사람, 나무, 전철, 배, 분수, `sky.ts` 시각별 하늘과 빛, `shade.ts` 창문과 불빛 셰이더, `places.ts` 여행지 21곳과 코스 4개, `data.ts` 자료 풀기, `sound.ts` 소리.
+- 시각은 1초에 48초씩 흐르고 아침, 낮, 노을, 밤으로 바로 바꿀 수 있다. 도장은 브라우저(`localStorage`)에만 남는다.
+- 자료는 gzip으로 눌러 담고 브라우저의 `DecompressionStream`으로 푼다(Chrome 80, Safari 16.4, Firefox 113 이상).
+- 화면이 33fps보다 느린 상태가 이어지면 해상도, 불빛 번짐, 불러오는 범위를 낮춘다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+
 ## 8. 배포와 자동 실행
 
 | 워크플로 | 실행 시점 | 하는 일 |
@@ -120,7 +132,7 @@ ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
 
 ## 10. 남은 일과 결정
 
-- 실제 휴대폰에서 3D가 부드러운지 확인한다.
+- 실제 휴대폰에서 3D가 부드러운지 확인한다. 서울 하늘 여행은 그래픽카드가 있는 PC에서도 확인한다.
 - 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
 - 모의매매 기록을 새로고침 뒤에도 남길지 정한다.
 - 글감 자동 수집을 지금 글 구성에 맞춰 다시 설계한다.
