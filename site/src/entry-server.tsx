@@ -22,6 +22,7 @@ export const paths = [
   '/services/coin-trading',
   '/ai-guide',
   '/ai-guide/skills',
+  '/ai-guide/nvidia-build',
   '/career',
   ...MAJORS.map((major) => majorPath(major.id)),
   '/career/jobs',

@@ -9,6 +9,7 @@ import Race from './pages/Race'
 import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
 import Skills from './pages/Skills'
+import NvidiaBuild from './pages/NvidiaBuild'
 import Career from './pages/Career'
 import CareerMajor from './pages/CareerMajor'
 import CareerJobs from './pages/CareerJobs'
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/insights" element={<Insights />} />
           <Route path="/ai-guide" element={<AiGuide />} />
           <Route path="/ai-guide/skills" element={<Skills />} />
+          <Route path="/ai-guide/nvidia-build" element={<NvidiaBuild />} />
           <Route path="/career" element={<Career />} />
           <Route path="/career/majors/:id" element={<CareerMajor />} />
           <Route path="/career/jobs" element={<CareerJobs />} />
