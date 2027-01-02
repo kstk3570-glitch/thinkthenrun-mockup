@@ -125,8 +125,8 @@ function SeoulBand() {
           나래를 타고 서울 하늘을 지킵니다
         </h2>
         <p className={`${body} max-w-[40em]`}>
-          <strong>서울 하늘 여행</strong>은 실제 지도로 만든 서울 전체를 날아다니는 3D 게임입니다. 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지나 명소 21곳에서 도장을
-          모으고, 하늘에 나타난 드론은 불을 뿜어 떨어뜨리세요.
+          <strong>서울 하늘 여행</strong>은 실제 지도로 만든 서울 전체를 날아다니는 3D 게임입니다. 드론을 피하고 불로 떨어뜨리며 목적지에
+          닿으면 다음 단계가 시작됩니다. 열 단계를 지나면 롯데월드타워에 도착합니다.
         </p>
         <Link to="/services/seoul" className="inline-flex min-h-[52px] items-center bg-[#FFC21A] px-[26px] text-[17px] font-extrabold text-night hover:bg-white">
           여행 떠나기

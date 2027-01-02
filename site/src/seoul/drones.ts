@@ -1,6 +1,7 @@
 import { DoubleSide, Group, Mesh, Vector3, type Material, type PerspectiveCamera, type Scene } from 'three'
 import type { Assets } from './data'
 import { FLAME, Fire, SMOKE, SPARK } from './fire'
+import type { Rules } from './levels'
 import { modelMaterial } from './shade'
 import type { Sound } from './sound'
 
@@ -21,16 +22,6 @@ export const KINDS: Record<Kind, { name: string; hp: number; r: number; score: n
   pod: { name: '대장의 호위', hp: 105, r: 5, score: 300, colors: ['#c8372f', '#39405a', '#eef1f4'] },
   boss: { name: '대장 드론', hp: 760, r: 12, score: 3000, colors: ['#39405a', '#c8372f', '#ffc21a', '#eef1f4'] }
 }
-/** 하늘 지키기에서 나타나는 무리 */
-const WAVES: Kind[][] = [
-  ['top', 'top', 'top', 'top', 'top'],
-  ['ray', 'ray', 'ray', 'top', 'top', 'top'],
-  ['jelly', 'jelly', 'jelly', 'fly', 'fly', 'fly'],
-  ['worm', 'fly', 'fly', 'fly', 'top', 'top'],
-  ['ray', 'ray', 'jelly', 'jelly', 'jelly', 'fly', 'fly', 'top', 'top', 'top'],
-  ['boss']
-]
-export const WAVE_COUNT = WAVES.length
 /** 여행 중에 차례로 나타나는 무리 */
 const TRIP: Kind[][] = [
   ['top', 'top', 'top'],
@@ -71,12 +62,18 @@ type Enemy = {
   /** 마디벌레가 지나온 길 */
   trail: Vector3[]
   owner: Enemy | null
+  /** 들이받기: 알리고 나서 지난 시간(초). 0이면 평소처럼 난다. */
+  ram: number
+  rush: Vector3 | null
+  drift: Vector3
+  /** 물러나기 시작한 뒤의 시간(초) */
+  away: number
 }
 type Bolt = { at: Vector3; v: Vector3; age: number; size: number; seed: number }
 
-export type Mode = 'off' | 'trip' | 'battle'
+export type Mode = 'off' | 'trip' | 'level'
 export type Flyer = { x: number; y: number; z: number; heading: number; speed: Vector3; mouth: Vector3; fire: boolean; camera: PerspectiveCamera; solid: (x: number, y: number) => number }
-export type Tally = { score: number; kills: number; chain: number; won: boolean | null }
+export type Tally = { score: number; kills: number; chain: number }
 export type BattleHud = {
   text: (key: string, value: string) => void
   bar: (key: 'life' | 'heat' | 'foe', ratio: number, alert: boolean) => void
@@ -84,6 +81,8 @@ export type BattleHud = {
   seek: (angle: number, show: boolean) => void
   pop: (x: number, y: number, text: string) => void
   banner: (title: string, note: string) => void
+  /** 들이받으러 오는 드론. left는 돌진까지 남은 비율이고 0이면 오는 중이다. */
+  danger: (i: number, x: number, y: number, left: number, show: boolean) => void
   hurt: () => void
 }
 
@@ -91,7 +90,7 @@ export type BattleHud = {
 export class Battle {
   mode: Mode = 'off'
   life = 100
-  tally: Tally = { score: 0, kills: 0, chain: 0, won: null }
+  tally: Tally = { score: 0, kills: 0, chain: 0 }
   /** 나래가 고개를 돌릴 방향과 불의 세기 */
   readonly aim = { yaw: 0, pitch: 0, breath: 0 }
   shake = 0
@@ -110,7 +109,11 @@ export class Battle {
   private next = 0
   private heading = 0
   private emit = 0
-  private ended = 0
+  private rules: Rules | null = null
+  private ramIn = 0
+  private told = false
+  /** 단계가 끝나 더 나타나지 않는다 */
+  private over = false
   private tmp = new Vector3()
   private dir = new Vector3(0, 0, -1)
 
@@ -120,25 +123,68 @@ export class Battle {
     private sound: Sound,
     private hud: BattleHud,
     private lite: boolean,
-    private onEnd: () => void
+    /** 단계 도전 중에 들이받히거나 체력이 다했을 때 */
+    private onFall: (rammed: boolean) => void
   ) {
     this.fire = new Fire(scene, lite ? 260 : 560)
     this.fire.dress(this.skin)
   }
 
   get fighting() {
-    return this.enemies.length > 0
+    return this.enemies.some((e) => !e.away)
+  }
+
+  /** 단계를 시작한다. 이어서 넘어올 때(keep)는 점수를 두고, 남은 드론은 물러나게 한다. */
+  enter(rules: Rules, heading: number, tally: Tally | null, keep: boolean) {
+    if (keep) this.disperse()
+    else this.begin('level', heading)
+    this.mode = 'level'
+    this.rules = rules
+    this.over = this.told = false
+    this.wave = 0
+    this.next = keep ? 4.5 : 3.5
+    this.ramIn = rules.ram.gap * 0.5
+    this.life = this.heat = 100
+    if (tally) this.tally = { ...tally }
+    this.hud.text('score', `${this.tally.score.toLocaleString('ko-KR')}점`)
+  }
+
+  bonus(points: number) {
+    this.tally.score += points
+    this.hud.text('score', `${this.tally.score.toLocaleString('ko-KR')}점`)
+  }
+
+  heal(amount: number) {
+    if (this.life > 0) this.life = Math.min(100, this.life + amount)
+  }
+
+  /** 남은 드론이 물러난다. */
+  disperse() {
+    for (const e of this.enemies) if (!e.dying && !e.away) this.leave(e)
+    this.bolts = []
+    this.target = null
+  }
+  private leave(e: Enemy) {
+    e.away = 0.001
+    e.ram = 0
+    e.rush = null
+  }
+  stop() {
+    this.over = true
+    this.disperse()
   }
 
   begin(mode: Mode, heading: number) {
     this.clear()
+    this.rules = null
+    this.over = false
     this.mode = mode
     this.heading = heading
-    this.tally = { score: 0, kills: 0, chain: 0, won: null }
+    this.tally = { score: 0, kills: 0, chain: 0 }
     this.life = this.heat = 100
     this.tired = false
-    this.chain = this.wave = this.ended = this.shake = this.calm = 0
-    this.next = mode === 'battle' ? 2.5 : 7
+    this.chain = this.wave = this.shake = this.calm = 0
+    this.next = 7
     this.hud.text('score', '0점')
     this.hud.text('chain', '')
     this.hud.text('foes', '')
@@ -162,21 +208,23 @@ export class Battle {
     this.fire.clear()
     this.hud.lock(0, 0, 0, false, false)
     this.hud.seek(0, false)
+    for (let i = 0; i < 2; i++) this.hud.danger(i, 0, 0, 0, false)
   }
 
   // ---------- 무리 ----------
   private call() {
-    const battle = this.mode === 'battle'
-    const list = battle ? WAVES[this.wave] : TRIP[this.wave % TRIP.length]
-    const round = battle ? 0 : Math.floor(this.wave / TRIP.length)
+    const { rules } = this
+    const waves = rules?.waves ?? TRIP
+    const list = waves[this.wave % waves.length]
+    const round = Math.floor(this.wave / waves.length)
     this.wave++
     const boss = list[0] === 'boss'
-    this.hud.banner(boss ? '대장 드론이 나타났습니다' : battle ? `${this.wave}번째 무리` : '드론이 나타났습니다', boss ? '호위 넷을 먼저 떨어뜨리세요' : battle ? `모두 ${WAVES.length}무리` : '')
+    if (boss || !rules) this.hud.banner(boss ? '대장 드론이 나타났습니다' : '드론이 나타났습니다', boss ? '호위 넷을 먼저 떨어뜨리세요' : '')
     this.sound.alarm(boss)
     // 작은 기기에서는 수를 조금 줄인다.
     const crew = this.lite && list.length > 6 ? list.filter((_, i) => i % 4 !== 3) : list
     const side = Math.random() < 0.5 ? -1 : 1
-    crew.forEach((kind, i) => this.spawn(kind, i, side, battle ? 1 : 0.65 + round * 0.3))
+    crew.forEach((kind, i) => this.spawn(kind, i, side, rules ? rules.tough : 0.65 + round * 0.3))
   }
 
   private part(name: string) {
@@ -233,7 +281,7 @@ export class Battle {
     const info = KINDS[kind]
     const at = kind === 'boss' ? new Vector3(0, 90, 330) : new Vector3(side * (150 + i * 16), 40 + i * 7, 150 + (i % 3) * 30)
     const hp = info.hp * tough
-    const e: Enemy = { kind, group, parts, hp, max: hp, r: info.r, t: i * 0.9, seed: Math.random() * 100, at, v: new Vector3(), goal: at.clone(), world: new Vector3(), was: new Vector3(), speed: new Vector3(), wait: rand(2.5, 5) + i * 0.5, move: 0, shots: 0, burn: 0, dying: 0, spin: i, trail: [], owner }
+    const e: Enemy = { kind, group, parts, hp, max: hp, r: info.r, t: i * 0.9, seed: Math.random() * 100, at, v: new Vector3(), goal: at.clone(), world: new Vector3(), was: new Vector3(), speed: new Vector3(), wait: rand(2.5, 5) + i * 0.5, move: 0, shots: 0, burn: 0, dying: 0, spin: i, trail: [], owner, ram: 0, rush: null, drift: new Vector3(), away: 0 }
     this.enemies.push(e)
     if (kind === 'boss') for (let k = 0; k < 4; k++) this.spawn('pod', k, 1, tough, e)
     return e
@@ -248,7 +296,7 @@ export class Battle {
     e.move -= dt
     if (e.kind === 'top') {
       // 팽이: 나사처럼 돌며 떼를 짓다가 하나씩 들이받으러 온다.
-      if (e.move < -7 - (s % 5)) e.move = 2.1
+      if (!this.rules && e.move < -7 - (s % 5)) e.move = 2.1
       if (e.move > 0.9) {
         goal.set(0, 1, 6)
         pull = 5.5
@@ -290,6 +338,12 @@ export class Battle {
       goal.set(o.at.x + Math.cos(a) * r, o.at.y + Math.sin(a) * r * 0.8, o.at.z - 5 + Math.sin(a * 2) * 5)
       pull = 20
       drag = 7
+    }
+    if (e.ram) {
+      // 들이받기 전에 앞에 멈춰 몸을 떤다.
+      goal.set(clamp(e.at.x, -26, 26) + Math.sin(t * 31) * 3, clamp(e.at.y, 0, 16) + Math.cos(t * 37) * 2, 74)
+      pull = 16
+      drag = 6
     }
     // 불에 닿으면 몸을 뒤튼다.
     if (e.burn > 0 && e.kind !== 'boss' && e.kind !== 'pod') e.v.addScaledVector(this.tmp.set(Math.sin(t * 9 + s), Math.cos(t * 7 + s), 0), 55 * dt)
@@ -387,6 +441,78 @@ export class Battle {
     return out.set(this.me.x + p.z * s + p.x * c, this.me.z + p.y, -(this.me.y + p.z * c - p.x * s))
   }
 
+  private toMine(w: Vector3, out: Vector3) {
+    const s = Math.sin(this.heading)
+    const c = Math.cos(this.heading)
+    const dx = w.x - this.me.x
+    const dn = -w.z - this.me.y
+    return out.set(dx * c - dn * s, w.y - this.me.z, dx * s + dn * c)
+  }
+
+  // ---------- 들이받기 ----------
+  private pickRam(dt: number) {
+    const { rules } = this
+    if (!rules || this.over) return
+    this.ramIn -= dt
+    if (this.ramIn > 0) return
+    const ready = this.enemies.filter((e) => !e.dying && !e.away && !e.ram && !e.owner && e.kind !== 'boss' && e.at.z > 30 && e.at.length() < 125)
+    if (!ready.length || this.enemies.some((e) => e.ram)) return
+    for (let i = 0; i < Math.min(rules.ram.crew, ready.length); i++) {
+      // 팽이가 가장 자주 들이받는다.
+      const tops = ready.filter((e) => e.kind === 'top' && !e.ram)
+      const pool = tops.length && Math.random() < 0.7 ? tops : ready.filter((e) => !e.ram)
+      const e = pool[Math.floor(Math.random() * pool.length)]
+      e.ram = 0.001 + i * -0.8
+    }
+    this.ramIn = rules.ram.gap * rand(0.8, 1.2)
+    this.sound.dive()
+    if (!this.told) {
+      this.told = true
+      this.hud.banner('들이받으러 옵니다', '돌거나 오르내려 피하고, 불로 떨어뜨려도 됩니다')
+    }
+  }
+
+  /** 알린 뒤에는 쏜 화살처럼 날아든다. 조금씩만 꺾으므로 제때 비키면 빗나간다. */
+  private charge(e: Enemy, f: Flyer, dt: number) {
+    const { warn, pace, turn } = this.rules!.ram
+    e.ram += dt
+    if (!e.rush) {
+      if (e.ram < warn) return false
+      e.rush = new Vector3(f.x, f.z, -f.y).sub(e.world).normalize()
+      // 이미 오르내리던 중이어도 비킬 수 있게 위아래 움직임은 거의 따라가지 않는다.
+      e.drift.copy(f.speed)
+      e.drift.y *= 0.2
+    }
+    const to = this.tmp.set(f.x, f.z, -f.y).sub(e.world)
+    const gap = to.length()
+    const past = to.dot(e.rush) < 0
+    if (!past) {
+      to.divideScalar(gap || 1)
+      const off = Math.acos(clamp(to.dot(e.rush), -1, 1))
+      if (off > 0.001) e.rush.lerp(to, Math.min(1, (turn * dt) / off)).normalize()
+    }
+    e.world.addScaledVector(e.rush, pace * dt).addScaledVector(e.drift, dt)
+    this.toMine(e.world, e.at)
+    e.t += dt
+    if (Math.random() < dt * 30) this.fire.add(SPARK, e.world.x, e.world.y, e.world.z, e.drift.x, e.drift.y, e.drift.z, 0.5, 1.6, 0.3)
+    if (gap < 3.6 + e.r * 0.75) {
+      this.down(e, false)
+      e.dying = 9
+      this.life = 0
+      this.shake = 1
+      this.hud.hurt()
+      this.onFall(true)
+      return true
+    }
+    e.v.set(0, 0, -pace)
+    if ((past && gap > 34) || e.ram > warn + 4.5) {
+      e.ram = 0
+      e.rush = null
+      e.v.set(rand(-40, 40), 50, 30)
+    }
+    return true
+  }
+
   // ---------- 적의 공격 ----------
   private shoot(from: Enemy, f: Flyer, spread: number, pace: number, size = 1.5) {
     if (this.bolts.length > (this.lite ? 24 : 44)) return
@@ -402,10 +528,10 @@ export class Battle {
   }
 
   private attack(e: Enemy, f: Flyer, dt: number) {
-    if (e.at.length() > 175 || e.kind === 'pod') return
+    if (e.ram || e.at.length() > 175 || e.kind === 'pod') return
     e.wait -= dt
     if (e.wait > 0) return
-    const trip = this.mode === 'trip' ? 1.35 : 0.72
+    const trip = this.rules?.calm ?? 1.35
     if (e.kind === 'ray') {
       for (const s of [0.02, 0.07]) this.shoot(e, f, s, 58)
       e.wait = rand(3, 4.6) * trip
@@ -421,7 +547,7 @@ export class Battle {
     } else if (e.kind === 'boss') {
       if (++e.shots % 9 === 0 && this.enemies.length < (this.lite ? 7 : 10)) {
         for (let i = 0; i < 2; i++) {
-          const child = this.spawn('top', i, i ? 1 : -1, 1)
+          const child = this.spawn('top', i, i ? 1 : -1, this.rules?.tough ?? 1)
           child.at.copy(e.at)
           child.v.set(i ? 60 : -60, 30, -20)
         }
@@ -432,7 +558,7 @@ export class Battle {
   }
 
   private hit(amount: number) {
-    if (this.life <= 0) return
+    if (this.life <= 0 || this.over) return
     this.life = Math.max(0, this.life - amount)
     this.calm = 0
     this.shake = Math.min(1, this.shake + 0.35 + amount * 0.02)
@@ -441,30 +567,19 @@ export class Battle {
     this.hud.hurt()
     this.sound.hurt()
     if (this.life > 0) return
-    if (this.mode === 'battle') return this.finish(false)
+    if (this.rules) return this.onFall(false)
     // 여행 중에는 게임이 끝나지 않는다. 드론이 물러나고 기운을 되찾는다.
-    for (const e of this.enemies) this.scene.remove(e.group)
-    this.enemies = []
-    this.bolts = []
+    this.disperse()
     this.life = 60
     this.next = 16
     this.wave = Math.max(0, this.wave - 1)
     this.hud.banner('나래가 숨을 고릅니다', '드론이 물러났습니다. 곧 다시 옵니다')
   }
 
-  private finish(won: boolean) {
-    this.tally.won = won
-    this.ended = 0.001
-    this.hud.banner(won ? '서울 하늘을 지켰습니다' : '나래가 지쳤습니다', won ? '남은 체력만큼 점수를 더합니다' : '드론이 멀어집니다')
-    if (won) {
-      this.tally.score += Math.round(this.life) * 20
-      this.hud.text('score', `${this.tally.score.toLocaleString('ko-KR')}점`)
-      this.sound.finish()
-    }
-    this.bolts = []
-  }
-
-  private down(e: Enemy) {
+  private down(e: Enemy, scored = true) {
+    e.ram = 0
+    e.rush = null
+    if (!scored) return void (e.hp = 0)
     const info = KINDS[e.kind]
     this.calm = Math.min(this.calm, 2)
     this.chain++
@@ -494,19 +609,13 @@ export class Battle {
     this.heading += wrap(f.heading - this.heading) * damp(1.5, dt)
     this.shake *= Math.exp(-4 * dt)
     this.calm += dt
-    if (this.calm > 5 && this.life > 0 && this.life < 100 && this.mode !== 'battle') this.life = Math.min(100, this.life + 6 * dt)
+    if (this.calm > 5 && this.life > 0 && this.life < 100 && !this.rules) this.life = Math.min(100, this.life + 6 * dt)
 
-    if (this.mode !== 'off' && !this.ended && !this.enemies.length) {
+    if (this.mode !== 'off' && !this.over && !this.fighting) {
       this.next -= dt
-      if (this.mode === 'battle' && this.wave >= WAVES.length) this.finish(true)
-      else if (this.next <= 0) this.call()
+      if (this.next <= 0) this.call()
     }
-    if (this.ended) {
-      const before = this.ended
-      this.ended += dt
-      for (const e of this.enemies) e.goal.set(e.at.x * 2, 200, 420)
-      if (before < 3.4 && this.ended >= 3.4) this.onEnd()
-    }
+    this.pickRam(dt)
 
     let alive = 0
     for (let i = this.enemies.length - 1; i >= 0; i--) {
@@ -517,11 +626,13 @@ export class Battle {
         e.dying += dt
         e.v.y -= 30 * dt
         e.at.addScaledVector(e.v, dt)
-      } else if (this.ended) {
+      } else if (e.away) {
+        e.away += dt
         e.t += dt
+        e.goal.set(e.at.x * 2 + 40, 220, 420)
         e.v.addScaledVector(this.tmp.subVectors(e.goal, e.at), 1.2 * dt)
         e.at.addScaledVector(e.v, dt)
-      } else this.steer(e, dt)
+      } else if (!e.ram || !this.charge(e, f, dt)) this.steer(e, dt)
       this.toWorld(e.at, e.world)
       const floor = f.solid(e.world.x, -e.world.z) + e.r + 3
       if (e.world.y < floor) {
@@ -535,33 +646,33 @@ export class Battle {
       e.group.updateMatrix()
       if (e.kind === 'worm') this.follow(e)
       e.burn = Math.max(0, e.burn - dt)
-      const material = e.burn > 0 || e.dying ? this.hot : this.skin
+      const material = e.burn > 0 || e.dying || e.rush || (e.ram > 0 && Math.sin(e.ram * 26) > 0) ? this.hot : this.skin
       for (const child of e.group.children) (child as Mesh).material = material
       if (e.dying) {
         if (Math.random() < dt * 40) this.fire.add(Math.random() < 0.5 ? FLAME : SMOKE, e.world.x, e.world.y, e.world.z, e.speed.x * 0.7, e.speed.y * 0.5, e.speed.z * 0.7, 0.8, e.r * 0.5, e.r * 1.5, 0.5, 6)
         const long = e.kind === 'boss' ? 2.4 : e.kind === 'worm' ? 1.4 : 0.75
         if (e.kind === 'boss' && Math.random() < dt * 7) this.fire.boom(this.tmp.copy(e.world).add(new Vector3(rand(-7, 7), rand(-7, 7), rand(-7, 7))), e.speed, 3.5, KINDS.boss.colors, true)
         if (e.dying > long) {
-          this.fire.boom(e.world, this.tmp.copy(e.speed), e.kind === 'boss' ? 13 : e.r, KINDS[e.kind].colors, this.lite)
+          this.fire.boom(e.world, this.tmp.copy(e.speed), e.kind === 'boss' ? 13 : e.dying >= 9 ? e.r * 0.4 : e.r, KINDS[e.kind].colors, this.lite)
           this.sound.boom(e.kind === 'boss' ? 1 : e.kind === 'worm' ? 0.7 : 0.45)
           if (e.kind === 'boss') this.shake = 1
           this.scene.remove(e.group)
           this.enemies.splice(i, 1)
-          if (!this.enemies.length) this.next = this.mode === 'battle' ? 2.6 : rand(13, 20)
+          if (!this.fighting) this.next = this.rules?.rest ?? rand(13, 20)
         }
         continue
       }
-      alive++
-      if (this.ended) {
-        if (this.ended > 3) {
+      if (e.away) {
+        if (e.away > 3) {
           this.scene.remove(e.group)
           this.enemies.splice(i, 1)
         }
         continue
       }
+      alive++
       this.attack(e, f, dt)
-      if (e.kind === 'top' && e.move > 0 && e.at.length() < 9) {
-        this.hit(this.mode === 'trip' ? 9 : 13)
+      if (!this.rules && e.kind === 'top' && e.move > 0 && e.at.length() < 9) {
+        this.hit(9)
         e.move = 0
         e.v.set(rand(-60, 60), 50, 70)
       }
@@ -579,13 +690,13 @@ export class Battle {
     let best = Infinity
     let pick: Enemy | null = null
     for (const e of this.enemies) {
-      if (e.dying || (e.kind === 'boss' && this.enemies.some((o) => o.owner === e && !o.dying))) continue
+      if (e.dying || e.away || (e.kind === 'boss' && this.enemies.some((o) => o.owner === e && !o.dying))) continue
       const dx = e.world.x - f.x
       const dy = -e.world.z - f.y
       const d = Math.hypot(dx, dy, e.world.y - f.z)
       const off = Math.abs(wrap(Math.atan2(dx, dy) - f.heading))
       if (d > RANGE || off > 1.15) continue
-      const cost = off * 70 + d * 0.45 - (e === this.target ? 22 : 0) - (e.burn > 0 ? 10 : 0)
+      const cost = off * 70 + d * 0.45 - (e === this.target ? 22 : 0) - (e.burn > 0 ? 10 : 0) - (e.ram ? 30 : 0)
       if (cost < best) {
         best = cost
         pick = e
@@ -603,7 +714,7 @@ export class Battle {
 
   private breathe(f: Flyer, dt: number) {
     const { aim, dir } = this
-    const on = f.fire && !this.tired && this.life > 0
+    const on = f.fire && !this.tired && this.life > 0 && !this.over
     aim.breath += ((on ? 1 : 0) - aim.breath) * damp(on ? 14 : 7, dt)
     this.heat = clamp(this.heat + (on ? -21 : 36) * dt, 0, 100)
     if (this.heat <= 0) this.tired = true
@@ -626,7 +737,7 @@ export class Battle {
     // 불줄기에 닿은 것은 모두 탄다.
     const from = f.mouth
     for (const e of this.enemies) {
-      if (e.dying) continue
+      if (e.dying || e.away) continue
       const spots = e.kind === 'worm' ? [e.world, ...(e.parts.body as Mesh[]).filter((m, i) => m.visible && i % 2 === 1).map((m) => m.position.clone().applyMatrix4(e.group.matrix))] : [e.world]
       for (const p of spots) {
         const along = (p.x - from.x) * dir.x + (p.y - from.y) * dir.y + (p.z - from.z) * dir.z
@@ -636,7 +747,8 @@ export class Battle {
         const shield = e.kind === 'boss' && this.enemies.some((o) => o.owner === e && !o.dying)
         if (shield) break
         e.burn = 0.14
-        e.hp -= 62 * dt * aim.breath
+        // 들이받으러 오는 드론은 불을 잘 버틴다. 쏘기보다 비키는 편이 낫다.
+        e.hp -= 62 * dt * aim.breath * (e.ram ? 0.24 : 1)
         if (Math.random() < dt * 24) this.fire.add(FLAME, p.x + rand(-2, 2), p.y + rand(-2, 2), p.z + rand(-2, 2), e.speed.x, e.speed.y + 6, e.speed.z, 0.5, 1.5, 4.5, 0, 8)
         if (e.hp <= 0) this.down(e)
         break
@@ -656,7 +768,7 @@ export class Battle {
       b.at.addScaledVector(b.v, dt)
       if (b.age > 4) continue
       if (Math.hypot(b.at.x - f.x, b.at.y - f.z, b.at.z + f.y) < 3.6 + b.size * 0.5) {
-        this.hit(this.mode === 'trip' ? 6 : b.size > 2 ? 10 : 8)
+        this.hit(this.rules ? (b.size > 2 ? 10 : 8) * this.rules.hurt : 6)
         this.fire.add(SPARK, b.at.x, b.at.y, b.at.z, f.speed.x, f.speed.y, f.speed.z, 0.3, 1.4, 3)
         // 쓰러지면 남은 탄은 이미 지워졌다.
         if (!this.bolts.length) return
@@ -671,7 +783,7 @@ export class Battle {
     const { hud, target } = this
     hud.bar('life', this.life / 100, this.life < 30)
     hud.bar('heat', this.heat / 100, this.tired)
-    hud.text('foes', this.mode === 'battle' && !this.ended ? `무리 ${Math.max(1, Math.min(this.wave, WAVES.length))}/${WAVES.length}, 남은 드론 ${alive}` : alive ? `남은 드론 ${alive}` : '')
+    hud.text('foes', alive ? `남은 드론 ${alive}` : '')
     const v = new Vector3()
     const project = (p: Vector3) => {
       v.copy(p).project(f.camera)
@@ -691,11 +803,17 @@ export class Battle {
     let near: Enemy | null = null
     let seen = false
     for (const e of this.enemies) {
-      if (e.dying) continue
+      if (e.dying || e.away) continue
       if (project(e.world).on) seen = true
       else if (!near || e.at.lengthSq() < near.at.lengthSq()) near = e
     }
-    if (near && !seen && !this.ended) hud.seek(wrap(Math.atan2(near.world.x - f.x, -near.world.z - f.y) - f.heading), true)
+    const rams = this.enemies.filter((e) => e.ram && !e.dying)
+    for (let i = 0; i < 2; i++) {
+      const e = rams[i]
+      const s = e && project(e.world)
+      hud.danger(i, clamp(s?.x ?? 0, 0.08, 0.92), clamp(s?.y ?? 0, 0.12, 0.8), e && !e.rush ? clamp(1 - e.ram / this.rules!.ram.warn, 0, 1) : 0, !!s && v.z < 1)
+    }
+    if (near && !seen) hud.seek(wrap(Math.atan2(near.world.x - f.x, -near.world.z - f.y) - f.heading), true)
     else hud.seek(0, false)
     if (this.pop) {
       const s = project(this.pop.at)

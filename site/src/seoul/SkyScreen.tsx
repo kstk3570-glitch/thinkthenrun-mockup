@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import type { Game, Hud, Summary } from './game'
-import { BATTLE, COURSES, FREE, PLACES, spot, type Course, type Place } from './places'
+import { LEVELS } from './levels'
+import { COURSES, FREE, PLACES, spot, type Course, type Place } from './places'
 
 type State = 'poster' | 'loading' | 'failed' | 'menu' | 'play' | 'paused' | 'map' | 'done'
 
 const BASE = `${import.meta.env.BASE_URL}seoul/`
 const KEEP = 'seoul-sky-stamps'
-const BEST = 'seoul-sky-best'
+const BEST = 'seoul-sky-run'
+const REACHED = 'seoul-sky-level'
 const solid = 'inline-flex min-h-[52px] items-center justify-center bg-[#FFC21A] px-7 text-[17px] font-extrabold text-night hover:bg-white'
 const outline = 'inline-flex min-h-[52px] items-center justify-center border-2 border-white px-5 text-[17px] font-bold text-white hover:bg-white hover:text-night aria-pressed:bg-white aria-pressed:text-night'
 const chip = 'pointer-events-auto inline-flex min-h-11 items-center justify-center bg-night/60 px-3.5 text-[15px] font-bold text-white hover:bg-night aria-pressed:bg-[#FFC21A] aria-pressed:text-night'
@@ -31,13 +33,23 @@ const readStamps = () => {
   }
 }
 
-const readBest = () => {
+const readNumber = (key: string) => {
   try {
-    return Number(localStorage.getItem(BEST)) || 0
+    return Number(localStorage.getItem(key)) || 0
   } catch {
     return 0
   }
 }
+const keepNumber = (key: string, value: number) => {
+  try {
+    localStorage.setItem(key, String(value))
+  } catch {
+    // 저장을 막은 화면에서는 이번에만 기억합니다.
+  }
+  return value
+}
+// 미리보기에서는 모든 단계를 열어 둔다.
+const readReached = () => (import.meta.env.VITE_OPEN_LEVELS ? LEVELS.length : Math.min(LEVELS.length, Math.max(1, readNumber(REACHED))))
 
 /** 다른 손가락으로 나는 중에는 click이 오지 않으므로, 손가락 화면에서는 닿는 순간 누른 것으로 본다. */
 const tap = (touch: boolean, act: () => void) => (touch ? { onPointerDown: act, onClick: (event: ReactMouseEvent) => event.detail === 0 && act() } : { onClick: act })
@@ -130,14 +142,16 @@ export default function SkyScreen() {
   const [progress, setProgress] = useState(0)
   const [stamps, setStamps] = useState<string[]>(readStamps)
   const [card, setCard] = useState<Place | null>(null)
-  const [result, setResult] = useState<{ course: Course; summary: Summary } | null>(null)
+  const [result, setResult] = useState<{ course: Course | null; level: number; won: boolean; summary: Summary } | null>(null)
   const [muted, setMuted] = useState(false)
   const [flow, setFlow] = useState(true)
   const [top, setTop] = useState(false)
   const [cover, setCover] = useState(false)
-  const [inBattle, setInBattle] = useState(false)
+  /** 도전 중인 단계. 0이면 여행 중이다. */
+  const [level, setLevel] = useState(0)
+  const [reached, setReached] = useState(readReached)
   const [drones, setDrones] = useState(true)
-  const [best, setBest] = useState(readBest)
+  const [best, setBest] = useState(() => readNumber(BEST))
   const [when, setWhen] = useState(1)
   const [hint, setHint] = useState(true)
   const [full, setFull] = useState(false)
@@ -183,6 +197,7 @@ export default function SkyScreen() {
     const hurt = box.querySelector<HTMLElement>('[data-hud="hurt"]')!
     const pops = box.querySelector<HTMLElement>('[data-hud="pops"]')!
     const banner = box.querySelector<HTMLElement>('[data-hud="banner"]')!
+    const dangers = [...box.querySelectorAll<HTMLElement>('[data-hud="danger"]')]
     const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let count = 0
     return {
@@ -221,6 +236,14 @@ export default function SkyScreen() {
         banner.getAnimations().forEach((a) => a.cancel())
         banner.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 2800)
       },
+      danger: (i, x, y, left, show) => {
+        const node = dangers[i]
+        node.style.opacity = show ? '1' : '0'
+        if (!show) return
+        node.style.transform = `translate(${(x * box.clientWidth).toFixed(1)}px, ${(y * box.clientHeight).toFixed(1)}px)`
+        ;(node.firstElementChild as HTMLElement).style.transform = `translate(-50%, -50%) scale(${(1 + left * 1.3).toFixed(2)})`
+        node.toggleAttribute('data-alert', !left)
+      },
       hurt: () => void hurt.animate([{ opacity: 0.85 }, { opacity: 0 }], 480),
       text: (key, value) => {
         if (cache.get(key) === value) return
@@ -231,8 +254,8 @@ export default function SkyScreen() {
         marker.style.opacity = visible ? '1' : '0'
         marker.style.transform = `translate(${(x * box.clientWidth).toFixed(1)}px, ${(y * box.clientHeight).toFixed(1)}px)`
       },
-      stamp: (place) => {
-        setCard(place)
+      stamp: (place, quiet) => {
+        setCard(quiet ? null : place)
         setStamps((list) => {
           if (list.includes(place.id)) return list
           const next = [...list, place.id]
@@ -245,18 +268,17 @@ export default function SkyScreen() {
         })
       },
       done: (course, summary) => {
-        setResult({ course, summary })
-        if (course.id === BATTLE.id)
-          setBest((old) => {
-            const next = Math.max(old, summary.score)
-            try {
-              localStorage.setItem(BEST, String(next))
-            } catch {
-              // 저장을 막은 화면에서는 이번에만 기억합니다.
-            }
-            return next
-          })
-        window.setTimeout(() => liveRef.current && setState('done'), course.stops.length ? 3800 : 0)
+        setResult({ course, level: 0, won: true, summary })
+        window.setTimeout(() => liveRef.current && setState('done'), 3800)
+      },
+      level: (n) => {
+        setLevel(n)
+        setReached((old) => (n > old ? keepNumber(REACHED, n) : old))
+      },
+      levelEnd: (n, won, summary) => {
+        setResult({ course: null, level: n, won, summary })
+        setBest((old) => (summary.score > old ? keepNumber(BEST, summary.score) : old))
+        window.setTimeout(() => liveRef.current && setState('done'), won ? 3200 : 0)
       },
       cover: setCover,
       map: (x, y, heading, goal) => {
@@ -426,7 +448,7 @@ export default function SkyScreen() {
     }
   }
 
-  const go = async (course: Course) => {
+  const go = async (to: Course | number, again = false) => {
     const g = game.current
     if (!g) return
     setDocked(false)
@@ -436,9 +458,12 @@ export default function SkyScreen() {
     setResult(null)
     g.stamps.clear()
     g.drones = drones
-    setInBattle(course === BATTLE)
-    setHint(true)
-    g.begin(course)
+    setHint(!again)
+    if (typeof to === 'number') g.beginLevel(to, again)
+    else {
+      setLevel(0)
+      g.begin(to)
+    }
     await g.settle()
     setCover(false)
     setState('play')
@@ -476,7 +501,7 @@ export default function SkyScreen() {
   const toggleFull = () => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen?.())?.catch(() => {})
   const showCanvas = !['poster', 'loading', 'failed'].includes(state)
   const help = touch
-    ? '왼쪽 원판으로 방향과 속도를 정하고, 불 단추를 누르고 있으면 나래가 가까운 드론에 불을 뿜습니다. 돌거나 오르내려 분홍색 탄을 피하세요.'
+    ? '왼쪽 원판으로 방향과 속도를 정하고, 불 단추를 누르고 있으면 나래가 가까운 드론에 불을 뿜습니다. 돌거나 오르내려 분홍색 탄과 들이받으러 오는 드론을 피하세요.'
     : '스페이스를 누르고 있으면 나래가 불을 뿜습니다(마우스 오른쪽 단추도 됩니다). W 앞으로, A와 D 돌기, S 천천히. E 위로, Q 아래로. Shift 빠르게, 화면을 끌면 둘러보기, V 바로 아래 보기, M 지도, Esc 멈춤.'
 
   return (
@@ -499,7 +524,7 @@ export default function SkyScreen() {
             <span data-text="speed" />
             <span data-text="count" />
           </p>
-          <p className={`flex flex-wrap gap-x-4 tabular-nums text-[#FFC21A] ${drones || inBattle ? '' : 'hidden'}`}>
+          <p className={`flex flex-wrap gap-x-4 tabular-nums text-[#FFC21A] ${drones || level ? '' : 'hidden'}`}>
             <span data-text="score" />
             <span data-text="chain" />
             <span data-text="foes" className="text-white" />
@@ -534,13 +559,19 @@ export default function SkyScreen() {
             <i className="block -translate-x-1/2 -translate-y-1/2 border-x-[14px] border-b-[24px] border-x-transparent border-b-[#FF5A3C]" />
           </div>
         </div>
+        {[0, 1].map((i) => (
+          <div key={i} data-hud="danger" aria-hidden="true" className="group absolute left-0 top-0 opacity-0">
+            <i className="absolute block h-[74px] w-[74px] rounded-full border-[5px] border-[#FF4A3A] group-data-[alert]:bg-[#FF4A3A]/35" />
+            <p className={`absolute -translate-x-1/2 translate-y-11 whitespace-nowrap bg-[#E2452F] px-2 py-0.5 text-[16px] font-extrabold`}>들이받기, 피하세요</p>
+          </div>
+        ))}
         <div data-hud="pops" aria-hidden="true" className={shade} />
-        <div data-hud="banner" role="status" className={`absolute inset-x-4 text-center opacity-0 ${touch ? 'top-[31%]' : 'top-[17%]'} ${shade}`}>
+        <div data-hud="banner" role="status" className={`absolute text-center opacity-0 ${touch ? 'portrait:inset-x-4 portrait:top-[36%] landscape:left-[35%] landscape:right-[22%] landscape:top-[24%]' : 'inset-x-4 top-[17%]'} ${shade}`}>
           <p data-part="title" className="text-balance text-[clamp(26px,4vw,52px)] font-extrabold leading-[1.2]" />
           <p data-part="note" className="mt-1 text-[clamp(16px,1.6vw,20px)]" />
         </div>
         <div data-hud="hurt" aria-hidden="true" className="absolute inset-0 opacity-0 shadow-[inset_0_0_120px_40px_rgba(226,40,30,0.85)]" />
-        <div className={`absolute ${touch ? 'portrait:bottom-[168px] portrait:left-4 portrait:w-[150px] landscape:bottom-5 landscape:left-[166px] landscape:w-[150px]' : 'bottom-[clamp(12px,2.2vw,28px)] left-1/2 w-[min(30vw,340px)] -translate-x-1/2'} ${drones || inBattle ? '' : 'hidden'} ${shade}`}>
+        <div className={`absolute ${touch ? 'portrait:bottom-[168px] portrait:left-4 portrait:w-[150px] landscape:bottom-5 landscape:left-[166px] landscape:w-[150px]' : 'bottom-[clamp(12px,2.2vw,28px)] left-1/2 w-[min(30vw,340px)] -translate-x-1/2'} ${drones || level ? '' : 'hidden'} ${shade}`}>
           {(
             [
               ['life', '체력', 'bg-[#6FD36B] data-[alert]:bg-[#FF4A3A]'],
@@ -600,7 +631,7 @@ export default function SkyScreen() {
           </button>
         </div>
         {hint && !card && (
-          <p className={`absolute left-1/2 w-[min(86vw,720px)] -translate-x-1/2 text-balance text-center leading-[1.6] ${touch ? 'portrait:bottom-[282px] landscape:bottom-[84px] landscape:w-[40vw]' : 'bottom-[92px]'} ${shade}`}>{touch ? '불 단추를 누르고 있으면 나래가 불을 뿜습니다. 분홍색 탄은 피하세요.' : help}</p>
+          <p className={`absolute left-1/2 w-[min(86vw,720px)] -translate-x-1/2 text-balance text-center leading-[1.6] ${touch ? 'portrait:bottom-[282px] landscape:bottom-[84px] landscape:w-[40vw]' : 'bottom-[92px]'} ${shade}`}>{touch ? '불 단추를 누르고 있으면 나래가 불을 뿜습니다. 분홍색 탄과 들이받는 드론은 피하세요.' : help}</p>
         )}
         {card && (
           <div role="status" className={`absolute left-1/2 flex w-[min(88vw,520px)] -translate-x-1/2 items-start gap-4 bg-white p-4 text-night ${touch ? 'portrait:bottom-[196px] landscape:bottom-4 landscape:w-[44vw]' : 'bottom-[92px]'}`}>
@@ -622,8 +653,8 @@ export default function SkyScreen() {
 
       {state === 'poster' && (
         <Panel clear>
-          <Title>나래를 타고 서울 하늘을 여행하고 지키세요</Title>
-          <p className={`max-w-[38em] text-[17px] leading-[1.65] ${shade}`}>나래는 두루미를 닮은 거대한 날개 생물입니다. 실제 지도로 만든 서울 전체를 함께 날며 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지나 명소 21곳에서 도장을 모읍니다. 하늘에 드론이 나타나면 불을 뿜어 떨어뜨리세요.</p>
+          <Title>나래를 타고 서울 하늘 열 단계를 날아가세요</Title>
+          <p className={`max-w-[38em] text-[17px] leading-[1.65] ${shade}`}>나래는 두루미를 닮은 거대한 날개 생물입니다. 실제 지도로 만든 서울 전체를 함께 날며 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지납니다. 드론을 피하고 불로 떨어뜨리며 목적지에 닿으면 다음 단계가 시작됩니다.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => void load()} className={solid}>
               서울 불러오기
@@ -655,13 +686,42 @@ export default function SkyScreen() {
       )}
       {state === 'menu' && (
         <Panel clear>
-          <Title>어디로 떠날까요?</Title>
-          <ul className="grid w-full gap-2.5 grid-cols-2 lg:grid-cols-3">
-            {[BATTLE, ...COURSES, FREE].map((course) => (
+          <Title>몇 단계까지 날아갈 수 있을까요?</Title>
+          <p className={`max-w-[44em] text-[17px] leading-[1.65] ${shade}`}>
+            목적지에 닿으면 바로 다음 단계가 시작되고, 갈수록 드론이 많고 빨라집니다. 드론이 들이받으면 나래가 떨어지고 단계가 끝납니다.{best > 0 && ` 최고 ${best.toLocaleString('ko-KR')}점.`}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {reached > 1 && (
+              <button type="button" onClick={() => void go(reached)} className={solid}>
+                {reached}단계 도전
+              </button>
+            )}
+            <button type="button" onClick={() => void go(1)} className={reached > 1 ? outline : solid}>
+              1단계부터 시작
+            </button>
+          </div>
+          <ol className="grid w-full grid-cols-2 gap-2 sm:grid-cols-5">
+            {LEVELS.map(({ n, place }) => (
+              <li key={n}>
+                <button
+                  type="button"
+                  disabled={n > reached}
+                  onClick={() => void go(n)}
+                  className="flex h-full min-h-[76px] w-full flex-col items-start justify-center bg-[#E2452F] px-3.5 py-2.5 text-left text-white hover:bg-[#FFC21A] hover:text-night disabled:bg-night/70 disabled:text-white/80"
+                >
+                  <span className="text-[19px] font-extrabold leading-[1.3]">{n}단계</span>
+                  <span className="text-[15px] leading-[1.35]">{n > reached ? '아직 잠김' : place.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <h3 className="mt-3 text-[clamp(22px,2.4vw,30px)] font-extrabold leading-[1.3]">느긋하게 여행하기</h3>
+          <ul className="grid w-full grid-cols-2 gap-2 lg:grid-cols-5">
+            {[...COURSES, FREE].map((course) => (
               <li key={course.id}>
-                <button type="button" onClick={() => void go(course)} className={`flex h-full min-h-[84px] w-full flex-col items-start justify-center px-4 py-3 text-left hover:bg-[#FFC21A] hover:text-night sm:px-5 ${course === BATTLE ? 'bg-[#E2452F] text-white' : 'bg-white text-night'}`}>
-                  <span className="text-[19px] font-extrabold leading-[1.35]">{course.name}</span>
-                  <span className="text-[15px]">{course === BATTLE && best ? `최고 ${best.toLocaleString('ko-KR')}점` : course.note}</span>
+                <button type="button" onClick={() => void go(course)} className="flex h-full min-h-[76px] w-full flex-col items-start justify-center bg-white px-3.5 py-2.5 text-left text-night hover:bg-[#FFC21A]">
+                  <span className="text-[18px] font-extrabold leading-[1.35]">{course.name}</span>
+                  <span className="text-[15px] leading-[1.35]">{course.note}</span>
                 </button>
               </li>
             ))}
@@ -683,8 +743,18 @@ export default function SkyScreen() {
             <button type="button" onClick={() => setState('map')} className={outline}>
               지도와 도장
             </button>
+            {level > 1 && (
+              <button type="button" onClick={() => void go(level, true)} className={outline}>
+                {level}단계 다시 도전
+              </button>
+            )}
+            {level > 0 && (
+              <button type="button" onClick={() => void go(1)} className={outline}>
+                1단계부터 다시 시작
+              </button>
+            )}
             <button type="button" onClick={leaveGame} className={outline}>
-              코스 고르기
+              단계와 코스 고르기
             </button>
             <button
               type="button"
@@ -697,7 +767,7 @@ export default function SkyScreen() {
             >
               {muted ? '소리 켜기' : '소리 끄기'}
             </button>
-            {!inBattle && (
+            {!level && (
               <button type="button" aria-pressed={drones} onClick={switchDrones} className={outline}>
                 드론 {drones ? '나타남' : '나타나지 않음'}
               </button>
@@ -715,6 +785,7 @@ export default function SkyScreen() {
           <div className="mb-4 flex items-center justify-between gap-4">
             <p className="text-[clamp(20px,2.4vw,30px)] font-extrabold">
               도장 {stamps.length}/{PLACES.length}
+              {level > 0 && <span className="block text-[16px] font-bold">단계에 도전하는 동안에는 지도를 보기만 할 수 있습니다.</span>}
             </p>
             <button type="button" onClick={() => setState('play')} className={solid}>
               닫기
@@ -730,7 +801,7 @@ export default function SkyScreen() {
                 const left = ((s.x - AREA.x0) / AREA.w) * 100
                 const at = (((AREA.y1 - s.y) / AREA.h - 0.04) / 0.72) * 100
                 return (
-                  <button key={p.id} type="button" title={p.name} aria-label={`${p.name}로 가기`} onClick={() => visit(p)} className="group absolute z-0 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center hover:z-10" style={{ left: `${left}%`, top: `${at}%` }}>
+                  <button key={p.id} type="button" title={p.name} aria-label={`${p.name}로 가기`} disabled={level > 0} onClick={() => visit(p)} className="group absolute z-0 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center hover:z-10" style={{ left: `${left}%`, top: `${at}%` }}>
                     <i className={`h-4 w-4 rounded-full border-2 border-night ${stamps.includes(p.id) ? 'bg-[#FFC21A]' : 'bg-white'}`} />
                     <span className="pointer-events-none absolute bottom-full hidden whitespace-nowrap bg-white px-2 py-1 text-[15px] font-bold text-night group-hover:block group-focus-visible:block">{p.name}</span>
                   </button>
@@ -740,7 +811,7 @@ export default function SkyScreen() {
             <ul className="grid grid-cols-2 content-start gap-x-4">
               {PLACES.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => visit(p)} className="flex min-h-11 w-full items-center gap-2.5 text-left text-[16px] font-bold hover:text-[#FFC21A]">
+                  <button type="button" disabled={level > 0} onClick={() => visit(p)} className="flex min-h-11 w-full items-center gap-2.5 text-left text-[16px] font-bold enabled:hover:text-[#FFC21A]">
                     <i aria-hidden="true" className={`h-4 w-4 flex-none rounded-full border-2 ${stamps.includes(p.id) ? 'border-[#FFC21A] bg-[#FFC21A]' : 'border-white'}`} />
                     <span>
                       {p.name}
@@ -755,22 +826,24 @@ export default function SkyScreen() {
       )}
       {state === 'done' && result && (
         <Panel clear>
-          <Title>{result.course !== BATTLE ? `${result.course.name}, 여행을 마쳤습니다` : result.summary.won ? '서울 하늘을 지켰습니다' : '나래가 지쳤습니다. 한 번 더 날아 볼까요?'}</Title>
+          <Title>{result.course ? `${result.course.name}, 여행을 마쳤습니다` : result.won ? '열 단계를 모두 날아냈습니다' : `${result.level}단계에서 떨어졌습니다`}</Title>
+          {!result.won && <p className={`max-w-[40em] text-[17px] leading-[1.65] ${shade}`}>나래는 다치지 않았습니다. 드론 둘레에 빨간 원이 줄어들면 곧 들이받으러 온다는 뜻이니, 크게 돌거나 오르내려 비키세요.</p>}
           <dl className="flex flex-wrap gap-x-10 gap-y-3">
-            {(result.course === BATTLE
+            {(result.course
               ? [
+                  ['들른 곳', `${result.summary.stops}곳`],
+                  ['날아간 거리', `${result.summary.km.toFixed(1)}km`],
+                  ['걸린 시간', `${Math.max(1, Math.round(result.summary.minutes))}분`],
+                  ['모은 도장', `${stamps.length}/${PLACES.length}`],
+                  ...(result.summary.kills ? [['떨어뜨린 드론', `${result.summary.kills}대`]] : [])
+                ]
+              : [
                   ['점수', `${result.summary.score.toLocaleString('ko-KR')}점`],
                   ['떨어뜨린 드론', `${result.summary.kills}대`],
                   ['가장 긴 연속', `${result.summary.chain}대`],
                   ['최고 점수', `${best.toLocaleString('ko-KR')}점`]
                 ]
-              : [
-              ['들른 곳', `${result.summary.stops}곳`],
-              ['날아간 거리', `${result.summary.km.toFixed(1)}km`],
-              ['걸린 시간', `${Math.max(1, Math.round(result.summary.minutes))}분`],
-              ['모은 도장', `${stamps.length}/${PLACES.length}`],
-              ...(result.summary.kills ? [['떨어뜨린 드론', `${result.summary.kills}대`]] : [])
-            ]).map(([name, value]) => (
+            ).map(([name, value]) => (
               <div key={name}>
                 <dt className="text-[15px]">{name}</dt>
                 <dd className="text-[clamp(24px,3vw,40px)] font-extrabold tabular-nums leading-[1.25]">{value}</dd>
@@ -778,24 +851,31 @@ export default function SkyScreen() {
             ))}
           </dl>
           <div className="flex flex-wrap gap-3">
-            {result.course === BATTLE && (
-              <button type="button" onClick={() => void go(BATTLE)} className={solid}>
-                다시 하기
+            {!result.won && (
+              <button type="button" onClick={() => void go(result.level, true)} className={solid}>
+                {result.level}단계 다시 도전
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                game.current?.carryOn()
-                setInBattle(false)
-                setState('play')
-              }}
-              className={result.course === BATTLE ? outline : solid}
-            >
-              계속 날기
-            </button>
+            {!result.course && (result.won || result.level > 1) && (
+              <button type="button" onClick={() => void go(1)} className={result.won ? solid : outline}>
+                1단계부터 다시 시작
+              </button>
+            )}
+            {result.won && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!result.course) game.current?.carryOn()
+                  setLevel(0)
+                  setState('play')
+                }}
+                className={result.course ? solid : outline}
+              >
+                계속 날기
+              </button>
+            )}
             <button type="button" onClick={leaveGame} className={outline}>
-              다른 코스
+              단계와 코스 고르기
             </button>
           </div>
         </Panel>

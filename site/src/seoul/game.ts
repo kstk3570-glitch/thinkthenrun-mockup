@@ -5,19 +5,25 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { City } from './city'
 import { loadAssets, type Assets } from './data'
-import { Battle, type BattleHud, type Mode } from './drones'
+import { Battle, type BattleHud, type Tally } from './drones'
+import { SMOKE, SPARK } from './fire'
+import { LEVELS, startOf, type Level } from './levels'
 import { Life } from './life'
-import { BATTLE, FREE, LANDMARKS, PLACES, spot, type Course, type Place } from './places'
+import { LANDMARKS, PLACES, spot, type Course, type Place } from './places'
 import { modelMaterial, shared } from './shade'
 import { Sky } from './sky'
 import { Sound } from './sound'
 import { Steed } from './steed'
 
 export type Input = { turn: number; push: number; rise: number; boost: boolean; fire: boolean }
-export type Summary = { minutes: number; km: number; stops: number; score: number; kills: number; chain: number; won: boolean | null }
+export type Summary = { minutes: number; km: number; stops: number; score: number; kills: number; chain: number }
 export type Hud = BattleHud & {
   marker: (x: number, y: number, visible: boolean, behind: boolean) => void
-  stamp: (place: Place) => void
+  /** quiet: 도장만 찍고 설명은 띄우지 않는다 */
+  stamp: (place: Place, quiet: boolean) => void
+  level: (n: number) => void
+  /** 단계 도전이 끝났다: 열 단계를 마쳤거나, 떨어졌다 */
+  levelEnd: (n: number, won: boolean, summary: Summary) => void
   done: (course: Course, summary: Summary) => void
   cover: (on: boolean) => void
   map: (x: number, y: number, heading: number, goal: { x: number; y: number } | null) => void
@@ -28,6 +34,9 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 /** 명소는 지도 건물과 따로 놓이므로 높이를 적어 둡니다. [반지름, 높이] */
 const SOLID: Record<string, [number, number]> = { ntower: [16, 236], lotte: [42, 556], b63: [36, 254], assembly: [66, 62], palace: [24, 26], ddp: [100, 30], olympic: [138, 44], worldcup: [125, 62], peace: [32, 30] }
 const TOP = 1150
+/** 단계 도전에서는 높이 달아나지 못하게 한다. */
+const LEVEL_TOP = 480
+const GRAVITY = 20
 
 export class Game {
   readonly input: Input = { turn: 0, push: 0, rise: 0, boost: false, fire: false }
@@ -70,7 +79,11 @@ export class Game {
   private view = { yaw: 0, pitch: 0.56, far: 25 }
   private boost = 0
   private course: Course | null = null
-  private trip: Course = FREE
+  private level: Level | null = null
+  /** 이 단계를 시작할 때의 점수. 다시 도전하면 여기로 돌아간다. */
+  private saved: Tally | null = null
+  private dawn: number | null = null
+  private fall: { t: number; v: number; g: number; hit: number; side: number } | null = null
   private next = 0
   private goalPlace: Place | null = null
   private spent = 0
@@ -129,7 +142,7 @@ export class Game {
     this.steed = new Steed(models, skin)
     this.steed.onBeat = (power) => this.sound.flap(power)
     this.hero.add(this.steed.group)
-    this.battle = new Battle(this.scene, assets, this.sound, hud, lite, () => this.hud.done(this.trip, this.summary()))
+    this.battle = new Battle(this.scene, assets, this.sound, hud, lite, (rammed) => this.drop(rammed))
     for (const name of ['magpie', 'wingL', 'wingR']) {
       models[name].material = skin
       this.bird.add(models[name])
@@ -178,25 +191,78 @@ export class Game {
 
   // ---------- 여행 ----------
   begin(course: Course) {
-    this.trip = course
+    this.level = this.fall = this.dawn = null
     this.course = course.stops.length ? course : null
     this.next = 0
     this.spent = this.flown = 0
     this.hour = course.hour
     this.place(course.from[0], course.from[1], 260, course.heading)
     this.aim(course.stops.length ? PLACES.find((p) => p.id === course.stops[0])! : null)
-    const mode: Mode = course.id === BATTLE.id ? 'battle' : this.drones ? 'trip' : 'off'
-    this.battle.begin(mode, course.heading)
+    this.battle.begin(this.drones ? 'trip' : 'off', course.heading)
   }
 
   setDrones(on: boolean) {
     this.drones = on
-    if (this.trip.id !== BATTLE.id || this.battle.mode !== 'battle') this.battle.begin(on ? 'trip' : 'off', this.heading)
+    if (!this.level) this.battle.begin(on ? 'trip' : 'off', this.heading)
   }
 
-  /** 이긴 뒤나 진 뒤에 여행으로 이어 간다. */
+  // ---------- 단계 도전 ----------
+  /** again: 떨어진 단계를 그때의 점수로 다시 시작한다. */
+  beginLevel(n: number, again = false) {
+    const level = LEVELS[n - 1]
+    const from = startOf(level)
+    this.course = this.fall = this.dawn = null
+    this.spent = this.flown = 0
+    this.hour = level.hour
+    this.place(from.x, from.y, 250, from.heading)
+    const tally = again ? this.saved : null
+    this.enter(level, false, tally)
+  }
+
+  private enter(level: Level, keep: boolean, tally: Tally | null) {
+    this.level = level
+    this.aim(level.place)
+    this.battle.enter(level.rules, this.heading, tally, keep)
+    this.saved = { ...this.battle.tally }
+    this.hud.level(level.n)
+    this.hud.banner(`${level.n}단계, ${level.place.name}까지`, level.note)
+  }
+
+  /** 목적지에 닿으면 멈추지 않고 다음 단계로 이어진다. */
+  private clearLevel(level: Level) {
+    this.stamps.add(level.place.id)
+    this.hud.stamp(level.place, true)
+    this.battle.bonus(level.n * 500 + Math.round(this.battle.life) * 10)
+    const next = LEVELS[level.n]
+    if (next) {
+      this.sound.stamp()
+      this.dawn = next.hour
+      return this.enter(next, true, null)
+    }
+    this.sound.finish()
+    this.battle.stop()
+    this.aim(null)
+    this.hud.banner('열 단계를 모두 마쳤습니다', `${level.place.name}에 도착했습니다`)
+    const summary = this.summary(LEVELS.length)
+    this.level = null
+    this.hud.levelEnd(level.n, true, summary)
+  }
+
+  private drop(rammed: boolean) {
+    if (!this.level || this.fall) return
+    // 어느 높이에서든 3초쯤 떨어지도록 중력을 맞춘다.
+    const h = Math.max(30, this.z - this.solid(this.x, this.y))
+    this.fall = { t: 0, v: 12, g: Math.max(GRAVITY, (2 * (h + 12 * 3)) / 9), hit: 0, side: Math.random() < 0.5 ? -1 : 1 }
+    this.battle.stop()
+    this.battle.fire.boom(this.pos, this.move, 2.4, ['#ffffff', '#20242c', '#e8edf2'], this.lite)
+    this.sound.boom(0.6)
+    this.sound.plunge()
+    this.hud.banner(rammed ? '들이받혔습니다' : '나래가 힘이 빠졌습니다', '나래가 떨어집니다')
+  }
+
+  /** 이긴 뒤에 여행으로 이어 간다. */
   carryOn() {
-    if (this.trip.id === BATTLE.id) this.battle.begin(this.drones ? 'trip' : 'off', this.heading)
+    this.battle.begin(this.drones ? 'trip' : 'off', this.heading)
   }
 
   private summary(stops = 0): Summary {
@@ -216,7 +282,7 @@ export class Game {
 
   /** 지도에서 고른 곳으로 구름을 지나 옮겨 간다. */
   async travel(place: Place) {
-    if (this.busy) return
+    if (this.busy || this.level) return
     this.busy = true
     this.hud.cover(true)
     await new Promise((r) => setTimeout(r, 420))
@@ -249,8 +315,8 @@ export class Game {
   aim(place: Place | null) {
     this.goalPlace = place
     this.beacon.visible = !!place
-    this.hud.text('goal', place ? place.name : this.trip.id === BATTLE.id ? BATTLE.name : '자유롭게 나는 중')
-    this.hud.text('count', this.course ? `${Math.min(this.next + 1, this.course.stops.length)}/${this.course.stops.length}` : '')
+    this.hud.text('goal', place ? place.name : '자유롭게 나는 중')
+    this.hud.text('count', this.level ? `${this.level.n}/${LEVELS.length}단계` : this.course ? `${Math.min(this.next + 1, this.course.stops.length)}/${this.course.stops.length}` : '')
     this.hud.text('distance', '')
     if (!place) {
       for (const ring of this.rings) ring.visible = false
@@ -280,7 +346,7 @@ export class Game {
   private arrive(place: Place) {
     this.stamps.add(place.id)
     this.sound.stamp()
-    this.hud.stamp(place)
+    this.hud.stamp(place, false)
     if (this.course && place.id === this.course.stops[this.next]) {
       this.next++
       if (this.next >= this.course.stops.length) {
@@ -369,20 +435,28 @@ export class Game {
   }
 
   step(dt: number) {
-    const { input, hero, bird, view } = this
+    const { hero, bird, view, fall, level } = this
+    const input = fall ? { turn: 0, push: 0, rise: 0, boost: false, fire: false } : this.input
+    // 부딪히는 순간은 잠깐 느리게 보여 준다.
+    if (fall && fall.t < 0.16) dt *= 0.3
     const { terrain, models, info } = this.assets
     this.time += dt
     shared.uTime.value = this.time % 3600
     this.hour = (this.hour + this.flow * dt) % 24
+    if (this.dawn !== null) {
+      // 다음 단계의 시각까지 하늘이 빠르게 흐른다.
+      if (this.hour < this.dawn) this.hour = Math.min(this.dawn, this.hour + dt * 0.3)
+      else this.dawn = null
+    }
     this.spent += dt
 
     const ground = terrain.at(this.x, this.y)
     const above = this.z - ground
     // 높이 날수록 땅이 천천히 지나가 보이므로 더 빠르게 난다.
-    const cruise = 24 + Math.min(above, 900) * 0.16
+    const cruise = 24 + Math.min(above, level ? 220 : 900) * 0.16
     this.boost = Math.max(0, this.boost - dt)
-    const want = cruise * (input.push > 0 ? 0.7 + input.push * 1.1 : input.push < 0 ? 0.7 * (1 + input.push) : 0.7) * (input.boost ? 2.7 : 1) * (this.boost > 0 ? 2.2 : 1)
-    this.speed += (want - this.speed) * damp(1.5, dt)
+    const want = cruise * (input.push > 0 ? 0.7 + input.push * (level ? 0.6 : 1.1) : input.push < 0 ? 0.7 * (1 + input.push) : 0.7) * (input.boost ? (level ? 1.5 : 2.7) : 1) * (this.boost > 0 ? (level ? 1.5 : 2.2) : 1)
+    this.speed += ((fall ? (fall.hit ? 0 : 16) : want) - this.speed) * damp(fall ? 4 : 1.5, dt)
     this.bank += (input.turn - this.bank) * damp(4, dt)
     this.heading += this.bank * dt * 1.05
     const sin = Math.sin(this.heading)
@@ -403,14 +477,27 @@ export class Game {
     // 날개가 옆 건물에 닿지 않게 양쪽도 살핀다.
     for (const s of [-6, 6]) floor = Math.max(floor, this.solid(this.x + cos * s, this.y - sin * s) + 6)
     if (this.z < floor) this.z += (floor - this.z) * damp(3.2, dt) + 4 * dt
-    this.z = clamp(this.z, this.solid(this.x, this.y) + 6, terrain.at(this.x, this.y) + TOP)
+    const roof = this.solid(this.x, this.y)
+    this.z = clamp(this.z, roof + 6, Math.max(roof + 20, terrain.at(this.x, this.y) + (level ? LEVEL_TOP : TOP)))
+    if (fall) {
+      // 골목 사이에 끼지 않고 둘레에서 가장 높은 지붕에 내려앉는다.
+      let top = roof
+      for (let i = 0; i < 8; i++) top = Math.max(top, this.solid(this.x + Math.cos(i * 0.785) * 11, this.y + Math.sin(i * 0.785) * 11))
+      this.z = this.sink(fall, dt, oz, top + 2.5)
+    }
     const rising = input.rise
     this.tilt += ((rising > 0 ? 0.28 : rising < 0 ? -0.32 : 0) - (this.speed / 400) * 0.25 - this.tilt) * damp(3, dt)
 
     this.pos.set(this.x, this.z, -this.y)
     hero.position.copy(this.pos)
     hero.rotation.set(this.tilt, -this.heading, -this.bank * 0.62)
-    this.steed.update(dt, { time: this.time, speed: this.speed, rise: input.rise, bank: this.bank, push: input.push, boost: input.boost || this.boost > 0, aim: this.battle.aim })
+    if (fall) {
+      // 처음에는 뒤로 젖혀졌다가 빙글빙글 돌며 머리부터 떨어진다.
+      const u = Math.min(1, fall.t / 1.1)
+      const still = fall.hit ? 1 : 0
+      hero.rotation.set(still ? -0.12 : 0.9 * Math.sin(u * Math.PI) - u * 0.75, -this.heading - fall.side * fall.t * 2.1, still ? 0.35 * fall.side : fall.side * fall.t * 2.6)
+    }
+    this.steed.update(dt, { time: this.time, speed: this.speed, rise: input.rise, bank: this.bank, push: input.push, boost: input.boost || this.boost > 0, aim: this.battle.aim, fall: fall ? Math.min(1, fall.t * 3) : 0 })
     hero.updateMatrixWorld()
     this.move.set((this.x - ox) / dt, clamp((this.z - oz) / dt, -200, 200), -(this.y - oy) / dt)
 
@@ -436,6 +523,7 @@ export class Game {
       if (!ring.visible || ring.position.distanceTo(this.pos) > 26) continue
       ring.visible = false
       this.boost = 3.2
+      this.battle.heal(12)
       this.sound.ring()
     }
 
@@ -443,14 +531,17 @@ export class Game {
     this.clickable = Math.max(0, this.clickable - dt)
     const fighting = this.battle.fighting
     // 드론과 싸울 때는 앞쪽 하늘이 보이게 눈높이를 낮춘다.
-    if (!this.clickable && !this.top && (fighting || this.lowered)) {
+    if (fall) {
+      this.pitch += (0.82 - this.pitch) * damp(1.8, dt)
+      this.lowered = true
+    } else if (!this.clickable && !this.top && (fighting || this.lowered)) {
       this.pitch += ((fighting ? 0.2 : 0.56) - this.pitch) * damp(1.6, dt)
       this.lowered = fighting || this.pitch < 0.54
     }
     if (!this.clickable && (fighting || Math.abs(input.turn) > 0.1)) this.yaw += (0 - this.yaw) * damp(1.2, dt)
     view.yaw += (this.yaw - view.yaw) * damp(8, dt)
     view.pitch += (this.pitch - view.pitch) * damp(6, dt)
-    const far = (this.top ? 42 : 25 + Math.min(7, this.speed * 0.022)) * (this.width < this.height ? 1.3 : 1)
+    const far = (fall ? 23 : this.top ? 42 : 25 + Math.min(7, this.speed * 0.022)) * (this.width < this.height ? 1.3 : 1)
     view.far += (far - view.far) * damp(3, dt)
     const a = this.heading + view.yaw - this.bank * 0.12
     const flat = Math.cos(view.pitch) * view.far
@@ -469,6 +560,7 @@ export class Game {
     this.camera.near = clamp(above * 0.012, 0.8, 4)
     this.camera.updateProjectionMatrix()
     this.camera.updateMatrixWorld()
+    if (fall) this.trail(fall, dt)
     this.battle.update(dt, this.time, { x: this.x, y: this.y, z: this.z, heading: this.heading, speed: this.move, mouth: this.steed.mouth(this.mouth), fire: input.fire, camera: this.camera, solid: (x, y) => this.solid(x, y) })
 
     // 화면 가운데가 비추는 땅 둘레에 차와 사람을 둔다.
@@ -482,6 +574,12 @@ export class Game {
     this.life.update(dt, this.time, fx, fy, above, this.hour)
     if (this.bloom) this.bloom.strength = 0.12 + shared.uNight.value * 0.5
 
+    if (level) {
+      const s = spot(level.place)
+      if (!fall && this.level && Math.hypot(s.x - this.x, s.y - this.y) < level.place.r) this.clearLevel(level)
+      return this.report(above)
+    }
+    if (fall) return
     for (const p of PLACES) {
       if (this.stamps.has(p.id) && p !== this.goalPlace) continue
       const s = spot(p)
@@ -493,6 +591,42 @@ export class Game {
     this.report(above)
   }
 
+  // ---------- 추락 ----------
+  private sink(fall: NonNullable<Game['fall']>, dt: number, z: number, floor: number) {
+    fall.t += dt
+    if (fall.hit) {
+      fall.hit += dt
+      if (fall.hit > 1.3 && this.level) {
+        const { n } = this.level
+        this.level = null
+        this.hud.levelEnd(n, false, this.summary(n - 1))
+      }
+      return floor
+    }
+    fall.v += fall.g * dt
+    const next = z - fall.v * dt
+    if (next > floor && fall.t < 5) return next
+    // 땅에 닿으면 흙먼지가 인다. 나래는 다치지 않고 다시 난다.
+    fall.hit = 0.001
+    this.battle.shake = 1
+    this.sound.boom(0.9)
+    for (let i = 0; i < (this.lite ? 22 : 44); i++) {
+      const a = (i / 44) * 12.57 + Math.random()
+      const v = 9 + Math.random() * 16
+      this.battle.fire.add(SMOKE, this.x + Math.cos(a) * 3, floor, -this.y + Math.sin(a) * 3, Math.cos(a) * v, 2 + Math.random() * 7, Math.sin(a) * v, 1.2 + Math.random() * 0.9, 3, 9, 1.4, 1)
+    }
+    return floor
+  }
+
+  private trail(fall: NonNullable<Game['fall']>, dt: number) {
+    if (fall.hit) return
+    const { fire } = this.battle
+    const { x, y, z } = this.pos
+    const r = () => (Math.random() - 0.5) * 5
+    if (Math.random() < dt * 20) fire.add(SMOKE, x + r(), y + 5, z + r(), 0, -fall.v * 0.1, 0, 1.3, 1, 4, 0.8, 3)
+    if (Math.random() < dt * 22) fire.add(SPARK, x + r(), y + r(), z + r(), r() * 3, -fall.v * 0.5, r() * 3, 0.8, 0.5, 0.15, 0.5, -6)
+  }
+
   private report(above: number) {
     const { hud } = this
     const h = Math.floor(this.hour)
@@ -501,7 +635,7 @@ export class Game {
     hud.text('speed', `${Math.round((this.speed * 3.6) / 5) * 5}km/h`)
     this.sound.blow(clamp(this.speed / 320, 0, 1))
     const g = this.goalPlace ? spot(this.goalPlace) : null
-    if (g && this.goalPlace) {
+    if (g && this.goalPlace && !this.fall) {
       const d = Math.hypot(g.x - this.x, g.y - this.y)
       hud.text('distance', d < 1000 ? `${Math.round(d / 10) * 10}m` : `${(d / 1000).toFixed(1)}km`)
       const v = new Vector3(g.x, this.beacon.position.y + Math.max(40, Math.min(this.z - this.beacon.position.y, 160)), -g.y).project(this.camera)
