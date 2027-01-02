@@ -5,6 +5,8 @@ export class Sound {
   private wind!: GainNode
   private tone!: BiquadFilterNode
   private beat!: GainNode
+  private flame!: GainNode
+  private noise!: AudioBuffer
   private muted = false
 
   start() {
@@ -22,6 +24,7 @@ export class Sound {
     const data = noise.getChannelData(0)
     let low = 0
     for (let i = 0; i < data.length; i++) data[i] = (low += (Math.random() * 2 - 1 - low) * 0.18) * 2.4
+    this.noise = noise
     const source = ctx.createBufferSource()
     source.buffer = noise
     source.loop = true
@@ -35,6 +38,13 @@ export class Sound {
     deep.frequency.value = 210
     this.beat = ctx.createGain()
     this.beat.gain.value = 0
+    // 불 뿜는 소리: 낮은 울림에 거친 바람을 섞는다.
+    const rough = ctx.createBiquadFilter()
+    rough.type = 'lowpass'
+    rough.frequency.value = 900
+    this.flame = ctx.createGain()
+    this.flame.gain.value = 0
+    source.connect(rough).connect(this.flame).connect(this.out)
     source.connect(deep).connect(this.beat).connect(this.out)
     source.connect(this.tone).connect(this.wind).connect(this.out)
     source.start()
@@ -71,6 +81,30 @@ export class Sound {
     osc.start(t)
     osc.stop(t + length + 0.05)
   }
+  roar(power: number) {
+    if (this.ctx) this.flame.gain.setTargetAtTime(power * 0.85, this.ctx.currentTime, power ? 0.05 : 0.14)
+  }
+  /** 터지는 소리. size 0~1 */
+  boom(size: number) {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime
+    const source = this.ctx.createBufferSource()
+    source.buffer = this.noise
+    source.playbackRate.value = 1.25 - size * 0.6
+    const filter = this.ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.setValueAtTime(1500, t)
+    filter.frequency.exponentialRampToValueAtTime(90, t + 0.5 + size)
+    const gain = this.ctx.createGain()
+    gain.gain.setValueAtTime(0.5 + size * 0.7, t)
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.7 + size * 1.3)
+    source.connect(filter).connect(gain).connect(this.out)
+    source.start(t, Math.random())
+    source.stop(t + 0.8 + size * 1.4)
+  }
+  zap = () => this.note(620 + Math.random() * 160, 0, 0.16, 0.05)
+  hurt = () => [150, 96].forEach((f, i) => this.note(f, i * 0.06, 0.34, 0.34))
+  alarm = (big: boolean) => (big ? [196, 185, 196, 147] : [392, 523]).forEach((f, i) => this.note(f, i * (big ? 0.2 : 0.12), big ? 0.7 : 0.4, 0.15))
   stamp = () => [523, 659, 784, 1047].forEach((f, i) => this.note(f, i * 0.11, 1.1, 0.2))
   finish = () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => this.note(f, i * 0.14, 1.8, 0.18))
   ring = () => [880, 1320].forEach((f, i) => this.note(f, i * 0.05, 0.3, 0.1))

@@ -5,17 +5,17 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { City } from './city'
 import { loadAssets, type Assets } from './data'
+import { Battle, type BattleHud, type Mode } from './drones'
 import { Life } from './life'
-import { LANDMARKS, PLACES, spot, type Course, type Place } from './places'
+import { BATTLE, FREE, LANDMARKS, PLACES, spot, type Course, type Place } from './places'
 import { modelMaterial, shared } from './shade'
 import { Sky } from './sky'
 import { Sound } from './sound'
 import { Steed } from './steed'
 
-export type Input = { turn: number; push: number; rise: number; boost: boolean }
-export type Summary = { minutes: number; km: number; stops: number }
-export type Hud = {
-  text: (key: string, value: string) => void
+export type Input = { turn: number; push: number; rise: number; boost: boolean; fire: boolean }
+export type Summary = { minutes: number; km: number; stops: number; score: number; kills: number; chain: number; won: boolean | null }
+export type Hud = BattleHud & {
   marker: (x: number, y: number, visible: boolean, behind: boolean) => void
   stamp: (place: Place) => void
   done: (course: Course, summary: Summary) => void
@@ -30,7 +30,7 @@ const SOLID: Record<string, [number, number]> = { ntower: [16, 236], lotte: [42,
 const TOP = 1150
 
 export class Game {
-  readonly input: Input = { turn: 0, push: 0, rise: 0, boost: false }
+  readonly input: Input = { turn: 0, push: 0, rise: 0, boost: false, fire: false }
   readonly sound = new Sound()
   readonly stamps = new Set<string>()
   running = false
@@ -49,6 +49,11 @@ export class Game {
   private life: Life
   private hero = new Group()
   private steed: Steed
+  private battle: Battle
+  /** 여행 중에 드론이 나타나게 할지 */
+  drones = true
+  private move = new Vector3()
+  private mouth = new Vector3()
   private bird = new Group()
   private beacon: Mesh<CylinderGeometry, ShaderMaterial>
   private rings: Mesh<TorusGeometry, ShaderMaterial>[] = []
@@ -65,6 +70,7 @@ export class Game {
   private view = { yaw: 0, pitch: 0.56, far: 25 }
   private boost = 0
   private course: Course | null = null
+  private trip: Course = FREE
   private next = 0
   private goalPlace: Place | null = null
   private spent = 0
@@ -73,6 +79,7 @@ export class Game {
   private last = 0
   private frame = 0
   private slow = 0
+  private lowered = false
   private ratio = 1
   private width = 1
   private height = 1
@@ -122,6 +129,7 @@ export class Game {
     this.steed = new Steed(models, skin)
     this.steed.onBeat = (power) => this.sound.flap(power)
     this.hero.add(this.steed.group)
+    this.battle = new Battle(this.scene, assets, this.sound, hud, lite, () => this.hud.done(this.trip, this.summary()))
     for (const name of ['magpie', 'wingL', 'wingR']) {
       models[name].material = skin
       this.bird.add(models[name])
@@ -170,12 +178,29 @@ export class Game {
 
   // ---------- 여행 ----------
   begin(course: Course) {
+    this.trip = course
     this.course = course.stops.length ? course : null
     this.next = 0
     this.spent = this.flown = 0
     this.hour = course.hour
     this.place(course.from[0], course.from[1], 260, course.heading)
     this.aim(course.stops.length ? PLACES.find((p) => p.id === course.stops[0])! : null)
+    const mode: Mode = course.id === BATTLE.id ? 'battle' : this.drones ? 'trip' : 'off'
+    this.battle.begin(mode, course.heading)
+  }
+
+  setDrones(on: boolean) {
+    this.drones = on
+    if (this.trip.id !== BATTLE.id || this.battle.mode !== 'battle') this.battle.begin(on ? 'trip' : 'off', this.heading)
+  }
+
+  /** 이긴 뒤나 진 뒤에 여행으로 이어 간다. */
+  carryOn() {
+    if (this.trip.id === BATTLE.id) this.battle.begin(this.drones ? 'trip' : 'off', this.heading)
+  }
+
+  private summary(stops = 0): Summary {
+    return { minutes: this.spent / 60, km: this.flown / 1000, stops, ...this.battle.tally }
   }
 
   private place(x: number, y: number, above: number, heading: number) {
@@ -200,6 +225,7 @@ export class Game {
     const a = Math.random() * 6.28
     this.place(x - Math.sin(a) * 620, y - Math.cos(a) * 620, place.id === 'lotte' ? 330 : 240, a)
     this.aim(place)
+    this.battle.scatter()
     await this.settle()
     this.hud.cover(false)
     this.busy = false
@@ -223,7 +249,7 @@ export class Game {
   aim(place: Place | null) {
     this.goalPlace = place
     this.beacon.visible = !!place
-    this.hud.text('goal', place ? place.name : '자유롭게 나는 중')
+    this.hud.text('goal', place ? place.name : this.trip.id === BATTLE.id ? BATTLE.name : '자유롭게 나는 중')
     this.hud.text('count', this.course ? `${Math.min(this.next + 1, this.course.stops.length)}/${this.course.stops.length}` : '')
     this.hud.text('distance', '')
     if (!place) {
@@ -262,7 +288,7 @@ export class Game {
         this.course = null
         this.aim(null)
         this.sound.finish()
-        this.hud.done(course, { minutes: this.spent / 60, km: this.flown / 1000, stops: course.stops.length })
+        this.hud.done(course, this.summary(course.stops.length))
       } else this.aim(PLACES.find((p) => p.id === this.course!.stops[this.next])!)
     } else if (place === this.goalPlace) this.aim(null)
   }
@@ -363,6 +389,7 @@ export class Game {
     const cos = Math.cos(this.heading)
     const ox = this.x
     const oy = this.y
+    const oz = this.z
     this.x = clamp(this.x + sin * this.speed * dt, info.x0 + 900, info.x0 + info.cols * info.tile - 900)
     this.y = clamp(this.y + cos * this.speed * dt, info.y0 + 900, info.y0 + info.rows * info.tile - 900)
     this.flown += Math.hypot(this.x - ox, this.y - oy)
@@ -383,7 +410,9 @@ export class Game {
     this.pos.set(this.x, this.z, -this.y)
     hero.position.copy(this.pos)
     hero.rotation.set(this.tilt, -this.heading, -this.bank * 0.62)
-    this.steed.update(dt, { time: this.time, speed: this.speed, rise: input.rise, bank: this.bank, push: input.push, boost: input.boost || this.boost > 0 })
+    this.steed.update(dt, { time: this.time, speed: this.speed, rise: input.rise, bank: this.bank, push: input.push, boost: input.boost || this.boost > 0, aim: this.battle.aim })
+    hero.updateMatrixWorld()
+    this.move.set((this.x - ox) / dt, clamp((this.z - oz) / dt, -200, 200), -(this.y - oy) / dt)
 
     // 까치는 목적지 쪽으로 앞장선다.
     const g = this.goalPlace ? spot(this.goalPlace) : null
@@ -412,7 +441,13 @@ export class Game {
 
     // 카메라
     this.clickable = Math.max(0, this.clickable - dt)
-    if (!this.clickable && Math.abs(input.turn) > 0.1) this.yaw += (0 - this.yaw) * damp(1.2, dt)
+    const fighting = this.battle.fighting
+    // 드론과 싸울 때는 앞쪽 하늘이 보이게 눈높이를 낮춘다.
+    if (!this.clickable && !this.top && (fighting || this.lowered)) {
+      this.pitch += ((fighting ? 0.2 : 0.56) - this.pitch) * damp(1.6, dt)
+      this.lowered = fighting || this.pitch < 0.54
+    }
+    if (!this.clickable && (fighting || Math.abs(input.turn) > 0.1)) this.yaw += (0 - this.yaw) * damp(1.2, dt)
     view.yaw += (this.yaw - view.yaw) * damp(8, dt)
     view.pitch += (this.pitch - view.pitch) * damp(6, dt)
     const far = (this.top ? 42 : 25 + Math.min(7, this.speed * 0.022)) * (this.width < this.height ? 1.3 : 1)
@@ -426,9 +461,15 @@ export class Game {
     this.camera.up.set(0, 1, 0)
     this.camera.lookAt(this.x + Math.sin(a) * ahead, this.z + (this.top ? 0 : 1.6), -(this.y + Math.cos(a) * ahead))
     this.camera.rotateZ(-this.bank * 0.06)
+    const { shake } = this.battle
+    if (shake > 0.01) {
+      this.camera.rotateX(Math.sin(this.time * 61) * shake * 0.014)
+      this.camera.rotateY(Math.sin(this.time * 53 + 1) * shake * 0.014)
+    }
     this.camera.near = clamp(above * 0.012, 0.8, 4)
     this.camera.updateProjectionMatrix()
     this.camera.updateMatrixWorld()
+    this.battle.update(dt, this.time, { x: this.x, y: this.y, z: this.z, heading: this.heading, speed: this.move, mouth: this.steed.mouth(this.mouth), fire: input.fire, camera: this.camera, solid: (x, y) => this.solid(x, y) })
 
     // 화면 가운데가 비추는 땅 둘레에 차와 사람을 둔다.
     const reach = clamp(above / Math.tan(clamp(view.pitch, 0.35, 1.4)), 0, 520)
@@ -483,6 +524,7 @@ export class Game {
     cancelAnimationFrame(this.frame)
     this.sound.stop()
     this.life.dispose()
+    this.battle.dispose()
     this.city.dispose()
     this.sky.dispose()
     for (const mesh of [this.beacon, ...this.rings]) {

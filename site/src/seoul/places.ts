@@ -40,6 +40,9 @@ export const COURSES: Course[] = [
 /** 코스 없이 나는 여행은 낮의 서울광장 위에서 시작합니다. */
 export const FREE: Course = { id: 'free', name: '자유롭게 날기', note: '서울 어디든', stops: [], hour: 11, from: [-1050, 150], heading: 0.1 }
 
+/** 드론 무리와 대장을 차례로 떨어뜨리는 게임. 해 질 녘 한강 위에서 시작합니다. */
+export const BATTLE: Course = { id: 'battle', name: '하늘 지키기', note: '드론 다섯 무리와 대장을 불로 격추', stops: [], hour: 18.3, from: [-4300, -3500], heading: 1.75 }
+
 /** Blender로 만든 명소가 놓이는 자리 [모델, x, y, 회전(도)] */
 export const LANDMARKS: [string, number, number, number][] = [
   ['ntower', -159, -972, 0],
