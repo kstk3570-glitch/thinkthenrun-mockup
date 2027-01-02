@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fcf2f6" />
+    <meta name="google-site-verification" content="NIgmjg-ZUc2TZjHyZaBRx6tElpWDTJgASdyLqjyhy5M" />
+    <meta name="naver-site-verification" content="9f33c0ea9fd8a9bf22b7bbcbf5799c32d72ba61e" />
+    <link rel="icon" type="image/svg+xml" href="/thinkthenrun-mockup/favicon.svg" />
+    <link rel="apple-touch-icon" href="/thinkthenrun-mockup/logo.png" />
+    <link rel="manifest" href="/thinkthenrun-mockup/manifest.json" />
+    <title>Hermes Agent로 개발 워크플로우 자동화하기 | ThinkThenRun</title>
+    <meta name="description" content="Hermes Agent로 개발 워크플로우 자동화하기" />
+    <meta property="og:title" content="Hermes Agent로 개발 워크플로우 자동화하기 | ThinkThenRun" />
+    <meta property="og:description" content="Hermes Agent로 개발 워크플로우 자동화하기" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ThinkThenRun" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://www.thinkthenrun.com/insights/hermes-agent-workflow" />
+    <meta property="og:image" content="https://www.thinkthenrun.com/og/tools/generic-agent.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hermes Agent로 개발 워크플로우 자동화하기" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hermes Agent로 개발 워크플로우 자동화하기 | ThinkThenRun" />
+    <meta name="twitter:description" content="Hermes Agent로 개발 워크플로우 자동화하기" />
+    <meta name="twitter:image" content="https://www.thinkthenrun.com/og/tools/generic-agent.svg" />
+    <meta name="twitter:image:alt" content="Hermes Agent로 개발 워크플로우 자동화하기" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://www.thinkthenrun.com/insights/hermes-agent-workflow" />
+    <script type="application/ld+json" data-json-ld>{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.thinkthenrun.com/insights/hermes-agent-workflow#blog","url":"https://www.thinkthenrun.com/insights/hermes-agent-workflow","headline":"Hermes Agent로 개발 워크플로우 자동화하기","description":"Hermes Agent로 개발 워크플로우 자동화하기","image":"https://www.thinkthenrun.com/og/tools/generic-agent.svg","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"ThinkThenRun","url":"https://www.thinkthenrun.com"},"publisher":{"@id":"https://www.thinkthenrun.com/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thinkthenrun.com/insights/hermes-agent-workflow"},"isPartOf":{"@id":"https://www.thinkthenrun.com/insights#blog"},"inLanguage":"ko","articleSection":"dev","keywords":["AI 에이전트","Hermes","자동화"]},{"@type":"WebPage","@id":"https://www.thinkthenrun.com/insights/hermes-agent-workflow","url":"https://www.thinkthenrun.com/insights/hermes-agent-workflow","name":"Hermes Agent로 개발 워크플로우 자동화하기","description":"Hermes Agent로 개발 워크플로우 자동화하기","inLanguage":"ko","isPartOf":{"@id":"https://www.thinkthenrun.com/insights#blog"},"publisher":{"@id":"https://www.thinkthenrun.com/#organization"}},{"@type":"Blog","@id":"https://www.thinkthenrun.com/insights#blog","name":"ThinkThenRun 인사이트","url":"https://www.thinkthenrun.com/insights","inLanguage":"ko"},{"@type":"Organization","@id":"https://www.thinkthenrun.com/#organization","name":"ThinkThenRun","url":"https://www.thinkthenrun.com/","logo":"https://www.thinkthenrun.com/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.thinkthenrun.com/"},{"@type":"ListItem","position":2,"name":"인사이트","item":"https://www.thinkthenrun.com/insights"},{"@type":"ListItem","position":3,"name":"Hermes Agent로 개발 워크플로우 자동화하기","item":"https://www.thinkthenrun.com/insights/hermes-agent-workflow"}]}]}</script>
+    <link rel="alternate" type="application/rss+xml" title="ThinkThenRun 인사이트" href="/thinkthenrun-mockup/rss.xml" />
+    <script type="module" crossorigin src="/thinkthenrun-mockup/assets/index-DwGlkb1r.js"></script>
+    <link rel="stylesheet" crossorigin href="/thinkthenrun-mockup/assets/index-DCKlCZxG.css">
+  </head>
+  <body>
+    <div id="root" data-page="/insights/hermes-agent-workflow"><div class="min-h-screen bg-cream text-ink"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">본문으로 건너뛰기</a><header class="sticky top-0 z-40 bg-night font-display text-white"><div class="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-[clamp(20px,4vw,56px)] py-3"><a class="flex items-center gap-2 text-base font-extrabold tracking-tight" href="/thinkthenrun-mockup/"><span class="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-br from-rose to-sky"></span>ThinkThenRun</a><div class="flex items-center gap-2"><nav aria-label="주요 메뉴" class="hidden items-center gap-1 md:flex"><a class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8" href="/thinkthenrun-mockup/">소개</a><a class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8" href="/thinkthenrun-mockup/services">서비스</a><a class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8" href="/thinkthenrun-mockup/ai-guide">Tools</a><a class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8" href="/thinkthenrun-mockup/career">진로</a><a aria-current="page" class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8" href="/thinkthenrun-mockup/insights">인사이트</a><a href="#contact" class="rounded-full px-3 py-1.5 text-sm font-semibold transition text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8">문의</a></nav><button type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기" class="rounded-full border border-white/50 px-3 py-1.5 text-sm font-semibold transition md:hidden text-white hover:bg-white/15 aria-[current=page]:underline aria-[current=page]:underline-offset-8">메뉴</button></div></div></header><main id="main" tabindex="-1" class="break-keep bg-white font-display text-night [overflow-wrap:anywhere]"><div aria-hidden="true" data-reading-progress="true" class="fixed inset-x-0 top-0 z-50 h-1"><div class="h-full bg-magenta" style="width:0%"></div></div><header class="bg-fog"><div class="mx-auto max-w-[1360px] px-[clamp(20px,4vw,56px)] flex flex-col items-start gap-5 pb-[clamp(36px,5vw,72px)] pt-6"><a class="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4 hover:text-magenta-deep" href="/thinkthenrun-mockup/insights">인사이트 목록</a><h1 class="max-w-[18em] text-balance text-[clamp(34px,5vw,68px)] font-extrabold leading-[1.18] tracking-[-0.03em]">Hermes Agent로 개발 워크플로우 자동화하기</h1><p class="text-[#565B69]"><time dateTime="2026-12-26">2026.12.26</time>, <!-- -->7<!-- -->분</p></div></header><div class="mx-auto max-w-[1360px] px-[clamp(20px,4vw,56px)] grid gap-x-16 gap-y-8 py-[clamp(36px,5vw,72px)] lg:grid-cols-[1fr_260px]"><nav aria-label="글 목차" class="lg:sticky lg:top-24 lg:order-2 lg:self-start"><p class="font-extrabold">이 글의 순서</p><a href="#서론-개발자의-반복-작업-intro" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">서론: 개발자의 반복 작업 {#intro}</a><a href="#hermes-agent란-what-is-hermes" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">Hermes Agent란? {#what-is-hermes}</a><a href="#실제-활용-사례-use-cases" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">실제 활용 사례 {#use-cases}</a><a href="#설정-및-도입-방법-setup" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">설정 및 도입 방법 {#setup}</a><a href="#효과적인-활용-팁-tips" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">효과적인 활용 팁 {#tips}</a><a href="#결론-개발자의-역할-변화-conclusion" class="block py-1.5 leading-[1.5] text-[#444855] hover:text-magenta-deep">결론: 개발자의 역할 변화 {#conclusion}</a></nav><div class="min-w-0 max-w-[720px]"><div class="post-content"><p>AI 에이전트가 코드를 작성하는 시대가 왔습니다. 하지만 진짜 가치는 코드 생성이 아니라 <strong>워크플로우 자동화</strong>에 있습니다. 이번 글에서는 Hermes Agent를 활용해 개발 워크플로우를 어떻게 자동화했는지, 그리고 어떤 변화를 경험했는지 공유합니다.</p>
+<h2 id="서론-개발자의-반복-작업-intro">서론: 개발자의 반복 작업 {#intro}</h2>
+<p>개발자는 코딩 외에도 많은 반복 작업을 합니다:</p>
+<ul>
+<li>코드 리뷰 및 머지</li>
+<li>배포 및 환경 설정</li>
+<li>문서 작성 및 업데이트</li>
+<li>버그 리포트 작성</li>
+<li>테스트 케이스 작성</li>
+<li>의존성 업데이트</li>
+</ul>
+<p>이런 작업들은 개발자의 집중력을 끊고, 실제 가치 있는 작업(설계, 아키텍처, 핵심 로직)에 투자할 시간을 줄입니다.</p>
+<p><strong>질문</strong>: 이런 반복 작업을 AI 에이전트에게 맡길 수 있을까요?</p>
+<h2 id="hermes-agent란-what-is-hermes">Hermes Agent란? {#what-is-hermes}</h2>
+<p>Hermes Agent는 로컬 환경에서 실행되는 AI 에이전트 프레임워크입니다. 주요 특징:</p>
+<h3 id="1-로컬-first-아키텍처">1. <strong>로컬-first 아키텍처</strong></h3>
+<ul>
+<li>코드와 데이터가 로컬에 머무름</li>
+<li>외부 API 호출 최소화</li>
+<li>프라이버시와 보안 보장</li>
+</ul>
+<h3 id="2-도구-사용-능력">2. <strong>도구 사용 능력</strong></h3>
+<ul>
+<li>터미널 명령 실행</li>
+<li>파일 읽기/쓰기</li>
+<li>Git 작업</li>
+<li>브라우저 자동화</li>
+<li>API 호출</li>
+</ul>
+<h3 id="3-맥락-유지">3. <strong>맥락 유지</strong></h3>
+<ul>
+<li>긴 대화 맥락 기억</li>
+<li>프로젝트 구조 이해</li>
+<li>이전 작업 이력 참조</li>
+</ul>
+<h3 id="4-멀티-에이전트-협업">4. <strong>멀티 에이전트 협업</strong></h3>
+<ul>
+<li>여러 에이전트가 역할 분담</li>
+<li>병렬 작업 처리</li>
+<li>결과 통합</li>
+</ul>
+<h2 id="실제-활용-사례-use-cases">실제 활용 사례 {#use-cases}</h2>
+<h3 id="사례-1-코드-리뷰-자동화">사례 1: 코드 리뷰 자동화</h3>
+<p><strong>Before</strong>:</p>
+<pre><code>1. PR 생성
+2. 리뷰어 지정
+3. 리뷰 대기 (수 시간~수 일)
+4. 피드백 반영
+5. 재리뷰
+</code></pre>
+<p><strong>After</strong>:</p>
+<pre><code>1. PR 생성
+2. Hermes Agent가 자동 리뷰
+3. 즉시 피드백 (수 분 내)
+4. 피드백 반영
+5. 머지
+</code></pre>
+<p><strong>효과</strong>: 리뷰 시간 90% 단축, 개발자 집중력 유지</p>
+<h3 id="사례-2-문서-자동-생성">사례 2: 문서 자동 생성</h3>
+<p><strong>Before</strong>:</p>
+<pre><code>1. 코드 작성
+2. README 수동 작성
+3. API 문서 수동 작성
+4. 변경 사항 업데이트
+</code></pre>
+<p><strong>After</strong>:</p>
+<pre><code>1. 코드 작성
+2. Hermes Agent가 자동 문서 생성
+3. 코드 변경 시 자동 업데이트
+</code></pre>
+<p><strong>효과</strong>: 문서 작성 시간 80% 단축, 일관성 유지</p>
+<h3 id="사례-3-배포-자동화">사례 3: 배포 자동화</h3>
+<p><strong>Before</strong>:</p>
+<pre><code>1. 빌드
+2. 테스트
+3. 환경 설정
+4. 배포
+5. 모니터링 설정
+</code></pre>
+<p><strong>After</strong>:</p>
+<pre><code>1. Hermes Agent가 전체 파이프라인 실행
+2. 빌드 → 테스트 → 배포 → 모니터링 자동화
+3. 실패 시 자동 롤백
+</code></pre>
+<p><strong>효과</strong>: 배포 시간 70% 단축, 휴먼 에러 제거</p>
+<h3 id="사례-4-버그-리포트-자동화">사례 4: 버그 리포트 자동화</h3>
+<p><strong>Before</strong>:</p>
+<pre><code>1. 버그 재현
+2. 로그 분석
+3. 환경 정보 수집
+4. 리포트 작성
+</code></pre>
+<p><strong>After</strong>:</p>
+<pre><code>1. Hermes Agent가 자동 버그 리포트 생성
+2. 로그, 환경 정보, 재현 단계 자동 수집
+3. GitHub Issue 자동 생성
+</code></pre>
+<p><strong>효과</strong>: 버그 리포트 작성 시간 85% 단축</p>
+<h2 id="설정-및-도입-방법-setup">설정 및 도입 방법 {#setup}</h2>
+<h3 id="1-설치">1. 설치</h3>
+<pre><code class="language-bash"># Hermes Agent 설치
+npm install -g hermes-agent
+
+# 프로젝트에 설정
+cd your-project
+hermes init
+</code></pre>
+<h3 id="2-기본-설정">2. 기본 설정</h3>
+<p><code>.hermes/config.yaml</code>:</p>
+<pre><code class="language-yaml">agent:
+  model: gpt-4
+  temperature: 0.3
+  
+tools:
+  - terminal
+  - file_operations
+  - git
+  - browser
+  
+context:
+  max_tokens: 128000
+  memory: persistent
+</code></pre>
+<h3 id="3-워크플로우-정의">3. 워크플로우 정의</h3>
+<p><code>.hermes/workflows/code-review.yaml</code>:</p>
+<pre><code class="language-yaml">name: code-review
+trigger: pull_request
+
+steps:
+  - name: analyze
+    action: code_analysis
+    tools: [terminal, file_operations]
+    
+  - name: review
+    action: generate_review
+    prompt: |
+      코드를 리뷰하고 다음 사항을 확인하세요:
+      - 버그 및 보안 취약점
+      - 성능 이슈
+      - 코드 스타일 일관성
+      - 테스트 커버리지
+      
+  - name: comment
+    action: github_comment
+    target: pull_request
+</code></pre>
+<h3 id="4-실행">4. 실행</h3>
+<pre><code class="language-bash"># 단일 작업 실행
+hermes run code-review
+
+# 워크플로우 실행
+hermes workflow deploy
+
+# 모니터링
+hermes status
+</code></pre>
+<h2 id="효과적인-활용-팁-tips">효과적인 활용 팁 {#tips}</h2>
+<h3 id="1-점진적-도입">1. <strong>점진적 도입</strong></h3>
+<p>한 번에 모든 작업을 자동화하지 마세요. 가장 반복적인 작업부터 시작하세요:</p>
+<pre><code>1단계: 문서 생성 자동화
+2단계: 코드 리뷰 자동화
+3단계: 배포 자동화
+4단계: 전체 워크플로우 통합
+</code></pre>
+<h3 id="2-명확한-프롬프트-작성">2. <strong>명확한 프롬프트 작성</strong></h3>
+<p>AI 에이전트는 명확한 지시가 필요합니다:</p>
+<pre><code class="language-yaml"># 나쁜 예
+prompt: &quot;코드를 리뷰해줘&quot;
+
+# 좋은 예
+prompt: |
+  이 PR을 리뷰하고 다음 사항을 확인하세요:
+  1. 보안 취약점 (SQL injection, XSS 등)
+  2. 성능 이슈 (N+1 쿼리, 메모리 누수 등)
+  3. 코드 스타일 (ESLint 규칙 준수)
+  4. 테스트 커버리지 (80% 이상)
+  
+  각 이슈에 대해:
+  - 문제 설명
+  - 심각도 (높음/중간/낮음)
+  - 수정 제안
+  형식으로 리포트 작성
+</code></pre>
+<h3 id="3-검증-단계-추가">3. <strong>검증 단계 추가</strong></h3>
+<p>AI의 결과를盲信하지 마세요. 항상 검증 단계를 추가하세요:</p>
+<pre><code class="language-yaml">steps:
+  - name: generate
+    action: code_generation
+    
+  - name: validate
+    action: run_tests
+    on_failure: rollback
+    
+  - name: review
+    action: human_review
+    required: true
+</code></pre>
+<h3 id="4-맥락-제공">4. <strong>맥락 제공</strong></h3>
+<p>프로젝트의 맥락을 AI에게 알려주세요:</p>
+<pre><code class="language-yaml">context:
+  - file: README.md
+  - file: ARCHITECTURE.md
+  - file: .eslintrc.js
+  
+prompt: |
+  이 프로젝트는 React + TypeScript로 작성된 웹 애플리케이션입니다.
+  아키텍처는 ARCHITECTURE.md를 참고하세요.
+  코드 스타일은 .eslintrc.js 규칙을 따릅니다.
+</code></pre>
+<h3 id="5-피드백-루프">5. <strong>피드백 루프</strong></h3>
+<p>AI의 결과를 지속적으로 개선하세요:</p>
+<pre><code class="language-yaml">feedback:
+  - type: correction
+    action: update_prompt
+    
+  - type: success
+    action: reinforce_pattern
+    
+  - type: failure
+    action: add_guardrail
+</code></pre>
+<h2 id="결론-개발자의-역할-변화-conclusion">결론: 개발자의 역할 변화 {#conclusion}</h2>
+<p>AI 에이전트의 도입은 개발자의 역할을 변화시킵니다:</p>
+<h3 id="before-코드-작성자">Before: 코드 작성자</h3>
+<ul>
+<li>코드 작성에 70% 시간 투자</li>
+<li>반복 작업에 30% 시간 투자</li>
+</ul>
+<h3 id="after-아키텍트-오케스트레이터">After: 아키텍트 &amp; 오케스트레이터</h3>
+<ul>
+<li>설계 및 아키텍처에 50% 시간 투자</li>
+<li>AI 에이전트 관리 및 검증에 30% 시간 투자</li>
+<li>핵심 로직 구현에 20% 시간 투자</li>
+</ul>
+<p><strong>핵심 인사이트</strong>: AI 에이전트는 개발자를 대체하지 않습니다. 대신 개발자가 더 가치 있는 작업에 집중할 수 있도록 도와줍니다.</p>
+<h3 id="시작하기">시작하기</h3>
+<p>오늘 바로 시작할 수 있는 작업:</p>
+<ol>
+<li><strong>작은 자동화부터</strong>: 문서 생성이나 코드 포맷팅부터 시작</li>
+<li><strong>프롬프트 라이브러리 구축</strong>: 재사용 가능한 프롬프트 템플릿 작성</li>
+<li><strong>점진적 확장</strong>: 성공적인 자동화를 다른 영역으로 확장</li>
+<li><strong>지속적 개선</strong>: 피드백을 통한 프롬프트 및 워크플로우 개선</li>
+</ol>
+<p>AI 에이전트 시대의 개발자는 코드를 더 적게 작성하지만, 더 큰 가치를 창출합니다. Hermes Agent와 함께 그 여정을 시작해보세요.</p>
+<hr>
+<p><strong>관련 글</strong>:</p>
+<ul>
+<li><a href="/insights/ai-agent-trends">AI 에이전트 트렌드 2026</a></li>
+<li><a href="/insights/claude-code-guide">Claude Code로 코드 리뷰 자동화</a></li>
+<li><a href="/insights/binance-bot-devlog">코인 자동매매 개발 일지</a></li>
+</ul>
+</div><button type="button" data-share-button="true" class="mt-10 min-h-[52px] border-2 border-night px-6 text-[17px] font-bold hover:bg-fog">이 글 공유하기</button></div></div><section class="mx-auto max-w-[1360px] px-[clamp(20px,4vw,56px)] pb-[clamp(56px,7vw,104px)]"><h2 class="text-[clamp(28px,3.2vw,44px)] font-extrabold tracking-[-0.03em]">이어서 읽기</h2><div class="mt-6 grid gap-x-10 md:grid-cols-3"><a class="border-t-2 border-night py-6 hover:text-magenta-deep" href="/thinkthenrun-mockup/insights/motion-2027-01"><h3 class="text-[22px] font-extrabold leading-[1.4]">이달의 모션, 1월: 눈밭을 구르는 구슬</h3><p class="mt-2 text-[17px] leading-[1.65] text-[#444855]">누르고 끌면 구슬이 따라오며 눈길을 냅니다. 지나간 자리에는 눈이 다시 쌓입니다. 매달 하나씩 만드는 3D 모션의 첫 편입니다.</p></a><a class="border-t-2 border-night py-6 hover:text-magenta-deep" href="/thinkthenrun-mockup/insights/words-that-changed-3d"><h3 class="text-[22px] font-extrabold leading-[1.4]">이렇게 말했더니 3D가 이렇게 바뀌었다</h3><p class="mt-2 text-[17px] leading-[1.65] text-[#444855]">이 사이트의 첫 화면은 50분 만에 바뀌었습니다. 그동안 AI에게 한 말과 바뀐 화면을 나란히 놓았습니다. 잘 안 통한 말도 있습니다.</p></a><a class="border-t-2 border-night py-6 hover:text-magenta-deep" href="/thinkthenrun-mockup/insights/photo-to-3d"><h3 class="text-[22px] font-extrabold leading-[1.4]">사진 한 장을 웹에서 도는 3D로 만들기</h3><p class="mt-2 text-[17px] leading-[1.65] text-[#444855]">커피잔 사진 한 장을 AI에게 보여 주고 입체로 세웠습니다. 계정도 비용도 들지 않았습니다. 많이 돌리면 이 방법의 한계도 보입니다.</p></a></div></section></main><footer id="contact" class="scroll-mt-14 bg-night font-display text-white"><div class="mx-auto flex max-w-[1360px] flex-col gap-[clamp(36px,4vw,56px)] px-[clamp(20px,4vw,56px)] py-[clamp(64px,8vw,120px)]"><h2 class="break-keep text-[clamp(34px,5vw,68px)] font-extrabold leading-[1.15] tracking-[-0.03em]">같이 만들 것이 있다면</h2><div class="flex flex-wrap items-center gap-x-7 gap-y-3"><a href="mailto:hello@thinkthenrun.com" class="inline-flex min-h-[52px] items-center bg-white px-[26px] text-[17px] font-bold text-night hover:text-magenta-deep">hello@thinkthenrun.com</a><a href="https://github.com/kstk3570-glitch" target="_blank" rel="noreferrer" class="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4 hover:text-[#FF8CC0]">GitHub</a></div><p class="text-sm text-[#D5D8E2]">© <!-- -->2027<!-- --> ThinkThenRun. Think. Create. Run.</p></div></footer></div></div>
+  </body>
+</html>

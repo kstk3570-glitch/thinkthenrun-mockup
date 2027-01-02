@@ -1,0 +1,52 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Static assets - serve directly with long-term caching
+# SVG files use shorter cache to allow updates
+/og/tools/*.svg
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: image/svg+xml
+
+/og/*.svg
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: image/svg+xml
+
+/*.svg
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: image/svg+xml
+
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# 주소 뒤의 번호(v=)로 새 파일을 구분합니다.
+/boramae/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/seoul/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/race/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Prevent SPA fallback for static assets
+/og/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
