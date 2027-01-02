@@ -79,7 +79,7 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 | --- | --- | --- |
 | `deploy-cloudflare` | master 푸시, 수동 | 빌드해서 www.thinkthenrun.com에 배포 |
 | `deploy-pages` | master 푸시, 수동 | GitHub Pages에 복사본 배포 |
-| `lighthouse-ci` | PR, 매주 월 05:00 KST | 공개 중인 사이트의 성능 측정. 기준 미달은 경고만 |
+| `lighthouse-ci` | PR, 매주 화 05:00 KST | 공개 중인 사이트의 성능 측정. 기준 미달은 경고만 |
 
 - master에 병합하면 사이트에 바로 공개된다.
 - 글은 사람이 직접 추가한다. 글감 자동 수집과 AI 요약 초안은 2027-01-02에 삭제했고, 바뀐 글 구성에 맞춰 다시 만들 예정이다.
