@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
 
   // API/JSON requests - network first
-  if (url.pathname.startsWith('/api/') || url.pathname.endsWith('.json')) {
+  if (url.pathname.startsWith('/api/') || /\.(json|md|txt)$/.test(url.pathname)) {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))
     )

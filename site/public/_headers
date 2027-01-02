@@ -50,3 +50,21 @@
 /og/*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
+
+# 에이전트가 읽는 상품 카탈로그
+/services/factory/catalog.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+
+/services/factory/catalog.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+
+/services/factory/products
+  Link: </services/factory/catalog.json>; rel="alternate"; type="application/json", </llms.txt>; rel="describedby"; type="text/plain"

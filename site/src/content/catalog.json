@@ -1,0 +1,1142 @@
+{
+  "demo": true,
+  "ordering_enabled": false,
+  "payment_enabled": false,
+  "notice": "체험용 카탈로그입니다. 가격, 걸리는 시간, 수정과 환불 조건은 모두 예시이며 실제로 주문하거나 결제할 수 없습니다. 이 사이트의 다른 서비스와도 이어져 있지 않습니다. This is a demo catalog: every price, lead time and term is an example, and nothing here can be ordered or paid for. It is not connected to any other service on this site.",
+  "updated": "2027-01-02",
+  "format": {
+    "field_names": "UCP 2026-04-08 catalog (product, variant, price)",
+    "spec": "https://ucp.dev/2026-04-08/specification/catalog/",
+    "note": "Field names only. This site does not run a UCP service and has no checkout endpoint. KRW has no minor unit, so amount is in won."
+  },
+  "seller": {
+    "name": "ThinkThenRun",
+    "url": "https://www.thinkthenrun.com/",
+    "contact": "hello@thinkthenrun.com"
+  },
+  "categories": [
+    {
+      "id": "invite",
+      "name": "초대장",
+      "description": "모임을 알리는 글과 화면"
+    },
+    {
+      "id": "motion",
+      "name": "3D 모션",
+      "description": "글자와 물건이 움직이는 장면"
+    },
+    {
+      "id": "page",
+      "name": "페이지",
+      "description": "주소 하나로 열리는 화면"
+    },
+    {
+      "id": "game",
+      "name": "웹 게임",
+      "description": "설치 없이 브라우저에서 하는 3D 게임"
+    },
+    {
+      "id": "writing",
+      "name": "글",
+      "description": "직접 비교하고 확인해 쓰는 글"
+    }
+  ],
+  "products": [
+    {
+      "id": "invite-print",
+      "handle": "invite-print",
+      "title": "인쇄용 초대 카드",
+      "description": {
+        "plain": "모임을 한 줄로 적으면 인쇄소에 바로 보낼 수 있는 초대 카드 파일을 만듭니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#invite-print",
+      "categories": [
+        {
+          "value": "초대장",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 3000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 6000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "invite-print/text",
+          "title": "글만",
+          "description": {
+            "plain": "인쇄용 초대 카드, 글만"
+          },
+          "price": {
+            "amount": 3000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        },
+        {
+          "id": "invite-print/picture",
+          "title": "그림 포함",
+          "description": {
+            "plain": "인쇄용 초대 카드, 그림 포함"
+          },
+          "price": {
+            "amount": 6000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "초대",
+        "생일",
+        "회식",
+        "캠핑",
+        "모임",
+        "돌잔치",
+        "송년",
+        "파티",
+        "등산",
+        "결혼"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "invite",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "line"
+          ],
+          "properties": {
+            "line": {
+              "title": "모임을 적은 한 줄",
+              "type": "string",
+              "maxLength": 120,
+              "examples": [
+                "토요일 2시 가평에서 가족 4명 캠핑"
+              ]
+            },
+            "tone": {
+              "title": "말투",
+              "type": "string",
+              "enum": [
+                "다정하게",
+                "정중하게",
+                "신나게"
+              ],
+              "examples": [
+                "다정하게"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "인쇄용 PDF 1개 (100×150mm, 재단 여백 3mm 포함)",
+          "카드에 쓴 초대 글"
+        ],
+        "lead_time_hours": {
+          "min": 1,
+          "max": 3
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "때와 곳이 적은 한 줄과 같은지, 글자가 재단선에 닿지 않는지 사람이 봅니다."
+        },
+        "acceptance_criteria": [
+          "때, 곳, 사람이 적은 한 줄과 같다",
+          "맞춤법이 틀리지 않는다",
+          "글자가 재단선에서 5mm 넘게 떨어져 있다"
+        ],
+        "not_included": [
+          "인쇄와 배송",
+          "참석 여부 받기"
+        ]
+      }
+    },
+    {
+      "id": "invite-3d",
+      "handle": "invite-3d",
+      "title": "입체 초대장 페이지",
+      "description": {
+        "plain": "화면에서 카드가 펼쳐지고 모임에 맞는 장식이 서는 초대장 페이지입니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#invite-3d",
+      "categories": [
+        {
+          "value": "초대장",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 39000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 39000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "invite-3d/page",
+          "title": "페이지 한 장",
+          "description": {
+            "plain": "입체 초대장 페이지, 페이지 한 장"
+          },
+          "price": {
+            "amount": 39000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "입체 초대",
+        "3d 초대",
+        "초대장 페이지",
+        "펼쳐지는"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "invite",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "line"
+          ],
+          "properties": {
+            "line": {
+              "title": "모임을 적은 한 줄",
+              "type": "string",
+              "maxLength": 120,
+              "examples": [
+                "5월 9일 성수에서 친구 6명 생일 파티"
+              ]
+            },
+            "ornament": {
+              "title": "카드 위 장식",
+              "type": "string",
+              "enum": [
+                "케이크",
+                "텐트",
+                "잔",
+                "선물"
+              ],
+              "examples": [
+                "케이크"
+              ]
+            },
+            "until": {
+              "title": "열어 둘 마지막 날",
+              "type": "string",
+              "format": "date",
+              "examples": [
+                "2027-05-31"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "주소가 있는 초대장 페이지 1개",
+          "3D가 꺼진 기기에서 보일 그림 1장"
+        ],
+        "lead_time_hours": {
+          "min": 24,
+          "max": 48
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "휴대폰과 PC에서 카드가 펼쳐지는지 사람이 열어 봅니다."
+        },
+        "acceptance_criteria": [
+          "휴대폰과 PC에서 글자가 잘리지 않는다",
+          "3D가 꺼져도 때와 곳을 읽을 수 있다",
+          "정한 날까지 열린다"
+        ],
+        "not_included": [
+          "도메인 구입",
+          "참석 여부 받기"
+        ]
+      }
+    },
+    {
+      "id": "motion-word",
+      "handle": "motion-word",
+      "title": "글자 3D 모션",
+      "description": {
+        "plain": "이름이나 낱말 하나가 입체로 모이고 흩어지는 짧은 모션입니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#motion-word",
+      "categories": [
+        {
+          "value": "3D 모션",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 49000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 79000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "motion-word/video",
+          "title": "영상",
+          "description": {
+            "plain": "글자 3D 모션, 영상"
+          },
+          "price": {
+            "amount": 49000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        },
+        {
+          "id": "motion-word/web",
+          "title": "웹에서 움직이는 코드 포함",
+          "description": {
+            "plain": "글자 3D 모션, 웹에서 움직이는 코드 포함"
+          },
+          "price": {
+            "amount": 79000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "글자",
+        "낱말",
+        "로고",
+        "타이포",
+        "이름이 움직"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "motion",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "word"
+          ],
+          "properties": {
+            "word": {
+              "title": "낱말",
+              "type": "string",
+              "maxLength": 12,
+              "examples": [
+                "움직임"
+              ]
+            },
+            "colors": {
+              "title": "색",
+              "type": "string",
+              "maxLength": 60,
+              "examples": [
+                "분홍과 검정"
+              ]
+            },
+            "seconds": {
+              "title": "길이(초)",
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 12,
+              "examples": [
+                8
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "MP4 영상 1개 (1920×1080, 소리 없음)",
+          "웹용을 고르면 Three.js 코드와 사용법"
+        ],
+        "lead_time_hours": {
+          "min": 24,
+          "max": 72
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "글자가 읽히는지, 움직임이 튀지 않는지 사람이 처음부터 끝까지 봅니다."
+        },
+        "acceptance_criteria": [
+          "멈춘 화면에서 낱말이 읽힌다",
+          "끝과 처음이 이어진다",
+          "웹용은 움직임 줄이기 설정을 따른다"
+        ],
+        "not_included": [
+          "음악",
+          "글꼴 라이선스 구입"
+        ]
+      }
+    },
+    {
+      "id": "motion-scene",
+      "handle": "motion-scene",
+      "title": "물건 3D 장면",
+      "description": {
+        "plain": "물건 하나를 입체로 만들어 돌고, 열리고, 조립되는 장면으로 보여 줍니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#motion-scene",
+      "categories": [
+        {
+          "value": "3D 모션",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 90000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 90000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "motion-scene/scene",
+          "title": "장면 하나",
+          "description": {
+            "plain": "물건 3D 장면, 장면 하나"
+          },
+          "price": {
+            "amount": 90000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "물건",
+        "제품",
+        "모델",
+        "3d 장면",
+        "조립"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "motion",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subject",
+            "action"
+          ],
+          "properties": {
+            "subject": {
+              "title": "보여 줄 물건",
+              "type": "string",
+              "maxLength": 80,
+              "examples": [
+                "접었다 펴는 캠핑 의자"
+              ]
+            },
+            "photos": {
+              "title": "참고 사진 주소",
+              "type": "string",
+              "maxLength": 300,
+              "examples": [
+                "https://example.com/chair.jpg"
+              ]
+            },
+            "action": {
+              "title": "보여 줄 움직임",
+              "type": "string",
+              "maxLength": 80,
+              "examples": [
+                "접힌 상태에서 펴지기"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "GLB 모델 1개",
+          "MP4 영상 1개 (1920×1080, 10초 안팎)"
+        ],
+        "lead_time_hours": {
+          "min": 72,
+          "max": 120
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "사진과 모양, 비율이 맞는지 사람이 나란히 놓고 봅니다."
+        },
+        "acceptance_criteria": [
+          "참고 사진과 비율이 맞는다",
+          "부품이 서로 뚫고 지나가지 않는다",
+          "모델 파일이 5MB를 넘지 않는다"
+        ],
+        "not_included": [
+          "치수가 정확해야 하는 설계 도면",
+          "남의 상표가 들어간 모형"
+        ]
+      }
+    },
+    {
+      "id": "page-intro",
+      "handle": "page-intro",
+      "title": "한 장 소개 페이지",
+      "description": {
+        "plain": "사람, 가게, 서비스 하나를 소개하는 한 장짜리 페이지를 만듭니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#page-intro",
+      "categories": [
+        {
+          "value": "페이지",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 120000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 190000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "page-intro/plain",
+          "title": "기본",
+          "description": {
+            "plain": "한 장 소개 페이지, 기본"
+          },
+          "price": {
+            "amount": 120000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        },
+        {
+          "id": "page-intro/motion",
+          "title": "3D 모션 포함",
+          "description": {
+            "plain": "한 장 소개 페이지, 3D 모션 포함"
+          },
+          "price": {
+            "amount": 190000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "소개 페이지",
+        "홈페이지",
+        "랜딩",
+        "가게",
+        "포트폴리오",
+        "공방"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "page",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "about",
+            "action"
+          ],
+          "properties": {
+            "about": {
+              "title": "무엇을 소개하나요",
+              "type": "string",
+              "maxLength": 300,
+              "examples": [
+                "동네 목공방. 주말마다 의자 만들기 수업을 엽니다"
+              ]
+            },
+            "action": {
+              "title": "방문자가 할 일",
+              "type": "string",
+              "maxLength": 60,
+              "examples": [
+                "수업 문의 메일 보내기"
+              ]
+            },
+            "avoid": {
+              "title": "쓰지 않을 말",
+              "type": "string",
+              "maxLength": 120,
+              "examples": [
+                "최고, 유일"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "주소가 있는 페이지 1개",
+          "페이지 소스 파일",
+          "검색과 링크 미리보기에 쓸 제목, 설명, 그림"
+        ],
+        "lead_time_hours": {
+          "min": 72,
+          "max": 120
+        },
+        "revisions_included": 3,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "소개하는 말이 사실인지, 주인이 원하지 않는 말이 없는지 사람이 읽습니다."
+        },
+        "acceptance_criteria": [
+          "휴대폰 너비 360px에서 옆으로 밀리지 않는다",
+          "적어 준 것 말고 실적이나 후기를 지어내지 않는다",
+          "키보드만으로 모든 링크를 누를 수 있다"
+        ],
+        "not_included": [
+          "로그인과 회원 관리",
+          "실제 결제 붙이기",
+          "도메인 구입"
+        ]
+      }
+    },
+    {
+      "id": "page-finder",
+      "handle": "page-finder",
+      "title": "고르고 찾는 안내 페이지",
+      "description": {
+        "plain": "공공 자료를 모아 몇 번 고르면 맞는 답이 나오는 안내 페이지를 만듭니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#page-finder",
+      "categories": [
+        {
+          "value": "페이지",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 240000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 240000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "page-finder/finder",
+          "title": "자료 한 종류",
+          "description": {
+            "plain": "고르고 찾는 안내 페이지, 자료 한 종류"
+          },
+          "price": {
+            "amount": 240000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "찾는",
+        "찾기",
+        "안내",
+        "자료",
+        "추천",
+        "검색",
+        "지도",
+        "도서관"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "page",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "title": "방문자가 풀고 싶은 질문",
+              "type": "string",
+              "maxLength": 200,
+              "examples": [
+                "우리 동네에서 아이와 갈 수 있는 도서관은 어디인가"
+              ]
+            },
+            "source": {
+              "title": "쓸 자료",
+              "type": "string",
+              "maxLength": 300,
+              "examples": [
+                "공공데이터포털 전국도서관표준데이터"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "찾기 화면이 있는 페이지 1개",
+          "정리한 자료 파일 (JSON)",
+          "출처와 확인한 날을 적은 문서"
+        ],
+        "lead_time_hours": {
+          "min": 120,
+          "max": 240
+        },
+        "revisions_included": 3,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "답 열 개를 뽑아 원래 자료와 같은지 사람이 대조합니다."
+        },
+        "acceptance_criteria": [
+          "모든 답에 출처가 있다",
+          "확인하지 못한 값은 비워 두고 그렇게 적는다",
+          "자료를 다시 만드는 방법이 적혀 있다"
+        ],
+        "not_included": [
+          "개인정보가 든 자료",
+          "자료의 정기 갱신"
+        ]
+      }
+    },
+    {
+      "id": "game-mini",
+      "handle": "game-mini",
+      "title": "3D 미니 게임",
+      "description": {
+        "plain": "규칙 하나로 한 판이 3분 안에 끝나는 브라우저 3D 게임입니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#game-mini",
+      "categories": [
+        {
+          "value": "웹 게임",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 350000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 350000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "game-mini/one-stage",
+          "title": "무대 하나",
+          "description": {
+            "plain": "3D 미니 게임, 무대 하나"
+          },
+          "price": {
+            "amount": 350000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "게임 만들",
+        "미니 게임",
+        "게임을",
+        "3d 게임",
+        "배달하는"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "game",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "idea"
+          ],
+          "properties": {
+            "idea": {
+              "title": "게임을 한 줄로",
+              "type": "string",
+              "maxLength": 200,
+              "examples": [
+                "비 오는 시장에서 우산을 쓰고 붕어빵을 배달하기"
+              ]
+            },
+            "goal": {
+              "title": "이기는 조건",
+              "type": "string",
+              "maxLength": 100,
+              "examples": [
+                "3분 안에 다섯 집 배달"
+              ]
+            },
+            "device": {
+              "title": "주로 할 기기",
+              "type": "string",
+              "enum": [
+                "휴대폰",
+                "PC",
+                "둘 다"
+              ],
+              "examples": [
+                "둘 다"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "주소가 있는 게임 1개",
+          "게임 소스와 3D 모델 파일",
+          "조작 방법을 적은 안내"
+        ],
+        "lead_time_hours": {
+          "min": 240,
+          "max": 480
+        },
+        "revisions_included": 3,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "처음부터 끝까지 사람이 직접 해 봅니다."
+        },
+        "acceptance_criteria": [
+          "처음부터 끝까지 막히지 않고 끝난다",
+          "터치와 키보드로 모두 할 수 있다",
+          "남의 게임 이름, 그림, 소리를 쓰지 않는다"
+        ],
+        "not_included": [
+          "여러 명이 함께 하는 온라인 대전",
+          "앱 장터 등록"
+        ]
+      }
+    },
+    {
+      "id": "game-feature",
+      "handle": "game-feature",
+      "title": "내 웹 게임에 기능 하나 더하기",
+      "description": {
+        "plain": "가지고 있는 웹 게임에 움직임, 단추, 규칙 가운데 하나를 더합니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#game-feature",
+      "categories": [
+        {
+          "value": "웹 게임",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 30000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 30000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "game-feature/feature",
+          "title": "기능 하나",
+          "description": {
+            "plain": "내 웹 게임에 기능 하나 더하기, 기능 하나"
+          },
+          "price": {
+            "amount": 30000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "기능",
+        "달리기",
+        "단추",
+        "게임에",
+        "더해",
+        "추가"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "game",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feature",
+            "source"
+          ],
+          "properties": {
+            "feature": {
+              "title": "더할 기능",
+              "type": "string",
+              "maxLength": 200,
+              "examples": [
+                "빠르게 달리기"
+              ]
+            },
+            "source": {
+              "title": "내 게임의 소스 주소",
+              "type": "string",
+              "maxLength": 300,
+              "examples": [
+                "https://example.com/my-snow-game"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "기능이 들어간 새 버전",
+          "바뀐 점과 확인한 것을 적은 기록"
+        ],
+        "lead_time_hours": {
+          "min": 1,
+          "max": 24
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "미리보기에서 기능을 써 보고 공개할지 사람이 정합니다."
+        },
+        "acceptance_criteria": [
+          "더한 기능이 휴대폰과 PC에서 된다",
+          "원래 되던 조작이 그대로 된다",
+          "게임을 끝까지 할 수 있다"
+        ],
+        "not_included": [
+          "소스가 없는 게임",
+          "남이 만든 게임",
+          "새 무대나 새 캐릭터"
+        ]
+      }
+    },
+    {
+      "id": "post-compare",
+      "handle": "post-compare",
+      "title": "AI 도구 비교 글",
+      "description": {
+        "plain": "하려는 일 하나를 정해 도구 두세 개로 같은 일을 시켜 보고 결과를 나란히 적습니다."
+      },
+      "url": "https://www.thinkthenrun.com/services/factory/products#post-compare",
+      "categories": [
+        {
+          "value": "글",
+          "taxonomy": "merchant"
+        }
+      ],
+      "price_range": {
+        "min": {
+          "amount": 25000,
+          "currency": "KRW"
+        },
+        "max": {
+          "amount": 25000,
+          "currency": "KRW"
+        }
+      },
+      "variants": [
+        {
+          "id": "post-compare/post",
+          "title": "글 한 편",
+          "description": {
+            "plain": "AI 도구 비교 글, 글 한 편"
+          },
+          "price": {
+            "amount": 25000,
+            "currency": "KRW"
+          },
+          "availability": {
+            "available": false
+          }
+        }
+      ],
+      "tags": [
+        "비교",
+        "도구",
+        "글",
+        "글을",
+        "리뷰",
+        "정리해"
+      ],
+      "metadata": {
+        "demo": true,
+        "price_is_example": true,
+        "terms_are_example": true,
+        "category_id": "writing",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "job"
+          ],
+          "properties": {
+            "job": {
+              "title": "하려는 일",
+              "type": "string",
+              "maxLength": 160,
+              "examples": [
+                "회의 녹음을 한 쪽으로 요약하기"
+              ]
+            },
+            "tools": {
+              "title": "비교할 도구",
+              "type": "string",
+              "maxLength": 120,
+              "examples": [
+                "써 본 것 가운데 추천"
+              ]
+            }
+          }
+        },
+        "deliverables": [
+          "글 한 편 (Markdown, 1,500자 안팎)",
+          "비교에 쓴 입력과 결과",
+          "출처 목록"
+        ],
+        "lead_time_hours": {
+          "min": 24,
+          "max": 72
+        },
+        "revisions_included": 2,
+        "refund_policy": [
+          "제작을 시작하기 전에 취소하면 전액",
+          "제작을 시작한 뒤 취소하면 절반",
+          "합격 기준에 맞지 않고 수정으로도 고치지 못하면 전액",
+          "사람이 확인해 넘긴 뒤에는 환불 없음"
+        ],
+        "human_review": {
+          "required": true,
+          "before": "delivery",
+          "checks": "가격과 기능이 공식 안내와 같은지, 결과를 지어내지 않았는지 사람이 봅니다."
+        },
+        "acceptance_criteria": [
+          "같은 입력으로 비교한다",
+          "가격에는 확인한 날을 적는다",
+          "AI가 쓴 부분을 밝힌다"
+        ],
+        "not_included": [
+          "광고 글",
+          "유료 도구 구독료"
+        ]
+      }
+    }
+  ]
+}

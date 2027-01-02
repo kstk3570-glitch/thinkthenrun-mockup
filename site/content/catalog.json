@@ -1,0 +1,188 @@
+{
+  "updated": "2027-01-02",
+  "categories": [
+    { "id": "invite", "name": "초대장", "about": "모임을 알리는 글과 화면" },
+    { "id": "motion", "name": "3D 모션", "about": "글자와 물건이 움직이는 장면" },
+    { "id": "page", "name": "페이지", "about": "주소 하나로 열리는 화면" },
+    { "id": "game", "name": "웹 게임", "about": "설치 없이 브라우저에서 하는 3D 게임" },
+    { "id": "writing", "name": "글", "about": "직접 비교하고 확인해 쓰는 글" }
+  ],
+  "products": [
+    {
+      "id": "invite-print",
+      "category": "invite",
+      "title": "인쇄용 초대 카드",
+      "summary": "모임을 한 줄로 적으면 인쇄소에 바로 보낼 수 있는 초대 카드 파일을 만듭니다.",
+      "variants": [
+        { "id": "text", "title": "글만", "price": 3000 },
+        { "id": "picture", "title": "그림 포함", "price": 6000 }
+      ],
+      "input": [
+        { "key": "line", "label": "모임을 적은 한 줄", "type": "string", "required": true, "max": 120, "example": "토요일 2시 가평에서 가족 4명 캠핑" },
+        { "key": "tone", "label": "말투", "type": "string", "options": ["다정하게", "정중하게", "신나게"], "example": "다정하게" }
+      ],
+      "output": ["인쇄용 PDF 1개 (100×150mm, 재단 여백 3mm 포함)", "카드에 쓴 초대 글"],
+      "hours": [1, 3],
+      "revisions": 2,
+      "review": "때와 곳이 적은 한 줄과 같은지, 글자가 재단선에 닿지 않는지 사람이 봅니다.",
+      "acceptance": ["때, 곳, 사람이 적은 한 줄과 같다", "맞춤법이 틀리지 않는다", "글자가 재단선에서 5mm 넘게 떨어져 있다"],
+      "excludes": ["인쇄와 배송", "참석 여부 받기"],
+      "keywords": ["초대", "생일", "회식", "캠핑", "모임", "돌잔치", "송년", "파티", "등산", "결혼"]
+    },
+    {
+      "id": "invite-3d",
+      "category": "invite",
+      "title": "입체 초대장 페이지",
+      "summary": "화면에서 카드가 펼쳐지고 모임에 맞는 장식이 서는 초대장 페이지입니다.",
+      "variants": [{ "id": "page", "title": "페이지 한 장", "price": 39000 }],
+      "input": [
+        { "key": "line", "label": "모임을 적은 한 줄", "type": "string", "required": true, "max": 120, "example": "5월 9일 성수에서 친구 6명 생일 파티" },
+        { "key": "ornament", "label": "카드 위 장식", "type": "string", "options": ["케이크", "텐트", "잔", "선물"], "example": "케이크" },
+        { "key": "until", "label": "열어 둘 마지막 날", "type": "date", "example": "2027-05-31" }
+      ],
+      "output": ["주소가 있는 초대장 페이지 1개", "3D가 꺼진 기기에서 보일 그림 1장"],
+      "hours": [24, 48],
+      "revisions": 2,
+      "review": "휴대폰과 PC에서 카드가 펼쳐지는지 사람이 열어 봅니다.",
+      "acceptance": ["휴대폰과 PC에서 글자가 잘리지 않는다", "3D가 꺼져도 때와 곳을 읽을 수 있다", "정한 날까지 열린다"],
+      "excludes": ["도메인 구입", "참석 여부 받기"],
+      "keywords": ["입체 초대", "3d 초대", "초대장 페이지", "펼쳐지는"]
+    },
+    {
+      "id": "motion-word",
+      "category": "motion",
+      "title": "글자 3D 모션",
+      "summary": "이름이나 낱말 하나가 입체로 모이고 흩어지는 짧은 모션입니다.",
+      "variants": [
+        { "id": "video", "title": "영상", "price": 49000 },
+        { "id": "web", "title": "웹에서 움직이는 코드 포함", "price": 79000 }
+      ],
+      "input": [
+        { "key": "word", "label": "낱말", "type": "string", "required": true, "max": 12, "example": "움직임" },
+        { "key": "colors", "label": "색", "type": "string", "max": 60, "example": "분홍과 검정" },
+        { "key": "seconds", "label": "길이(초)", "type": "integer", "min": 4, "max": 12, "example": 8 }
+      ],
+      "output": ["MP4 영상 1개 (1920×1080, 소리 없음)", "웹용을 고르면 Three.js 코드와 사용법"],
+      "hours": [24, 72],
+      "revisions": 2,
+      "review": "글자가 읽히는지, 움직임이 튀지 않는지 사람이 처음부터 끝까지 봅니다.",
+      "acceptance": ["멈춘 화면에서 낱말이 읽힌다", "끝과 처음이 이어진다", "웹용은 움직임 줄이기 설정을 따른다"],
+      "excludes": ["음악", "글꼴 라이선스 구입"],
+      "keywords": ["글자", "낱말", "로고", "타이포", "이름이 움직"]
+    },
+    {
+      "id": "motion-scene",
+      "category": "motion",
+      "title": "물건 3D 장면",
+      "summary": "물건 하나를 입체로 만들어 돌고, 열리고, 조립되는 장면으로 보여 줍니다.",
+      "variants": [{ "id": "scene", "title": "장면 하나", "price": 90000 }],
+      "input": [
+        { "key": "subject", "label": "보여 줄 물건", "type": "string", "required": true, "max": 80, "example": "접었다 펴는 캠핑 의자" },
+        { "key": "photos", "label": "참고 사진 주소", "type": "string", "max": 300, "example": "https://example.com/chair.jpg" },
+        { "key": "action", "label": "보여 줄 움직임", "type": "string", "required": true, "max": 80, "example": "접힌 상태에서 펴지기" }
+      ],
+      "output": ["GLB 모델 1개", "MP4 영상 1개 (1920×1080, 10초 안팎)"],
+      "hours": [72, 120],
+      "revisions": 2,
+      "review": "사진과 모양, 비율이 맞는지 사람이 나란히 놓고 봅니다.",
+      "acceptance": ["참고 사진과 비율이 맞는다", "부품이 서로 뚫고 지나가지 않는다", "모델 파일이 5MB를 넘지 않는다"],
+      "excludes": ["치수가 정확해야 하는 설계 도면", "남의 상표가 들어간 모형"],
+      "keywords": ["물건", "제품", "모델", "3d 장면", "조립"]
+    },
+    {
+      "id": "page-intro",
+      "category": "page",
+      "title": "한 장 소개 페이지",
+      "summary": "사람, 가게, 서비스 하나를 소개하는 한 장짜리 페이지를 만듭니다.",
+      "variants": [
+        { "id": "plain", "title": "기본", "price": 120000 },
+        { "id": "motion", "title": "3D 모션 포함", "price": 190000 }
+      ],
+      "input": [
+        { "key": "about", "label": "무엇을 소개하나요", "type": "string", "required": true, "max": 300, "example": "동네 목공방. 주말마다 의자 만들기 수업을 엽니다" },
+        { "key": "action", "label": "방문자가 할 일", "type": "string", "required": true, "max": 60, "example": "수업 문의 메일 보내기" },
+        { "key": "avoid", "label": "쓰지 않을 말", "type": "string", "max": 120, "example": "최고, 유일" }
+      ],
+      "output": ["주소가 있는 페이지 1개", "페이지 소스 파일", "검색과 링크 미리보기에 쓸 제목, 설명, 그림"],
+      "hours": [72, 120],
+      "revisions": 3,
+      "review": "소개하는 말이 사실인지, 주인이 원하지 않는 말이 없는지 사람이 읽습니다.",
+      "acceptance": ["휴대폰 너비 360px에서 옆으로 밀리지 않는다", "적어 준 것 말고 실적이나 후기를 지어내지 않는다", "키보드만으로 모든 링크를 누를 수 있다"],
+      "excludes": ["로그인과 회원 관리", "실제 결제 붙이기", "도메인 구입"],
+      "keywords": ["소개 페이지", "홈페이지", "랜딩", "가게", "포트폴리오", "공방"]
+    },
+    {
+      "id": "page-finder",
+      "category": "page",
+      "title": "고르고 찾는 안내 페이지",
+      "summary": "공공 자료를 모아 몇 번 고르면 맞는 답이 나오는 안내 페이지를 만듭니다.",
+      "variants": [{ "id": "finder", "title": "자료 한 종류", "price": 240000 }],
+      "input": [
+        { "key": "question", "label": "방문자가 풀고 싶은 질문", "type": "string", "required": true, "max": 200, "example": "우리 동네에서 아이와 갈 수 있는 도서관은 어디인가" },
+        { "key": "source", "label": "쓸 자료", "type": "string", "max": 300, "example": "공공데이터포털 전국도서관표준데이터" }
+      ],
+      "output": ["찾기 화면이 있는 페이지 1개", "정리한 자료 파일 (JSON)", "출처와 확인한 날을 적은 문서"],
+      "hours": [120, 240],
+      "revisions": 3,
+      "review": "답 열 개를 뽑아 원래 자료와 같은지 사람이 대조합니다.",
+      "acceptance": ["모든 답에 출처가 있다", "확인하지 못한 값은 비워 두고 그렇게 적는다", "자료를 다시 만드는 방법이 적혀 있다"],
+      "excludes": ["개인정보가 든 자료", "자료의 정기 갱신"],
+      "keywords": ["찾는", "찾기", "안내", "자료", "추천", "검색", "지도", "도서관"]
+    },
+    {
+      "id": "game-mini",
+      "category": "game",
+      "title": "3D 미니 게임",
+      "summary": "규칙 하나로 한 판이 3분 안에 끝나는 브라우저 3D 게임입니다.",
+      "variants": [{ "id": "one-stage", "title": "무대 하나", "price": 350000 }],
+      "input": [
+        { "key": "idea", "label": "게임을 한 줄로", "type": "string", "required": true, "max": 200, "example": "비 오는 시장에서 우산을 쓰고 붕어빵을 배달하기" },
+        { "key": "goal", "label": "이기는 조건", "type": "string", "max": 100, "example": "3분 안에 다섯 집 배달" },
+        { "key": "device", "label": "주로 할 기기", "type": "string", "options": ["휴대폰", "PC", "둘 다"], "example": "둘 다" }
+      ],
+      "output": ["주소가 있는 게임 1개", "게임 소스와 3D 모델 파일", "조작 방법을 적은 안내"],
+      "hours": [240, 480],
+      "revisions": 3,
+      "review": "처음부터 끝까지 사람이 직접 해 봅니다.",
+      "acceptance": ["처음부터 끝까지 막히지 않고 끝난다", "터치와 키보드로 모두 할 수 있다", "남의 게임 이름, 그림, 소리를 쓰지 않는다"],
+      "excludes": ["여러 명이 함께 하는 온라인 대전", "앱 장터 등록"],
+      "keywords": ["게임 만들", "미니 게임", "게임을", "3d 게임", "배달하는"]
+    },
+    {
+      "id": "game-feature",
+      "category": "game",
+      "title": "내 웹 게임에 기능 하나 더하기",
+      "summary": "가지고 있는 웹 게임에 움직임, 단추, 규칙 가운데 하나를 더합니다.",
+      "variants": [{ "id": "feature", "title": "기능 하나", "price": 30000 }],
+      "input": [
+        { "key": "feature", "label": "더할 기능", "type": "string", "required": true, "max": 200, "example": "빠르게 달리기" },
+        { "key": "source", "label": "내 게임의 소스 주소", "type": "string", "required": true, "max": 300, "example": "https://example.com/my-snow-game" }
+      ],
+      "output": ["기능이 들어간 새 버전", "바뀐 점과 확인한 것을 적은 기록"],
+      "hours": [1, 24],
+      "revisions": 2,
+      "review": "미리보기에서 기능을 써 보고 공개할지 사람이 정합니다.",
+      "acceptance": ["더한 기능이 휴대폰과 PC에서 된다", "원래 되던 조작이 그대로 된다", "게임을 끝까지 할 수 있다"],
+      "excludes": ["소스가 없는 게임", "남이 만든 게임", "새 무대나 새 캐릭터"],
+      "keywords": ["기능", "달리기", "단추", "게임에", "더해", "추가"]
+    },
+    {
+      "id": "post-compare",
+      "category": "writing",
+      "title": "AI 도구 비교 글",
+      "summary": "하려는 일 하나를 정해 도구 두세 개로 같은 일을 시켜 보고 결과를 나란히 적습니다.",
+      "variants": [{ "id": "post", "title": "글 한 편", "price": 25000 }],
+      "input": [
+        { "key": "job", "label": "하려는 일", "type": "string", "required": true, "max": 160, "example": "회의 녹음을 한 쪽으로 요약하기" },
+        { "key": "tools", "label": "비교할 도구", "type": "string", "max": 120, "example": "써 본 것 가운데 추천" }
+      ],
+      "output": ["글 한 편 (Markdown, 1,500자 안팎)", "비교에 쓴 입력과 결과", "출처 목록"],
+      "hours": [24, 72],
+      "revisions": 2,
+      "review": "가격과 기능이 공식 안내와 같은지, 결과를 지어내지 않았는지 사람이 봅니다.",
+      "acceptance": ["같은 입력으로 비교한다", "가격에는 확인한 날을 적는다", "AI가 쓴 부분을 밝힌다"],
+      "excludes": ["광고 글", "유료 도구 구독료"],
+      "keywords": ["비교", "도구", "글 ", "글을", "리뷰", "정리해"]
+    }
+  ]
+}
