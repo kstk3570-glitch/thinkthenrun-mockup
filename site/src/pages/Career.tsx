@@ -5,7 +5,7 @@ import { PickBar, SourceLinks } from '../components/CareerJobs'
 import MajorPicker from '../components/MajorPicker'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, field, pageMain, plainButton, textLink, wrap } from '../components/ui'
-import { FIELDS, GRADUATE_ONLY, jobsOf, majorById, type Major } from '../lib/career'
+import { FIELDS, NOT_LISTED, jobsOf, majorById, type Major } from '../lib/career'
 import { loadDepartments, type Departments } from '../lib/departments'
 import { organization, webPage, website } from '../lib/structured-data'
 
@@ -76,7 +76,7 @@ function Schools({ major }: { major: Major }) {
               </label>
             </div>
             <p aria-live="polite" className="text-[21px] font-extrabold">{list.length}곳</p>
-            {GRADUATE_ONLY[major.id] && <p className={body}>{GRADUATE_ONLY[major.id]}</p>}
+            {NOT_LISTED[major.id] && <p className={body}>{NOT_LISTED[major.id]}</p>}
             {list.length > 0 ? (
               <ul className="grid gap-x-10 border-b-2 border-night md:grid-cols-2">
                 {list.slice(0, shown).map(({ school, names }) => (
