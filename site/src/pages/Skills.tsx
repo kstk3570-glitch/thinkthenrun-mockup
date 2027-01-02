@@ -4,11 +4,12 @@ import { FoldMark, foldRow } from '../components/Fold'
 import ToolsTabs from '../components/ToolsTabs'
 import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { ASKS, CHECKED, PACKS, STARTERS, installLine, isStarter, type Skill, type SkillPack } from '../lib/skills'
+import { EXTRAS, type Extra, type ExtraGroup } from '../lib/skill-extras'
 import { organization, webPage, website } from '../lib/structured-data'
 import Scene from '../motion/Scene'
 
 const TITLE = 'Skill 쓰기 | ThinkThenRun'
-const DESCRIPTION = 'Three.js와 Blender 작업에 쓸 만한 Skill을 다섯 개씩 골랐습니다. 처음 쓸 세 개와 설치하는 법과 부탁하는 문장, 받기 전에 확인할 것을 정리했습니다.'
+const DESCRIPTION = 'Three.js와 Blender, 디자인, 영상 작업에 쓰는 Skill과 플러그인을 모았습니다. 처음 쓸 세 개와 설치하는 법, 부탁하는 문장, 받기 전에 확인할 것을 정리했습니다.'
 
 const loadSkills = () => import('../motion/skills').then((m) => ({ default: m.createSkills }))
 
@@ -72,7 +73,7 @@ function SkillName({ pack, skill }: { pack: SkillPack; skill: Skill }) {
   )
 }
 
-function Ask({ skill }: { skill: Skill }) {
+function Ask({ skill }: { skill: Pick<Skill, 'title' | 'ask'> }) {
   return (
     <div className="flex flex-col items-start gap-4 bg-white p-[clamp(20px,2.4vw,32px)]">
       <h4 className="font-extrabold">이렇게 부탁하세요</h4>
@@ -85,9 +86,9 @@ function Ask({ skill }: { skill: Skill }) {
 function Pack({ pack }: { pack: SkillPack }) {
   return (
     <section aria-labelledby={`${pack.id}-title`} className="bg-fog">
-      <div className={`${wrap} flex flex-col gap-9 pb-[clamp(56px,7vw,104px)] ${pack.id === 'three' ? 'pt-[clamp(56px,7vw,104px)]' : ''}`}>
+      <div className={`${wrap} flex flex-col gap-9 pb-[clamp(56px,7vw,104px)] ${pack.id === 'three' ? 'pt-9' : ''}`}>
         <div className="flex flex-col items-start gap-3">
-          <h2 id={`${pack.id}-title`} className={bandTitle}>{pack.title}</h2>
+          <h2 id={`${pack.id}-title`} className={`${bandTitle} scroll-mt-24`}>{pack.title}</h2>
           <p className={`${body} max-w-[40em] text-[#444855]`}>{pack.intro}</p>
         </div>
         <div className="border-b-2 border-night">
@@ -116,6 +117,59 @@ function Pack({ pack }: { pack: SkillPack }) {
   )
 }
 
+function ExtraRow({ item }: { item: Extra }) {
+  return (
+    <details className="group border-t-2 border-night">
+      <summary className={foldRow}>
+        <h3 className={`${itemTitle} flex flex-wrap items-center gap-x-3 gap-y-1`}>
+          {item.name}
+          <span className="border-2 border-current px-2 py-0.5 text-[15px] font-bold leading-[1.4]">{item.kind}</span>
+        </h3>
+        <span className="text-[17px] font-bold leading-[1.5]">{item.when}</span>
+        <FoldMark />
+      </summary>
+      <div className="grid gap-x-12 gap-y-5 pb-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+        <div className="flex flex-col items-start gap-4">
+          <p className={`${body} text-[#444855]`}>{item.adds}</p>
+          <p className={body}><strong>조심할 것</strong> {item.watch}</p>
+          <a href={item.url} target="_blank" rel="noreferrer" aria-label={`${item.name} 원본 보기`} className={textLink}>원본 보기</a>
+          <p className="text-[15px] leading-[1.6] text-[#565B69]">라이선스: {item.license}</p>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4">
+          {(item.install || item.setup) && (
+            <div className="flex flex-col gap-4 bg-night p-[clamp(20px,2.4vw,32px)] text-white">
+              <h4 className="font-extrabold">{item.install ? `설치: ${item.install.where} 차례로 넣으세요` : '설치'}</h4>
+              {item.install?.lines.map((line) => (
+                <div key={line} className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <code className="min-w-0 text-[15px] leading-[1.75] text-[#D5D8E2]">{line}</code>
+                  <CopyButton text={line} label={`${item.name} 설치 명령 ${line}`} tone="light" />
+                </div>
+              ))}
+              {item.setup && <p className="text-[16px] leading-[1.65] text-[#D5D8E2]">{item.setup}</p>}
+            </div>
+          )}
+          <Ask skill={{ title: item.name, ask: item.ask }} />
+        </div>
+      </div>
+    </details>
+  )
+}
+
+function Extras({ group }: { group: ExtraGroup }) {
+  return (
+    <section aria-labelledby={`${group.id}-title`} className="bg-fog">
+      <div className={`${wrap} flex flex-col gap-9 pb-[clamp(56px,7vw,104px)]`}>
+        <div className="flex flex-col items-start gap-3">
+          <h2 id={`${group.id}-title`} className={`${bandTitle} scroll-mt-24`}>{group.title}</h2>
+          <p className={`${body} max-w-[42em] text-[#444855]`}>{group.intro}</p>
+          {group.link && <a href={group.link.href} target="_blank" rel="noreferrer" className={textLink}>{group.link.text}</a>}
+        </div>
+        <div className="border-b-2 border-night">{group.items.map((item) => <ExtraRow key={item.name} item={item} />)}</div>
+      </div>
+    </section>
+  )
+}
+
 export default function Skills() {
   return (
     <main id="main" tabIndex={-1} className={pageMain}>
@@ -132,7 +186,7 @@ export default function Skills() {
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <h1 className={pageTitle}>Skill</h1>
             <p className="max-w-[25em] pb-2 text-[clamp(18px,1.5vw,21px)] font-bold leading-[1.6]">
-              AI에게 일하는 법을 적어 주는 안내서입니다. Three.js와 Blender에 쓸 만한 것을 다섯 개씩 골랐습니다.
+              AI에게 일하는 법을 적어 주는 안내서입니다. 3D 작업에 쓰는 것부터 모았고, 함께 쓰면 좋은 플러그인과 앱도 더했습니다.
             </p>
           </div>
         </div>
@@ -190,12 +244,32 @@ export default function Skills() {
         </div>
       </section>
 
+      <section aria-labelledby="kind-title" className="bg-fog">
+        <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
+          <div className="flex flex-col gap-4">
+            <h2 id="kind-title" className={bandTitle}>이름 옆의 종류를 보세요</h2>
+            <p className={`${body} max-w-[42em]`}>
+              이 페이지에는 Skill이 아닌 것도 있습니다. 종류마다 하는 일과 설치하는 법이 다릅니다.
+            </p>
+          </div>
+          <Facts
+            line="border-night"
+            items={[
+              ['Skill', '일하는 법을 적은 글입니다. 터미널에서 한 줄로 설치합니다.'],
+              ['플러그인', 'Skill과 도구를 한데 묶은 것입니다. 대부분 Claude Code 입력창에서 설치합니다.'],
+              ['MCP 서버', 'AI가 다른 프로그램을 직접 움직이게 잇는 연결 장치입니다.'],
+              ['앱', '따로 내려받아 여는 프로그램입니다. Claude Code와 이어서 씁니다.']
+            ]}
+          />
+        </div>
+      </section>
+
       <section aria-labelledby="safe-title" className="bg-[#FFC21A]">
         <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
           <div className="flex flex-col gap-4">
             <h2 id="safe-title" className={bandTitle}>받기 전에 이것만은 확인하세요</h2>
             <p className={`${body} max-w-[42em]`}>
-              Skill은 남이 쓴 지시문이고, 실행되는 코드가 들어 있기도 합니다. AI는 그 지시를 따라 내 컴퓨터에서 명령을 실행할 수 있습니다.
+              모두 남이 만든 것이고, 실행되는 코드가 들어 있기도 합니다. 설치하면 AI가 그 지시를 따라 내 컴퓨터에서 명령을 실행할 수 있습니다.
             </p>
           </div>
           <Facts
@@ -203,7 +277,7 @@ export default function Skills() {
             items={[
               ['원본 읽기', 'SKILL.md와 scripts 폴더를 먼저 봅니다. 어렵다면 AI에게 위험한 명령이 있는지 물어보세요.'],
               ['허락 범위 보기', 'allowed-tools에 적힌 도구는 묻지 않고 쓸 수 있습니다. 너무 넓으면 설치하지 마세요.'],
-              ['파일 복사해 두기', 'Blender Skill은 파일을 실제로 고칩니다. 원본 .blend는 따로 두고 복사본으로 일하세요.'],
+              ['파일 복사해 두기', 'Blender용 Skill과 MCP 서버는 파일을 실제로 고칩니다. 원본 .blend는 따로 두고 복사본으로 일하세요.'],
               ['필요한 것만', '많이 깔수록 설명이 잘려 엉뚱한 것을 고를 수 있습니다. 안 쓰는 것은 지우세요.']
             ]}
           />
@@ -212,7 +286,7 @@ export default function Skills() {
 
       <section aria-labelledby="install-title" className="bg-night text-white">
         <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
-          <h2 id="install-title" className={bandTitle}>한 줄씩 붙여 넣어 설치합니다</h2>
+          <h2 id="install-title" className={bandTitle}>Three.js와 Blender Skill 설치하기</h2>
           <ol className="flex flex-col gap-10">
             <li className="flex flex-col gap-3">
               <h3 className={itemTitle}>1. 작업할 폴더에서 터미널을 엽니다</h3>
@@ -221,7 +295,7 @@ export default function Skills() {
               </p>
             </li>
             <li className="flex flex-col gap-4">
-              <h3 className={itemTitle}>2. 필요한 쪽을 붙여 넣습니다</h3>
+              <h3 className={itemTitle}>2. 필요한 쪽을 한 줄씩 붙여 넣습니다</h3>
               <div className="grid gap-6 lg:grid-cols-2">
                 {PACKS.map((pack) => (
                   <div key={pack.id} className="flex min-w-0 flex-col items-start gap-4 border-2 border-white/40 p-[clamp(20px,2.4vw,32px)]">
@@ -250,10 +324,22 @@ export default function Skills() {
               </p>
             </li>
           </ol>
+          <p className={`${body} max-w-[44em] border-t border-white/40 pt-6`}>
+            나머지는 저마다 설치하는 법이 달라, 아래 목록에서 이름을 누르면 명령이 나옵니다. 플러그인을 설치한 뒤 바로 보이지 않으면
+            Claude Code에서 <code>/reload-plugins</code>를 입력하거나 새 대화를 여세요.
+          </p>
         </div>
       </section>
 
+      <nav aria-label="목록 바로 가기" className="bg-fog">
+        <ul className={`${wrap} flex flex-wrap gap-x-7 pt-[clamp(56px,7vw,104px)]`}>
+          {[...PACKS, ...EXTRAS].map(({ id, label }) => (
+            <li key={id}><a href={`#${id}-title`} className={textLink}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
       {PACKS.map((pack) => <Pack key={pack.id} pack={pack} />)}
+      {EXTRAS.map((group) => <Extras key={group.id} group={group} />)}
 
       <section aria-labelledby="ask-title">
         <div className={`${wrap} flex flex-col gap-9 py-[clamp(56px,7vw,104px)]`}>
@@ -271,8 +357,9 @@ export default function Skills() {
             AI가 Skill을 쓰지 않는 것 같으면 문장 맨 앞에 이름을 직접 적으세요. 대화가 길어져 처음 방법을 잊은 듯할 때도 다시 부르면 됩니다.
           </p>
           <p className="max-w-[52em] text-[15px] leading-[1.6] text-[#565B69]">
-            {CHECKED}에 각 Skill의 공개 문서를 읽고 고른 목록입니다. 직접 써 본 후기는 아닙니다. 두 묶음 모두 개인이나 단체가 무료로 공개한 것이며(MIT
-            라이선스), Three.js와 Blender의 공식 제품이 아닙니다.
+            {CHECKED}에 공개 문서를 읽고 고른 목록입니다. 직접 써 본 후기는 아닙니다. 설치 명령과 조건은 바뀔 수 있으니 원본에서 한 번 더
+            확인하세요. Three.js와 Blender Skill 열 개는 MIT 라이선스로 공개됐고, Three.js와 Blender의 공식 제품이 아닙니다. 모든 작업에 쓰는
+            일곱 가지는 오프랩 AI(@offlab_ai)의 자료 &ldquo;클로드 꼭 깔 스킬·플러그인 7&rdquo;에서 알게 되어, 원본을 확인하고 새로 썼습니다.
           </p>
           <div className="flex flex-wrap gap-x-7">
             <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noreferrer" className={textLink}>Claude Code의 Skill 안내(영어)</a>
