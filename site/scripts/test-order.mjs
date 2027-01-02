@@ -11,12 +11,12 @@ const { catalog, products, categories, pickProduct, needsHuman, cheaper, opening
   `data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`
 )
 
-assert.equal(fs.readFileSync('public/catalog.json', 'utf8').replace(/\r/g, ''), fs.readFileSync('src/content/catalog.json', 'utf8').replace(/\r/g, ''))
+assert.equal(fs.readFileSync('public/services/factory/catalog.json', 'utf8').replace(/\r/g, ''), fs.readFileSync('src/content/catalog.json', 'utf8').replace(/\r/g, ''))
 assert(catalog.demo && !catalog.ordering_enabled && !catalog.payment_enabled && /예시/.test(catalog.notice) && /example/.test(catalog.notice))
 for (const category of categories) assert(products.some((product) => product.metadata.category_id === category.id), `${category.name}: 상품이 없습니다`)
 
 const posts = fs.readdirSync('content/posts').map((file) => `/insights/${file.replace('.md', '')}`)
-const paths = ['/', '/services', '/services/race', '/career', '/factory', ...posts]
+const paths = ['/', '/services', '/services/race', '/career', '/services/factory', ...posts]
 for (const product of products) {
   const meta = product.metadata
   assert(meta.demo && meta.price_is_example && meta.terms_are_example && meta.human_review.required, product.id)

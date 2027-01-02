@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import FactoryTabs from '../components/FactoryTabs'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, field, labTitle, pageMain, wrap } from '../components/ui'
 import { productById, products, won } from '../lib/catalog'
@@ -203,8 +204,9 @@ export default function Order() {
         description={DESCRIPTION}
         image="/og/factory.png"
         imageAlt="THINK 글자가 기계와 사람의 확인을 거쳐 자동차와 초대장이 되어 나오는 3D 공장"
-        jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/products/order', TITLE, DESCRIPTION), organization] }}
+        jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/services/factory/order', TITLE, DESCRIPTION), organization] }}
       />
+      <FactoryTabs />
       <p className="bg-[#FFC21A]">
         <span className={`${wrap} block py-3.5 text-[17px] font-bold leading-[1.6]`}>
           데모 결제 체험입니다. 실제 돈은 오가지 않고, 카드나 계좌 정보를 묻지 않습니다.
@@ -378,7 +380,7 @@ export default function Order() {
           />
           <p className={body}>
             두 AI가 읽은 스펙은{' '}
-            <Link to="/products#agent" className="font-bold underline underline-offset-4 hover:text-magenta-deep">
+            <Link to="/services/factory/products#agent" className="font-bold underline underline-offset-4 hover:text-magenta-deep">
               상품 카탈로그
             </Link>
             에 있습니다.

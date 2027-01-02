@@ -49,7 +49,7 @@
       "description": {
         "plain": "언제, 어디서, 누구와 만나는지 한 줄로 적으면 초대장 글과 카드 한 장을 만듭니다."
       },
-      "url": "https://www.thinkthenrun.com/products#invite-one-line",
+      "url": "https://www.thinkthenrun.com/services/factory/products#invite-one-line",
       "categories": [
         {
           "value": "초대장",
@@ -185,7 +185,7 @@
       "description": {
         "plain": "화면에서 카드가 펼쳐지고 모임에 맞는 장식이 서는 초대장 페이지입니다."
       },
-      "url": "https://www.thinkthenrun.com/products#invite-3d",
+      "url": "https://www.thinkthenrun.com/services/factory/products#invite-3d",
       "categories": [
         {
           "value": "초대장",
@@ -310,7 +310,7 @@
       "description": {
         "plain": "이름이나 낱말 하나가 입체로 모이고 흩어지는 짧은 모션입니다."
       },
-      "url": "https://www.thinkthenrun.com/products#motion-word",
+      "url": "https://www.thinkthenrun.com/services/factory/products#motion-word",
       "categories": [
         {
           "value": "3D 모션",
@@ -446,7 +446,7 @@
       "description": {
         "plain": "물건 하나를 입체로 만들어 돌고, 열리고, 조립되는 장면으로 보여 줍니다."
       },
-      "url": "https://www.thinkthenrun.com/products#motion-scene",
+      "url": "https://www.thinkthenrun.com/services/factory/products#motion-scene",
       "categories": [
         {
           "value": "3D 모션",
@@ -568,7 +568,7 @@
       "description": {
         "plain": "사람, 가게, 서비스 하나를 소개하는 한 장짜리 페이지를 만듭니다."
       },
-      "url": "https://www.thinkthenrun.com/products#page-intro",
+      "url": "https://www.thinkthenrun.com/services/factory/products#page-intro",
       "categories": [
         {
           "value": "페이지",
@@ -707,7 +707,7 @@
       "description": {
         "plain": "공공 자료를 모아 몇 번 고르면 맞는 답이 나오는 안내 페이지를 만듭니다."
       },
-      "url": "https://www.thinkthenrun.com/products#page-finder",
+      "url": "https://www.thinkthenrun.com/services/factory/products#page-finder",
       "categories": [
         {
           "value": "페이지",
@@ -824,7 +824,7 @@
       "description": {
         "plain": "규칙 하나로 한 판이 3분 안에 끝나는 브라우저 3D 게임입니다."
       },
-      "url": "https://www.thinkthenrun.com/products#game-mini",
+      "url": "https://www.thinkthenrun.com/services/factory/products#game-mini",
       "categories": [
         {
           "value": "웹 게임",
@@ -950,7 +950,7 @@
       "description": {
         "plain": "이 공장에서 만든 게임에 움직임, 단추, 규칙 가운데 하나를 더합니다."
       },
-      "url": "https://www.thinkthenrun.com/products#game-feature",
+      "url": "https://www.thinkthenrun.com/services/factory/products#game-feature",
       "categories": [
         {
           "value": "웹 게임",
@@ -1059,7 +1059,7 @@
         ],
         "based_on": {
           "title": "보라매 하원길의 빠르게 달리기",
-          "url": "https://www.thinkthenrun.com/factory#case"
+          "url": "https://www.thinkthenrun.com/services/factory#case"
         }
       }
     },
@@ -1070,7 +1070,7 @@
       "description": {
         "plain": "하려는 일 하나를 정해 도구 두세 개로 같은 일을 시켜 보고 결과를 나란히 적습니다."
       },
-      "url": "https://www.thinkthenrun.com/products#post-compare",
+      "url": "https://www.thinkthenrun.com/services/factory/products#post-compare",
       "categories": [
         {
           "value": "글",

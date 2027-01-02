@@ -69,7 +69,7 @@ export function openingLines(line: string, pick: Pick, limit: number): Line[] {
     {
       from: 'buyer', step: 0,
       text: `카탈로그에서 상품 ${products.length}개의 스펙을 읽었습니다. ‘${name(pick)}’이 맞습니다.`,
-      record: { read: '/catalog.json', selected: variant.id, human_review: product.metadata.human_review.required }
+      record: { read: '/services/factory/catalog.json', selected: variant.id, human_review: product.metadata.human_review.required }
     },
     {
       from: 'buyer', step: 0,

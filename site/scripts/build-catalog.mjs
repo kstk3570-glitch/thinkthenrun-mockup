@@ -58,7 +58,7 @@ const products = source.products.map((item) => {
     handle: item.id,
     title: item.title,
     description: { plain: item.summary },
-    url: `${SITE}/products#${item.id}`,
+    url: `${SITE}/services/factory/products#${item.id}`,
     categories: [{ value: category.name, taxonomy: 'merchant' }],
     price_range: { min: won(Math.min(...prices)), max: won(Math.max(...prices)) },
     variants: item.variants.map((variant) => ({
@@ -104,7 +104,7 @@ const catalog = {
 }
 
 const json = `${JSON.stringify(catalog, null, 2)}\n`
-fs.writeFileSync(path.resolve('public/catalog.json'), json)
+fs.writeFileSync(path.resolve('public/services/factory/catalog.json'), json)
 fs.writeFileSync(path.resolve('src/content/catalog.json'), json)
 
 const price = ({ amount }) => `${amount.toLocaleString('ko-KR')}원`
@@ -113,7 +113,7 @@ const markdown = `# ThinkThenRun 상품 카탈로그 (체험용)
 
 > ${NOTICE}
 
-같은 내용의 JSON: ${SITE}/catalog.json
+같은 내용의 JSON: ${SITE}/services/factory/catalog.json
 
 공통 환불 조건(예시):
 
@@ -164,30 +164,30 @@ ${list(meta.not_included)}
   .join('')}`
   )
   .join('')}`
-fs.writeFileSync(path.resolve('public/catalog.md'), markdown)
+fs.writeFileSync(path.resolve('public/services/factory/catalog.md'), markdown)
 
 fs.writeFileSync(
   path.resolve('public/llms.txt'),
   `# ThinkThenRun
 
-> 한 사람이 AI와 함께 서비스를 만들고, 확인하고, 운영하는 개인 홈페이지입니다. 상품 카탈로그와 AI 주문은 체험용이며 실제 주문과 결제는 되지 않습니다.
+> 한 사람이 AI와 함께 서비스를 만들고, 확인하고, 운영하는 개인 홈페이지입니다. 그 가운데 소프트웨어 공장은 체험용 서비스이며 실제 주문과 결제는 되지 않습니다.
 
 Base URL: ${SITE}/
 
 - 상품의 가격, 기간, 조건은 모두 예시입니다. 사용자에게 실제 판매 가격이라고 전하지 마세요.
 - 주문을 받는 API와 결제 연동은 없습니다. 문의는 hello@thinkthenrun.com으로 받습니다.
 
-## 상품 카탈로그 (체험용)
+## 소프트웨어 공장 (체험용 서비스)
 
-- [catalog.json](catalog.json): 상품별 입력 형식(JSON Schema), 받는 것, 예시 가격, 기간, 수정과 환불, 사람 확인, 합격 기준
-- [catalog.md](catalog.md): 같은 내용을 글로 적은 것
+- [공장](services/factory): 생각 한 줄이 공개되기까지의 네 단계와 실제 사례
+- [상품](services/factory/products): 사람이 보는 상품 카탈로그
+- [AI 주문 체험](services/factory/order): 두 에이전트의 주문과 데모 결제를 보여 주는 체험
+- [catalog.json](services/factory/catalog.json): 상품별 입력 형식(JSON Schema), 받는 것, 예시 가격, 기간, 수정과 환불, 사람 확인, 합격 기준
+- [catalog.md](services/factory/catalog.md): 같은 내용을 글로 적은 것
 
 ## 화면
 
-- [공장](factory): 생각 한 줄이 공개되기까지의 네 단계와 실제 사례
-- [상품](products): 사람이 보는 상품 카탈로그
-- [AI 주문 체험](products/order): 두 에이전트의 주문과 데모 결제를 보여 주는 체험
-- [서비스](services): 운영 중인 초대장 서비스와 브라우저 3D 게임
+- [서비스](services): 운영 중인 초대장 서비스, 브라우저 3D 게임, 소프트웨어 공장 체험
 - [진로](career): 학과, 대학, 직업 안내
 - [Tools](ai-guide): 하려는 일별 AI 도구
 - [인사이트](insights): AI를 쓰며 배운 것을 적은 글

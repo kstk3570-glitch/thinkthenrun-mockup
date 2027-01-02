@@ -294,7 +294,7 @@ export const createFactory =
         })
 
         const lean = ease(rest * 3) * (1 - ease((rest - 0.82) / 0.18))
-        arm.rotation.x = -0.35 + lean * 1.25
+        arm.rotation.x = -0.35 + lean * 0.9
         arm.rotation.y = 0.95 * (1 - lean) - lean * 0.35 + Math.sin(rest * Math.PI * 3) * 0.14 * lean
         head.rotation.set(0.12 + lean * 0.22, 0.12 + lean * 0.16, 0)
         // 확인을 마친 표시는 다음 칸으로 넘어가기 직전까지 남습니다.

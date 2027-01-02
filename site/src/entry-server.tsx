@@ -15,9 +15,9 @@ const base = import.meta.env.BASE_URL
 /** HTML로 미리 만들 주소. App.tsx에 화면을 더하면 여기에도 적습니다. */
 export const paths = [
   '/',
-  '/factory',
-  '/products',
-  '/products/order',
+  '/services/factory',
+  '/services/factory/products',
+  '/services/factory/order',
   '/services',
   '/services/race',
   '/services/seoul',

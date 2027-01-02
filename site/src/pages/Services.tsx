@@ -6,10 +6,12 @@ import { Facts, bandTitle, body, pageMain, pageTitle, textLink, wrap } from '../
 import { readInvite } from '../lib/invite'
 import { trySample } from '../lib/sampleMarket'
 import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../lib/structured-data'
+import FactoryMotion from '../motion/FactoryMotion'
 import Scene from '../motion/Scene'
+import { usePlaying } from '../motion/usePlaying'
 
 const TITLE = '서비스 | ThinkThenRun'
-const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 바닷가 도시를 달리는 3D 자동차 경주 게임, 큰 날개 생물을 타고 서울 하늘을 날며 드론을 떨어뜨리는 3D 게임, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
+const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, AI끼리 주문하고 데모로 결제하는 1인 소프트웨어 공장, 바닷가 도시를 달리는 3D 자동차 경주 게임, 큰 날개 생물을 타고 서울 하늘을 날며 드론을 떨어뜨리는 3D 게임, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
 
 const EXAMPLES = [
   '다음 주 토요일 저녁 강남에서 회사 동료 10명 회식',
@@ -105,6 +107,43 @@ function InviteBand() {
             위 입체 카드는 이 페이지의 소개 모션입니다. 실제 초대장은 서비스에서 AI가 만듭니다.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function FactoryBand() {
+  const [playing, setPlaying] = usePlaying()
+  return (
+    <section aria-labelledby="factory-title" className="bg-[#4CC3F5]">
+      <div className={`${wrap} flex flex-col gap-5 pt-[clamp(56px,7vw,104px)]`}>
+        <h2 id="factory-title" className={bandTitle}>
+          생각을 넣으면 서비스가 나옵니다
+        </h2>
+        <p className={`${body} max-w-[40em]`}>
+          <strong>소프트웨어 공장</strong>은 AI가 만들고 사람이 확인해 내보내는 1인 공장입니다. 내 AI가 상품 스펙을 읽고 공장의 AI에게 주문하며, 내가 정한 한도 안에서만
+          결제합니다. 결제는 실제 돈이 오가지 않는 데모입니다.
+        </p>
+      </div>
+      <FactoryMotion playing={playing} className="mt-4 h-[clamp(300px,36vw,580px)]" />
+      <div className={`${wrap} flex flex-wrap items-center gap-x-7 gap-y-3 pb-[clamp(48px,5vw,76px)] pt-5`}>
+        <Link to="/services/factory" className="inline-flex min-h-[52px] items-center bg-night px-[26px] text-[17px] font-bold text-white hover:bg-[#30333D]">
+          공장 들여다보기
+        </Link>
+        <Link to="/services/factory/products" className={textLink}>
+          상품 보기
+        </Link>
+        <Link to="/services/factory/order" className={textLink}>
+          AI 주문 체험하기
+        </Link>
+        <button
+          type="button"
+          onClick={() => setPlaying(!playing)}
+          aria-label={`생산 라인 모션 ${playing ? '멈춤' : '재생'}`}
+          className="min-h-[52px] min-w-[76px] border-2 border-night font-bold sm:ml-auto"
+        >
+          {playing ? '멈춤' : '재생'}
+        </button>
       </div>
     </section>
   )
@@ -320,6 +359,7 @@ export default function Services() {
         </div>
       </div>
       <InviteBand />
+      <FactoryBand />
       <RaceBand />
       <SeoulBand />
       <GameBand />

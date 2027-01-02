@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import FactoryTabs from '../components/FactoryTabs'
 import PageMeta from '../components/PageMeta'
 import { bandTitle, body, itemTitle, pageMain, pageTitle, wrap } from '../components/ui'
 import { catalog, categories, hoursText, inputsOf, priceText, products, won, type Product } from '../lib/catalog'
 import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../lib/structured-data'
 
-const TITLE = '상품 | ThinkThenRun'
+const TITLE = '소프트웨어 공장의 상품 | ThinkThenRun'
 const DESCRIPTION = '초대장, 3D 모션, 페이지, 웹 게임, 글. 1인 소프트웨어 공장에서 만들 수 있는 것을 사람과 AI 에이전트가 함께 읽는 스펙으로 적었습니다. 가격은 예시입니다.'
 
 const file = (name: string) => import.meta.env.BASE_URL + name
@@ -79,7 +80,7 @@ function Row({ product }: { product: Product }) {
             </p>
           </div>
         </details>
-        <Link to={`/products/order?item=${product.id}`} className="inline-flex min-h-[48px] items-center self-start border-2 border-night px-5 text-[17px] font-bold hover:bg-night hover:text-white">
+        <Link to={`/services/factory/order?item=${product.id}`} className="inline-flex min-h-[48px] items-center self-start border-2 border-night px-5 text-[17px] font-bold hover:bg-night hover:text-white">
           AI에게 시켜 보기 (체험)
         </Link>
       </div>
@@ -102,13 +103,13 @@ function AgentView() {
           </p>
           <ul>
             {[
-              ['catalog.json', '상품 전체. 상품과 가격의 이름은 공개 상거래 규격 UCP를 따랐습니다.'],
-              ['catalog.md', '같은 내용을 글로 적은 것'],
+              ['services/factory/catalog.json', '상품 전체. 상품과 가격의 이름은 공개 상거래 규격 UCP를 따랐습니다.'],
+              ['services/factory/catalog.md', '같은 내용을 글로 적은 것'],
               ['llms.txt', '이 사이트에 무엇이 있는지 알려 주는 안내']
             ].map(([name, about]) => (
               <li key={name} className="border-t border-white/40 py-3.5">
                 <a href={file(name)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-[19px] font-extrabold underline underline-offset-4 hover:text-[#FF8CC0]">
-                  /{name}
+                  {name.split('/').pop()}
                 </a>
                 <p className="leading-[1.6] text-[#D5D8E2]">{about}</p>
               </li>
@@ -147,12 +148,12 @@ export default function Products() {
           '@context': 'https://schema.org',
           '@graph': [
             website,
-            webPage('/products', TITLE, DESCRIPTION),
+            webPage('/services/factory/products', TITLE, DESCRIPTION),
             organization,
             {
               // 예시 가격이 검색에 실제 가격으로 나오지 않게 Offer와 price를 적지 않습니다.
               '@type': 'ItemList',
-              '@id': `${SITE_URL}/products#list`,
+              '@id': `${SITE_URL}/services/factory/products#list`,
               name: '만들 수 있는 것',
               numberOfItems: products.length,
               itemListElement: products.map((product, i) => ({
@@ -171,6 +172,7 @@ export default function Products() {
           ]
         }}
       />
+      <FactoryTabs />
       <div className="bg-[#FF8CC0]">
         <div className={`${wrap} flex flex-col gap-8 pb-[clamp(36px,4vw,56px)] pt-[clamp(40px,5vw,72px)]`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">

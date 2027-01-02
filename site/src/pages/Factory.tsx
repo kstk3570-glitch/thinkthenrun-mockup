@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import FactoryTabs from '../components/FactoryTabs'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, itemTitle, pageMain, pageTitle, textLink, wrap } from '../components/ui'
 import { organization, webPage, website } from '../lib/structured-data'
 import FactoryMotion from '../motion/FactoryMotion'
 import { usePlaying } from '../motion/usePlaying'
 
-const TITLE = '불이 켜진 1인 소프트웨어 공장 | ThinkThenRun'
+const TITLE = '소프트웨어 공장 | ThinkThenRun'
 const DESCRIPTION = '생각 한 줄이 AI의 제작과 사람의 확인을 거쳐 공개되기까지, 혼자 돌리는 소프트웨어 공장의 네 단계와 실제 기록입니다.'
 
 const STAGES = [
@@ -36,9 +37,10 @@ export default function Factory() {
         description={DESCRIPTION}
         image="/og/factory.png"
         imageAlt="THINK 글자가 기계와 사람의 확인을 거쳐 자동차와 초대장이 되어 나오는 3D 공장"
-        jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/factory', TITLE, DESCRIPTION), organization] }}
+        jsonLd={{ '@context': 'https://schema.org', '@graph': [website, webPage('/services/factory', TITLE, DESCRIPTION), organization] }}
       />
 
+      <FactoryTabs />
       <div className="bg-[#4CC3F5]">
         <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pt-[clamp(40px,5vw,72px)]`}>
           <h1 className={`${pageTitle} max-w-[10em] text-balance`}>불이 켜진 1인 소프트웨어 공장</h1>
@@ -154,10 +156,10 @@ export default function Factory() {
             <p className="text-[19px] leading-[1.6]">만들 수 있는 것을 상품으로 정리했습니다. 사람도, 사람을 대신하는 AI도 같은 스펙을 읽습니다.</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link to="/products" className="inline-flex min-h-[52px] items-center bg-night px-[26px] text-[17px] font-bold text-white hover:bg-[#30333D]">
+            <Link to="/services/factory/products" className="inline-flex min-h-[52px] items-center bg-night px-[26px] text-[17px] font-bold text-white hover:bg-[#30333D]">
               상품 보기
             </Link>
-            <Link to="/products/order" className={`${textLink} hover:!text-white`}>
+            <Link to="/services/factory/order" className={`${textLink} hover:!text-white`}>
               AI 주문 체험하기
             </Link>
           </div>

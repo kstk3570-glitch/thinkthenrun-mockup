@@ -27,10 +27,10 @@ export default function App() {
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/factory" element={<Factory />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/products/order" element={<Order />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/factory" element={<Factory />} />
+          <Route path="/services/factory/products" element={<Products />} />
+          <Route path="/services/factory/order" element={<Order />} />
           <Route path="/services/coin-trading" element={<CoinTrading />} />
           <Route path="/services/boramae" element={<Boramae />} />
           <Route path="/services/seoul" element={<Seoul />} />

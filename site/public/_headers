@@ -52,11 +52,11 @@
   X-Content-Type-Options: nosniff
 
 # 에이전트가 읽는 상품 카탈로그
-/catalog.json
+/services/factory/catalog.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300, must-revalidate
 
-/catalog.md
+/services/factory/catalog.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300, must-revalidate
@@ -66,5 +66,5 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300, must-revalidate
 
-/products
-  Link: </catalog.json>; rel="alternate"; type="application/json", </llms.txt>; rel="describedby"; type="text/plain"
+/services/factory/products
+  Link: </services/factory/catalog.json>; rel="alternate"; type="application/json", </llms.txt>; rel="describedby"; type="text/plain"

@@ -2,7 +2,7 @@
 
 > 체험용 카탈로그입니다. 가격, 걸리는 시간, 수정과 환불 조건은 모두 예시이며 실제로 주문하거나 결제할 수 없습니다. This is a demo catalog: every price, lead time and term is an example, and nothing here can be ordered or paid for.
 
-같은 내용의 JSON: https://www.thinkthenrun.com/catalog.json
+같은 내용의 JSON: https://www.thinkthenrun.com/services/factory/catalog.json
 
 공통 환불 조건(예시):
 
@@ -261,7 +261,7 @@
 - 예시 기간: 1~24시간
 - 수정: 2번까지 (예시)
 - 사람 확인: 필요. 미리보기에서 기능을 써 보고 공개할지 사람이 정합니다.
-- 바탕이 된 것: [보라매 하원길의 빠르게 달리기](https://www.thinkthenrun.com/factory#case)
+- 바탕이 된 것: [보라매 하원길의 빠르게 달리기](https://www.thinkthenrun.com/services/factory#case)
 
 입력할 것:
 
