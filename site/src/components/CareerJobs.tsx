@@ -47,7 +47,7 @@ export function JobCard({ job, from, children }: { job: Job; from?: string; chil
         <dd>{outlookText(job)}</dd>
         {types.length > 0 && (
           <>
-            <dt className="text-[#565B69]">흥미 유형</dt>
+            <dt className="text-[#565B69]">일의 성격</dt>
             <dd>{types.join(', ')}</dd>
           </>
         )}

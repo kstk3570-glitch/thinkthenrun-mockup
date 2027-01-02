@@ -25,7 +25,7 @@
 | `/ai-guide/skills` | `pages/Skills.tsx` | Three.js와 Blender용 Skill 다섯 개씩. 처음 쓸 세 개는 펼치고 일곱 개는 접어 둠 (`lib/skills.ts`) |
 | `/career` | `pages/Career.tsx` | 메뉴 이름은 진로. 학과 묶음 53개의 소개와 그 학과가 있는 대학 목록 |
 | `/career/jobs` | `pages/CareerJobs.tsx` | 학과별 진로와 직업. 관심 직업을 세 개까지 담는다 |
-| `/career/type` | `pages/CareerType.tsx` | 성격유형을 고르고 질문 다섯 개에 답하면 직업 추천. 유형을 모르면 문장 18개. 후보 직업 점수표 |
+| `/career/type` | `pages/CareerType.tsx` | 16유형을 고르고 질문 다섯 개에 답하면 직업 추천. 유형을 모르면 문장 열두 쌍. 후보 직업 점수표 |
 | `/career/future` | `pages/CareerFuture.tsx` | 2035년 전망으로 고른 직업과 줄어드는 일 |
 | `/insights` | `pages/Insights.tsx` | `content/insights.json`에 적은 글만 표시 |
 | `/insights/:slug` | `pages/PostPage.tsx` | 글 본문. 목록에서 뺀 예전 글도 주소로 열린다 |
@@ -102,8 +102,11 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 대학 목록은 `src/content/departments.json`이다. 공공데이터포털 표준데이터(한국대학교육협의회, 2026-03-18 기준 2025년 자료)에서 폐과가 아닌 학과를 이름으로 묶었고 대학 389곳이 들어 있다. `/career`에서만 따로 받는다.
 - 다시 만들 때는 두 자료를 JSON으로 받아 `scripts/build-departments.mjs`에 넣는다. 묶는 규칙도 그 파일에 있다. 내려받은 파일은 5만 건에서 잘리고 겹치는 줄이 많으므로 학교와 단과대학 이름으로 조회해 채운다. 의대 39곳, 약대 37곳, 수의대 10곳, 한의대 11곳이 나오는지로 확인한다.
 - 직업의 `outlook`과 `rate`는 한국고용정보원 전망을 전한 보도에서 확인한 값만 적는다. 확인하지 못하면 비워 두고 화면에도 그렇게 나온다. AI와 공학 직업의 `group`은 직업군 방향만 확인했다는 뜻이다.
-- 성격유형은 홀랜드의 여섯 흥미유형을 쓴다. 직업 점수는 미국 O*NET 30.3(CC BY 4.0)이고, 내 점수와의 상관계수로 순서를 정한다. 문장 18개는 직접 쓴 것이며 정식 검사가 아니다. 출처 표시를 지우지 않는다.
-- 유형별 질문과 추천 계산은 `src/lib/careerQuiz.ts`, 화면은 `components/CareerQuiz.tsx`이다. 유형마다 질문 세 개가 다르고 들어가는 길과 전망을 묻는 두 개는 같다. 고른 유형이 세 번째 안에 드는 직업만 놓고 상관계수에 일감 2.5, 길 0.25, 전망 0.2를 더해 다섯 개를 보여 준다. 일감이 늘 맨 앞에 오게 한 값이다. 직업이나 질문을 고치면 `node scripts/test-career.mjs`로 모든 답 조합을 확인한다.
+- 성격유형은 네 글자 16유형이다. 설명과 유형을 찾는 문장 열두 쌍은 `src/lib/sixteen.ts`에 있고 직접 썼다. MBTI는 마이어스 브릭스 재단의 상표이므로 화면 이름으로 쓰지 않고, 공식 문항이나 다른 사이트의 유형 별명을 옮기지 않는다. 공식 검사가 아니라는 안내를 지우지 않는다.
+- 직업의 성격은 홀랜드의 여섯 흥미 점수로 적는다. 값은 미국 O*NET 30.3(CC BY 4.0)이고 출처 표시를 지우지 않는다.
+- 유형별 질문과 추천 계산은 `src/lib/careerQuiz.ts`, 화면은 `components/CareerQuiz.tsx`이다. 질문 다섯 개 가운데 일감은 가운데 두 글자, 일하는 방식은 첫 글자, 보람은 마지막 글자에 따라 달라지고 길과 전망은 같다.
+- 추천은 내 흥미 점수와 직업 점수의 상관계수에 일감 2.5, 길 0.25, 전망 0.2를 더해 다섯 개를 보여 준다. 내 흥미 점수는 글자마다 0.5에서 1점, 답마다 2점이다. 글자와 흥미의 짝은 마이어스 브릭스 컴퍼니 안내서(`SOURCES.bridge`)에 적힌 것만 쓴다.
+- 직업이나 질문을 고치면 `node scripts/test-career.mjs`로 모든 답 조합을 확인한다.
 - 답, 유형, 담은 직업은 `lib/careerPicks.ts`가 메모리에만 둔다. 저장하거나 보내지 않고 새로고침하면 사라진다.
 - 네 화면의 머리 모션은 `src/motion/career.ts`이고, 3D가 꺼진 곳에는 평면 그림이 나온다.
 

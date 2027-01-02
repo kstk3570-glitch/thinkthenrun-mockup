@@ -4,7 +4,7 @@ import CareerHeader from '../components/CareerHeader'
 import { JobCard, PickBar, SourceLinks } from '../components/CareerJobs'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, itemTitle, pageMain, textLink, wrap } from '../components/ui'
-import { CHECKED, JOBS, TYPES, similarity, topTypes } from '../lib/career'
+import { CHECKED, JOBS, similarity } from '../lib/career'
 import { usePicks } from '../lib/careerPicks'
 import { organization, webPage, website } from '../lib/structured-data'
 
@@ -36,11 +36,10 @@ const SHRINK: [string, string][] = [
 
 export default function CareerFuture() {
   const [group, setGroup] = useState(GROUPS[0])
-  const { mine } = usePicks()
-  const top = mine ? topTypes(mine) : []
+  const { mine, quiz } = usePicks()
   const jobs = group.jobs.map((id) => JOBS.find((item) => item.id === id)!)
-  // 유형을 알고 있으면 닮은 순서로 세웁니다.
-  if (mine && top.length) jobs.sort((a, b) => similarity(mine, b.score!) - similarity(mine, a.score!))
+  // 성격유형 질문에 답했으면 닮은 순서로 세웁니다.
+  if (mine) jobs.sort((a, b) => similarity(mine, b.score!) - similarity(mine, a.score!))
 
   return (
     <main id="main" tabIndex={-1} className={pageMain}>
@@ -70,10 +69,10 @@ export default function CareerFuture() {
           <div className="flex flex-col items-start gap-3" aria-live="polite">
             <h2 id="pick-title" className={bandTitle}>{group.name} 추천 직업</h2>
             <p className="max-w-[34em] text-[clamp(19px,1.8vw,24px)] font-bold leading-[1.55]">{group.why}</p>
-            {top.length ? (
-              <p className={body}>고른 {TYPES[top[0]].name} 점수와 닮은 순서로 세웠습니다.</p>
+            {mine && quiz ? (
+              <p className={body}>{quiz.code}와 질문 답에 가까운 순서로 세웠습니다.</p>
             ) : (
-              <Link to="/career/type" className={textLink}>내 유형을 고르면 나와 닮은 순서로 보여 드립니다</Link>
+              <Link to="/career/type" className={textLink}>성격유형 질문에 답하면 나와 가까운 순서로 보여 드립니다</Link>
             )}
           </div>
           <ul className="grid gap-x-12 gap-y-12 lg:grid-cols-2">

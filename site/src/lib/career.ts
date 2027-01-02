@@ -12,6 +12,8 @@ export const SOURCES = {
   employment: { name: '2025년 고등교육기관 졸업자 취업통계 (교육부 발표, 헤럴드경제 보도)', url: 'https://biz.heraldcorp.com/article/10982785' },
   onet: { name: 'O*NET 30.3 직업 흥미 자료 (미국 노동부, CC BY 4.0)', url: 'https://www.onetcenter.org/dictionary/30.3/text/career_interest_types.html' },
   mbti: { name: 'MBTI 윤리적 사용 안내 (마이어스 브릭스 재단, 영어)', url: 'https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/' },
+  bridge: { name: 'MBTI와 직업 흥미를 함께 보는 안내서 (마이어스 브릭스 컴퍼니, 영어)', url: 'https://www.themyersbriggs.com/-/media/Files/PDFs/Expert-guides/Using-with-2020/MBTI_Use_-with_Guide_Strong.pdf' },
+  trademark: { name: 'MBTI 상표 안내 (마이어스 브릭스 컴퍼니, 영어)', url: 'https://themyersbriggs.com/en-US/Support/Trademarks' },
   fit: { name: '흥미와 직업 만족도 연구 105편 분석 소개 (영어)', url: 'https://sciencedaily.com/releases/2020/11/201111144353.htm' }
 } as const
 
@@ -252,39 +254,16 @@ export const jobById = (id: string | null) => JOBS.find((item) => item.id === id
 export const jobsOf = (majorId: string) => JOBS.filter((item) => item.majors.includes(majorId))
 export const rateText = (rate: number) => `연평균 ${rate > 0 ? '+' : '−'}${Math.abs(rate)}%`
 
-/* ---------- 성격유형 ---------- */
+/* ---------- 직업 흥미 ---------- */
 
-export type TypeInfo = { name: string; short: string; about: string; strength: string; plan: string; watch: string; color: string }
-/** 순서는 직업 점수의 순서와 같습니다. */
-export const TYPES: TypeInfo[] = [
-  { name: '현실형', short: '몸과 도구', about: '손과 도구로 만들고 고치는 일에 끌립니다.', strength: '눈에 보이는 결과를 냅니다.', plan: '설명회보다 실습부터 가 보세요. 기능사나 기사처럼 손으로 증명하는 자격이 잘 통합니다.', watch: '말로 알리는 일을 미루기 쉽습니다. 만든 것을 사진과 글로 남기세요.', color: '#15161C' },
-  { name: '탐구형', short: '원리와 분석', about: '왜 그런지 파고들고 자료로 확인하는 일에 끌립니다.', strength: '어려운 문제를 오래 붙듭니다.', plan: '궁금한 질문 하나를 골라 작은 연구나 분석으로 끝내 보세요. 대학원이 필요한 길인지도 일찍 확인하세요.', watch: '조사만 하다 시작이 늦어지기 쉽습니다. 마감을 먼저 정하세요.', color: '#4CC3F5' },
-  { name: '예술형', short: '표현과 창작', about: '정해진 답 없이 새로 만드는 일에 끌립니다.', strength: '남과 다른 것을 내놓습니다.', plan: '자격증보다 작업물 세 개를 먼저 만드세요. 공개하고 반응을 받아 고치는 일이 곧 경력입니다.', watch: '수입이 고르지 않을 수 있습니다. 돈을 버는 일과 나란히 두는 계획도 세우세요.', color: '#F2308B' },
-  { name: '사회형', short: '사람과 도움', about: '가르치고 돌보고 돕는 일에 끌립니다.', strength: '사람이 마음을 엽니다.', plan: '봉사나 실습으로 실제 현장을 겪어 보세요. 국가시험과 현장실습이 필요한 길이 많으니 일정을 먼저 보세요.', watch: '남을 돌보다 지치기 쉽습니다. 근무 시간과 교대 방식을 꼭 확인하세요.', color: '#FFC21A' },
-  { name: '진취형', short: '설득과 이끌기', about: '사람을 모으고 설득해 목표를 이루는 일에 끌립니다.', strength: '일이 굴러가게 만듭니다.', plan: '동아리, 행사, 작은 판매처럼 결과가 숫자로 남는 일을 맡아 보세요. 인턴에서 가장 빨리 배웁니다.', watch: '꼼꼼한 확인을 건너뛰기 쉽습니다. 챙겨 줄 동료나 점검표를 두세요.', color: '#7A4DF3' },
-  { name: '관습형', short: '정리와 정확함', about: '규칙에 맞게 정리하고 확인하는 일에 끌립니다.', strength: '믿고 맡길 수 있습니다.', plan: '시험과 자격처럼 기준이 분명한 길이 잘 맞습니다. 공부 계획을 주 단위로 쪼개세요.', watch: '단순 입력과 접수 업무는 줄고 있습니다. 판단이 들어가는 일로 넓혀 가세요.', color: '#FFFFFF' }
-]
-
-/** [유형 번호, 문장]. 이 사이트에서 직접 쓴 문장이며 정식 검사 문항이 아닙니다. */
-export const QUESTIONS: [number, string][] = [
-  [0, '고장 난 물건을 뜯어 고쳐 보고 싶다'],
-  [1, '궁금한 것이 생기면 자료를 여러 개 찾아 비교한다'],
-  [2, '그림, 글, 음악, 영상으로 무언가를 만들 때 시간이 빨리 간다'],
-  [3, '친구가 모르는 것을 차근차근 알려 주는 일이 즐겁다'],
-  [4, '여럿이 할 일을 정할 때 먼저 나서는 편이다'],
-  [5, '일정과 자료를 표로 정리해 두면 마음이 놓인다'],
-  [0, '책상보다 밖이나 작업실에서 일하고 싶다'],
-  [1, '답이 바로 안 나오는 문제를 오래 생각하는 것이 괜찮다'],
-  [2, '정해진 방식보다 내 방식대로 꾸미고 싶다'],
-  [3, '누군가의 고민을 끝까지 들어 줄 수 있다'],
-  [4, '내가 믿는 것을 남에게 설득하는 일이 재미있다'],
-  [5, '빠뜨린 것이 없는지 여러 번 확인하는 편이다'],
-  [0, '설명서를 읽는 것보다 직접 만져 보는 쪽이 빠르다'],
-  [1, '실험이나 계산으로 확인해야 믿음이 간다'],
-  [2, '남들이 지나치는 색, 소리, 문장이 눈에 들어온다'],
-  [3, '혼자 끝내는 일보다 누군가에게 도움이 되는 일이 좋다'],
-  [4, '목표와 순위가 있으면 더 힘이 난다'],
-  [5, '방법이 분명하게 정해진 일을 할 때 편하다']
+/** 홀랜드의 여섯 흥미. 직업 점수의 순서와 같습니다. 화면에는 short만 보입니다. */
+export const TYPES = [
+  { name: '현실형', short: '몸과 도구', color: '#15161C' },
+  { name: '탐구형', short: '원리와 분석', color: '#4CC3F5' },
+  { name: '예술형', short: '표현과 창작', color: '#F2308B' },
+  { name: '사회형', short: '사람과 도움', color: '#FFC21A' },
+  { name: '진취형', short: '설득과 이끌기', color: '#7A4DF3' },
+  { name: '관습형', short: '정리와 정확함', color: '#FFFFFF' }
 ]
 
 /** 내 점수와 직업 점수의 모양이 얼마나 닮았는지 상관계수로 잽니다(-1~1). */
@@ -300,15 +279,10 @@ export function similarity(mine: number[], theirs: number[]) {
   return size ? dot / size : 0
 }
 
-/** 점수가 높은 두 유형. 점수가 모두 같으면 고르지 못합니다. */
+/** 점수가 높은 두 흥미. 점수가 모두 같으면 고르지 못합니다. */
 export const topTypes = (mine: number[]) => {
   if (Math.max(...mine) === Math.min(...mine)) return []
   return mine.map((_, i) => i).sort((a, b) => mine[b] - mine[a]).slice(0, 2)
 }
 
-export const jobsFor = (mine: number[]) =>
-  JOBS.filter((item) => item.score)
-    .map((item) => ({ item, fit: similarity(mine, item.score!) }))
-    .sort((a, b) => b.fit - a.fit)
-
-export const typesOfJob = (item: Job) => (item.score ? topTypes(item.score).map((i) => TYPES[i].name) : [])
+export const typesOfJob = (item: Job) => (item.score ? topTypes(item.score).map((i) => TYPES[i].short) : [])

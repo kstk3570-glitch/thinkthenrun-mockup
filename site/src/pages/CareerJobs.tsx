@@ -63,7 +63,7 @@ export default function CareerJobs() {
       <div className={`${wrap} py-10 text-[15px] leading-[1.6] text-[#444855]`}>
         <p className="max-w-[56em]">
           {CHECKED}에 정리했습니다. 직업 설명과 들어가는 길은 이 사이트에서 간추린 것입니다. 시험 과목과 응시 조건은 바뀔 수 있으니 시행 기관에서 확인하세요.
-          흥미 유형은 가장 가까운 미국 직업의 O*NET 점수에서 가져왔습니다.
+          일의 성격은 가장 가까운 미국 직업의 O*NET 점수에서 가져왔습니다.
         </p>
         <SourceLinks ids={['outlook', 'outlookNews1', 'outlookNews2', 'outlookNews3', 'supply', 'onet']} />
       </div>

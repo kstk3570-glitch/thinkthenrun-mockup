@@ -1,7 +1,7 @@
-import { JOBS, TYPES, rateText, similarity, type Job } from './career'
+import { JOBS, TYPES, rateText, similarity, topTypes, type Job } from './career'
 
 /**
- * 유형을 먼저 고른 사람에게 묻는 질문입니다. 유형마다 세 개가 다르고 두 개는 같습니다.
+ * 16유형을 고른 사람에게 묻는 질문입니다. 다섯 개 가운데 세 개가 네 글자에 따라 달라집니다.
  * 이 사이트에서 직접 쓴 질문이며 정식 검사가 아닙니다. 고칠 때는 scripts/test-career.mjs를 돌립니다.
  */
 type Path = 'exam' | 'grad' | 'work'
@@ -9,7 +9,7 @@ export type Option = {
   text: string
   /** 일감: 바로 이어지는 직업 */
   jobs?: string[]
-  /** 함께 높아지는 유형 번호 */
+  /** 함께 높아지는 직업 흥미 번호(career.ts의 TYPES 순서) */
   type?: number
   path?: Path
   growing?: boolean
@@ -35,133 +35,96 @@ const COMMON: Question[] = [
   }
 ]
 
-/** 순서는 TYPES와 같습니다. */
-const OWN: Question[][] = [
-  [
-    {
-      ask: '직접 만진다면 무엇이 좋을까요?',
-      options: [
-        work('기계, 로봇, 전자 제품', 'mecheng robot aeromech elec'),
-        work('건물, 공간, 전기 설비', 'electrician civil site architect interior'),
-        work('사람의 몸이나 동물', 'pt dentist rad mlt vet groomer trainer caregiver'),
-        work('음식과 재료', 'chef baker foodsci chemeng mateng'),
-        work('위급하거나 위험한 현장', 'fire police safety')
-      ]
-    },
-    {
-      ask: '일하는 동안 무엇을 함께 하고 싶나요?',
-      options: [near('왜 고장 났는지 원리를 파고든다', 1), near('모양과 쓰임을 새로 생각해 낸다', 2), near('사람을 직접 돕는다', 3), near('정해진 기준대로 점검한다', 5)]
-    },
-    {
-      ask: '하루가 끝났을 때 가장 뿌듯한 순간은요?',
-      options: [near('어려운 문제의 원인을 찾았을 때', 1), near('도움받은 사람이 고맙다고 할 때', 3), near('사람들을 이끌어 일을 끝냈을 때', 4), near('실수 없이 마쳤을 때', 5)]
-    }
-  ],
-  [
-    {
-      ask: '무엇을 파고들고 싶나요?',
-      options: [
-        work('컴퓨터, AI, 데이터', 'data airesearch dev secu statis'),
-        work('생명과 병, 약', 'biores medsci doctor pharmacist trial vet kdoctor mlt'),
-        work('물질, 에너지, 기계', 'chemist physicist chemeng mateng elec mecheng robot foodsci'),
-        work('사람의 마음과 사회', 'psych consult mkt ux reporter speech'),
-        work('환경과 안전, 도시', 'envsci enveng safety planner')
-      ]
-    },
-    {
-      ask: '알아낸 것을 어떻게 쓰고 싶나요?',
-      options: [near('직접 만들어 시험해 본다', 0), near('새로운 표현이나 화면으로 보여 준다', 2), near('사람을 낫게 하거나 가르친다', 3), near('회사의 결정을 바꾼다', 4)]
-    },
-    {
-      ask: '어떤 방식으로 일할 때 집중이 잘 되나요?',
-      options: [near('실험실이나 현장에서 손을 움직인다', 0), near('사람을 만나 묻고 듣는다', 3), near('내 생각을 발표하고 설득한다', 4), near('자료를 빠짐없이 정리한다', 5)]
-    }
-  ],
-  [
-    {
-      ask: '무엇을 만들 때 시간이 빨리 가나요?',
-      options: [
-        work('그림, 디자인, 공간', 'graphic ux product anim interior'),
-        work('글과 말', 'writer editor reporter pr trans'),
-        work('음악과 연기', 'composer player actor'),
-        work('영상과 게임', 'video pd game anim'),
-        work('아이들과 함께하는 놀이와 수업', 'elemt kinder nursery')
-      ]
-    },
-    {
-      ask: '작업할 때 무엇을 더하고 싶나요?',
-      options: [near('손으로 만지고 몸을 쓰는 일', 0), near('자료를 조사하고 이유를 찾는 일', 1), near('사람들과 어울려 돕는 일', 3), near('팀을 모아 이끄는 일', 4)]
-    },
-    {
-      ask: '어떤 말을 들으면 가장 기쁠까요?',
-      options: [near('"생각이 깊다"', 1), near('"덕분에 힘이 났다"', 3), near('"사람들이 많이 찾는다"', 4), near('"끝까지 꼼꼼하다"', 5)]
-    }
-  ],
-  [
-    {
-      ask: '누구를 돕고 싶나요?',
-      options: [
-        work('아프거나 다친 사람', 'nurse doctor kdoctor pt ot speech pharmacist dentist'),
-        work('아이와 학생', 'elemt kinder midt spect nursery edudesign'),
-        work('마음이나 생활이 힘든 사람', 'psych counsel social caregiver probation'),
-        work('여행객, 손님, 이용자', 'cabin hotel travel event lib'),
-        work('건강하게 먹고 움직이려는 사람', 'trainer diet pt')
-      ]
-    },
-    {
-      ask: '도울 때 어떤 방법이 편한가요?',
-      options: [near('몸을 움직여 곁에서 돕는다', 0), near('검사하고 원인을 찾는다', 1), near('그림, 놀이, 이야기를 쓴다', 2), near('제도와 서류를 챙긴다', 5)]
-    },
-    {
-      ask: '어떤 역할이 가장 나다운가요?',
-      options: [near('믿을 만한 전문가', 1), near('새로운 방법을 떠올리는 사람', 2), near('앞에서 이끄는 사람', 4), near('빠짐없이 챙기는 사람', 5)]
-    }
-  ],
-  [
-    {
-      ask: '무엇을 움직여 보고 싶나요?',
-      options: [
-        work('돈과 투자, 회사의 방향', 'fund cpa tax consult'),
-        work('법과 제도, 사람 사이의 문제', 'lawyer labor hr police'),
-        work('사람들의 관심과 콘텐츠', 'mkt pr pd edudesign writer'),
-        work('손님, 여행, 음식, 행사', 'event travel hotel chef'),
-        work('공사 현장, 도시, 물류', 'site logi planner')
-      ]
-    },
-    {
-      ask: '사람을 설득할 때 무엇을 쓰나요?',
-      options: [near('숫자와 분석', 1), near('이야기와 이미지', 2), near('상대의 마음을 듣는 일', 3), near('규정과 정확한 기록', 5)]
-    },
-    {
-      ask: '팀에서 어떤 일을 맡고 싶나요?',
-      options: [near('현장을 직접 뛰는 일', 0), near('새로운 아이디어를 내는 일', 2), near('팀원을 챙기고 기르는 일', 3), near('일정과 예산을 맞추는 일', 5)]
-    }
-  ],
-  [
-    {
-      ask: '무엇을 정확하게 맞추고 싶나요?',
-      options: [
-        work('숫자, 세금, 보험', 'cpa tax actuary statis fund'),
-        work('컴퓨터 시스템과 데이터', 'sysadmin secu data dev'),
-        work('책, 문서, 기록', 'lib curator editor trans'),
-        work('사람을 위한 규칙과 제도', 'hr labor lawyer probation social'),
-        work('공장과 현장의 안전, 품질', 'safety indeng logi site aeromech electrician'),
-        work('병원의 검사와 약', 'nurse rad mlt pharmacist trial')
-      ]
-    },
-    {
-      ask: '정리하는 일에 무엇을 더하면 재미있을까요?',
-      options: [near('기계나 장비를 직접 다룬다', 0), near('자료에서 이유를 찾아낸다', 1), near('사람을 만나 돕는다', 3), near('결정하고 협상한다', 4)]
-    },
-    {
-      ask: '어떤 자리에서 힘이 나나요?',
-      options: [near('조용히 깊게 생각하는 자리', 1), near('보기 좋게 다듬는 자리', 2), near('누군가의 질문에 답해 주는 자리', 3), near('목표를 정하고 이끄는 자리', 4)]
-    }
-  ]
-]
+/** 가운데 두 글자에 따라 먼저 보여 줄 일감. 어느 유형이든 마지막 답으로 일감을 정하지 않을 수 있습니다. */
+const WORK: Record<string, Question> = {
+  NT: {
+    ask: '무엇을 파고들거나 설계하고 싶나요?',
+    options: [
+      work('컴퓨터, AI, 데이터', 'data airesearch dev secu statis'),
+      work('생명과 병, 약', 'biores medsci doctor pharmacist vet kdoctor'),
+      work('물질, 에너지, 기계', 'chemist physicist chemeng mateng elec mecheng robot'),
+      work('돈과 회사의 방향', 'consult fund actuary cpa mkt'),
+      work('법, 정책, 도시와 환경', 'lawyer labor planner envsci enveng architect'),
+      work('게임, 앱, 새 제품', 'game ux product dev')
+    ]
+  },
+  NF: {
+    ask: '무엇으로 사람에게 다가가고 싶나요?',
+    options: [
+      work('고민을 듣고 길을 함께 찾기', 'psych counsel social speech'),
+      work('글과 말', 'writer editor reporter trans pr'),
+      work('그림과 디자인', 'graphic ux anim interior product'),
+      work('음악, 연기, 영상', 'composer player actor video pd'),
+      work('가르치고 배움을 설계하기', 'midt elemt kinder spect edudesign'),
+      work('모임, 조직, 행사', 'hr event pr labor curator')
+    ]
+  },
+  ST: {
+    ask: '무엇을 정확하게 다루고 싶나요?',
+    options: [
+      work('기계, 전기, 로봇', 'mecheng elec robot aeromech electrician'),
+      work('건물과 공사 현장', 'civil site architect interior electrician'),
+      work('숫자, 세금, 계약', 'cpa tax actuary fund logi'),
+      work('컴퓨터 시스템과 보안', 'sysadmin secu dev data'),
+      work('병원의 검사와 약', 'mlt rad pharmacist dentist trial'),
+      work('사람을 지키는 안전과 질서', 'police fire safety probation indeng')
+    ]
+  },
+  SF: {
+    ask: '누구에게 어떤 도움을 주고 싶나요?',
+    options: [
+      work('아프거나 다친 사람 돌보기', 'nurse pt ot dentist kdoctor caregiver'),
+      work('아이와 학생 가르치고 돌보기', 'elemt kinder nursery spect midt'),
+      work('맛있는 음식과 건강한 식사', 'chef baker diet foodsci'),
+      work('여행객과 손님 맞이하기', 'cabin hotel travel event'),
+      work('몸을 가꾸고 즐겁게 하기', 'trainer player actor groomer'),
+      work('생활이 힘든 사람과 이용자 돕기', 'social caregiver probation lib counsel')
+    ]
+  }
+}
+for (const question of Object.values(WORK)) question.options.push({ text: '이 안에는 없다' })
 
-export const questionsFor = (type: number): Question[] => [...OWN[type], ...COMMON]
-export const QUIZ_LENGTH = OWN[0].length + COMMON.length
+/** 첫 글자에 따라 묻는 일하는 방식 */
+const ENERGY: Record<string, Question> = {
+  E: {
+    ask: '사람들과 함께 일한다면 어떤 몫을 맡고 싶나요?',
+    options: [near('곁에서 가르치거나 돌본다', 3), near('앞에서 설득하고 이끈다', 4), near('함께 볼거리와 이야기를 만든다', 2), near('현장을 같이 뛰며 몸을 움직인다', 0), near('사람들을 만나 묻고 원인을 밝힌다', 1)]
+  },
+  I: {
+    ask: '혼자 깊이 집중한다면 무엇을 하고 싶나요?',
+    options: [near('자료를 모아 원인을 파고든다', 1), near('나만의 것을 만든다', 2), near('손으로 고치고 다듬는다', 0), near('기록과 숫자를 빈틈없이 맞춘다', 5), near('한 사람의 이야기를 깊이 듣는다', 3)]
+  }
+}
+
+/** 마지막 글자에 따라 묻는 보람 */
+const PACE: Record<string, Question> = {
+  J: {
+    ask: '계획대로 끝났을 때 무엇이 가장 뿌듯한가요?',
+    options: [near('실수 하나 없이 마친 것', 5), near('목표를 이루고 팀을 이끈 것', 4), near('누군가의 형편이 나아진 것', 3), near('어려운 답을 찾아낸 것', 1)]
+  },
+  P: {
+    ask: '예상 못 한 일이 생기면 무엇이 재미있나요?',
+    options: [near('바로 손을 써서 해결하기', 0), near('새로운 생각을 떠올리기', 2), near('왜 그런지 알아내기', 1), near('사람들을 설득해 방향 바꾸기', 4), near('당황한 사람을 안심시키기', 3)]
+  }
+}
+
+export const questionsFor = (code: string): Question[] => [WORK[code.slice(1, 3)], ENERGY[code[0]], PACE[code[3]], ...COMMON]
+export const QUIZ_LENGTH = 3 + COMMON.length
+
+/**
+ * 글자마다 조금 더하는 직업 흥미. 마이어스 브릭스 컴퍼니 안내서(SOURCES.bridge)가 함께 나타난다고 적은 짝만 씁니다.
+ * 순서는 현실형, 탐구형, 예술형, 사회형, 진취형, 관습형입니다.
+ */
+const LETTERS: Record<string, number[]> = {
+  E: [0, 0, 0, 0.5, 1, 0],
+  I: [0.5, 0.5, 0, 0, 0, 0],
+  S: [0, 0, 0, 0, 0, 0.5],
+  N: [0, 0, 0.5, 0, 0, 0],
+  T: [0.5, 0, 0, 0, 0, 0],
+  F: [0, 0, 0.5, 1, 0, 0],
+  J: [0, 0, 0, 0, 0, 0.5],
+  P: [0.5, 0, 0, 0, 0, 0]
+}
 
 /** 들어가는 길. career.ts의 how 설명을 기준으로 나눴습니다. */
 const PATHS: Record<Path, string[]> = {
@@ -172,42 +135,42 @@ const PATHS: Record<Path, string[]> = {
 const PATH_TEXT: Record<Path, string> = { exam: '시험이나 자격으로 들어갑니다', grad: '대학원이나 긴 수련으로 이어집니다', work: '작업물과 경험을 봅니다' }
 export const pathsOf = (id: string) => (Object.keys(PATHS) as Path[]).filter((path) => PATHS[path].includes(id))
 
-const chosen = (type: number, answers: (number | null)[]) =>
-  questionsFor(type).flatMap((question, i) => (answers[i] == null ? [] : [question.options[answers[i]!]]))
+const chosen = (code: string, answers: (number | null)[]) =>
+  questionsFor(code).flatMap((question, i) => (answers[i] == null ? [] : [question.options[answers[i]!]]))
 
-/** 고른 유형은 6점, 답마다 이어지는 유형에 2.5점을 더합니다. 문장 18개 점수가 있으면 거기서 시작합니다. */
-export function profileOf(type: number, answers: (number | null)[], base: number[] | null) {
-  const scores = base ? [...base] : TYPES.map(() => 0)
-  scores[type] = 6
-  for (const option of chosen(type, answers)) if (option.type !== undefined) scores[option.type] = Math.min(6, scores[option.type] + 2.5)
+/** 글자 네 개의 작은 점수에서 시작해, 답마다 이어지는 흥미에 2점을 더합니다. 그래서 글자보다 답이 크게 작용합니다. */
+export function profileOf(code: string, answers: (number | null)[]) {
+  const scores = TYPES.map((_, i) => 1 + [...code].reduce((sum, letter) => sum + LETTERS[letter][i], 0))
+  for (const option of chosen(code, answers)) if (option.type !== undefined) scores[option.type] += 2
   return scores
 }
 
 const isGrowing = (job: Job) => ['up2', 'up1', 'up'].includes(job.outlook ?? '')
-/** 그 직업에서 이 유형이 몇 번째로 높은지(0부터) */
-export const rankOf = (job: Job, type: number) => job.score!.filter((value) => value > job.score![type]).length
 
 export type Match = { job: Job; fit: number; why: string[]; note?: string }
 
-/** 유형이 세 번째 안에 드는 직업만 놓고, 점수 모양에 일감, 길, 전망을 더해 순서를 정합니다. */
-export function recommend(type: number, answers: (number | null)[], base: number[] | null = null): Match[] {
-  const options = chosen(type, answers)
-  const mine = profileOf(type, answers, base)
+/** 흥미 점수의 모양에 일감, 길, 전망을 더해 순서를 정합니다. 일감을 골랐다면 늘 그 일감이 앞에 옵니다. */
+export function recommend(code: string, answers: (number | null)[]): Match[] {
+  const options = chosen(code, answers)
+  const mine = profileOf(code, answers)
   const wanted = options.find((option) => option.jobs)
   const path = options.find((option) => option.path)?.path
   const growing = options.some((option) => option.growing)
-  const second = [...new Set(options.flatMap((option) => (option.type === undefined ? [] : [option.type])))]
+  const answered = [...new Set(options.flatMap((option) => (option.type === undefined ? [] : [option.type])))]
+  const lettered = TYPES.map((_, i) => i).filter((i) => !answered.includes(i) && [...code].some((letter) => LETTERS[letter][i] > 0))
 
-  return JOBS.filter((job) => job.score && rankOf(job, type) < 3)
+  return JOBS.filter((job) => job.score)
     .map((job) => {
       const why: string[] = []
+      const high = topTypes(job.score!)
+      const names = (list: number[]) => list.filter((i) => high.includes(i)).map((i) => TYPES[i].short).join(', ')
       let fit = similarity(mine, job.score!)
       if (wanted?.jobs!.includes(job.id)) {
         fit += 2.5
         why.push(`고른 일감과 이어집니다: ${wanted.text}`)
       }
-      const also = second.filter((i) => rankOf(job, i) < 3).map((i) => TYPES[i].name)
-      why.push(also.length ? `${TYPES[type].name}과 ${also.join(', ')} 점수가 함께 높은 일입니다` : `${TYPES[type].name} 점수가 높은 일입니다`)
+      if (names(answered)) why.push(`답에서 고른 흥미가 높은 일입니다: ${names(answered)}`)
+      if (names(lettered)) why.push(`${code}와 함께 자주 나타나는 흥미가 높은 일입니다: ${names(lettered)}`)
       const fits = path && pathsOf(job.id).includes(path)
       if (fits) {
         fit += 0.25

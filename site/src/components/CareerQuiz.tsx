@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { TYPES } from '../lib/career'
-import { setMine, setQuiz, type Quiz } from '../lib/careerPicks'
+import { setQuiz, type Quiz } from '../lib/careerPicks'
 import { profileOf, questionsFor, recommend } from '../lib/careerQuiz'
+import { sixteenOf } from '../lib/sixteen'
 import { JobCard } from './CareerJobs'
 import { bandTitle, body, itemTitle, labTitle, textLink, wrap } from './ui'
 
 /** 고른 유형에 맞춘 질문을 하나씩 묻고, 다 답하면 직업을 추천합니다. */
 export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
-  const { type, answers, base } = quiz
-  const questions = questionsFor(type)
+  const { code, answers } = quiz
+  const questions = questionsFor(code)
   const done = answers.every((value) => value !== null)
   const [at, setAt] = useState(() => Math.max(0, answers.indexOf(null)))
   const [editing, setEditing] = useState(false)
@@ -16,7 +16,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
   const resultRef = useRef<HTMLElement>(null)
   const moved = useRef(false)
   const asking = !done || editing
-  const info = TYPES[type]
+  const info = sixteenOf(code)
 
   // 누른 단추가 사라지므로 다음 질문이나 결과로 초점을 옮깁니다.
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
     const left = next.indexOf(null)
     moved.current = true
     setEditing(false)
-    setQuiz({ ...quiz, answers: next }, left < 0 ? profileOf(type, next, base) : base)
+    setQuiz({ ...quiz, answers: next }, left < 0 ? profileOf(code, next) : null)
     if (left >= 0) setAt(left)
   }
   const open = (i: number) => {
@@ -43,13 +43,14 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
     document.getElementById('quiz')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }
 
-  const matches = done ? recommend(type, answers, base).slice(0, 5) : []
+  const matches = done ? recommend(code, answers).slice(0, 5) : []
 
   return (
     <>
       <section id="quiz" aria-labelledby="quiz-title" className="scroll-mt-14 bg-[#FF8CC0]">
         <div className={`${wrap} flex flex-col gap-8 py-[clamp(48px,6vw,88px)]`}>
-          <h2 id="quiz-title" className={bandTitle}>{asking ? `${info.name}에게 묻습니다` : `${info.name}으로 답한 내용`}</h2>
+          <h2 id="quiz-title" className={bandTitle}>{asking ? `${code}에게 묻습니다` : `${code}로 답한 내용`}</h2>
+          {asking && <p className="text-[19px] font-bold leading-[1.5]">{info.name}입니다. {info.about}</p>}
           {asking ? (
             <div className="flex max-w-[860px] flex-col gap-6">
               <p className="font-bold tabular-nums">질문 {at + 1} / {questions.length}</p>
@@ -71,7 +72,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
               <div className="flex flex-wrap gap-x-7">
                 {at > 0 && <button type="button" onClick={() => open(at - 1)} className={textLink}>앞 질문으로</button>}
                 {editing && <button type="button" onClick={() => setEditing(false)} className={textLink}>바꾸지 않고 결과 보기</button>}
-                <button type="button" onClick={() => setMine(base)} className={textLink}>그만두기</button>
+                <button type="button" onClick={() => setQuiz(null)} className={textLink}>그만두기</button>
               </div>
             </div>
           ) : (
@@ -85,7 +86,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
                   </li>
                 ))}
               </ol>
-              <button type="button" onClick={() => setMine(base)} className={`${textLink} self-start`}>처음부터 다시 하기</button>
+              <button type="button" onClick={() => setQuiz(null)} className={`${textLink} self-start`}>처음부터 다시 하기</button>
             </>
           )}
           <p className={body}>답은 이 화면에서만 쓰고 저장하거나 보내지 않습니다. 이 사이트에서 직접 쓴 질문이며 정식 검사가 아닙니다.</p>
@@ -97,7 +98,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
           <div className={`${wrap} flex flex-col gap-10 py-[clamp(56px,7vw,104px)]`}>
             <div className="flex flex-col gap-4">
               <h2 id="match-title" className={bandTitle}>먼저 볼 직업은 {matches[0].job.name}입니다</h2>
-              <p className={`${body} max-w-[44em]`}>답과 가까운 순서로 다섯 개를 골랐습니다. 고른 일감을 가장 크게 보고, 유형 점수와 들어가는 길, 전망을 더했습니다.</p>
+              <p className={`${body} max-w-[44em]`}>답과 가까운 순서로 다섯 개를 골랐습니다. 고른 일감을 가장 크게 보고 나머지 답을 더했습니다. 네 글자는 조금만 반영합니다.</p>
             </div>
             <ul className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
               {matches.map(({ job, why, note }) => (
@@ -113,8 +114,7 @@ export default function CareerQuiz({ quiz }: { quiz: Quiz }) {
               ))}
             </ul>
             <div className="flex max-w-[760px] flex-col gap-3 border-t-2 border-night pt-5">
-              <h3 className={itemTitle}>{info.name}에게 맞는 전략</h3>
-              <p className="text-[19px] font-bold leading-[1.5]">{info.strength}</p>
+              <h3 className={itemTitle}>{code}에게 권하는 준비 방법</h3>
               <p className={body}>{info.plan}</p>
               <p className={body}><strong>조심할 것</strong> {info.watch}</p>
             </div>
