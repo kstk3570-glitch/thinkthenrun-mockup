@@ -9,7 +9,7 @@ import { ORGANIZATION_ID, SITE_URL, organization, webPage, website } from '../li
 import Scene from '../motion/Scene'
 
 const TITLE = '서비스 | ThinkThenRun'
-const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
+const DESCRIPTION = '한 줄로 초대장을 만드는 한줄모임초대, 큰 날개 생물을 타고 서울을 내려다보는 3D 게임, 눈 내린 보라매공원을 걷는 3D 데모게임, 실제 돈 없이 매매 규칙을 시험하는 코인 자동매매 실험실입니다.'
 
 const EXAMPLES = [
   '다음 주 토요일 저녁 강남에서 회사 동료 10명 회식',
@@ -105,6 +105,32 @@ function InviteBand() {
             위 입체 카드는 이 페이지의 소개 모션입니다. 실제 초대장은 서비스에서 AI가 만듭니다.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function SeoulBand() {
+  return (
+    <section aria-labelledby="seoul-title" className="relative flex min-h-[clamp(460px,52vw,760px)] items-end overflow-hidden bg-night text-white">
+      <img
+        src={`${import.meta.env.BASE_URL}seoul/poster.jpg`}
+        alt="게임 화면. 여행자가 거대한 날개 생물 나래를 타고 해 질 녘 서울 위를 날고 있다."
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-transparent" />
+      <div className={`${wrap} relative flex w-full flex-col items-start gap-5 pb-[clamp(40px,5vw,72px)] pt-40`}>
+        <h2 id="seoul-title" className={bandTitle}>
+          나래를 타고 서울을 내려다봅니다
+        </h2>
+        <p className={`${body} max-w-[40em]`}>
+          <strong>서울 하늘 여행</strong>은 실제 지도로 만든 서울 전체를 날아다니는 3D 게임입니다. 낮에는 골목과 가게를, 밤에는 불 켜진 도시를 지나 명소 21곳에서 도장을
+          모으세요.
+        </p>
+        <Link to="/services/seoul" className="inline-flex min-h-[52px] items-center bg-[#FFC21A] px-[26px] text-[17px] font-extrabold text-night hover:bg-white">
+          여행 떠나기
+        </Link>
       </div>
     </section>
   )
@@ -268,6 +294,7 @@ export default function Services() {
         </div>
       </div>
       <InviteBand />
+      <SeoulBand />
       <GameBand />
       <CoinBand />
     </main>

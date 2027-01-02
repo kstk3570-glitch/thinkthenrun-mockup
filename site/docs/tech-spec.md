@@ -18,7 +18,8 @@
 | 경로 | 파일 | 내용 |
 | --- | --- | --- |
 | `/` | `pages/Home.tsx` | THINK에서 RUN으로 바뀌는 3D 막대, 입체 글자, 궤도 구슬, 서비스와 인사이트 소개, Tools 분류 8개로 가는 AI 도구 비교 |
-| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 보라매 하원길 소개, 코인 실험실 3D 차트 |
+| `/services` | `pages/Services.tsx` | 한줄모임초대 3D 초대장, 서울 하늘 여행 소개, 보라매 하원길 소개, 코인 실험실 3D 차트 |
+| `/services/seoul` | `pages/Seoul.tsx` | 3D 게임 서울 하늘 여행. 큰 날개 생물 나래를 타고 서울 전체를 내려다보며 여행 |
 | `/services/boramae` | `pages/Boramae.tsx` | 3D 데모게임 보라매 하원길. 들를 곳 17곳을 골라 아파트 1층에서 나갔다 돌아온다 |
 | `/services/coin-trading` | `pages/CoinTrading.tsx` | 실시간 차트, 매매전략 9가지, 백테스트, 모의매매 |
 | `/ai-guide` | `pages/AiGuide.tsx` | 메뉴 이름은 Tools. 하려는 일별 도구 추천, 나머지 도구는 접어 둠 (`lib/tools.ts`) |
@@ -116,6 +117,18 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 - 게임 파일 약 17MB는 단추를 눌러야 받는다. 화면 폭 1024px 미만이나 터치 기기는 나무, 그림자, 번짐을 줄인다. 34fps보다 느리면 해상도와 번짐을 더 낮춘다.
 - 마우스 잠금을 쓸 수 없으면 커서 움직임으로 돌아본다. WebGL이 꺼져 있으면 안내 문구를 보인다.
 
+## 7-2. 서울 하늘 여행 (게임)
+
+- 무대는 서울과 바로 주변 38km x 32km다. 2km 칸 304개로 나눠 `public/seoul/<열>_<행>.bin`에 담고, 날고 있는 곳 둘레(일반 3.4km, 경량 2km)만 받는다. 모두 합쳐 약 12MB다.
+- 건물 48만 채, 길 23만 조각, 간판 9만 개는 Overture Maps 2026-12-16 자료(OpenStreetMap 포함)에서 가져온다. 건물 높이는 13.5%만 자료가 있고 나머지는 이웃 아파트, 넓이, 가게 수로 짐작한다. 땅 높이는 AWS Terrain Tiles를 다듬어 쓴다. 페이지의 출처 표시를 지우지 않는다.
+- 간판에는 상호를 쓰지 않고 업종 24가지만 적는다. 명소 13곳, 여행자, 차, 사람, 나무는 `blender/seoul/models.py`로 만든다.
+- 타는 생물 '나래'는 `blender/seoul/steed.py`가 만든다. 두루미의 색(흰 몸, 검은 날개 끝, 붉은 정수리)을 쓴 독자적인 생물이며 영화나 게임 속 생물의 이름과 모습을 쓰지 않는다. 몸과 날개막은 한 덩어리이고 뼈 26개로 움직인다. 녹화된 동작 없이 `src/seoul/steed.ts`가 상승, 가속, 활강, 선회와 바람에 맞춰 날갯짓과 꼬리, 목, 날개막의 흔들림을 계산한다.
+- 다시 만들 때는 `sh blender/seoul/build.sh <자료 폴더>`를 실행하고 `src/seoul/data.ts`의 `VERSION`을 올린다. `public/seoul/*`는 1년 동안 저장되므로 숫자를 올리지 않으면 예전 파일이 남는다.
+- `src/seoul/`: `SkyScreen.tsx` 화면과 조작, `game.ts` 비행과 여행, `steed.ts` 나래의 움직임, `city.ts` 칸 불러오기와 건물, 길, 간판, `life.ts` 차, 사람, 나무, 전철, 배, 분수, `sky.ts` 시각별 하늘과 빛, `shade.ts` 창문과 불빛 셰이더, `places.ts` 여행지 21곳과 코스 4개, `data.ts` 자료 풀기, `sound.ts` 소리.
+- 시각은 1초에 48초씩 흐르고 아침, 낮, 노을, 밤으로 바로 바꿀 수 있다. 도장은 브라우저(`localStorage`)에만 남는다.
+- 자료는 gzip으로 눌러 담고 브라우저의 `DecompressionStream`으로 푼다(Chrome 80, Safari 16.4, Firefox 113 이상).
+- 화면이 33fps보다 느린 상태가 이어지면 해상도, 불빛 번짐, 불러오는 범위를 낮춘다. WebGL이 꺼져 있으면 안내 문구를 보인다.
+
 ## 8. 진로
 
 - 학과, 직업, 유형, 출처는 `src/lib/career.ts`에 적는다. 직업의 `majors`에 학과 id를 적으면 두 화면이 서로 이어진다. 내용을 고치면 `CHECKED`도 고친다.
@@ -158,7 +171,7 @@ ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
 
 ## 11. 남은 일과 결정
 
-- 실제 휴대폰에서 3D가 부드러운지 확인한다.
+- 실제 휴대폰에서 3D가 부드러운지 확인한다. 서울 하늘 여행은 그래픽카드가 있는 PC에서도 확인한다.
 - 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
 - 모의매매 기록을 새로고침 뒤에도 남길지 정한다.
 - 진로의 대학 목록과 직업 전망은 해마다 새 자료로 바꾼다.

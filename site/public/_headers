@@ -36,6 +36,10 @@
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
 
+# 주소 뒤의 번호(v=)로 새 파일을 구분합니다.
+/seoul/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Prevent SPA fallback for static assets
 /og/*
   X-Frame-Options: DENY

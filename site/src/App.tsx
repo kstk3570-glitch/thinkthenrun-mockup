@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Services from './pages/Services'
 import CoinTrading from './pages/CoinTrading'
 import Boramae from './pages/Boramae'
+import Seoul from './pages/Seoul'
 import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
 import Skills from './pages/Skills'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/coin-trading" element={<CoinTrading />} />
           <Route path="/services/boramae" element={<Boramae />} />
+          <Route path="/services/seoul" element={<Seoul />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/ai-guide" element={<AiGuide />} />
           <Route path="/ai-guide/skills" element={<Skills />} />
