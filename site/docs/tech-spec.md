@@ -80,12 +80,10 @@ React Three Fiber, Drei, GSAP, Framer Motion, PixiJS, Zustand, React Query, Post
 | `deploy-cloudflare` | master 푸시, 수동 | 빌드해서 www.thinkthenrun.com에 배포 |
 | `deploy-pages` | master 푸시, 수동 | GitHub Pages에 복사본 배포 |
 | `lighthouse-ci` | PR, 매주 월 05:00 KST | 공개 중인 사이트의 성능 측정. 기준 미달은 경고만 |
-| `automation` | 매일 03:00 KST | GitHub, ArXiv, RSS 수집과 AI 요약 초안 |
-| `content-publish` | 월·화·목·토 03:00 KST | `automation`과 거의 같은 수집 |
 
 - master에 병합하면 사이트에 바로 공개된다.
-- 자동 수집 결과는 워크플로 첨부 파일로만 남는다. 저장소나 사이트에 올라가지 않는다. 자세한 내용은 [자동화](automation.md)에 있다.
-- 비밀값은 GitHub Secrets에만 둔다: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RSS_URL`, `AI_API_URL`, `AI_API_KEY`, `AI_MODEL`.
+- 글은 사람이 직접 추가한다. 글감 자동 수집과 AI 요약 초안은 2027-01-02에 삭제했고, 바뀐 글 구성에 맞춰 다시 만들 예정이다.
+- 비밀값은 GitHub Secrets에만 둔다: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - 방문 분석(`VITE_GA_ID`)과 오류 추적(`VITE_SENTRY_DSN`)은 코드만 있다. 배포 워크플로가 값을 넘기지 않아 꺼져 있다.
 
 ## 8. 검증
@@ -106,5 +104,5 @@ ESLint, Prettier, Vitest, Playwright 설정은 저장소에 없다.
 - 실제 휴대폰에서 3D가 부드러운지 확인한다.
 - 문의 영역에 어떤 의뢰를 받고 싶은지 적는다.
 - 모의매매 기록을 새로고침 뒤에도 남길지 정한다.
-- `content-publish`와 `automation` 중 하나만 남길지 정한다.
+- 글감 자동 수집을 지금 글 구성에 맞춰 다시 설계한다.
 - 테스트넷 주문과 실거래는 승인 전까지 하지 않는다.

@@ -18,5 +18,4 @@ master에 병합하면 사이트에 바로 공개됩니다.
 
 - [기술스펙](docs/tech-spec.md)
 - [글 쓰고 올리기](docs/obsidian-workflow.md)
-- [자동 수집과 초안](docs/automation.md)
 - 코인 모의매매: [설계](docs/coin-trading-design.md), [구현 현황](docs/coin-trading-status.md), [TriCore와 MT5](docs/tricore-mt5-guide.md)
