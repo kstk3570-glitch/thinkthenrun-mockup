@@ -4,7 +4,7 @@ import { JobCard, PickBar, SourceLinks } from '../components/CareerJobs'
 import MajorPicker from '../components/MajorPicker'
 import PageMeta from '../components/PageMeta'
 import { Facts, bandTitle, body, pageMain, textLink, wrap } from '../components/ui'
-import { CHECKED, jobsOf, majorById } from '../lib/career'
+import { CHECKED, jobsOf, majorById, majorPath } from '../lib/career'
 import { MAX_JOBS } from '../lib/careerPicks'
 import { organization, webPage, website } from '../lib/structured-data'
 
@@ -34,7 +34,7 @@ export default function CareerJobs() {
         <div className={`${wrap} flex flex-col gap-10 pb-[clamp(56px,7vw,104px)] pt-[clamp(40px,5vw,72px)]`}>
           <div className="flex flex-col items-start gap-3">
             <h2 id="jobs-title" className={bandTitle}>{major.name}에서 이어지는 직업</h2>
-            <Link to={`/career?major=${major.id}`} className={textLink}>이 학과의 설명과 대학 보기</Link>
+            <Link to={majorPath(major.id)} className={textLink}>이 학과의 설명과 대학 보기</Link>
           </div>
           <ul className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
             {jobs.map((job) => <JobCard key={job.id} job={job} from={major.id} />)}

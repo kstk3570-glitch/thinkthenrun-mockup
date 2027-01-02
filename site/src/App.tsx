@@ -10,6 +10,7 @@ import Insights from './pages/Insights'
 import AiGuide from './pages/AiGuide'
 import Skills from './pages/Skills'
 import Career from './pages/Career'
+import CareerMajor from './pages/CareerMajor'
 import CareerJobs from './pages/CareerJobs'
 import CareerType from './pages/CareerType'
 import CareerFuture from './pages/CareerFuture'
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/ai-guide" element={<AiGuide />} />
           <Route path="/ai-guide/skills" element={<Skills />} />
           <Route path="/career" element={<Career />} />
+          <Route path="/career/majors/:id" element={<CareerMajor />} />
           <Route path="/career/jobs" element={<CareerJobs />} />
           <Route path="/career/type" element={<CareerType />} />
           <Route path="/career/future" element={<CareerFuture />} />

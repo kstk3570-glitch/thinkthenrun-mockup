@@ -89,10 +89,12 @@ const listed = JSON.parse(fs.readFileSync(path.resolve('content/insights.json'),
 const publicDir = path.resolve('public')
 fs.mkdirSync(publicDir, { recursive: true })
 const BASE_URL = 'https://www.thinkthenrun.com'
+// 학과 화면은 career.ts의 학과 id마다 하나씩 있습니다.
+const majors = [...fs.readFileSync(path.resolve('src/lib/career.ts'), 'utf8').matchAll(/^  major\('\w+', '(\w+)'/gm)].map((match) => `/career/majors/${match[1]}`)
 // 글만 고친 날짜를 압니다. 나머지 화면은 빌드한 날을 적으면 거짓이 되므로 비워 둡니다.
 const entries = [
   ...['/', '/services', '/services/race', '/services/boramae', '/services/seoul', '/services/coin-trading', '/ai-guide', '/ai-guide/skills'],
-  ...['/career', '/career/jobs', '/career/type', '/career/future', '/insights']
+  ...['/career', ...majors, '/career/jobs', '/career/type', '/career/future', '/insights']
 ].map((path) => ({ path, lastmod: '' })).concat(
   listed.map((post) => ({ path: `/insights/${post.slug}`, lastmod: post.updated }))
 )
