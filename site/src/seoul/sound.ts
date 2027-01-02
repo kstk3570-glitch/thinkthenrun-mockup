@@ -105,6 +105,10 @@ export class Sound {
   zap = () => this.note(620 + Math.random() * 160, 0, 0.16, 0.05)
   hurt = () => [150, 96].forEach((f, i) => this.note(f, i * 0.06, 0.34, 0.34))
   alarm = (big: boolean) => (big ? [196, 185, 196, 147] : [392, 523]).forEach((f, i) => this.note(f, i * (big ? 0.2 : 0.12), big ? 0.7 : 0.4, 0.15))
+  /** 들이받기 직전의 경고 */
+  dive = () => [740, 740, 988].forEach((f, i) => this.note(f, i * 0.13, 0.16, 0.16))
+  /** 추락하며 낮아지는 소리 */
+  plunge = () => Array.from({ length: 12 }, (_, i) => this.note(520 * Math.pow(0.88, i), i * 0.2, 0.34, 0.12))
   stamp = () => [523, 659, 784, 1047].forEach((f, i) => this.note(f, i * 0.11, 1.1, 0.2))
   finish = () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => this.note(f, i * 0.14, 1.8, 0.18))
   ring = () => [880, 1320].forEach((f, i) => this.note(f, i * 0.05, 0.3, 0.1))
